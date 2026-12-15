@@ -1,15 +1,329 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Learn how to use an OBD2 scanner, understand generic fault codes and improve automotive fault-finding with AutoLogic Academy diagnostic resources."><meta name="theme-color" content="#101820"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png"><link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/manifest.webmanifest"><!-- AutoLogic Academy branded 180x180 Apple touch icon: apple-touch-icon-v2.png --><title>OBD2 Scanner Guides, Fault Codes &amp; Diagnostic Toolkit | AutoLogic Academy</title>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131d">
+<meta name="description" content="AutoLogic Academy — independent automotive diagnostic education, a free generic OBD-II Code Reader and practical diagnostic resources.">
+<title>AutoLogic Academy | Independent Diagnostic Education</title>
 <style>
-:root{--bg:#101820;--panel:#192832;--ink:#17232b;--paper:#f2f5f3;--lime:#c9f36a;--muted:#aebbc1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}a{color:inherit;text-decoration:none}.top{background:var(--bg);color:white;padding:18px max(5vw,22px);display:flex;justify-content:space-between;align-items:center;gap:20px}.logo{font-weight:900;letter-spacing:.13em}.logo span{color:var(--lime)}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#d5dfe2}nav a:hover{color:var(--lime)}.hero{background:var(--bg);color:white;padding:30px max(4vw,16px) 54px;display:block}.hero-visual{max-width:1240px;margin:0 auto 30px}.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #29414a;box-shadow:0 18px 48px rgba(0,0,0,.38)}.hero-copy{max-width:1000px;margin:0 auto;text-align:center}.hero-copy .lead{margin:0 auto}.hero-copy .actions{justify-content:center}.hero-copy .note{max-width:760px;margin:18px auto 0}.hero-disclaimer{font-size:12px;line-height:1.5;color:#b9c7cc;text-align:center;max-width:900px;margin:12px auto 0}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.17em;color:#78939a}.hero .eyebrow{color:var(--lime)}h1{font-size:clamp(48px,7vw,82px);line-height:1.01;letter-spacing:-.06em;margin:15px 0 22px}h1 span{color:var(--lime)}.lead{font-size:18px;color:#c4ced2;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:13px 19px;font-size:13px;font-weight:800}.primary{background:var(--lime);color:var(--bg)}.outline{border:1px solid #778991;color:white}.panel{background:var(--panel);border:1px solid #3a4d56;padding:27px;box-shadow:14px 14px 0 #263943}.step{display:flex;gap:15px;padding:16px 0;border-bottom:1px solid #3b4b53;color:#d8e0e3}.step b{color:var(--lime);font:13px ui-monospace,monospace}.step small{display:block;color:#aebbc1}.band{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;background:#e3eae5;padding:24px}.band strong{font-size:20px}.band span{font-size:12px;color:#607078}.section{padding:75px max(9vw,24px)}.section h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 14px}.intro{max-width:700px;color:#627079}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.card{background:white;border:1px solid #dce3df;padding:25px}.card h3{margin:8px 0;font-size:19px}.card p{font-size:13px;color:#65737a}.dark{background:var(--bg);color:white}.dark .intro{color:#b7c3c8}.dark .card{background:var(--panel);border-color:#3b4b53}.dark .card p{color:#b4c0c5}.num{font:10px ui-monospace,monospace;color:#83a54a;letter-spacing:.13em}.note{font-size:12px;color:#6e777b;margin-top:18px}.offer{background:#c9f36a;color:#101820;padding:20px max(9vw,24px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.offer p{margin:0;font-weight:700}.offer small{display:block;font-weight:500}.offer a{background:#101820;color:#fff;padding:12px 16px;font-size:13px;font-weight:800}.cta{background:#e4eadb;text-align:center;padding:65px 24px}.cta p{max-width:650px;margin:12px auto 24px;color:#5f6b70}.footer{background:var(--bg);color:#aebbc1;padding:32px max(5vw,22px);font-size:11px}.footer a{margin-right:18px}.footer p{margin:16px 0 0;color:#82929a}@media(max-width:760px){.hero{grid-template-columns:fr;padding-top:58px}.grid{grid-template-columns:fr}.top{align-items:flex-start;flex-direction:column}.band{justify-content:flex-start}.section{padding:55px 23px}}
-</style></head><body>
-<header class="top"><a class="logo" href="#"><span>AL</span> AUTOLOGIC ACADEMY</a><nav><a href="#library">Diagnostic library</a><a href="#resources">Resources</a><a href="/reviews.html">Reviews</a><a href="#about">About</a><a href="#purchase">Get the toolkit</a></nav></header>
-<main>
-<section class="hero" aria-label="AutoLogic Academy automotive diagnostics campaign"><div class="hero-visual"><img src="assets/autologic-hero-small.jpg" alt="AutoLogic Academy automotive diagnostics campaign: Stop guessing. Start diagnosing. Launch offer £16.99 with code AUTOFIRST3." width="900" height="506" fetchpriority="high" decoding="async"></div><div class="hero-copy"><p class="eyebrow">AUTOMOTIVE DIAGNOSTICS • TECHNICAL RESOURCES</p><h1>Find the fault.<br><span>Prove the cause.</span></h1><p class="lead">Practical diagnostic resources built around evidence, methodical testing and clear technical reporting.</p><div class="actions"><a class="btn primary" href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&amp;utm_medium=website&amp;utm_campaign=launch_offer" target="_blank" rel="noopener">Get the complete toolkit ↗</a><a class="btn outline" href="#library">Open diagnostic library</a></div><p class="hero-disclaimer">Promotional artwork. The toolkit is a downloadable learning and reference package. It does not connect to a vehicle ECU, read live data or clear fault codes.</p><p class="note" style="color:#aebbc1">A fault code is a starting point, not a parts list.</p></div></section>
-<div class="band"><div><strong>9,533</strong><br><span>generic OBD-II DTC records</span></div><div><strong>Evidence first</strong><br><span>Structured fault investigation</span></div><div><strong>Workshop ready</strong><br><span>Printable diagnostic resources</span></div></div><section class="section" id="toolkit"><p class="eyebrow">THE COMPLETE CUSTOMER DOWNLOAD</p><h2>One toolkit. Practical diagnostic resources in one place.</h2><p class="intro">The AutoLogic Complete Automotive Diagnostic Toolkit is a downloadable reference package for automotive learners, technicians and vehicle owners who want a more organised approach to fault investigation.</p><div class="grid"><article class="card"><span class="num">01 / SEARCH</span><h3>9,533 generic OBD-II records</h3><p>Search generic powertrain, body, chassis and network fault-code descriptions in the browser-based reference application.</p></article><article class="card"><span class="num">02 / LEARN</span><h3>62 pages of practical resources</h3><p>A 65-page PDF including introductory pages, with diagnostic guides, worksheets, report templates and job sheets.</p></article><article class="card"><span class="num">03 / USE</span><h3>Customer download package</h3><p>Application files, searchable code data and UK quick-start instructions, supplied together in one ZIP download.</p></article></div><p><strong>One-time purchase: £19.99. No subscription.</strong> Use coupon <strong>AUTOFIRST3</strong> at Payhip checkout to save £3 and pay <strong>£16.99</strong>. Limited to 25 uses or until 22 December 2026 at 11:59 pm GMT.</p><p class="note">Important: this is an educational diagnostic reference. It does not connect to a vehicle ECU, read live data, clear fault codes or replace manufacturer service information. Confirm code meanings and test procedures for the exact vehicle.</p><a class="btn primary" href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&utm_medium=website&utm_campaign=launch_offer" target="_blank" rel="noopener">Buy the complete toolkit for £16.99 with AUTOFIRST3 ↗</a></section>
-<section class="section" id="library"><p class="eyebrow">THE ONLINE REFERENCE</p><h2>Diagnostic library</h2><p class="intro">Search the generic OBD-II fault-code reference and explore general code descriptions. Manufacturer-specific definitions, module context and test procedures must be checked against information for the exact vehicle.</p><div class="card"><h3>AutoLogic Diagnostic Library</h3><p>Search 9,533 generic OBD-II fault-code records in the browser-based diagnostic reference.</p><p><a class="btn primary" href="https://autologicacademy.co.uk/app/" target="_blank" rel="noopener">Open diagnostic application ↗</a></p></div><p class="note">A DTC does not prove that a named component has failed. Use symptoms, scan data, exact vehicle identity and appropriate test procedures.</p></section>
-<section class="section dark" id="resources"><p class="eyebrow">DIGITAL DOWNLOADS</p><h2>Tools for better diagnostics</h2><p class="intro">Practical workbooks and job sheets designed to make investigations more consistent, traceable and easier to explain.</p><div class="grid"><article class="card"><span class="num">01 / SUITE</span><h3>Professional Automotive Diagnostic Suite</h3><p>Structured 12 V electrical fault-finding worksheets covering battery, starting, charging, voltage drop, parasitic drain, OBD data and verification.</p></article><article class="card"><span class="num">02 / OBD-II</span><h3>OBD-II Diagnostic Investigation Guide</h3><p>A methodical approach to interpreting fault codes, capturing evidence and planning diagnostic checks.</p></article><article class="card"><span class="num">03 / REPORTING</span><h3>Professional Diagnostic Report Templates</h3><p>Clear records for symptoms, test results, findings, recommendations and repair verification.</p></article><article class="card"><span class="num">04 / ELECTRICAL</span><h3>Battery, Starting &amp; Charging Test Pack</h3><p>Printable records for battery condition, cranking performance and charging checks.</p></article><article class="card"><span class="num">05 / WIRING</span><h3>Automotive Wiring Fault-Finding Guide</h3><p>Structured circuit investigation, power and earth checks, voltage-drop testing and documentation.</p></article><article class="card"><span class="num">THE COLLECTION</span><h3>Complete AutoLogic toolkit</h3><p>Explore the available individual resources and bundle through the official shop.</p><a class="btn primary" href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&utm_medium=website&utm_campaign=launch_offer" target="_blank" rel="noopener">Visit AutoLogic shop ↗</a></article></div></section>
-
-<section class="section" id="about"><p class="eyebrow">ABOUT AUTOLOGIC ACADEMY</p><h2>Practical knowledge.<br>Disciplined investigation.</h2><p class="intro">AutoLogic Academy develops automotive diagnostic resources for technicians, learners and vehicle owners. The focus is logical fault investigation, safe test planning, accurate records and clear communication. The principle is simple: distinguish confirmed facts from possible causes, use vehicle-specific technical information where required, and verify results rather than guessing at parts.</p><p><a class="btn primary" href="https://payhip.com/auth/register/af6af8830216e9c" target="_blank" rel="noopener">Become an affiliate partner ↗</a></p></section>
-<section class="cta" id="purchase"><p class="eyebrow">READY TO GET STARTED?</p><h2>Put a more structured diagnostic process to work.</h2><p>Get the searchable reference application and practical PDF toolkit together in one customer download. One-time payment, no subscription.</p><a class="btn primary" href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&utm_medium=website&utm_campaign=launch_offer" target="_blank" rel="noopener">Get the AutoLogic toolkit ↗</a><p class="note">Use AUTOFIRST3 at checkout for the £3 launch saving. Educational reference only, not a vehicle-connected scan tool.</p></section>
-</main><footer class="footer"><a href="https://payhip.com/b/tiKwM?utm_source=autologicacademy&utm_medium=website&utm_campaign=launch_offer" target="_blank" rel="noopener">Shop</a><p>© AutoLogic Academy. Independent automotive diagnostic resources. Not affiliated with vehicle manufacturers.</p></footer></body></html>
+:root{--bg:#07131d;--bg2:#0a1d29;--panel:#0d2432;--panel2:#102c3b;--line:#204252;--cyan:#35c7ed;--lime:#c8f36a;--white:#f1f6f8;--muted:#bdcbd2;--soft:#8fa5af;--max:1160px;--radius:17px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--white);font:16px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{color:#8de7ff}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.skip{position:absolute;left:-9999px;top:8px;padding:10px 14px;background:var(--lime);color:var(--bg);z-index:30}
+.skip{background:var(--cyan);color:var(--bg)}
+.skip:focus{left:12px}
+header{position:sticky;top:0;z-index:20;background:#07131df2;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.header-row{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--white);min-width:0;max-width:100%}
+.brand-mark{width:39px;height:39px;border:1px solid #28647b;border-radius:10px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:18px;background:#0c2533}
+.brand-title{font-size:13px;font-weight:900;letter-spacing:.13em;line-height:1.2;min-width:0}
+.brand-title small{display:block;color:var(--soft);font-size:9px;letter-spacing:.11em;margin-top:5px;white-space:normal}
+.nav-controls{display:flex;align-items:center;gap:27px}
+nav{display:flex;align-items:center;gap:24px}
+nav a{color:#c7d5db;font-size:13px;font-weight:700}
+nav a:hover,nav a:focus-visible{color:var(--cyan)}
+.menu-toggle{display:none;background:transparent;border:1px solid #32647a;border-radius:8px;color:var(--white);padding:8px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 17px;border-radius:8px;font-size:14px;font-weight:850;transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main:hover{color:var(--bg)}
+.btn-secondary:hover{color:var(--white);background:#123244}
+.btn-main{background:var(--lime);color:var(--bg)}
+.header-btn{min-height:40px;padding:9px 14px;font-size:12px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 77% 42%,#103b50 0%,#0a2332 34%,transparent 70%),linear-gradient(120deg,#07131d,#0a1c28);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:center;padding:61px 0 55px}
+.eyebrow{font:800 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(40px,5vw,64px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 17px}
+h1 span{color:var(--cyan)}
+.hero-copy{font-size:17px;color:var(--muted);max-width:520px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.btn-secondary{border:1px solid #36738a;color:var(--white);background:#0a202d}
+.disclaimer{font-size:14px;color:#c1d0d6;margin:13px 0 0;max-width:600px}
+.hero-visual{border:1px solid #2a6178;border-radius:17px;background:linear-gradient(145deg,#0d2938,#081923);padding:17px;box-shadow:0 22px 55px #0006}
+.visual-head{display:flex;justify-content:space-between;gap:12px;font:700 11px ui-monospace,monospace;letter-spacing:.1em;color:var(--cyan);padding:2px 2px 11px;border-bottom:1px solid #1e4354}
+.visual-body{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;align-items:center;padding-top:12px}
+.engine-map{width:100%;height:auto;display:block}
+.code-example{border-left:1px solid #285064;padding:5px 0 5px 15px}
+.code-tag{font:800 11px ui-monospace,monospace;color:var(--cyan);letter-spacing:.1em}
+.code-number{font-size:34px;line-height:1;font-weight:850;letter-spacing:-.04em;margin:8px 0;color:var(--white)}
+.code-desc{font-size:14px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.not-prove{font-size:14px;line-height:1.45;border-left:2px solid var(--cyan);padding-left:10px;margin:0 0 13px;color:#d9e4e8}
+.measure{padding:10px 11px;background:#102c3a;border:1px solid #28556a;border-radius:9px}
+.measure small{display:block;color:var(--cyan);font:700 10px ui-monospace,monospace;letter-spacing:.08em}
+.measure strong{display:block;font-size:20px;margin-top:3px}
+.measure span{font-size:12px;color:var(--muted)}
+.example-note{font-size:13px;color:var(--soft);margin:10px 0 0;line-height:1.5}
+.metric{border-bottom:1px solid var(--line);background:#091a25}
+.metric-row{display:flex;align-items:center;gap:17px;padding:16px 0}
+.metric strong{font-size:29px;line-height:1;color:var(--lime);letter-spacing:-.04em}
+.metric span{font-size:15px;color:var(--muted)}
+.section{padding:67px 0}
+.section-heading{max-width:820px;margin-bottom:24px}
+.section-heading.with-icon{display:grid;grid-template-columns:46px 1fr;column-gap:14px;align-items:start}
+.section-heading.with-icon .section-icon{grid-row:1/4;width:42px;height:42px;color:var(--cyan)}
+.section-heading.with-icon .section-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.section-heading.with-icon .eyebrow,.section-heading.with-icon h2,.section-heading.with-icon .section-lead{grid-column:2}
+h2{font-size:clamp(30px,3.7vw,43px);line-height:1.1;letter-spacing:-.04em;margin:9px 0 12px}
+.section-lead{font-size:16px;color:var(--muted);margin:0}
+.tool-panels{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:24px}
+.tool-panel{display:flex;flex-direction:column;min-height:238px;padding:26px;border:1px solid #28556a;border-radius:var(--radius);background:linear-gradient(145deg,#102d3d,#0a1c28);position:relative;overflow:hidden}
+.tool-panel:after{content:"";position:absolute;right:-40px;top:-55px;width:160px;height:160px;border:1px solid #2b789044;border-radius:50%;box-shadow:0 0 0 16px #2b789015,0 0 0 32px #2b78900c;pointer-events:none}
+.icon{width:42px;height:42px;color:var(--cyan);margin-bottom:18px}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool-panel h3{font-size:22px;margin:0 0 9px}
+.tool-panel p{font-size:15px;color:var(--muted);margin:0 0 20px;max-width:510px}
+.panel-link{font-size:14px;font-weight:850;margin-top:auto;color:var(--cyan)}
+.not-ready{font-size:14px;color:var(--soft);margin:17px 0 0}
+.dark-band{background:#091a25;border-block:1px solid var(--line)}
+.academy-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center}
+.academy-copy p{font-size:15px;color:var(--muted)}
+.pathway{border:1px solid #28566a;border-radius:15px;background:#0c2230;padding:22px}
+.pathway-head{display:flex;justify-content:space-between;gap:10px;color:var(--cyan);font:800 11px ui-monospace,monospace;letter-spacing:.1em;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.path-list{list-style:none;padding:0;margin:0}
+.path-list li{display:grid;grid-template-columns:32px 1fr auto;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid #1d3d4d}
+.path-list li:last-child{border:0}
+.path-no{color:var(--cyan);font:800 12px ui-monospace,monospace}
+.path-name{font-size:15px;font-weight:750}
+.path-detail{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.availability{font:800 10px ui-monospace,monospace;letter-spacing:.06em;color:var(--cyan);white-space:nowrap}
+.availability.planned{color:var(--soft)}
+.toolkit-intro{max-width:760px}
+.toolkit-layout{display:grid;grid-template-columns:1fr .9fr;gap:32px;align-items:center;margin-top:25px}
+.document-stack{position:relative;min-height:350px;display:flex;align-items:center;justify-content:center}
+.doc{position:absolute;width:min(78%,330px);min-height:270px;background:#eaf0f1;color:#142530;border-radius:5px;padding:23px 22px;box-shadow:0 18px 36px #0007;border:1px solid #c4d0d4}
+.doc:before{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 36px 36px 0;border-color:transparent #c6d3d8 transparent transparent}
+.doc-back{background:#d7e4e8}
+.doc-five{transform:translate(-43px,20px) rotate(-11deg);background:#d2e0e4}
+.doc-four{transform:translate(39px,16px) rotate(10deg);background:#dce7e9}
+.doc-three{transform:translate(-27px,4px) rotate(-6deg);background:#e3ebed}
+.doc-two{transform:translate(23px,-5px) rotate(5deg);background:#f4f6f3}
+.doc-front{transform:translate(0,-13px) rotate(-1deg);background:#e8eff0}
+.doc-label{font:800 10px ui-monospace,monospace;letter-spacing:.13em;color:#24738c}
+.doc h3{font-size:17px;line-height:1.2;margin:14px 0 10px;max-width:245px}
+.doc-lines{height:7px;background:#b9c8cd;margin:9px 0;width:88%;border-radius:3px}
+.doc-lines.short{width:58%}
+.doc-lines.mid{width:73%}
+.doc-foot{position:absolute;bottom:17px;left:22px;right:22px;border-top:1px solid #b9c8cd;padding-top:9px;color:#4e6872;font:700 9px ui-monospace,monospace;letter-spacing:.08em}
+.resource-list{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.resource-list li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.resource-list .number{font:800 11px ui-monospace,monospace;color:var(--cyan);padding-top:3px}
+.resource-list strong{display:block;font-size:15px;line-height:1.35}
+.resource-list small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.shop-note{font-size:14px;color:var(--muted);margin:18px 0 0}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+.method-card{border:1px solid #24495a;border-radius:13px;background:#0c2230;padding:21px}
+.step{font:800 11px ui-monospace,monospace;letter-spacing:.1em;color:var(--cyan)}
+.method-card h3{font-size:19px;margin:10px 0 7px}
+.method-card p{font-size:15px;color:var(--muted);margin:0}
+.experience{font-size:14px;color:var(--muted);margin:21px 0 0}
+.end-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{border-top:1px solid var(--line);padding:27px 0 35px;background:#06111a}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.footer-links{display:flex;gap:19px;flex-wrap:wrap}
+.footer-links a{font-size:14px;color:var(--cyan)}
+.footer-note{font-size:13px;color:var(--soft);max-width:730px;margin:13px 0 0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:25px}.hero-visual{max-width:760px}.academy-grid{grid-template-columns:1fr}.toolkit-layout{grid-template-columns:.8fr 1.2fr}}
+@media(max-width:850px){
+ .wrap{width:calc(100% - 32px)}
+ .header-row{min-height:67px;display:grid;grid-template-columns:1fr auto;gap:8px}
+ .brand{grid-column:1/-1;grid-row:1;min-height:57px}
+ .nav-controls{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;min-width:0}
+ header{position:sticky}
+ .header-row{padding-top:0}
+ .nav-controls{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;min-width:0}
+ .menu-toggle{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;padding:9px 16px 15px;background:#07131d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ nav.open{display:flex}
+ nav a{padding:12px 3px;border-bottom:1px solid #173443}
+ .header-btn{min-height:38px;flex:0 0 auto}
+ .hero-grid{padding:45px 0 39px}
+ .hero-copy{font-size:16px}
+ .visual-body{grid-template-columns:1fr;gap:5px}
+ .engine-map{max-height:230px}
+ .code-example{border-left:0;border-top:1px solid #285064;padding:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:9px 13px}
+ .code-number{grid-column:1/-1;margin:0}
+ .code-desc{grid-column:1/-1}
+ .not-prove{margin:0}
+ .measure{align-self:start}
+ .example-note{grid-column:1/-1}
+ .section{padding:52px 0}
+ .tool-panels{grid-template-columns:1fr}
+ .tool-panel{min-height:205px}
+ .toolkit-layout{grid-template-columns:1fr;gap:15px}
+ .document-stack{min-height:320px}
+ .resource-list strong{font-size:15px}
+ .method-grid{grid-template-columns:1fr}
+ .footer-row{display:block}
+ .footer-links{margin-top:17px}
+}
+@media(max-width:390px){.brand-title small{display:none}.brand-title{font-size:12px;letter-spacing:.09em}.brand-mark{flex:0 0 39px}}
+@media(max-width:420px){
+ h1{font-size:42px}
+ .actions .btn{width:100%}
+ .code-example{grid-template-columns:1fr}
+ .code-number,.code-desc,.example-note{grid-column:1}
+ .not-prove{grid-column:1}
+ .measure{grid-column:1}
+ .path-list li{grid-template-columns:25px 1fr}
+ .availability{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap header-row">
+  <a class="brand" href="#home" aria-label="AutoLogic Academy home"><span class="brand-mark">A<span style="color:var(--cyan)">/</span></span><span class="brand-title">AUTOLOGIC ACADEMY<small>INDEPENDENT AUTOMOTIVE DIAGNOSTIC EDUCATION</small></span></a>
+  <div class="nav-controls">
+   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu ☰</button>
+   <nav id="main-nav" aria-label="Main navigation"><a href="#free">Free tools</a><a href="#academy">Academy</a><a href="#toolkit">Toolkit</a><a href="#method">Method</a></nav>
+   <a class="btn btn-main header-btn" href="https://autologicacademy.co.uk/code-reader/">Code Reader ↗</a>
+  </div>
+ </div>
+</header>
+<main id="main">
+<section class="hero" id="home">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">Independent automotive diagnostic education</div>
+   <h1>STOP GUESSING.<br><span>START DIAGNOSING.</span></h1>
+   <p class="hero-copy">Practical diagnostic learning and reference tools built around evidence, methodical testing and verified conclusions.</p>
+   <div class="actions"><a class="btn btn-main" href="https://autologicacademy.co.uk/code-reader/">Open the free Code Reader ↗</a><a class="btn btn-secondary" href="#toolkit">Explore the Professional Toolkit →</a></div>
+   <p class="disclaimer">Online lookup only — it does not connect to a vehicle, clear codes or programme modules.</p>
+  </div>
+  <div class="hero-visual">
+   <div class="visual-head"><span>ENGINE MANAGEMENT / DIAGNOSTIC EXAMPLE</span><span>REFERENCE VIEW</span></div>
+   <div class="visual-body">
+    <svg class="engine-map" viewBox="0 0 440 300" role="img" aria-label="Simplified engine system map with ignition coil, crankshaft sensor and fuel injector callouts">
+     <defs><linearGradient id="engineFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#164b62"/><stop offset="1" stop-color="#0b2431"/></linearGradient></defs>
+     <g fill="none" stroke="#28677f" stroke-width="1" opacity=".65"><path d="M12 35H428M12 265H428M35 12V286M405 12V286"/><path d="M15 75H425M15 225H425" stroke-dasharray="3 7"/></g>
+     <g transform="translate(105 63)">
+      <path d="M28 35h168l18 20v107l-19 18H28L10 162V55z" fill="url(#engineFill)" stroke="#35c7ed" stroke-width="2"/>
+      <path d="M48 56h128v92H48z" fill="#091c28" stroke="#24708a" stroke-width="1.5"/>
+      <path d="M62 72h100v60H62z" fill="#102e3d" stroke="#28677f"/>
+      <path d="M75 87h74M75 101h74M75 115h74" stroke="#35c7ed" stroke-width="2" opacity=".65"/>
+      <path d="M92 27V7h40v20M112 7V-2" stroke="#35c7ed" stroke-width="3" fill="none"/>
+      <rect x="91" y="-4" width="42" height="17" rx="3" fill="#12394a" stroke="#35c7ed"/>
+      <path d="M217 86h28v33h-28M22 136H-2v20h24" fill="none" stroke="#35c7ed" stroke-width="3"/>
+      <circle cx="8" cy="146" r="8" fill="#0a1c28" stroke="#35c7ed" stroke-width="2"/>
+      <path d="M148 177v28h34v-28" fill="none" stroke="#35c7ed" stroke-width="3"/>
+      <path d="M154 205l11 18 11-18" fill="none" stroke="#35c7ed" stroke-width="2"/>
+     </g>
+     <g stroke="#35c7ed" stroke-width="1.5" fill="none">
+      <path d="M217 60L300 28h108"/><path d="M106 209L49 244H9"/><path d="M288 183l59 48h75"/>
+      <circle cx="217" cy="60" r="3" fill="#35c7ed"/><circle cx="106" cy="209" r="3" fill="#35c7ed"/><circle cx="288" cy="183" r="3" fill="#35c7ed"/>
+     </g>
+     <g fill="#35c7ed" font-family="system-ui,sans-serif" font-size="12" font-weight="700">
+      <text x="302" y="20">IGNITION COIL</text><text x="9" y="260">CRANK SENSOR</text><text x="351" y="247" text-anchor="middle">INJECTOR</text>
+     </g>
+     <g fill="#8fa5af" font-family="monospace" font-size="9"><text x="18" y="290">SIMPLIFIED SYSTEM MAP / NOT VEHICLE-SPECIFIC</text></g>
+    </svg>
+    <div class="code-example">
+     <div class="code-tag">GENERIC DTC / EXAMPLE</div>
+     <p class="code-number">P0300</p>
+     <p class="code-desc">Random/multiple-cylinder misfire detected.</p>
+     <p class="not-prove">Does not prove a failed coil, crank sensor or injector — or identify the root cause.</p>
+     <div class="measure"><small>ILLUSTRATIVE SCAN-DATA READING</small><strong>14 events</strong><span>Cylinder 1 misfire counter · 1,000 engine revolutions</span></div>
+     <p class="example-note">Illustrative example only, not a vehicle test result. Counter availability, scaling and test conditions vary by vehicle; compare with manufacturer data and the other cylinders.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="metric"><div class="wrap metric-row"><strong>9,533</strong><span>Generic OBD-II DTC records</span></div></div>
+<section class="section wrap" id="free">
+ <div class="section-heading with-icon"><div class="section-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="m31 31 10 10M15 21h12M21 15v12"/></svg></div><div class="eyebrow">01 / Start with the evidence</div><h2>Free Diagnostic Centre</h2><p class="section-lead">A fault code points towards a system or condition. It does not, by itself, prove which component has failed.</p></div>
+ <div class="tool-panels">
+  <article class="tool-panel">
+   <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="31" rx="4"/><path d="M14 17h20M14 24h12M14 31h8M31 28l4 4 7-9"/></svg></div>
+   <h3>Generic OBD-II Code Reader</h3><p>Look up generic OBD-II trouble-code descriptions as a starting reference for a structured investigation.</p><a class="panel-link" href="https://autologicacademy.co.uk/code-reader/">Open the free Code Reader ↗</a>
+  </article>
+  <article class="tool-panel">
+   <div class="icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 7h20l8 8v26H10z"/><path d="M30 7v9h8M16 23h16M16 29h16M16 35h11"/></svg></div>
+   <h3>Diagnostic Library</h3><p>Search the existing reference library containing 9,533 generic OBD-II diagnostic trouble-code records.</p><a class="panel-link" href="https://autologicacademy.co.uk/app/">Open the Diagnostic Library ↗</a>
+  </article>
+ </div>
+ <p class="not-ready">Structured Technical Learning and Diagnostic Method pathways are not available yet.</p>
+</section>
+<section class="dark-band section" id="academy">
+ <div class="wrap academy-grid">
+  <div class="academy-copy"><div class="section-icon" aria-hidden="true" style="width:42px;height:42px;color:var(--cyan);margin-bottom:13px"><svg viewBox="0 0 48 48" style="width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M8 12c7-4 13-4 18 0v27c-5-4-11-4-18 0zM40 12c-7-4-13-4-18 0v27c5-4 11-4 18 0z"/><path d="M13 19h8M13 25h8M27 19h8M27 25h8"/></svg></div><div class="eyebrow">02 / Develop diagnostic capability</div><h2>The Academy</h2><p>One clear learning pathway, progressing from diagnostic foundations to advanced vehicle systems. Availability is stated honestly at each stage; planned modules are not presented as live courses.</p></div>
+  <div class="pathway">
+   <div class="pathway-head"><span>ACADEMY LEARNING PATHWAY</span><span>STATUS</span></div>
+   <ol class="path-list">
+    <li><span class="path-no">01</span><span class="path-name">Diagnostic foundations<span class="path-detail">DTC interpretation, evidence and workflow</span></span><span class="availability">AVAILABLE*</span></li>
+    <li><span class="path-no">02</span><span class="path-name">Automotive electrical testing<span class="path-detail">Voltage, current, resistance and voltage drop</span></span><span class="availability">AVAILABLE*</span></li>
+    <li><span class="path-no">03</span><span class="path-name">Systematic fault-finding<span class="path-detail">Hypothesis testing, root cause and verification</span></span><span class="availability planned">PLANNED</span></li>
+    <li><span class="path-no">04</span><span class="path-name">Advanced electronic diagnostics<span class="path-detail">Sensors, actuators and vehicle networks</span></span><span class="availability planned">PLANNED</span></li>
+    <li><span class="path-no">05</span><span class="path-name">Electric and hybrid systems<span class="path-detail">Specialist learning with safety-first boundaries</span></span><span class="availability planned">PLANNED</span></li>
+   </ol>
+   <p style="font-size:13px;color:var(--soft);margin:12px 0 0">*Supporting subjects are covered by existing toolkit resources; these are not represented as separately delivered courses.</p>
+  </div>
+ </div>
+</section>
+<section class="section wrap" id="toolkit">
+ <div class="section-heading with-icon toolkit-intro"><div class="section-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 7h20l8 8v26H10zM30 7v9h8M16 23h16M16 29h16M16 35h10"/></svg></div><div class="eyebrow">03 / Practical workshop resources</div><h2>Professional Toolkit</h2><p class="section-lead">Five coordinated resources designed to support structured investigation, electrical testing and professional reporting.</p></div>
+ <div class="toolkit-layout">
+  <div class="document-stack" role="img" aria-label="A stack of five professional AutoLogic diagnostic documents">
+   <div class="doc doc-back doc-five"><div class="doc-label">AUTOLOGIC / RESOURCE 05</div><h3>Automotive Wiring Fault-Finding Guide</h3><div class="doc-lines"></div><div class="doc-lines mid"></div><div class="doc-lines short"></div><div class="doc-foot">CIRCUITS / TESTING / VERIFY</div></div>
+   <div class="doc doc-back doc-four"><div class="doc-label">AUTOLOGIC / RESOURCE 04</div><h3>Battery, Starting &amp; Charging Test Pack</h3><div class="doc-lines"></div><div class="doc-lines mid"></div><div class="doc-lines short"></div><div class="doc-foot">TEST / RECORD / VERIFY</div></div>
+   <div class="doc doc-back doc-three"><div class="doc-label">AUTOLOGIC / RESOURCE 03</div><h3>Professional Diagnostic Report Templates</h3><div class="doc-lines"></div><div class="doc-lines mid"></div><div class="doc-lines short"></div><div class="doc-foot">FINDINGS / REPORTING</div></div>
+   <div class="doc doc-back doc-two"><div class="doc-label">AUTOLOGIC / RESOURCE 02</div><h3>OBD-II Diagnostic Investigation Guide</h3><div class="doc-lines"></div><div class="doc-lines mid"></div><div class="doc-lines short"></div><div class="doc-foot">DTC / EVIDENCE / ANALYSIS</div></div>
+   <div class="doc doc-front"><div class="doc-label">AUTOLOGIC / RESOURCE 01</div><h3>Professional Automotive Diagnostic Suite</h3><div class="doc-lines"></div><div class="doc-lines mid"></div><div class="doc-lines short"></div><div class="doc-foot">PROFESSIONAL WORKBOOK</div></div>
+  </div>
+  <div>
+   <ol class="resource-list">
+    <li><span class="number">01</span><span><strong>Professional Automotive Diagnostic Suite</strong><small>Structured 12 V electrical fault-finding workbook.</small></span></li>
+    <li><span class="number">02</span><span><strong>OBD-II Diagnostic Investigation Guide</strong><small>DTC interpretation, scan evidence and investigation planning.</small></span></li>
+    <li><span class="number">03</span><span><strong>Professional Diagnostic Report Templates</strong><small>Customer records, findings, recommendations and report closure.</small></span></li>
+    <li><span class="number">04</span><span><strong>Battery, Starting &amp; Charging Test Pack</strong><small>Battery, cranking, charging and parasitic-drain records.</small></span></li>
+    <li><span class="number">05</span><span><strong>Automotive Wiring Fault-Finding Guide</strong><small>Circuit checks, voltage-drop testing and verification.</small></span></li>
+   </ol>
+   <p class="shop-note">The shop is the source of truth for current product contents and price.</p>
+   <a class="btn btn-main" href="https://payhip.com/b/tiKwM">Visit the resource shop ↗</a>
+  </div>
+ </div>
+</section>
+<section class="dark-band section" id="method">
+ <div class="wrap">
+  <div class="section-icon" aria-hidden="true" style="width:42px;height:42px;color:var(--cyan);margin-bottom:13px"><svg viewBox="0 0 48 48" style="width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M8 25l10 10L40 11"/><path d="M8 10h17M8 16h11"/></svg></div><div class="eyebrow">04 / The AutoLogic method</div><h2>Diagnose with evidence. Verify the result.</h2>
+  <div class="method-grid">
+   <article class="method-card"><div class="step">01 / ESTABLISH</div><h3>Capture the evidence</h3><p>Record the vehicle, customer symptoms, fault information and relevant measured values.</p></article>
+   <article class="method-card"><div class="step">02 / INVESTIGATE</div><h3>Test the possibilities</h3><p>Use suitable technical information, safe test methods and a reasoned diagnostic sequence.</p></article>
+   <article class="method-card"><div class="step">03 / CONFIRM</div><h3>Verify the repair</h3><p>Prove the reported fault has been resolved and document the final outcome.</p></article>
+  </div>
+  <p class="experience">Independent training informed by 27 years of hands-on diagnostic work, not affiliated with any manufacturer.</p>
+  <div class="end-actions"><a class="btn btn-main" href="https://autologicacademy.co.uk/code-reader/">Open the free Code Reader ↗</a><a class="btn btn-main" href="https://payhip.com/u17946713629011872610340">Visit the resource shop ↗</a></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-row">
+  <div><strong style="color:var(--white);letter-spacing:.12em">AUTOLOGIC ACADEMY</strong><p class="footer-note">Independent automotive diagnostic education. Generic OBD-II descriptions are reference information, not definitive diagnoses. Always use vehicle-specific manufacturer information and appropriate safe-working procedures. Not affiliated with any vehicle manufacturer.</p></div>
+  <div class="footer-links"><a href="https://autologicacademy.co.uk/guides/">Free guides ↗</a><a href="https://autologicacademy.co.uk/">Current website ↗</a></div>
+ </div>
+</footer>
+<script>
+(() => {
+ const button=document.querySelector('.menu-toggle');
+ const nav=document.querySelector('#main-nav');
+ if(!button||!nav)return;
+ button.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'Close ✕':'Menu ☰';
+ });
+ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='Menu ☰';
+ }));
+})();
+</script>
+</body>
+</html>
