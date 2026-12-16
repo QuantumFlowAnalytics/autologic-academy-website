@@ -274,6 +274,18 @@ jobs:
           cp -a /tmp/app-stage/. /tmp/deploy/app/
           # Publish the approved V4 homepage while retaining the original diagnostic app under /app.
           cp ../v4/index.html /tmp/deploy/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\\n<link rel="manifest" href="/manifest.webmanifest">\\n'
+          if 'rel="apple-touch-icon"' not in html or 'rel="manifest"' not in html:
+              pos = html.lower().find('</head>')
+              if pos < 0:
+                  raise SystemExit('V4 homepage has no closing head tag')
+              html = html[:pos] + additions + html[pos:]
+              p.write_text(html, encoding='utf-8')
+          PY
           cp ../v4/reviews.html /tmp/deploy/reviews.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
           cp ../v4/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
