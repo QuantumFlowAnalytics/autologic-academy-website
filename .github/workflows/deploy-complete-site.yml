@@ -1,0 +1,813 @@
+name: Deploy AutoLogic PWA to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: diagnostics
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout diagnostic application and library
+        uses: actions/checkout@v4
+        with:
+          repository: QuantumFlowAnalytics/autologic-diagnostic-library
+          ref: main
+          path: diagnostics
+
+      - name: Checkout approved V4 Academy website
+        uses: actions/checkout@v4
+        with:
+          repository: QuantumFlowAnalytics/autologic-academy-website
+          ref: main
+          path: v4
+
+      - name: Install unzip and python3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip python3
+
+      - name: Inspect archive contents
+        run: |
+          echo "=== Archive contents ==="
+          unzip -l AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip
+
+      - name: Extract ZIP to temporary directory
+        run: |
+          mkdir -p /tmp/extract
+          unzip AutoLogic_PWA_MVP_0.4.0_OBDeX_9533_DTC.zip -d /tmp/extract
+          echo "=== Extracted files ==="
+          find /tmp/extract -type f
+
+      - name: Handle possible enclosing folder
+        run: |
+          INDEX_PATH=$(find /tmp/extract -name "index.html" | head -1)
+          if [ -n "$INDEX_PATH" ]; then
+            SOURCE_DIR=$(dirname "$INDEX_PATH")
+            echo "Found index.html in: $SOURCE_DIR"
+            rm -rf /tmp/deploy
+            cp -r "$SOURCE_DIR" /tmp/deploy
+          else
+            echo "ERROR: index.html not found in archive"
+            exit 1
+          fi
+          echo "=== Deploy directory ==="
+          find /tmp/deploy -type f
+
+      - name: Overlay reviewed AutoLogic 0.4.1 application source
+        run: |
+          test -s releases/0.4.1/index.html
+          test -s releases/0.4.1/app.js
+          cp releases/0.4.1/index.html /tmp/deploy/index.html
+          cp releases/0.4.1/app.js /tmp/deploy/app.js
+          grep -q "AUTOLOGIC_041" /tmp/deploy/app.js
+          echo "Overlaid reviewed 0.4.1 application source; original dataset retained."
+      - name: Refresh service-worker cache on every deployment
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path('/tmp/deploy/sw.js')
+          if not p.exists():
+              raise SystemExit('Service worker not found; refusing deployment.')
+          js = p.read_text(encoding='utf-8')
+          js, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', js, count=1)
+          if count != 1:
+              raise SystemExit('Expected one service-worker cache constant; refusing deployment.')
+          # Force the new worker to replace an older active worker in open browser sessions.
+          js += '\nself.addEventListener("install", () => self.skipWaiting());\n'
+          js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\n'
+          p.write_text(js, encoding='utf-8')
+          print('Service-worker cache version:', os.environ['CACHE_VERSION'])
+          print('Immediate worker activation and client claiming enabled.')
+          PY
+
+      - name: Add public product discovery and crawler files
+        run: |
+          cp obd2-code-reference.html /tmp/deploy/obd2-code-reference.html
+          cp sitemap.xml /tmp/deploy/sitemap.xml
+          cp robots.txt /tmp/deploy/robots.txt
+          mkdir -p /tmp/deploy/guides
+          cp -a website/guides/. /tmp/deploy/guides/
+          mkdir -p /tmp/deploy/car-help
+          cp -a website/car-help/. /tmp/deploy/car-help/
+          echo "Published customer problem hub at /car-help/."
+          echo "Published all beginner SEO guides at /guides/."
+          mkdir -p /tmp/deploy/website
+          cp website/index.html /tmp/deploy/website/index.html
+          cp website/sitemap.xml /tmp/deploy/website/sitemap.xml
+          cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
+          echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
+
+      - name: Publish the mobile OBD-II code reader page and its artwork
+        run: |
+          test -s website/code-reader/index.html
+          mkdir -p /tmp/deploy/code-reader
+          cp -a website/code-reader/. /tmp/deploy/code-reader/
+          test -s website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          cp website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          test -s /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          mkdir -p /tmp/deploy/assets
+          cp -a website/assets/. /tmp/deploy/assets/
+          test -s /tmp/deploy/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          echo "Published the mobile OBD-II code reader at /code-reader/ and its artwork at /assets/."
+
+      - name: Add Google Search Console verification to main app
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          tag = '<meta name="google-site-verification" content="ca_0EHKsejWcuq-4ZibqXTTwqjOFf3TxJi3jhcK0e4Q" />'
+          if 'google-site-verification' not in html:
+              if '</head>' not in html.lower():
+                  raise SystemExit('Cannot find </head> in deployed main index.html')
+              pos = html.lower().find('</head>')
+              html = html[:pos] + '    ' + tag + '\n' + html[pos:]
+              p.write_text(html, encoding='utf-8')
+          print('Google verification tag confirmed in main app index.html')
+          PY
+
+      - name: Improve app search metadata and crawlable guidance
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          description = 'Search 9,533 generic OBD-II fault-code references. Look up P, B, C and U codes, understand what they indicate and plan sensible next diagnostic checks.'
+          html, count = re.subn(r'<meta\s+name=["\']description["\']\s+content=["\'][^"\']*["\']\s*/?>',
+                                '<meta name="description" content="' + description + '">', html, count=1, flags=re.I)
+          if count == 0:
+              head_end = html.lower().find('</head>')
+              if head_end < 0:
+                  raise SystemExit('Cannot find </head> in app index.html')
+              html = html[:head_end] + '<meta name="description" content="' + description + '">' + html[head_end:]
+          # The application is listed in the public sitemap, so give it an explicit
+          # canonical URL and crawl directive rather than relying on search-engine inference.
+          head_end = html.lower().find('</head>')
+          if head_end < 0:
+              raise SystemExit('Cannot find </head> while adding app canonical metadata')
+          head = html[:head_end]
+          if 'rel="canonical"' not in head.lower():
+              html = html[:head_end] + '<link rel="canonical" href="https://autologicacademy.co.uk/app/">\n' + html[head_end:]
+              head_end = html.lower().find('</head>')
+          if 'name="robots"' not in html[:head_end].lower():
+              html = html[:head_end] + '<meta name="robots" content="index,follow">\n' + html[head_end:]
+          guidance = """
+          <section id="autologic-reference-guide" aria-labelledby="reference-guide-title" style="max-width:1100px;margin:2rem auto;padding:1.25rem;line-height:1.6">
+            <h2 id="reference-guide-title">About the AutoLogic OBD-II fault-code reference</h2>
+            <p>Search the AutoLogic library of 9,533 generic OBD-II diagnostic trouble-code records. Enter a five-character code such as P0100, P0300, P0700 or U0100 to look up its generic reference description. You can also search by words or phrases when you are researching a system or symptom.</p>
+            <p>OBD-II codes are diagnostic clues, not proof that a particular component has failed. The same code can have different possible causes depending on the vehicle, engine, control module and operating conditions. Confirm the definition and test procedure using manufacturer service information for the exact vehicle before replacing parts.</p>
+            <p>AutoLogic is an informational reference. It does not connect to a vehicle, read live ECU data, clear fault codes, run active tests or program control modules. For a beginner introduction, read the <a href="/guides/obd2-fault-code-guide/">OBD-II fault-code guide</a> and <a href="/guides/how-to-use-obd2-scanner/">OBD-II scanner guide</a>. For warning-light advice, see <a href="/guides/why-is-my-engine-management-light-on/">the engine management light guide</a>.</p>
+          </section>
+          """
+          if 'id="autologic-reference-guide"' not in html:
+              body_end = html.lower().rfind('</body>')
+              if body_end < 0:
+                  raise SystemExit('Cannot find </body> in app index.html')
+              html = html[:body_end] + guidance + '\n' + html[body_end:]
+          p.write_text(html, encoding='utf-8')
+          print('Updated app meta description and added crawlable, safety-qualified reference guidance.')
+          PY
+
+      - name: Add explicit green Search and red Clear Search controls
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/index.html')
+          html = p.read_text(encoding='utf-8')
+          script = """
+          <script id="autologic-search-controls">
+          (function () {
+            function installSearchControls() {
+              const clearButton = Array.from(document.querySelectorAll('button, input[type="button"], input[type="reset"]'))
+                .find(el => (el.textContent || el.value || '').trim().toLowerCase() === 'clear search');
+              if (!clearButton || document.getElementById('autologic-explicit-search')) return;
+              const style = document.createElement('style');
+              style.textContent = '#autologic-explicit-search{display:block;width:100%;min-height:52px;margin:12px 0 10px;padding:12px 18px;border:1px solid #146c32;border-radius:10px;background:#16803c;color:#fff;font:800 18px/1.2 system-ui,sans-serif;cursor:pointer}#autologic-explicit-search:focus-visible{outline:3px solid #9be7b0;outline-offset:3px}#autologic-explicit-search:active{background:#116b31}';
+              document.head.appendChild(style);
+              clearButton.style.background = '#c62828';
+              clearButton.style.borderColor = '#a91f1f';
+              clearButton.style.color = '#fff';
+              clearButton.style.fontWeight = '800';
+              clearButton.style.width = '100%';
+              clearButton.style.minHeight = '52px';
+              clearButton.style.borderRadius = '10px';
+              clearButton.style.marginTop = '0';
+              const searchButton = document.createElement('button');
+              searchButton.type = 'button';
+              searchButton.id = 'autologic-explicit-search';
+              searchButton.textContent = 'Search';
+              searchButton.setAttribute('aria-label', 'Search diagnostic code reference');
+              searchButton.addEventListener('click', function () {
+                const query = document.getElementById('q');
+                const category = document.getElementById('category');
+                if (query) query.dispatchEvent(new Event('input', { bubbles: true }));
+                if (category) category.dispatchEvent(new Event('change', { bubbles: true }));
+              });
+              clearButton.parentNode.insertBefore(searchButton, clearButton);
+            }
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', installSearchControls, { once: true });
+            } else {
+              installSearchControls();
+            }
+            const observer = new MutationObserver(installSearchControls);
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+          })();
+          </script>
+          """
+          if 'id="autologic-search-controls"' not in html:
+              body_end = html.lower().rfind('</body>')
+              if body_end < 0:
+                  raise SystemExit('Cannot find </body> in app index.html; refusing to publish.')
+              html = html[:body_end] + script + '\\n' + html[body_end:]
+              p.write_text(html, encoding='utf-8')
+          print('Explicit green Search and red Clear Search controls added above the existing clear control.')
+          PY
+
+      - name: Verify JSON parses and has 9533 records
+        run: |
+          JSON_FILE=$(find /tmp/deploy -name "generic.min.json" | head -1)
+          if [ -z "$JSON_FILE" ]; then
+            echo "ERROR: generic.min.json not found"
+            exit 1
+          fi
+          python3 -c "import json, sys; data=json.load(open(sys.argv[1])); count=len(data) if isinstance(data,(dict,list)) else 0; print(f'JSON record count: {count}'); assert count==9533, f'Expected 9533 records, got {count}'; print('JSON validation passed: 9533 records')" "$JSON_FILE"
+
+      - name: Verify required files exist
+        run: |
+          FILES="index.html app.js manifest.webmanifest icon.svg sw.js README_UK.txt data/generic.min.json obd2-code-reference.html sitemap.xml robots.txt website/index.html website/sitemap.xml"
+          for file in $FILES; do
+            if [ -f "/tmp/deploy/$file" ]; then
+              echo "OK: $file"
+            else
+              echo "MISSING: $file"
+              exit 1
+            fi
+          done
+
+      - name: Publish Academy homepage at the domain root and keep diagnostic app under /app
+        run: |
+          mkdir -p /tmp/app-stage
+          cp -a /tmp/deploy/. /tmp/app-stage/
+          rm -rf /tmp/deploy
+          mkdir -p /tmp/deploy/app
+          cp -a /tmp/app-stage/. /tmp/deploy/app/
+          # Publish the approved V4 homepage while retaining the original diagnostic app under /app.
+          cp ../v4/index.html /tmp/deploy/index.html
+          cp ../v4/reviews.html /tmp/deploy/reviews.html
+          cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
+          cp ../v4/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
+          cp ../v4/manifest.webmanifest /tmp/deploy/manifest.webmanifest
+          cp website/autologic-hero-small.jpg /tmp/deploy/autologic-hero-small.jpg
+          mkdir -p /tmp/deploy/assets
+          cp -a ../v4/assets/. /tmp/deploy/assets/
+          cp website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png /tmp/deploy/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png
+          mkdir -p /tmp/deploy/website
+          cp website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png /tmp/deploy/website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png
+          cp website/index.html /tmp/deploy/website/index.html
+          cp website/sitemap.xml /tmp/deploy/website/sitemap.xml
+          cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
+          cp sitemap.xml /tmp/deploy/sitemap.xml
+          cp robots.txt /tmp/deploy/robots.txt
+          # The app-stage is rebuilt above, so publish the guide pages AFTER that rebuild.
+          mkdir -p /tmp/deploy/guides
+          cp -a website/guides/. /tmp/deploy/guides/
+          mkdir -p /tmp/deploy/car-help
+          cp -a website/car-help/. /tmp/deploy/car-help/
+          test -f /tmp/deploy/car-help/index.html
+          mkdir -p /tmp/deploy/winter-diagnostic-challenge
+          cp website/winter-diagnostic-challenge/index.html /tmp/deploy/winter-diagnostic-challenge/index.html
+          mkdir -p /tmp/deploy/virtual-workshop
+          cp website/virtual-workshop/index.html /tmp/deploy/virtual-workshop/index.html
+          mkdir -p /tmp/deploy/electric-vehicle-diagnostics
+           cp website/electric-vehicle-diagnostics/index.html /tmp/deploy/electric-vehicle-diagnostics/index.html
+          mkdir -p /tmp/deploy/learning-centre
+          cp website/learning-centre/index.html /tmp/deploy/learning-centre/index.html
+          mkdir -p /tmp/deploy/technical-procedures
+          cp website/technical-procedures/index.html /tmp/deploy/technical-procedures/index.html
+          mkdir -p /tmp/deploy/about
+          cp website/about/index.html /tmp/deploy/about/index.html
+          mkdir -p /tmp/deploy/diagnostic-assistant
+          cp website/diagnostic-assistant/index.html /tmp/deploy/diagnostic-assistant/index.html
+          test -f /tmp/deploy/electric-vehicle-diagnostics/index.html
+          test -f /tmp/deploy/learning-centre/index.html
+          test -f /tmp/deploy/technical-procedures/index.html
+          test -f /tmp/deploy/about/index.html
+          grep -q 'Learning centre' /tmp/deploy/learning-centre/index.html
+          grep -q 'FUNCTIONAL OVERVIEW' /tmp/deploy/technical-procedures/index.html
+          grep -q '27 years' /tmp/deploy/about/index.html
+          grep -q 'Publication status' /tmp/deploy/electric-vehicle-diagnostics/index.html
+          grep -q 'HV battery and BMS diagnostics' /tmp/deploy/electric-vehicle-diagnostics/index.html
+          test -f /tmp/deploy/diagnostic-assistant/index.html
+          mkdir -p /tmp/deploy/code-reader
+          cp -a website/code-reader/. /tmp/deploy/code-reader/
+          test -f /tmp/deploy/code-reader/index.html
+          test -f /tmp/deploy/virtual-workshop/index.html
+          test -f /tmp/deploy/winter-diagnostic-challenge/index.html
+          test -f /tmp/deploy/guides/how-to-use-obd2-scanner/index.html
+          test -f /tmp/deploy/guides/why-is-my-engine-management-light-on/index.html
+          test -f /tmp/deploy/guides/obd2-fault-code-guide/index.html
+          test -f /tmp/deploy/guides/engine-light-on-but-car-runs-fine/index.html
+          test -f /tmp/deploy/guides/how-to-clear-check-engine-light/index.html
+          test -f /tmp/deploy/guides/p0171-lean-at-idle-diagnostic-example/index.html
+          test -f /tmp/deploy/guides/p0300-random-misfire-diagnostic-guide/index.html
+          test -f /tmp/deploy/guides/car-wont-start-cold-weather/index.html
+          test -f /tmp/deploy/guides/car-battery-keeps-going-flat/index.html
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          sitemap = Path('/tmp/deploy/sitemap.xml')
+          root = ET.parse(sitemap).getroot()
+          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls = {node.text.strip() for node in root.findall('sm:url/sm:loc', ns)}
+          required = {
+              'https://autologicacademy.co.uk/',
+              'https://autologicacademy.co.uk/app/',
+              'https://autologicacademy.co.uk/code-reader/',
+              'https://autologicacademy.co.uk/guides/',
+              'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
+              'https://autologicacademy.co.uk/virtual-workshop/',
+              'https://autologicacademy.co.uk/diagnostic-assistant/',
+               'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
+              'https://autologicacademy.co.uk/learning-centre/',
+              'https://autologicacademy.co.uk/technical-procedures/',
+              'https://autologicacademy.co.uk/about/',
+              'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
+              'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
+              'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
+              'https://autologicacademy.co.uk/guides/engine-light-on-but-car-runs-fine/',
+              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/',
+              'https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/',
+              'https://autologicacademy.co.uk/guides/p0300-random-misfire-diagnostic-guide/',
+              'https://autologicacademy.co.uk/guides/car-wont-start-cold-weather/',
+              'https://autologicacademy.co.uk/guides/car-battery-keeps-going-flat/'
+          }
+          missing = required - urls
+          if missing:
+              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
+          if len(urls) != 21:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 21 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 21 canonical URLs are present.')
+          PY
+          echo "Verified all eight guides and all twenty-one sitemap URLs in final Pages artifact."
+          test -f /tmp/deploy/index.html
+          test -f /tmp/deploy/app/index.html
+          test -f /tmp/deploy/app/data/generic.min.json
+          echo "Academy homepage published at /; diagnostic application preserved at /app/."
+
+      - name: Verify branded Apple touch icon and web manifest in final Pages root
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          root = Path('/tmp/deploy')
+          html = (root / 'index.html').read_text(encoding='utf-8')
+          expected_link = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">'
+          expected_manifest = '<link rel="manifest" href="/manifest.webmanifest">'
+          if expected_link not in html:
+              raise SystemExit('BRANDED ICON BLOCKED: root homepage does not reference the exact Apple touch icon URL.')
+          if expected_manifest not in html:
+              raise SystemExit('BRANDED ICON BLOCKED: root homepage does not reference /manifest.webmanifest.')
+          icon_path = root / 'apple-touch-icon-v2.png'
+          data = icon_path.read_bytes()
+          if data[:8] != bytes([137, 80, 78, 71, 13, 10, 26, 10]):
+              raise SystemExit('BRANDED ICON BLOCKED: apple-touch-icon-v2.png is not a valid PNG.')
+          width, height = struct.unpack('>II', data[16:24])
+          if (width, height) != (180, 180):
+              raise SystemExit(f'BRANDED ICON BLOCKED: expected 180x180 PNG, found {width}x{height}.')
+          manifest = json.loads((root / 'manifest.webmanifest').read_text(encoding='utf-8'))
+          matches = [item for item in manifest.get('icons', []) if item.get('src') == '/apple-touch-icon-v2.png' and item.get('sizes') == '180x180' and item.get('type') == 'image/png']
+          if not matches:
+              raise SystemExit('BRANDED ICON BLOCKED: web manifest does not reference the same 180x180 PNG.')
+          print(f'BRANDED ICON VALIDATION PASSED: homepage and manifest use /apple-touch-icon-v2.png; PNG signature valid; dimensions {width}x{height}.')
+          PY
+
+      - name: Publish Code Reader artwork at the public domain root
+        run: |
+          mkdir -p /tmp/deploy/code-reader
+          cp website/code-reader/index.html /tmp/deploy/code-reader/index.html
+          cp website/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          test -s /tmp/deploy/code-reader/index.html
+          test -s /tmp/deploy/code-reader/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
+          echo "Verified public root /code-reader/ page and artwork after /app assembly."
+
+      - name: Finalise service worker after final /app assembly
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          p = Path('/tmp/deploy/app/sw.js')
+          if not p.is_file():
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: /app/sw.js missing')
+          js = p.read_text(encoding='utf-8')
+          js, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', js, count=1)
+          if count != 1:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: service-worker cache constant not found')
+          if 'self.skipWaiting()' not in js:
+              js += '\nself.addEventListener("install", () => self.skipWaiting());\n'
+          if 'self.clients.claim()' not in js:
+              js += 'self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));\n'
+          p.write_text(js, encoding='utf-8')
+          print('Final /app service-worker cache:', os.environ['CACHE_VERSION'])
+          PY
+
+      - name: Validate final deployed app paths, data and cache worker
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          app = Path('/tmp/deploy/app')
+          data_path = app / 'data/generic.min.json'
+          if not data_path.is_file():
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: /app/data/generic.min.json is missing')
+          records = json.loads(data_path.read_text(encoding='utf-8'))
+          if not isinstance(records, list) or len(records) != 9533:
+              raise SystemExit(f'FINAL DEPLOY CHECK FAILED: expected 9533 records, got {len(records) if isinstance(records,list) else type(records).__name__}')
+          by_code = {}
+          for record in records:
+              by_code.setdefault(str(record.get('code','')).upper(), []).append(record)
+          for code in ('P0300','P0600','P0700','U0100'):
+              if len(by_code.get(code, [])) != 1:
+                  raise SystemExit(f'FINAL DEPLOY CHECK FAILED: {code} count is {len(by_code.get(code, []))}')
+          if by_code['P0300'][0].get('category') != 'powertrain':
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: P0300 category is not powertrain')
+          js = (app / 'app.js').read_text(encoding='utf-8')
+          if 'new URL("./data/generic.min.json", window.location.href)' not in js:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: deterministic dataset URL missing')
+          if 'familyByPrefix' not in js or 'exactCode' not in js:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: exact-code search patch missing')
+          sw = (app / 'sw.js').read_text(encoding='utf-8')
+          if 'self.skipWaiting()' not in sw or 'self.clients.claim()' not in sw:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: immediate service-worker activation missing')
+          if 'autologic-shell-' + __import__('os').environ.get('GITHUB_RUN_ID', '') not in sw:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: service-worker cache was not refreshed for this deployment')
+          if r'\\nself.addEventListener' in sw:
+              raise SystemExit('FINAL DEPLOY CHECK FAILED: escaped newline corruption in service worker')
+          print('FINAL DEPLOY VALIDATION PASSED: dataset path exists, 9,533 records parse, four test codes are unique, P0300 is Powertrain, exact search patch and service-worker activation are present.')
+          PY
+
+      - name: Enforce final application cache and search build
+        env:
+          CACHE_VERSION: autologic-shell-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          app = Path('/tmp/deploy/app')
+          js_path = app / 'app.js'
+          sw_path = app / 'sw.js'
+          if not js_path.is_file() or not sw_path.is_file():
+              raise SystemExit('FINAL BUILD FAILED: app.js or sw.js missing from final /app directory')
+          js = js_path.read_text(encoding='utf-8')
+          if 'const exactCode = /^[PBCU][0-9A-F]{4}$/.test(code);' not in js or 'filtered = records.filter(r => String(r.code || "").toUpperCase() === code);' not in js:
+              raise SystemExit('FINAL BUILD FAILED: exact-code-only search is missing from final app.js')
+          if 'fetch("data/generic.min.json")' in js:
+              js = js.replace('fetch("data/generic.min.json")', 'fetch(new URL("./data/generic.min.json", window.location.href))', 1)
+          js_path.write_text(js, encoding='utf-8')
+          sw = sw_path.read_text(encoding='utf-8')
+          sw, count = re.subn(r'const CACHE="[^"]+";', 'const CACHE="' + os.environ['CACHE_VERSION'] + '";', sw, count=1)
+          if count != 1:
+              raise SystemExit('FINAL BUILD FAILED: could not rotate service-worker cache version')
+          sw_path.write_text(sw, encoding='utf-8')
+          check_js = js_path.read_text(encoding='utf-8')
+          check_sw = sw_path.read_text(encoding='utf-8')
+          if 'new URL("./data/generic.min.json", window.location.href)' not in check_js:
+              raise SystemExit('FINAL BUILD FAILED: app-relative dataset URL not present')
+          if 'self.skipWaiting()' not in check_sw or 'self.clients.claim()' not in check_sw or os.environ['CACHE_VERSION'] not in check_sw:
+              raise SystemExit('FINAL BUILD FAILED: fresh service-worker cache/activation not present')
+          if r'\\\\nself.addEventListener' in check_sw:
+              raise SystemExit('FINAL BUILD FAILED: malformed escaped service-worker newline')
+          import subprocess
+          for script in ('app.js', 'sw.js'):
+              result = subprocess.run(['node', '--check', str(app / script)], capture_output=True, text=True)
+              if result.returncode:
+                  raise SystemExit(f'FINAL BUILD FAILED: JavaScript syntax error in {script}: {result.stderr}')
+          print('JavaScript syntax checks passed for app.js and sw.js.')
+          print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
+          PY
+
+      - name: Install consent-based Google Analytics 4
+        run: |
+          mkdir -p /tmp/deploy/privacy
+          cat > /tmp/deploy/analytics-consent.js <<'JS'
+          (function () {
+            "use strict";
+            const measurementId = "G-608R7QDFSR";
+            const storageKey = "autologic_analytics_consent_v1";
+            function startAnalytics() {
+              if (window.__autoLogicAnalyticsStarted) return;
+              window.__autoLogicAnalyticsStarted = true;
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){ window.dataLayer.push(arguments); }
+              window.gtag = gtag;
+              gtag("consent", "update", {
+                analytics_storage: "granted",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+              });
+              const tag = document.createElement("script");
+              tag.async = true;
+              tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+              document.head.appendChild(tag);
+              gtag("js", new Date());
+              gtag("config", measurementId);
+            }
+            function saveChoice(choice) {
+              try { localStorage.setItem(storageKey, choice); } catch (_) {}
+              const banner = document.getElementById("autologic-analytics-consent");
+              if (banner) banner.remove();
+              if (choice === "accepted") startAnalytics();
+            }
+            let choice = null;
+            try { choice = localStorage.getItem(storageKey); } catch (_) {}
+            if (choice === "accepted") {
+              startAnalytics();
+              return;
+            }
+            if (choice === "rejected") return;
+            function showBanner() {
+              if (!document.body || document.getElementById("autologic-analytics-consent")) return;
+              const banner = document.createElement("section");
+              banner.id = "autologic-analytics-consent";
+              banner.setAttribute("role", "dialog");
+              banner.setAttribute("aria-label", "Optional analytics choice");
+              const copy = document.createElement("div");
+              copy.className = "al-consent-copy";
+              const heading = document.createElement("strong");
+              heading.textContent = "Help improve AutoLogic Academy?";
+              const message = document.createElement("p");
+              message.appendChild(document.createTextNode("Optional Google Analytics helps us understand how visitors use this website. It only starts if you accept. You can reject and continue using the site. "));
+              const privacyLink = document.createElement("a");
+              privacyLink.href = "/privacy/";
+              privacyLink.textContent = "Privacy notice";
+              message.appendChild(privacyLink);
+              copy.appendChild(heading);
+              copy.appendChild(message);
+              const actions = document.createElement("div");
+              actions.className = "al-consent-actions";
+              const rejectButton = document.createElement("button");
+              rejectButton.type = "button";
+              rejectButton.id = "al-consent-reject";
+              rejectButton.textContent = "Reject";
+              const acceptButton = document.createElement("button");
+              acceptButton.type = "button";
+              acceptButton.id = "al-consent-accept";
+              acceptButton.textContent = "Accept analytics";
+              actions.appendChild(rejectButton);
+              actions.appendChild(acceptButton);
+              banner.appendChild(copy);
+              banner.appendChild(actions);
+              const style = document.createElement("style");
+              style.textContent = '#autologic-analytics-consent{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:760px;margin:auto;padding:16px 18px;background:#101d28;color:#f4f8fb;border:1px solid #47718b;border-radius:12px;box-shadow:0 8px 35px #0009;font:14px/1.5 Arial,sans-serif;display:flex;gap:18px;align-items:center;justify-content:space-between}#autologic-analytics-consent p{margin:5px 0 0;color:#d2e0e8}#autologic-analytics-consent a{color:#63dff0;text-decoration:underline}#autologic-analytics-consent .al-consent-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}#autologic-analytics-consent button{border:1px solid #7e9bad;border-radius:6px;padding:9px 12px;background:#0b1721;color:#fff;font-weight:700}#autologic-analytics-consent #al-consent-accept{background:#0878d9;border-color:#0878d9}@media(max-width:600px){#autologic-analytics-consent{display:block}#autologic-analytics-consent .al-consent-actions{margin-top:12px}}';
+              document.head.appendChild(style);
+              document.body.appendChild(banner);
+              document.getElementById("al-consent-reject").addEventListener("click", function(){ saveChoice("rejected"); });
+              document.getElementById("al-consent-accept").addEventListener("click", function(){ saveChoice("accepted"); });
+            }
+            function sendTrackedEvents(events, navigate) {
+              if (!events.length || typeof window.gtag !== "function") return;
+              let finished = false;
+              const finish = function () { if (finished) return; finished = true; if (navigate) navigate(); };
+              const timer = setTimeout(finish, 1200);
+              events.forEach(function (item, index) {
+                const params = Object.assign({}, item.params);
+                if (index === events.length - 1) { params.event_callback = function () { clearTimeout(timer); finish(); }; params.event_timeout = 1000; }
+                window.gtag("event", item.name, params);
+              });
+            }
+            document.addEventListener("click", function (event) {
+              const target = event.target && event.target.closest ? event.target.closest("a, button, [role='button']") : null;
+              if (!target || typeof window.gtag !== "function") return;
+              const isLink = target.tagName === "A";
+              const destination = isLink ? new URL(target.href, window.location.href) : null;
+              const isToolkit = !!(destination && destination.href.indexOf("payhip.com/b/tiKwM") !== -1);
+              const isCta = target.matches(".btn, .button, .navbuy, .start-card, [data-analytics], button[data-analytics], [role='button'][data-analytics]");
+              if (!isToolkit && !isCta) return;
+              const label = (target.textContent || target.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 100);
+              const events = [];
+              if (isToolkit) events.push({name:"toolkit_checkout_click",params:{link_url:destination.href,link_text:label,content_group:"Complete Automotive Diagnostic Toolkit"}});
+              if (isCta) events.push({name:"website_cta_click",params:{link_url:destination ? destination.href : "",link_text:label,link_classes:(target.className || "").toString().slice(0,100),link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal",cta_element:isLink ? "link" : "button",cta_action:(target.getAttribute("data-analytics") || "").slice(0,80),page_location:window.location.href,page_path:window.location.pathname}});
+              const defer = isLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && target.target !== "_blank" && !target.hasAttribute("download");
+              if (defer) { event.preventDefault(); sendTrackedEvents(events,function(){window.location.assign(destination.href);}); }
+              else sendTrackedEvents(events);
+            });
+                        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
+            else showBanner();
+          })();
+          JS
+          cat > /tmp/deploy/privacy/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en-GB">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Privacy Notice | AutoLogic Academy</title>
+          <meta name="description" content="How AutoLogic Academy uses optional Google Analytics and handles website usage information.">
+          <link rel="canonical" href="https://autologicacademy.co.uk/privacy/">
+          <meta name="robots" content="noindex,nofollow">
+          <style>body{margin:0;background:#070b10;color:#f4f8fb;font:17px/1.7 Arial,sans-serif}.wrap{width:min(820px,92%);margin:40px auto}a{color:#63dff0}h1,h2{line-height:1.2}section{background:#101d28;border:1px solid #29485d;border-radius:10px;padding:20px;margin:22px 0}small{color:#b7c6d0}</style>
+          <script src="/analytics-consent.js" defer></script>
+          </head>
+          <body><main class="wrap">
+          <p><a href="/">AutoLogic Academy</a></p>
+          <h1>Privacy notice</h1>
+          <p><small>Website: autologicacademy.co.uk · Last updated: 8 December 2026</small></p>
+          <section><h2>Information this website handles</h2>
+          <p>The public diagnostic tools do not ask you to create an account. The symptom checker's vehicle details and answers remain in your browser session and are not submitted to an AutoLogic Academy application server. The OBD-II reference application searches its published reference data; it does not connect to your vehicle or collect live ECU data.</p>
+          <p>If you email AutoLogic Academy, the message may contain your email address, name if supplied, and the information you choose to include. Please do not email passwords, payment-card details or unnecessary sensitive information.</p>
+          <p>The website is hosted using GitHub Pages. GitHub may process technical request information needed to deliver, maintain and protect the hosting service. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages information</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's Privacy Statement</a>.</p>
+          </section>
+          <section><h2>Purposes and lawful bases</h2>
+          <p>Optional Google Analytics is used to understand aggregate website usage and improve the learning resources. Its lawful basis is your consent. Analytics is not started unless you choose “Accept analytics”. If you choose “Reject”, optional analytics remains disabled.</p>
+          <p>Email correspondence is used to answer and manage your enquiry. The intended lawful basis is legitimate interests in responding to messages and administering the service. Technical hosting information is processed as needed to deliver and protect the website.</p>
+          </section>
+          <section><h2>Retention and consent choices</h2>
+          <p>In the AutoLogic Academy Google Analytics 4 property, the configured event-data retention period is 2 months and the configured user-data retention period is 14 months. The setting to reset user data on new activity is enabled. These are the retention controls shown in the property's Data retention settings; they do not describe the retention periods that may apply separately to records held by Google for other purposes or to email and hosting records.</p>
+          <p>Email correspondence is kept only for as long as reasonably needed to respond to and resolve the enquiry, and longer only where a legal obligation or the establishment, exercise or defence of legal claims requires it. Technical hosting records are subject to the hosting provider's applicable retention arrangements.</p>
+          <p>Your analytics choice is stored locally in this browser until you change it or clear the website's local storage. You can withdraw analytics consent using the “Change analytics preferences” control below. Withdrawing consent stops optional analytics from starting on subsequent page loads; you can also clear the saved choice in your browser.</p>
+          </section>
+          <section><h2>Who receives information?</h2>
+          <p>If you consent, analytics information is sent to Google Analytics, a service provided by Google. Google's handling of information is described in its <a href="https://policies.google.com/privacy" rel="noopener">Privacy Policy</a> and <a href="https://support.google.com/analytics/answer/6004245" rel="noopener">Analytics data safeguards</a>. Google Analytics advertising storage and advertising personalisation signals are denied in this website's tag configuration.</p>
+          <p>If you follow a product or course link to Payhip, checkout takes place on Payhip's service and is subject to Payhip's own privacy notice and terms. This website does not ask you to enter payment-card details on its pages.</p>
+          </section>
+          <section><h2>Automated decisions</h2>
+          <p>The educational symptom checker organises answers into suggested next checks. It does not make decisions about you that produce legal or similarly significant effects.</p>
+          </section>
+          <section><h2>Who is responsible for this website?</h2>
+          <p>The data controller for this website is Michael McKenzie. AutoLogic Academy is the name used for the website and its services.</p>
+          <p>For privacy questions or to exercise your data protection rights, contact Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>.</p>
+          </section>
+          <section><h2>Your rights and complaints</h2>
+          <p>Depending on the circumstances and the lawful basis used, you may have the right to request access to your personal information, correction, erasure, restriction of processing, objection or data portability. You can make a request using the contact email below.</p>
+          <p>You also have the right to complain to the UK Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">how to complain to the ICO</a>.</p>
+          </section>
+          <section><h2>Contact and your choices</h2>
+          <p>For questions about this notice or to make a privacy request, email <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>. Please do not send passwords, payment-card details or other unnecessary sensitive information by email.</p>
+          <p>You can reject optional analytics and continue to use the website. To change your choice later, use the button below to reopen the consent choices.</p>
+          <p><button type="button" onclick="try{localStorage.removeItem('autologic_analytics_consent_v1')}finally{location.reload()}">Change analytics preferences</button></p>
+          </section>
+          <p><a href="/">Return to AutoLogic Academy</a></p>
+          </main></body></html>
+          HTML
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('/tmp/deploy')
+          pages = list(root.rglob('*.html'))
+          for page in pages:
+              html = page.read_text(encoding='utf-8')
+              if '/analytics-consent.js' not in html:
+                  head_end = html.lower().find('</head>')
+                  if head_end < 0:
+                      raise SystemExit(f'Cannot inject analytics consent loader: {page} has no </head>')
+                  html = html[:head_end] + '<script src="/analytics-consent.js" defer></script>\n' + html[head_end:]
+                  page.write_text(html, encoding='utf-8')
+          sitemap = root / 'sitemap.xml'
+          tree = ET.parse(sitemap)
+          smroot = tree.getroot()
+          ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+          locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
+          privacy_url = 'https://autologicacademy.co.uk/privacy/'
+          # The privacy notice is deliberately noindex until legal details are verified.
+          # Keep it reachable from the consent banner, but out of the XML sitemap.
+          for entry in list(smroot.findall('{%s}url' % ns)):
+              loc = entry.find('{%s}loc' % ns)
+              if loc is not None and loc.text == privacy_url:
+                  smroot.remove(entry)
+          ET.register_namespace('', ns)
+          tree.write(sitemap, encoding='utf-8', xml_declaration=True)
+          for page in root.rglob('*.html'):
+              if '/analytics-consent.js' not in page.read_text(encoding='utf-8'):
+                  raise SystemExit(f'Analytics consent loader missing from {page}')
+          if not (root / 'analytics-consent.js').is_file():
+              raise SystemExit('Analytics consent script missing')
+          if not (root / 'privacy/index.html').is_file():
+              raise SystemExit('Privacy notice missing')
+          print(f'Consent-based GA4 loader installed on {len(pages)} HTML pages; privacy notice published; sitemap updated.')
+          PY
+          echo "GA4 measurement ID configured with analytics disabled until explicit visitor consent."
+          
+      - name: Validate generated GA4 consent and conversion tracking
+        run: |
+          node --check /tmp/deploy/analytics-consent.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          script = Path('/tmp/deploy/analytics-consent.js').read_text(encoding='utf-8')
+          required = {
+              'measurement ID': 'G-608R7QDFSR',
+              'consent storage key': 'autologic_analytics_consent_v1',
+              'explicit acceptance gate': 'choice === "accepted"',
+              'rejection gate': 'choice === "rejected"',
+              'toolkit click event': 'toolkit_checkout_click',
+              'website CTA event': 'website_cta_click',
+              'Payhip toolkit destination': 'payhip.com/b/tiKwM',
+              'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
+              'link classification': 'link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
+              'GA4 navigation callback': 'params.event_callback',
+              'bounded navigation fallback': 'setTimeout(finish, 1200)',
+              'button CTA coverage': 'button[data-analytics]',
+              'link/button attribution': 'cta_element:isLink ? "link" : "button"',
+          }
+          missing = [label for label, token in required.items() if token not in script]
+          if missing:
+              raise SystemExit('GA4 tracking validation failed; missing: ' + ', '.join(missing))
+          if 'if (choice === "rejected") return;' not in script:
+              raise SystemExit('GA4 tracking validation failed: rejected consent must prevent analytics startup.')
+          if 'params.event_callback' not in script or 'button[data-analytics]' not in script:
+              raise SystemExit('GA4 tracking validation failed: callback-based delivery or button CTA support missing.')
+          if 'if (choice === "accepted") startAnalytics();' not in script:
+              raise SystemExit('GA4 tracking validation failed: analytics must start only after acceptance.')
+          print('GA4 consent and CTA tracking checks passed: syntax, consent gates, toolkit event, CTA event and link metadata.')
+          PY
+
+      - name: Run real-browser GA4 consent and CTA tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python3 -m http.server 4173 --directory /tmp/deploy >/tmp/autologic-deploy-test.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node .github/tests/analytics-consent-smoke.cjs
+
+      - name: Block publication until privacy details are verified
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/privacy/index.html')
+          if not p.is_file():
+              raise SystemExit('PRIVACY RELEASE BLOCKED: privacy notice is missing.')
+          html = p.read_text(encoding='utf-8')
+          required = (
+              'The data controller for this website is Michael McKenzie.',
+              'Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>',
+              'event-data retention period is 2 months',
+              'user-data retention period is 14 months',
+              'reset user data on new activity is enabled',
+              'name="robots" content="noindex,nofollow"',
+          )
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: missing confirmed controller or GA4 disclosures: ' + ', '.join(missing))
+          forbidden = ('AUTOLOGIC_PRIVACY_RELEASE_BLOCKER', 'identity and contact details of the data controller have not yet been verified')
+          present = [item for item in forbidden if item in html]
+          if present:
+              raise SystemExit('PRIVACY RELEASE BLOCKED: unresolved controller placeholder remains: ' + ', '.join(present))
+          print('Privacy content checks passed: confirmed controller identity and GA4 retention values; privacy page remains noindex.')
+          PY
+
+      - name: Add custom domain for GitHub Pages
+        run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
+
+      - name: Publish IndexNow verification key
+        run: cp 59992ad8b3a841b9ad00203cdb4a9438.txt /tmp/deploy/59992ad8b3a841b9ad00203cdb4a9438.txt
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/deploy
+
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
