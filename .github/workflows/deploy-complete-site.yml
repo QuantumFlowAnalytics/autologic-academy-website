@@ -767,7 +767,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
             sleep 1
           done
-          node .github/tests/analytics-consent-smoke.cjs
+          node ../v4/analytics-consent-smoke-v4.cjs
 
       - name: Block publication until privacy details are verified
         run: |
