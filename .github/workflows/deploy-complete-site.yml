@@ -278,7 +278,7 @@ jobs:
           from pathlib import Path
           p = Path('/tmp/deploy/index.html')
           html = p.read_text(encoding='utf-8')
-          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\\n<link rel="manifest" href="/manifest.webmanifest">\\n'
+          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
           if 'rel="apple-touch-icon"' not in html or 'rel="manifest"' not in html:
               pos = html.lower().find('</head>')
               if pos < 0:
