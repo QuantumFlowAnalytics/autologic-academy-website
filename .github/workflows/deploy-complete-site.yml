@@ -801,6 +801,52 @@ jobs:
       - name: Publish IndexNow verification key
         run: cp 59992ad8b3a841b9ad00203cdb4a9438.txt /tmp/deploy/59992ad8b3a841b9ad00203cdb4a9438.txt
 
+      - name: Validate published SEO metadata and Code Reader content
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import re
+          root = Path('/tmp/deploy')
+          checks = {
+              'about/index.html': 160,
+              'electric-vehicle-diagnostics/index.html': 160,
+              'learning-centre/index.html': 160,
+              'technical-procedures/index.html': 160,
+          }
+          for rel, limit in checks.items():
+              p = root / rel
+              if not p.is_file():
+                  raise SystemExit(f'Missing published page: {rel}')
+              html = p.read_text(encoding='utf-8')
+              m = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)["\\']', html, re.I)
+              if not m:
+                  raise SystemExit(f'Missing meta description: {rel}')
+              if len(m.group(1)) > limit:
+                  raise SystemExit(f'Meta description too long ({len(m.group(1))}): {rel}')
+          p = root / 'code-reader/index.html'
+          if not p.is_file():
+              raise SystemExit('Missing published Code Reader page')
+          html = p.read_text(encoding='utf-8')
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.h1 = 0; self.links = []; self.text = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == 'h1': self.h1 += 1
+                  if tag.lower() == 'a': self.links.append(dict(attrs).get('href',''))
+              def handle_data(self, data): self.text.append(data)
+          parser = Check(); parser.feed(html)
+          visible = ' '.join(parser.text).lower()
+          required = ('does not connect to your vehicle', 'diagnostic trouble code', 'guide')
+          if parser.h1 != 1:
+              raise SystemExit(f'Code Reader must contain exactly one H1; found {parser.h1}')
+          if not any(x.startswith('/guides/') for x in parser.links):
+              raise SystemExit('Code Reader must link to at least one educational guide')
+          if not all(x in visible for x in required):
+              raise SystemExit('Code Reader explanatory content or diagnostic boundary is missing')
+          print('SEO publication checks passed: four descriptions within 160 characters; Code Reader H1, guide link and capability boundary verified.')
+          PY
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
