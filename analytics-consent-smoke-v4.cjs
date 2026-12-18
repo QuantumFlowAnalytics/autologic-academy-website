@@ -41,7 +41,7 @@ const { chromium } = require('playwright');
       await page.locator('#al-consent-accept').click();
       await page.waitForFunction(() => !!window.__autoLogicAnalyticsStarted && !!window.gtag);
       if (requests !== 1) failures.push('Accept consent did not request GA tag exactly once.');
-      const codeReader = page.locator('a[href*="/code-reader/"]').first();
+      const codeReader = page.locator('a.btn[href*="/code-reader/"], a.start-card[href*="/code-reader/"]').first();
       if (await codeReader.count() !== 1) failures.push('V4 Code Reader CTA missing.');
       else {
         await codeReader.evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true })));
