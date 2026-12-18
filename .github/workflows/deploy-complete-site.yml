@@ -819,7 +819,7 @@ jobs:
               if not p.is_file():
                   raise SystemExit(f'Missing published page: {rel}')
               html = p.read_text(encoding='utf-8')
-              m = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)["\\']', html, re.I)
+              m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', html, re.I)
               if not m:
                   raise SystemExit(f'Missing meta description: {rel}')
               if len(m.group(1)) > limit:
