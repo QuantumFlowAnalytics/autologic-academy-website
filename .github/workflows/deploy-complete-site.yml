@@ -272,8 +272,8 @@ jobs:
           rm -rf /tmp/deploy
           mkdir -p /tmp/deploy/app
           cp -a /tmp/app-stage/. /tmp/deploy/app/
-          # Publish the approved V4 homepage while retaining the original diagnostic app under /app.
-          cp ../v4/index.html /tmp/deploy/index.html
+          # Publish the original AutoLogic Academy homepage at the domain root; retain the diagnostic application under /app/.
+          cp website/index.html /tmp/deploy/index.html
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/deploy/index.html')
