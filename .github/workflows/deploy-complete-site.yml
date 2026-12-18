@@ -839,7 +839,7 @@ jobs:
           # Validate the actual published HTML source, normalising whitespace.
           # This avoids false negatives caused by text extraction while retaining
           # exact checks for the reader's stated capability boundary.
-          normalised_html = re.sub(r'\\s+', ' ', html).lower()
+          normalised_html = re.sub(r'\s+', ' ', html).lower()
           required = ('does not connect to your vehicle', 'diagnostic trouble code')
           if parser.h1 != 1:
               raise SystemExit(f'Code Reader must contain exactly one H1; found {parser.h1}')
