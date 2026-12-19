@@ -286,6 +286,27 @@ jobs:
               html = html[:pos] + additions + html[pos:]
               p.write_text(html, encoding='utf-8')
           PY
+
+      - name: Validate responsive AutoLogic Academy navigation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
+          required = (
+              'id="academy-menu-open"',
+              'id="academy-menu-drawer"',
+              'id="academy-menu-close"',
+              'aria-expanded="false"',
+              'aria-controls="academy-menu-drawer"',
+              'Electrical Foundations',
+              "event.key==='Escape'",
+              "drawer.querySelectorAll('a')",
+          )
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit('Mobile navigation validation failed: ' + ', '.join(missing))
+          print('Responsive navigation checks passed: menu control, drawer, close control, key handling and Electrical Foundations destination.')
+          PY
           cp ../v4/reviews.html /tmp/deploy/reviews.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
           cp ../v4/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
