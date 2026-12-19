@@ -343,6 +343,71 @@ jobs:
           mkdir -p /tmp/deploy/electrical-foundations
           cp website/electrical-foundations/index.html /tmp/deploy/electrical-foundations/index.html
           test -s /tmp/deploy/electrical-foundations/index.html
+          # Publish the standalone Electrical Foundations assessment and connect it to the guide, menu and sitemap.
+          test -s website/electrical-foundations-assessment/index.html
+          mkdir -p /tmp/deploy/electrical-foundations-assessment
+          cp website/electrical-foundations-assessment/index.html /tmp/deploy/electrical-foundations-assessment/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('/tmp/deploy')
+          guide = root / 'electrical-foundations/index.html'
+          home = root / 'index.html'
+          assessment = root / 'electrical-foundations-assessment/index.html'
+          sitemap = root / 'sitemap.xml'
+          for p in (guide, home, assessment, sitemap):
+              if not p.is_file():
+                  raise SystemExit(f'Required publication file missing: {p}')
+          url = '/electrical-foundations-assessment/'
+          # Add a prominent, branded assessment launch panel to the guide without altering its technical sections.
+          html = guide.read_text(encoding='utf-8')
+          if url not in html:
+              cta = '''
+          <section class="dark" id="knowledge-assessment-invitation" aria-labelledby="assessment-invitation-title">
+            <div class="wrap"><div class="cta">
+              <div class="eyebrow">PUT YOUR KNOWLEDGE TO THE TEST</div>
+              <h2 id="assessment-invitation-title">Ready to test your diagnostic understanding?</h2>
+              <p>Take the separate 20-question Electrical Foundations assessment. Get immediate feedback, a final score and explanations for any answers you miss.</p>
+              <div class="actions"><a class="btn primary" href="/electrical-foundations-assessment/" data-analytics="electrical_foundations_assessment">Start the 20-question assessment →</a></div>
+            </div></div>
+          </section>
+          '''
+              pos = html.lower().find('<section')
+              if pos < 0:
+                  raise SystemExit('Cannot locate guide content section for assessment invitation.')
+              html = html[:pos] + cta + html[pos:]
+              guide.write_text(html, encoding='utf-8')
+          # Add the assessment directly below Electrical Foundations in the existing hamburger drawer.
+          html = home.read_text(encoding='utf-8')
+          anchor = '<a href="/electrical-foundations/">Electrical Foundations</a>'
+          link = anchor + '<a href="/electrical-foundations-assessment/">Electrical Foundations Assessment</a>'
+          if '/electrical-foundations-assessment/' not in html:
+              if anchor not in html:
+                  raise SystemExit('Cannot locate Electrical Foundations entry in the existing navigation drawer.')
+              html = html.replace(anchor, link, 1)
+              home.write_text(html, encoding='utf-8')
+          # Add the new canonical destination to the public root sitemap.
+          xml = sitemap.read_text(encoding='utf-8')
+          canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
+          if canonical not in xml:
+              if '</urlset>' not in xml:
+                  raise SystemExit('Root sitemap has no closing urlset element.')
+              xml = xml.replace('</urlset>', f'  <url><loc>{canonical}</loc></url>\\n</urlset>')
+              sitemap.write_text(xml, encoding='utf-8')
+          # Fail the build if the route, CTA, menu item or sitemap entry is missing.
+          checks = {
+              'assessment page': assessment.is_file() and assessment.stat().st_size > 10000,
+              'guide launch button': 'Start the 20-question assessment' in guide.read_text(encoding='utf-8'),
+              'hamburger menu link': 'Electrical Foundations Assessment' in home.read_text(encoding='utf-8'),
+              'sitemap URL': canonical in sitemap.read_text(encoding='utf-8'),
+              'assessment canonical': canonical in assessment.read_text(encoding='utf-8'),
+              'twenty question records': assessment.read_text(encoding='utf-8').count("{s:'Section") == 20,
+          }
+          failed = [name for name, ok in checks.items() if not ok]
+          if failed:
+              raise SystemExit('Assessment publication validation failed: ' + ', '.join(failed))
+          print('Assessment publication checks passed: standalone page, guide CTA, hamburger menu and sitemap.')
+          PY
           mkdir -p /tmp/deploy/about
           cp website/about/index.html /tmp/deploy/about/index.html
           mkdir -p /tmp/deploy/diagnostic-assistant
