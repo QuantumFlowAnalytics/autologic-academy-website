@@ -317,6 +317,11 @@ jobs:
           cp website/learning-centre/index.html /tmp/deploy/learning-centre/index.html
           mkdir -p /tmp/deploy/technical-procedures
           cp website/technical-procedures/index.html /tmp/deploy/technical-procedures/index.html
+          # Publish the approved standalone Electrical Foundations learning page.
+          test -s website/electrical-foundations/index.html
+          mkdir -p /tmp/deploy/electrical-foundations
+          cp website/electrical-foundations/index.html /tmp/deploy/electrical-foundations/index.html
+          test -s /tmp/deploy/electrical-foundations/index.html
           mkdir -p /tmp/deploy/about
           cp website/about/index.html /tmp/deploy/about/index.html
           mkdir -p /tmp/deploy/diagnostic-assistant
@@ -363,6 +368,7 @@ jobs:
                'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
               'https://autologicacademy.co.uk/learning-centre/',
               'https://autologicacademy.co.uk/technical-procedures/',
+              'https://autologicacademy.co.uk/electrical-foundations/',
               'https://autologicacademy.co.uk/about/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
@@ -377,11 +383,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 21:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 21 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 21 canonical URLs are present.')
+          if len(urls) != 22:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 22 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 22 canonical URLs are present.')
           PY
-          echo "Verified all eight guides and all twenty-one sitemap URLs in final Pages artifact."
+          echo "Verified all eight guides and all twenty-two sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json
