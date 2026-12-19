@@ -455,6 +455,7 @@ jobs:
               'https://autologicacademy.co.uk/learning-centre/',
               'https://autologicacademy.co.uk/technical-procedures/',
               'https://autologicacademy.co.uk/electrical-foundations/',
+              'https://autologicacademy.co.uk/electrical-foundations-assessment/',
               'https://autologicacademy.co.uk/about/',
               'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
               'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
@@ -469,11 +470,11 @@ jobs:
           missing = required - urls
           if missing:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) != 22:
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 22 URLs, found {len(urls)}')
-          print('FINAL SITEMAP VALIDATION PASSED: all 22 canonical URLs are present.')
+          if len(urls) != 23:
+              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected 23 URLs, found {len(urls)}')
+          print('FINAL SITEMAP VALIDATION PASSED: all 23 canonical URLs are present.')
           PY
-          echo "Verified all eight guides and all twenty-two sitemap URLs in final Pages artifact."
+          echo "Verified all eight guides and all twenty-three sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json
