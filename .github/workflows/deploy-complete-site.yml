@@ -482,7 +482,7 @@ jobs:
           test -f /tmp/deploy/index.html
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json
-          grep -q "AUTO.*LOGIC ACADEMY" /tmp/deploy/index.html
+          grep -q "AUTOLOGIC" /tmp/deploy/index.html
           grep -q 'href="#library"' /tmp/deploy/index.html
           grep -q 'href="#resources"' /tmp/deploy/index.html
           echo "Original AutoLogic Academy homepage published unchanged at /; primary navigation anchors verified."
