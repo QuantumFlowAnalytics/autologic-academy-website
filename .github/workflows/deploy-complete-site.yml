@@ -293,19 +293,19 @@ jobs:
           from pathlib import Path
           html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
           required = (
-              'id="academy-menu-open"',
-              'id="academy-menu-drawer"',
-              'id="academy-menu-close"',
+              'class="menu-toggle"',
               'aria-expanded="false"',
-              'aria-controls="academy-menu-drawer"',
-              'Electrical Foundations',
-              "event.key==='Escape'",
-              "drawer.querySelectorAll('a')",
+              'aria-controls="main-nav"',
+              'id="main-nav"',
+              'nav.open{display:flex}',
+              "nav.classList.toggle('open')",
+              "button.setAttribute('aria-expanded',String(open))",
+              "nav.querySelectorAll('a')",
           )
           missing = [item for item in required if item not in html]
           if missing:
               raise SystemExit('Mobile navigation validation failed: ' + ', '.join(missing))
-          print('Responsive navigation checks passed: menu control, drawer, close control, key handling and Electrical Foundations destination.')
+          print('Responsive navigation checks passed: menu control, navigation target, mobile drawer styling, toggle state and link-close behaviour.')
           PY
           cp ../v4/reviews.html /tmp/deploy/reviews.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
