@@ -456,6 +456,7 @@ jobs:
           test -f /tmp/deploy/guides/p0300-random-misfire-diagnostic-guide/index.html
           test -f /tmp/deploy/guides/car-wont-start-cold-weather/index.html
           test -f /tmp/deploy/guides/car-battery-keeps-going-flat/index.html
+          mkdir -p /tmp/deploy
           cp sitemap.xml /tmp/deploy/sitemap.xml
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
