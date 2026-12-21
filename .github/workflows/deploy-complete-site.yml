@@ -466,8 +466,8 @@ jobs:
           root = tree.getroot()
           canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
           locs = {node.text.strip() for node in root.iter() if node.tag.endswith('loc') and node.text and node.text.strip()}
+          namespace = root.tag.split('}')[0].strip('{') if '}' in root.tag else ''
           if canonical not in locs:
-              namespace = root.tag.split('}')[0].strip('{') if '}' in root.tag else ''
               url_tag = f'{{{namespace}}}url' if namespace else 'url'
               loc_tag = f'{{{namespace}}}loc' if namespace else 'loc'
               entry = ET.SubElement(root, url_tag)
