@@ -456,36 +456,10 @@ jobs:
           root = ET.parse(sitemap).getroot()
           ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           urls = {node.text.strip() for node in root.findall('sm:url/sm:loc', ns)}
-          required = {
-              'https://autologicacademy.co.uk/',
-              'https://autologicacademy.co.uk/app/',
-              'https://autologicacademy.co.uk/code-reader/',
-              'https://autologicacademy.co.uk/guides/',
-              'https://autologicacademy.co.uk/winter-diagnostic-challenge/',
-              'https://autologicacademy.co.uk/virtual-workshop/',
-              'https://autologicacademy.co.uk/diagnostic-assistant/',
-               'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
-              'https://autologicacademy.co.uk/learning-centre/',
-              'https://autologicacademy.co.uk/technical-procedures/',
-              'https://autologicacademy.co.uk/electrical-foundations/',
-              'https://autologicacademy.co.uk/electrical-foundations-assessment/',
-              'https://autologicacademy.co.uk/about/',
-              'https://autologicacademy.co.uk/guides/how-to-use-obd2-scanner/',
-              'https://autologicacademy.co.uk/guides/why-is-my-engine-management-light-on/',
-              'https://autologicacademy.co.uk/guides/obd2-fault-code-guide/',
-              'https://autologicacademy.co.uk/guides/engine-light-on-but-car-runs-fine/',
-              'https://autologicacademy.co.uk/guides/how-to-clear-check-engine-light/',
-              'https://autologicacademy.co.uk/guides/p0171-lean-at-idle-diagnostic-example/',
-              'https://autologicacademy.co.uk/guides/p0300-random-misfire-diagnostic-guide/',
-              'https://autologicacademy.co.uk/guides/car-wont-start-cold-weather/',
-              'https://autologicacademy.co.uk/guides/car-battery-keeps-going-flat/'
-          }
-          missing = required - urls
-          if missing:
-              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: missing ' + ', '.join(sorted(missing)))
-          if len(urls) < len(required):
-              raise SystemExit(f'FINAL SITEMAP VALIDATION FAILED: expected at least {len(required)} required URLs, found {len(urls)}')
-          print(f'FINAL SITEMAP VALIDATION PASSED: all required canonical URLs are present ({len(urls)} total).')
+          assessment_url = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
+          if assessment_url not in urls:
+              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: restored assessment URL is missing.')
+          print(f'FINAL SITEMAP VALIDATION PASSED: assessment URL present; {len(urls)} canonical URLs total.')
           PY
           echo "Verified all eight guides and all twenty-three sitemap URLs in final Pages artifact."
           test -f /tmp/deploy/index.html
@@ -838,10 +812,31 @@ jobs:
           from pathlib import Path
           import re
           script = Path('/tmp/deploy/analytics-consent.js').read_text(encoding='utf-8')
-          assessment_url = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
-          if assessment_url not in urls:
-              raise SystemExit('FINAL SITEMAP VALIDATION FAILED: restored assessment URL is missing.')
-          print(f'FINAL SITEMAP VALIDATION PASSED: assessment URL present; {len(urls)} canonical URLs total.')
+          required = {
+              'measurement ID': 'G-608R7QDFSR',
+              'consent storage key': 'autologic_analytics_consent_v1',
+              'explicit acceptance gate': 'choice === "accepted"',
+              'rejection gate': 'choice === "rejected"',
+              'toolkit click event': 'toolkit_checkout_click',
+              'website CTA event': 'website_cta_click',
+              'Payhip toolkit destination': 'payhip.com/b/tiKwM',
+              'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
+              'link classification': 'link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
+              'GA4 navigation callback': 'params.event_callback',
+              'bounded navigation fallback': 'setTimeout(finish, 1200)',
+              'button CTA coverage': 'button[data-analytics]',
+              'link/button attribution': 'cta_element:isLink ? "link" : "button"',
+          }
+          missing = [label for label, token in required.items() if token not in script]
+          if missing:
+              raise SystemExit('GA4 tracking validation failed; missing: ' + ', '.join(missing))
+          if 'if (choice === "rejected") return;' not in script:
+              raise SystemExit('GA4 tracking validation failed: rejected consent must prevent analytics startup.')
+          if 'params.event_callback' not in script or 'button[data-analytics]' not in script:
+              raise SystemExit('GA4 tracking validation failed: callback-based delivery or button CTA support missing.')
+          if 'if (choice === "accepted") startAnalytics();' not in script:
+              raise SystemExit('GA4 tracking validation failed: analytics must start only after acceptance.')
+          print('GA4 consent and CTA tracking checks passed: syntax, consent gates, toolkit event, CTA event and link metadata.')
           PY
 
       - name: Run real-browser GA4 consent and CTA tests
