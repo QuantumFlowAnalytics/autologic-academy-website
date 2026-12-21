@@ -353,9 +353,10 @@ jobs:
           root = Path('/tmp/deploy')
           guide = root / 'electrical-foundations/index.html'
           home = root / 'index.html'
+          learning = root / 'learning-centre/index.html'
           assessment = root / 'electrical-foundations-assessment/index.html'
           sitemap = root / 'sitemap.xml'
-          for p in (guide, home, assessment, sitemap):
+          for p in (guide, home, learning, assessment, sitemap):
               if not p.is_file():
                   raise SystemExit(f'Required publication file missing: {p}')
           url = '/electrical-foundations-assessment/'
@@ -377,6 +378,17 @@ jobs:
                   raise SystemExit('Cannot locate guide content section for assessment invitation.')
               html = html[:pos] + cta + html[pos:]
               guide.write_text(html, encoding='utf-8')
+          # Add a visible assessment card to the Learning Centre's existing free-resources grid.
+          html = learning.read_text(encoding='utf-8')
+          if url not in html:
+              card = '''
+          <article class="card"><h3>20-question Electrical Foundations assessment</h3><p>Test practical 12 V electrical diagnostic judgement with immediate feedback, a final score and explanations for missed answers.</p><a href="/electrical-foundations-assessment/">Start the 20-question assessment →</a></article>
+          '''
+              marker = '<article class="card"><h3>Generic OBD-II reference</h3>'
+              if marker not in html:
+                  raise SystemExit('Cannot locate the existing Learning Centre resource grid for assessment card.')
+              html = html.replace(marker, card + marker, 1)
+              learning.write_text(html, encoding='utf-8')
           # Add the assessment directly below Electrical Foundations in the existing hamburger drawer.
           html = home.read_text(encoding='utf-8')
           anchor = '<a href="/electrical-foundations/">Electrical Foundations</a>'
@@ -398,6 +410,7 @@ jobs:
           checks = {
               'assessment page': assessment.is_file() and assessment.stat().st_size > 10000,
               'guide launch button': 'Start the 20-question assessment' in guide.read_text(encoding='utf-8'),
+              'Learning Centre launch card': 'Start the 20-question assessment' in learning.read_text(encoding='utf-8'),
               'hamburger menu link': 'Electrical Foundations Assessment' in home.read_text(encoding='utf-8'),
               'sitemap URL': canonical in sitemap.read_text(encoding='utf-8'),
               'assessment canonical': canonical in assessment.read_text(encoding='utf-8'),
