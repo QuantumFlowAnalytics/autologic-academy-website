@@ -483,9 +483,9 @@ jobs:
           test -f /tmp/deploy/app/index.html
           test -f /tmp/deploy/app/data/generic.min.json
           grep -q "AUTO.*LOGIC ACADEMY" /tmp/deploy/index.html
-          grep -q 'href="/app/"' /tmp/deploy/index.html
-          grep -q 'href="/code-reader/"' /tmp/deploy/index.html
-          echo "Original AutoLogic Academy homepage published at /; header links to the preserved diagnostic application at /app/."
+          grep -q 'href="#library"' /tmp/deploy/index.html
+          grep -q 'href="#resources"' /tmp/deploy/index.html
+          echo "Original AutoLogic Academy homepage published unchanged at /; primary navigation anchors verified."
 
       - name: Verify branded Apple touch icon and web manifest in final Pages root
         run: |
