@@ -409,7 +409,7 @@ jobs:
           # Fail the build if the route, CTA, menu item or sitemap entry is missing.
           checks = {
               'assessment page': assessment.is_file() and assessment.stat().st_size > 10000,
-              'guide launch button': 'Start the 20-question assessment' in guide.read_text(encoding='utf-8'),
+              'guide launch link': url in guide.read_text(encoding='utf-8'),
               'Learning Centre launch card': 'Start the 20-question assessment' in learning.read_text(encoding='utf-8'),
               'hamburger menu link': 'Electrical Foundations Assessment' in home.read_text(encoding='utf-8'),
               'sitemap URL': canonical in sitemap.read_text(encoding='utf-8'),
