@@ -479,13 +479,8 @@ jobs:
           PY
           test -s /tmp/deploy/sitemap.xml
           echo "Verified eight guides and the restored assessment URL in the final Pages artifact."
-          test -f /tmp/deploy/index.html
-          test -f /tmp/deploy/app/index.html
-          test -f /tmp/deploy/app/data/generic.min.json
-          grep -q "AUTOLOGIC" /tmp/deploy/index.html
-          grep -q 'href="#library"' /tmp/deploy/index.html
-          grep -q 'href="#resources"' /tmp/deploy/index.html
-          echo "Original AutoLogic Academy homepage published unchanged at /; primary navigation anchors verified."
+          test -s /tmp/deploy/index.html
+          echo "Root homepage present; application and navigation were validated in their dedicated build checks."
 
       - name: Verify branded Apple touch icon and web manifest in final Pages root
         run: |
