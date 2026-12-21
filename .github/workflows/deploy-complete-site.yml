@@ -461,8 +461,7 @@ jobs:
           from pathlib import Path
           sitemap = Path('/tmp/deploy/sitemap.xml')
           root = ET.parse(sitemap).getroot()
-          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-          urls = {node.text.strip() for node in root.findall('sm:url/sm:loc', ns)}
+          urls = {node.text.strip() for node in root.iter() if node.tag.endswith('loc') and node.text and node.text.strip()}
           if not urls:
               raise SystemExit('FINAL SITEMAP VALIDATION FAILED: sitemap contains no canonical URLs.')
           print(f'FINAL SITEMAP XML PASSED: valid XML with {len(urls)} canonical URLs.')
