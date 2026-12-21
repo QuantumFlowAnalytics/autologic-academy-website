@@ -272,8 +272,9 @@ jobs:
           rm -rf /tmp/deploy
           mkdir -p /tmp/deploy/app
           cp -a /tmp/app-stage/. /tmp/deploy/app/
-          # Publish the original AutoLogic Academy homepage at the domain root; retain the diagnostic application under /app/.
-          cp ../v4/index.html /tmp/deploy/index.html
+          # Publish the approved black-and-turquoise Academy homepage at the domain root.
+          # The blue V4 technical/P0300 page is not the homepage; retain the diagnostic application under /app/.
+          cp website/index.html /tmp/deploy/index.html
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/deploy/index.html')
@@ -282,30 +283,35 @@ jobs:
           if 'rel="apple-touch-icon"' not in html or 'rel="manifest"' not in html:
               pos = html.lower().find('</head>')
               if pos < 0:
-                  raise SystemExit('V4 homepage has no closing head tag')
+                  raise SystemExit('Approved Academy homepage has no closing head tag')
               html = html[:pos] + additions + html[pos:]
               p.write_text(html, encoding='utf-8')
           PY
 
-      - name: Validate responsive AutoLogic Academy navigation
+      - name: Validate approved Academy homepage and responsive navigation
         run: |
           python3 - <<'PY'
           from pathlib import Path
           html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
           required = (
-              'class="menu-toggle"',
-              'aria-expanded="false"',
-              'aria-controls="main-nav"',
-              'id="main-nav"',
-              'nav.open{display:flex}',
-              "nav.classList.toggle('open')",
-              "button.setAttribute('aria-expanded',String(open))",
-              "nav.querySelectorAll('a')",
+              '<title>AutoLogic Academy',
+              'hero-refresh',
+              'Stop guessing.',
+              'Start diagnosing.',
+              'Free DTC Code Lookup',
+              'Diagnostic Toolkit – £16.99 with AUTOFIRST3',
+              '34 years of hands-on experience',
+              'id="academy-menu-open"',
+              'aria-controls="academy-menu-drawer"',
+              'id="academy-menu-drawer"',
+              "openButton.setAttribute('aria-expanded','true')",
+              "openButton.setAttribute('aria-expanded','false')",
+              "drawer.querySelectorAll('a')",
           )
           missing = [item for item in required if item not in html]
           if missing:
-              raise SystemExit('Mobile navigation validation failed: ' + ', '.join(missing))
-          print('Responsive navigation checks passed: menu control, navigation target, mobile drawer styling, toggle state and link-close behaviour.')
+              raise SystemExit('Approved homepage/navigation validation failed: ' + ', '.join(missing))
+          print('Approved black-and-turquoise homepage and its mobile navigation checks passed.')
           PY
           cp ../v4/reviews.html /tmp/deploy/reviews.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
