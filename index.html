@@ -176,16 +176,73 @@ footer{border-top:1px solid var(--line);background:#06111a;padding:25px 0 30px;c
  .availability{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Approved photographic hero layout — final reference alignment */
+.brand{gap:12px;letter-spacing:0}
+.brand-mark.brand-logo{width:54px;height:54px;flex:0 0 54px;border:0;border-radius:0;background:transparent;color:#31d8e7;padding:2px}
+.brand-logo svg{width:100%;height:100%;filter:drop-shadow(0 0 5px #18b9d6)}
+.brand-title{font-size:19px;letter-spacing:.015em;font-weight:900;white-space:nowrap}
+.brand-title b{color:#35c7ed}
+.brand-title small{font-size:8px;letter-spacing:.12em;color:#b9cbd2;margin-top:4px}
+.nav-controls{gap:24px}
+nav{gap:25px}
+nav a{font-size:12px}
+.header-btn{background:#c8f36a;color:#07131d;border:0;border-radius:9px}
+.hero{background:linear-gradient(90deg,rgba(3,13,22,.90) 0%,rgba(3,13,22,.72) 43%,rgba(3,13,22,.18) 100%),url('/autologic-hero-approved.jpg') center 48%/cover no-repeat}
+.hero-grid{min-height:440px;padding:76px 0 42px;display:flex;align-items:center}
+.hero-copy-block{max-width:600px}
+.hero .eyebrow{color:#54d9f0;font-size:10px}
+.hero h1{text-transform:none;font-size:clamp(48px,5.6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:17px 0 18px;font-weight:900}
+.hero h1 span{color:#24cde9}
+.hero-copy{font-size:17px;line-height:1.45;color:#e2edf1;max-width:525px}
+.hero .actions{gap:12px;margin-top:26px}
+.hero .btn{min-height:48px;padding:12px 17px;border-radius:9px;font-size:13px}
+.hero .btn-main{background:#12d7e9;color:#04131d;box-shadow:0 0 18px #00cde955}
+.hero .btn-secondary{background:rgba(5,23,34,.88);border:1.5px solid #36d4e8;color:#f3fbfd}\n.hero-offer-note{font-size:11px;color:#c3d5dc;margin:9px 0 0;letter-spacing:.015em}
+.trust-strip{display:grid;grid-template-columns:minmax(300px,1.6fr) repeat(3,minmax(110px,.7fr));align-items:center;gap:12px;padding:14px 17px 18px;margin-bottom:25px;border:1px solid #45d8e8;border-radius:14px;background:rgba(4,21,31,.77);box-shadow:0 0 18px #20d5e555}
+.trust-strip>div{display:flex;align-items:center;gap:10px;min-height:42px}
+.trust-experience{border-right:1px solid #4a7a89;padding-right:12px}
+.trust-experience strong{font-size:17px;line-height:1.2;color:#f4fbfd;white-space:nowrap}
+.trust-wreath{font-size:28px;color:#e5f7fa;min-width:34px;text-align:center}
+.trust-icon{width:28px;height:28px;border:1px solid #35c7ed;border-radius:50%;display:grid;place-items:center;color:#35c7ed;font-size:17px;flex:0 0 28px}
+.trust-item span:last-child{font-size:10px;line-height:1.25;color:#d9e9ed}
+.diagnostic-example{padding-top:0;background:#07131d}
+@media(max-width:850px){
+ .header-row{display:grid;grid-template-columns:1fr;gap:0;padding:8px 0}
+ .brand{grid-column:1;grid-row:1;min-height:54px}
+ .nav-controls{grid-column:1;grid-row:2;display:flex;justify-content:space-between;gap:10px;padding:8px 0 0}
+ .hero{background-position:62% center}
+ .hero-grid{min-height:500px;padding:48px 0 28px;align-items:start}
+ .hero-copy-block{max-width:100%}
+ .hero h1{font-size:clamp(43px,8vw,58px);max-width:600px}
+ .hero-copy{font-size:16px;max-width:570px}
+ .hero .actions{display:grid;grid-template-columns:1fr 1fr}
+ .hero .btn{width:100%;font-size:12px;padding:12px 10px}
+ .trust-strip{grid-template-columns:1fr 1fr;margin-bottom:20px;gap:8px 12px;padding:12px}
+ .trust-experience{grid-column:1/-1;border-right:0;border-bottom:1px solid #4a7a89;padding:0 0 10px}
+ .trust-experience strong{font-size:16px}
+ .trust-item{padding:3px 0}
+}
+@media(max-width:430px){
+ .brand-title{font-size:17px}
+ .brand-title small{font-size:7px}
+ .hero-grid{min-height:480px}
+ .hero h1{font-size:43px}
+ .hero .actions{grid-template-columns:1fr}
+ .trust-strip{grid-template-columns:1fr 1fr}
+ .trust-experience strong{font-size:15px}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <div class="wrap header-row">
-  <a class="brand" href="#home" aria-label="AutoLogic Academy home"><span class="brand-mark">A<span style="color:var(--cyan)">/</span></span><span class="brand-title">AUTOLOGIC ACADEMY<small>INDEPENDENT AUTOMOTIVE DIAGNOSTIC EDUCATION</small></span></a>
+  <a class="brand" href="#home" aria-label="AutoLogic Academy home"><span class="brand-mark brand-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 34a20 20 0 0 1 38-9M50 30a20 20 0 0 1-37 12M9 24l5-7 7 5M51 39l-5 7-7-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 34h8l5-8 7 16 6-10h13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 32h6l4-5 5 11 5-8h10" fill="none" stroke="#f1f6f8" stroke-width="1.5"/><path d="M14 47h37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-title">AutoLogic <b>Academy</b><small>DIAGNOSTICS • TRAINING • TOOLS • REAL-WORLD KNOW-HOW</small></span></a>
   <div class="nav-controls">
    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu ☰</button>
-   <nav id="main-nav" aria-label="Main navigation"><a href="#free">Free tools</a><a href="#academy">Academy</a><a href="#toolkit">Toolkit</a><a href="#method">Method</a></nav>
+   <nav id="main-nav" aria-label="Main navigation"><a href="#toolkit">Toolkit</a><a href="#free">Free Tools</a><a href="#academy">Training</a><a href="#method">About</a></nav>
    <a class="btn btn-main header-btn" href="https://autologicacademy.co.uk/code-reader/">Code Reader ↗</a>
   </div>
  </div>
@@ -193,13 +250,18 @@ footer{border-top:1px solid var(--line);background:#06111a;padding:25px 0 30px;c
 <main id="main">
 <section class="hero" id="home">
  <div class="wrap hero-grid">
-  <div>
+  <div class="hero-copy-block">
    <div class="eyebrow">Independent automotive diagnostic education</div>
-   <h1>STOP GUESSING.<br><span>START DIAGNOSING.</span></h1>
-   <p class="hero-copy">Practical diagnostic learning and reference tools built around evidence, methodical testing and verified conclusions.</p>
-   <div class="actions"><a class="btn btn-main" href="https://autologicacademy.co.uk/code-reader/">Open the free Code Reader ↗</a><a class="btn btn-secondary" href="#toolkit">Explore the Professional Toolkit →</a></div>
-   <p class="disclaimer">Online lookup only — it does not connect to a vehicle, clear codes or programme modules.</p>
+   <h1>Stop guessing.<br><span>Start diagnosing.</span></h1>
+   <p class="hero-copy">Real-world diagnostic discipline, practical tools and evidence-led guidance.</p>
+   <div class="actions"><a class="btn btn-main hero-free" href="https://autologicacademy.co.uk/code-reader/">⌕&nbsp; Free DTC Code Lookup →</a><a class="btn btn-secondary hero-toolkit" href="https://payhip.com/b/tiKwM">▱&nbsp; Diagnostic Toolkit – £16.99*</a></div><p class="hero-offer-note">*Use AUTOFIRST3 at checkout. Offer ends 18 January 2027.</p></div>
   </div>
+ </div>
+ <div class="wrap trust-strip">
+  <div class="trust-experience"><span class="trust-wreath" aria-hidden="true">⚒</span><strong>34 years of hands-on experience</strong></div>
+  <div class="trust-item"><span class="trust-icon">✓</span><span>Master<br>Tech Led</span></div>
+  <div class="trust-item"><span class="trust-icon">▰</span><span>Step-by-Step<br>Fault Trees</span></div>
+  <div class="trust-item"><span class="trust-icon">⚙</span><span>Evidence-Led<br>Methods</span></div>
  </div>
 </section>
 <section class="diagnostic-example"><div class="wrap">  <div class="hero-visual">
