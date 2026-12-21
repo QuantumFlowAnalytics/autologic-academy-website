@@ -394,15 +394,6 @@ jobs:
                   raise SystemExit('Cannot locate the existing Learning Centre resource grid for assessment card.')
               html = html.replace(marker, card + marker, 1)
               learning.write_text(html, encoding='utf-8')
-          # Add the assessment directly below Electrical Foundations in the existing hamburger drawer.
-          html = home.read_text(encoding='utf-8')
-          anchor = '<a href="/electrical-foundations/">Electrical Foundations</a>'
-          link = anchor + '<a href="/electrical-foundations-assessment/">Electrical Foundations Assessment</a>'
-          if '/electrical-foundations-assessment/' not in html:
-              if anchor not in html:
-                  raise SystemExit('Cannot locate Electrical Foundations entry in the existing navigation drawer.')
-              html = html.replace(anchor, link, 1)
-              home.write_text(html, encoding='utf-8')
           # Add the new canonical destination to the public root sitemap.
           xml = sitemap.read_text(encoding='utf-8')
           canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
@@ -423,7 +414,6 @@ jobs:
               'assessment page': assessment.is_file() and assessment.stat().st_size > 10000,
               'guide launch link': url in guide.read_text(encoding='utf-8'),
               'Learning Centre launch card': 'Start the 20-question assessment' in learning.read_text(encoding='utf-8'),
-              'hamburger menu link': 'Electrical Foundations Assessment' in home.read_text(encoding='utf-8'),
               'sitemap URL': canonical in sitemap.read_text(encoding='utf-8'),
               'assessment canonical': canonical in assessment.read_text(encoding='utf-8'),
               'twenty question records': assessment.read_text(encoding='utf-8').count("{s:'Section") == 20,
