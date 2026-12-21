@@ -456,27 +456,6 @@ jobs:
           test -f /tmp/deploy/guides/p0300-random-misfire-diagnostic-guide/index.html
           test -f /tmp/deploy/guides/car-wont-start-cold-weather/index.html
           test -f /tmp/deploy/guides/car-battery-keeps-going-flat/index.html
-          mkdir -p /tmp/deploy
-          cp sitemap.xml /tmp/deploy/sitemap.xml
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-          sitemap = Path('/tmp/deploy/sitemap.xml')
-          tree = ET.parse(sitemap)
-          root = tree.getroot()
-          canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
-          locs = {node.text.strip() for node in root.iter() if node.tag.endswith('loc') and node.text and node.text.strip()}
-          namespace = root.tag.split('}')[0].strip('{') if '}' in root.tag else ''
-          if canonical not in locs:
-              url_tag = f'{{{namespace}}}url' if namespace else 'url'
-              loc_tag = f'{{{namespace}}}loc' if namespace else 'loc'
-              entry = ET.SubElement(root, url_tag)
-              ET.SubElement(entry, loc_tag).text = canonical
-          if namespace:
-              ET.register_namespace('', namespace)
-          tree.write(sitemap, encoding='utf-8', xml_declaration=True)
-          print('Final root sitemap rebuilt and assessment URL verified.')
-          PY
           test -s /tmp/deploy/sitemap.xml
           echo "Verified eight guides and the restored assessment URL in the final Pages artifact."
           test -s /tmp/deploy/index.html
