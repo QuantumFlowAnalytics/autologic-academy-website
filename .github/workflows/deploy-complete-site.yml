@@ -272,52 +272,57 @@ jobs:
           rm -rf /tmp/deploy
           mkdir -p /tmp/deploy/app
           cp -a /tmp/app-stage/. /tmp/deploy/app/
-          # Publish the approved black-and-turquoise Academy homepage at the domain root.
-          # The blue V4 technical/P0300 page is not the homepage; retain the diagnostic application under /app/.
-          cp website/index.html /tmp/deploy/index.html
+          # Publish the approved homepage preview at the domain root. Keep the diagnostic application under /app/.
+          test -s website/homepage-preview/index.html
+          test -s ../v4/autologic-hero-approved.jpg
+          cp website/homepage-preview/index.html /tmp/deploy/index.html
+          cp ../v4/autologic-hero-approved.jpg /tmp/deploy/autologic-hero-approved.jpg
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/deploy/index.html')
           html = p.read_text(encoding='utf-8')
-          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\n<link rel="manifest" href="/manifest.webmanifest">\n'
+          html = html.replace('<base href="../">', '')
+          html = html.replace('src="./autologic-hero-small.jpg"', 'src="./autologic-hero-approved.jpg"')
+          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\\n<link rel="manifest" href="/manifest.webmanifest">\\n'
           if 'rel="apple-touch-icon"' not in html or 'rel="manifest"' not in html:
               pos = html.lower().find('</head>')
               if pos < 0:
-                  raise SystemExit('Approved Academy homepage has no closing head tag')
+                  raise SystemExit('Approved homepage has no closing head tag')
               html = html[:pos] + additions + html[pos:]
-              p.write_text(html, encoding='utf-8')
+          p.write_text(html, encoding='utf-8')
           PY
 
-      - name: Validate approved Academy homepage and responsive navigation
+      - name: Validate approved homepage and image
         run: |
           python3 - <<'PY'
           from pathlib import Path
           html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
           required = (
-              '<title>AutoLogic Academy',
-              'hero-refresh',
+              '<title>AutoLogic Academy | Stop Guessing. Start Diagnosing.</title>',
               'Stop guessing.',
               'Start diagnosing.',
+              'Real-world diagnostic discipline, practical tools and evidence-led guidance.',
               'Free DTC Code Lookup',
               'Diagnostic Toolkit – £16.99 with AUTOFIRST3',
               '34 years of hands-on experience',
-              'id="academy-menu-open"',
-              'aria-controls="academy-menu-drawer"',
-              'id="academy-menu-drawer"',
-              "openButton.setAttribute('aria-expanded','true')",
-              "openButton.setAttribute('aria-expanded','false')",
-              "drawer.querySelectorAll('a')",
+              '18 January 2027 at 11:59 pm GMT',
+              'src="./autologic-hero-approved.jpg"',
           )
           missing = [item for item in required if item not in html]
           if missing:
-              raise SystemExit('Approved homepage/navigation validation failed: ' + ', '.join(missing))
-          print('Approved black-and-turquoise homepage and its mobile navigation checks passed.')
+              raise SystemExit('Approved homepage validation failed: ' + ', '.join(missing))
+          if '<base href="../">' in html:
+              raise SystemExit('Homepage still contains the preview-only parent base URL.')
+          image = Path('/tmp/deploy/autologic-hero-approved.jpg')
+          if not image.is_file() or image.stat().st_size < 10000:
+              raise SystemExit('Approved hero image is missing or unexpectedly small.')
+          print('Approved homepage content, promotional terms, 34-year experience statement and hero image passed validation.')
           PY
           cp ../v4/reviews.html /tmp/deploy/reviews.html
           cp website/autologic-share-preview.webp /tmp/deploy/autologic-share-preview.webp
           cp ../v4/apple-touch-icon-v2.png /tmp/deploy/apple-touch-icon-v2.png
           cp ../v4/manifest.webmanifest /tmp/deploy/manifest.webmanifest
-          cp website/autologic-hero-small.jpg /tmp/deploy/autologic-hero-small.jpg
+          cp ../v4/autologic-hero-approved.jpg /tmp/deploy/autologic-hero-approved.jpg
           mkdir -p /tmp/deploy/assets
           cp -a ../v4/assets/. /tmp/deploy/assets/
           cp website/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png /tmp/deploy/92EAFC8A-86F8-42A8-9F7E-39CBE626BC5D.png
