@@ -402,10 +402,17 @@ jobs:
           xml = sitemap.read_text(encoding='utf-8')
           canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
           if canonical not in xml:
-              if '</urlset>' not in xml:
-                  raise SystemExit('Root sitemap has no closing urlset element.')
-              xml = xml.replace('</urlset>', f'  <url><loc>{canonical}</loc></url>\n</urlset>')
-              sitemap.write_text(xml, encoding='utf-8')
+              import xml.etree.ElementTree as ET
+              tree = ET.parse(sitemap)
+              sitemap_root = tree.getroot()
+              namespace = sitemap_root.tag.split('}')[0].strip('{') if '}' in sitemap_root.tag else ''
+              url_tag = f'{{{namespace}}}url' if namespace else 'url'
+              loc_tag = f'{{{namespace}}}loc' if namespace else 'loc'
+              entry = ET.SubElement(sitemap_root, url_tag)
+              ET.SubElement(entry, loc_tag).text = canonical
+              if namespace:
+                  ET.register_namespace('', namespace)
+              tree.write(sitemap, encoding='utf-8', xml_declaration=True)
           # Fail the build if the route, CTA, menu item or sitemap entry is missing.
           checks = {
               'assessment page': assessment.is_file() and assessment.stat().st_size > 10000,
