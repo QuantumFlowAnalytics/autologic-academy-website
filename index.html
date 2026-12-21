@@ -233,6 +233,19 @@ nav a{font-size:12px}
  .trust-experience strong{font-size:15px}
 }
 
+
+/* Reference-matched horizontal credentials banner */
+.trust-strip{display:grid;grid-template-columns:minmax(310px,1.65fr) repeat(3,minmax(118px,.72fr));align-items:center;gap:0;padding:12px 18px;margin:0 auto 25px;border:1px solid #43d5e5;border-radius:15px;background:linear-gradient(100deg,rgba(2,14,22,.94),rgba(4,23,33,.86));box-shadow:0 0 15px #21cde455,inset 0 0 18px #16a9c51c;min-height:92px}
+.trust-strip>div{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px}
+.trust-experience{border-right:1px solid #4c7785;padding-left:4px!important}
+.trust-emblem{width:68px;height:62px;flex:0 0 68px;color:#dceff1}
+.trust-experience strong{font-size:clamp(15px,1.65vw,22px);line-height:1.15;color:#f4fbfd;white-space:nowrap;letter-spacing:-.02em}
+.trust-icon{width:39px;height:39px;flex:0 0 39px;border:0;border-radius:0;display:grid;place-items:center;color:#39d7e8}
+.trust-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #22cde866)}
+.trust-item span:last-child{font-size:clamp(10px,.95vw,13px);line-height:1.2;color:#e0edf0}
+@media(max-width:850px){.trust-strip{grid-template-columns:1fr 1fr;gap:7px 4px;padding:11px 12px;min-height:0}.trust-experience{grid-column:1/-1;border-right:0;border-bottom:1px solid #4c7785;padding:0 0 10px!important}.trust-emblem{width:54px;height:50px;flex-basis:54px}.trust-experience strong{font-size:16px}.trust-strip>div{padding:3px 7px;min-height:44px}.trust-icon{width:32px;height:32px;flex-basis:32px}.trust-item span:last-child{font-size:11px}}
+@media(max-width:430px){.trust-strip{grid-template-columns:1fr 1fr}.trust-experience strong{font-size:15px}.trust-item{gap:7px!important}.trust-item span:last-child{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -257,11 +270,20 @@ nav a{font-size:12px}
    <div class="actions"><a class="btn btn-main hero-free" href="https://autologicacademy.co.uk/code-reader/">⌕&nbsp; Free DTC Code Lookup →</a><a class="btn btn-secondary hero-toolkit" href="https://payhip.com/b/tiKwM">▱&nbsp; Diagnostic Toolkit – £16.99*</a></div><p class="hero-offer-note">*Use AUTOFIRST3 at checkout. Offer ends 18 January 2027.</p></div>
   </div>
  </div>
- <div class="wrap trust-strip">
-  <div class="trust-experience"><span class="trust-wreath" aria-hidden="true">⚒</span><strong>34 years of hands-on experience</strong></div>
-  <div class="trust-item"><span class="trust-icon">✓</span><span>Master<br>Tech Led</span></div>
-  <div class="trust-item"><span class="trust-icon">▰</span><span>Step-by-Step<br>Fault Trees</span></div>
-  <div class="trust-item"><span class="trust-icon">⚙</span><span>Evidence-Led<br>Methods</span></div>
+ <div class="wrap trust-strip" aria-label="AutoLogic Academy experience and diagnostic approach">
+  <div class="trust-experience">
+   <svg class="trust-emblem" viewBox="0 0 100 82" role="img" aria-label="Crossed tools framed by laurel leaves">
+    <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M20 66C4 51 5 27 22 9M25 71C9 60 7 42 12 29M80 66C96 51 95 27 78 9M75 71C91 60 93 42 88 29"/>
+     <path d="M17 19l-7-2 2 8M13 34l-8 1 5 7M16 50l-7 4 8 5M25 62l-3 8 9-1M83 19l7-2-2 8M87 34l8 1-5 7M84 50l7 4-8 5M75 62l3 8-9-1"/>
+     <path d="M33 56l29-30 7 7-29 30-7-7zM34 24l7-7 9 2 4 7-7 7-9-2-4-7zM60 56l-8-8M57 17l-5 5M66 26l5-5"/>
+    </g>
+   </svg>
+   <strong>34 years of hands-on experience</strong>
+  </div>
+  <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l13 5v10c0 9-5.5 15-13 19C12.5 33 7 27 7 18V8z"/><path d="M13 20l5 5 10-11"/></svg></span><span>Master<br>Tech Led</span></div>
+  <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23l3-9h26l3 9v9H4zM8 14l3-7h18l3 7M10 32v3M30 32v3M9 23h22M11 27h2M27 27h2"/></svg></span><span>Step-by-Step<br>Fault Trees</span></div>
+  <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 4 7-1 1 7 5 5-4 6 1 7-7 1-8 5-5-5-7-1 1-7-4-6 5-5 1-7 7 1z"/><path d="M12 20l5 5 11-12"/></svg></span><span>Evidence-Led<br>Methods</span></div>
  </div>
 </section>
 <section class="diagnostic-example"><div class="wrap">  <div class="hero-visual">
