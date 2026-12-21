@@ -273,7 +273,7 @@ jobs:
           mkdir -p /tmp/deploy/app
           cp -a /tmp/app-stage/. /tmp/deploy/app/
           # Publish the original AutoLogic Academy homepage at the domain root; retain the diagnostic application under /app/.
-          cp website/index.html /tmp/deploy/index.html
+          cp ../v4/index.html /tmp/deploy/index.html
           python3 - <<'PY'
           from pathlib import Path
           p = Path('/tmp/deploy/index.html')
