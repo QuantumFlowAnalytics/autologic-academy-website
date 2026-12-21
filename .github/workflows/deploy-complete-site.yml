@@ -307,7 +307,8 @@ jobs:
               'class="menu-toggle"',
               'autologic-hero-approved.jpg',
           )
-          missing = [item for item in required if item not in html]
+          normalised = ' '.join(html.casefold().split())
+          missing = [item for item in required if item.casefold() not in normalised]
           if missing:
               raise SystemExit('Approved homepage/navigation validation failed: ' + ', '.join(missing))
           print('Approved black-and-turquoise homepage and its mobile navigation checks passed.')
