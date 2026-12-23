@@ -116,6 +116,21 @@ jobs:
           cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
           echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
 
+      - name: Publish approved Academy homepage and DVLA lookup page
+        run: |
+          # Keep the existing OBD-II application at the domain root unchanged.
+          # The Academy marketing homepage is served from /website/.
+          test -s ../v4/index.html
+          cp ../v4/index.html /tmp/deploy/website/index.html
+          # Publish the registration lookup at the root path used by the homepage links.
+          test -s ../v4/vehicle-lookup/index.html
+          mkdir -p /tmp/deploy/vehicle-lookup
+          cp ../v4/vehicle-lookup/index.html /tmp/deploy/vehicle-lookup/index.html
+          # Publish the homepage's dedicated visual asset without replacing other assets.
+          test -s ../v4/assets/trust-wrench-laurel.svg
+          cp ../v4/assets/trust-wrench-laurel.svg /tmp/deploy/assets/trust-wrench-laurel.svg
+          echo "Published Academy homepage at /website/ and DVLA lookup at /vehicle-lookup/."
+
       - name: Publish the mobile OBD-II code reader page and its artwork
         run: |
           test -s website/code-reader/index.html
