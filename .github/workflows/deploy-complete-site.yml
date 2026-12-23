@@ -128,8 +128,13 @@ jobs:
           cp ../v4/vehicle-lookup/index.html /tmp/deploy/vehicle-lookup/index.html
           # Publish the homepage's dedicated visual asset without replacing other assets.
           test -s ../v4/assets/trust-wrench-laurel.svg
+          mkdir -p /tmp/deploy/assets
           cp ../v4/assets/trust-wrench-laurel.svg /tmp/deploy/assets/trust-wrench-laurel.svg
-          echo "Published Academy homepage at /website/ and DVLA lookup at /vehicle-lookup/."
+          # Publish the isolated, unlinked DVLA UAT Preview diagnostic page.
+          test -s ../v4/dvla-uat-preview-test/index.html
+          mkdir -p /tmp/deploy/dvla-uat-preview-test
+          cp ../v4/dvla-uat-preview-test/index.html /tmp/deploy/dvla-uat-preview-test/index.html
+          echo "Published Academy homepage, DVLA lookup, and isolated UAT Preview test page."
 
       - name: Publish the mobile OBD-II code reader page and its artwork
         run: |
