@@ -34,6 +34,10 @@ button:disabled{opacity:.55;cursor:wait}
 .status{margin-top:18px;font-size:14px;min-height:24px;color:var(--muted)}
 .status.error{color:var(--red)}
 .status.success{color:var(--lime)}
+.status.loading{display:flex;align-items:center;gap:10px}
+.status.loading::before{content:"";width:15px;height:15px;flex:0 0 15px;border:2px solid #47758a;border-top-color:var(--cyan);border-radius:50%;animation:lookup-spin .8s linear infinite}
+@keyframes lookup-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.status.loading::before{animation:none;border-top-color:var(--cyan)}}
 .results{display:none;margin-top:24px}
 .results h2{font-size:22px;margin:0 0 14px}
 .source{font-size:11px;color:var(--cyan);font-family:ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
@@ -128,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--soft);fo
     input.value = registrationNumber;
     button.disabled = true;
     button.textContent = "Searching…";
-    showStatus("Contacting the DVLA test service…");
+    showStatus("Contacting the DVLA test service…","loading");
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(),12000);
