@@ -497,6 +497,7 @@ jobs:
           opening, inner, closing = m.group(1), m.group(2), m.group(3)
           opening = re.sub(r'href="[^"]*"', 'href="https://vehicleenquiry.service.gov.uk/"', opening, count=1, flags=re.I)
           opening = re.sub(r'aria-label="[^"]*"', 'aria-label="DVLA Vehicle Lookup — open the official vehicle registration search"', opening, count=1, flags=re.I)
+          opening = re.sub(r'\\s+title="[^"]*"', '', opening, count=1, flags=re.I)
           opening = re.sub(r'style="([^"]*)"', r'style="\\1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#073b50 0%,#087f91 100%);border:2px solid #54e7f3;border-radius:12px;box-shadow:0 0 14px #00d9ee66;color:#fff;text-decoration:none;font:700 clamp(10px,1.25vw,18px)/1.15 Arial,sans-serif;text-align:center;padding:4px;"', opening, count=1, flags=re.I)
           inner = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:25px;height:25px">' + '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 14l1.5-5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 2l1.5 5v4h-2v-2H5v2H3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 13h14M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>DVLA Vehicle Lookup</span>'
           html = html[:m.start()] + opening + inner + closing + html[m.end():]
