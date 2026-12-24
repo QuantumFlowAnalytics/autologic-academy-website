@@ -937,6 +937,39 @@ jobs:
           print('SEO publication checks passed: four descriptions within 160 characters; Code Reader H1, guide link and capability boundary verified.')
           PY
 
+      - name: Validate Diagnostic Assistant discovery, metadata and required assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('/tmp/deploy')
+          assistant = root / 'diagnostic-assistant/index.html'
+          guides = root / 'guides/index.html'
+          required_files = (
+              assistant,
+              guides,
+              root / 'assets/vehicle-context.js',
+              root / 'analytics-consent.js',
+          )
+          missing = [str(p.relative_to(root)) for p in required_files if not p.is_file() or p.stat().st_size == 0]
+          if missing:
+              raise SystemExit('Diagnostic Assistant release blocked; missing required files: ' + ', '.join(missing))
+          html = assistant.read_text(encoding='utf-8')
+          checks = {
+              'canonical URL': '<link rel="canonical" href="https://autologicacademy.co.uk/diagnostic-assistant/">' in html,
+              'full Academy brand in social metadata': '<meta property="og:site_name" content="AutoLogic Academy">' in html,
+              'updated search description': "Use AutoLogic Academy's free guided car symptom checker" in html,
+              'page title': '<title>Free Car Symptom Checker | AutoLogic Academy</title>' in html,
+              'analytics consent script': '<script src="/analytics-consent.js" defer></script>' in html,
+              'vehicle context script': '<script src="/assets/vehicle-context.js"' in html,
+              'guides hub links to assistant': 'href="/diagnostic-assistant/"' in guides.read_text(encoding='utf-8'),
+          }
+          failed = [name for name, ok in checks.items() if not ok]
+          if failed:
+              raise SystemExit('Diagnostic Assistant release blocked; failed checks: ' + ', '.join(failed))
+          print('Diagnostic Assistant release checks passed: canonical, brand metadata, updated description, title, consent script, vehicle-context asset and guides-hub discovery link.')
+          PY
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
