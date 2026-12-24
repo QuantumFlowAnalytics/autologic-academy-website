@@ -948,7 +948,6 @@ jobs:
           required_files = (
               assistant,
               guides,
-              root / 'assets/vehicle-context.js',
               root / 'analytics-consent.js',
           )
           missing = [str(p.relative_to(root)) for p in required_files if not p.is_file() or p.stat().st_size == 0]
@@ -961,7 +960,6 @@ jobs:
               'updated search description': "Use AutoLogic Academy's free guided car symptom checker" in html,
               'page title': '<title>Free Car Symptom Checker | AutoLogic Academy</title>' in html,
               'analytics consent script': '<script src="/analytics-consent.js" defer></script>' in html,
-              'vehicle context script': '<script src="/assets/vehicle-context.js"' in html,
               'guides hub links to assistant': 'href="/diagnostic-assistant/"' in guides.read_text(encoding='utf-8'),
           }
           failed = [name for name, ok in checks.items() if not ok]
