@@ -503,25 +503,6 @@ jobs:
           html = html[:m.start()] + opening + inner + closing + html[m.end():]
           p.write_text(html, encoding='utf-8')
           print('Parts Finder hotspot converted into a visible DVLA Vehicle Lookup button with vehicle icon and direct registration-search destination.')
-          # Replace the central Fault Code Analysis artwork panel with a direct DVLA vehicle-information panel.
-          pattern = re.compile(r'(<a\b(?=[^>]*href="(?:https://autologicacademy\.co\.uk)?/code-reader/")[^>]*>)(.*?)(</a>)', re.I | re.S)
-          matches = list(pattern.finditer(html))
-          if len(matches) != 1:
-              raise SystemExit(f'Expected exactly one Fault Code Analysis panel hotspot; found {len(matches)}. Refusing to alter the dashboard.')
-          m = matches[0]
-          opening, closing = m.group(1), m.group(3)
-          opening = re.sub(r'href="[^"]*"', 'href="https://vehicleenquiry.service.gov.uk/"', opening, count=1, flags=re.I)
-          opening = re.sub(r'aria-label="[^"]*"', 'aria-label="DVLA Vehicle Information — open the official vehicle registration enquiry"', opening, count=1, flags=re.I)
-          opening = re.sub(r'\\s+title="[^"]*"', '', opening, count=1, flags=re.I)
-          opening = re.sub(r'style="([^"]*)"', r'style="\1;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.65vw,9px);padding:clamp(7px,1.2vw,18px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#164c70 0%,#071a35 55%,#041020 100%);border:2px solid #39d9ed;border-radius:15px;box-shadow:inset 0 0 24px #00c9e733,0 0 18px #00c9e755;color:#fff;text-align:center;text-decoration:none;"', opening, count=1, flags=re.I)
-          inner = '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid #5de9f5;border-radius:999px;background:#0b6b80;color:#fff;font:800 clamp(8px,.9vw,13px)/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase"><span aria-hidden="true">✦</span> DVLA VEHICLE ENQUIRY</span>'
-          inner += '<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:clamp(38px,5vw,70px);height:clamp(28px,3.8vw,52px);border:3px solid #e9f5ff;border-radius:7px;background:linear-gradient(90deg,#174a8b 0 18%,#f7fbff 18% 100%);box-shadow:0 3px 12px #0008;color:#10233d;font:900 clamp(13px,1.7vw,24px)/1 Arial,sans-serif;letter-spacing:.06em">GB<span style="font-size:.72em">▣</span></span>'
-          inner += '<strong style="font:800 clamp(13px,1.75vw,25px)/1.08 Arial,sans-serif;letter-spacing:.01em">DVLA Vehicle Information</strong>'
-          inner += '<span style="font:600 clamp(9px,1vw,14px)/1.25 Arial,sans-serif;color:#c8eaff">Registration, tax &amp; MOT enquiry</span>'
-          inner += '<span style="display:inline-flex;align-items:center;gap:7px;margin-top:2px;padding:clamp(5px,.65vw,9px) clamp(10px,1.3vw,18px);border-radius:8px;background:linear-gradient(90deg,#13b9ce,#61e5dc);color:#05223a;font:800 clamp(9px,1vw,14px)/1 Arial,sans-serif;box-shadow:0 3px 12px #00d9ee55">SEARCH VEHICLE ON GOV.UK <span aria-hidden="true">↗</span></span>'
-          html = html[:m.start()] + opening + inner + closing + html[m.end():]
-          p.write_text(html, encoding='utf-8')
-          print('Central Fault Code Analysis panel replaced with a branded DVLA Vehicle Information card linking directly to vehicleenquiry.service.gov.uk.')
           PY
 
           python3 - <<'PY'
