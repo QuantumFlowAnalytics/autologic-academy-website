@@ -497,14 +497,14 @@ jobs:
           opening, inner, closing = m.group(1), m.group(2), m.group(3)
           opening = re.sub(r'href="[^"]*"', 'href="https://vehicleenquiry.service.gov.uk/"', opening, count=1, flags=re.I)
           opening = re.sub(r'aria-label="[^"]*"', 'aria-label="DVLA Vehicle Lookup — open the official vehicle registration search"', opening, count=1, flags=re.I)
-          opening = re.sub(r'\\s+title="[^"]*"', '', opening, count=1, flags=re.I)
+          opening = re.sub(r'\s+title="[^"]*"', '', opening, count=1, flags=re.I)
           opening = re.sub(r'style="([^"]*)"', r'style="\\1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#073b50 0%,#087f91 100%);border:2px solid #54e7f3;border-radius:12px;box-shadow:0 0 14px #00d9ee66;color:#fff;text-decoration:none;font:700 clamp(10px,1.25vw,18px)/1.15 Arial,sans-serif;text-align:center;padding:4px;"', opening, count=1, flags=re.I)
           inner = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:25px;height:25px">' + '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 14l1.5-5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 2l1.5 5v4h-2v-2H5v2H3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 13h14M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>DVLA Vehicle Lookup</span>'
           html = html[:m.start()] + opening + inner + closing + html[m.end():]
           p.write_text(html, encoding='utf-8')
           print('Parts Finder hotspot converted into a visible DVLA Vehicle Lookup button with vehicle icon and direct registration-search destination.')
           # Replace the central Fault Code Analysis artwork panel with a direct DVLA vehicle-information panel.
-          pattern = re.compile(r'(<a\\b(?=[^>]*aria-label="Fault Code Analysis[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
+          pattern = re.compile(r'(<a\b(?=[^>]*aria-label="Fault Code Analysis[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
           matches = list(pattern.finditer(html))
           if len(matches) != 1:
               raise SystemExit(f'Expected exactly one Fault Code Analysis panel hotspot; found {len(matches)}. Refusing to alter the dashboard.')
@@ -513,7 +513,7 @@ jobs:
           opening = re.sub(r'href="[^"]*"', 'href="https://vehicleenquiry.service.gov.uk/"', opening, count=1, flags=re.I)
           opening = re.sub(r'aria-label="[^"]*"', 'aria-label="DVLA Vehicle Information — open the official vehicle registration enquiry"', opening, count=1, flags=re.I)
           opening = re.sub(r'\\s+title="[^"]*"', '', opening, count=1, flags=re.I)
-          opening = re.sub(r'style="([^"]*)"', r'style="\\1;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.65vw,9px);padding:clamp(7px,1.2vw,18px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#164c70 0%,#071a35 55%,#041020 100%);border:2px solid #39d9ed;border-radius:15px;box-shadow:inset 0 0 24px #00c9e733,0 0 18px #00c9e755;color:#fff;text-align:center;text-decoration:none;"', opening, count=1, flags=re.I)
+          opening = re.sub(r'style="([^"]*)"', r'style="\1;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.65vw,9px);padding:clamp(7px,1.2vw,18px);overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#164c70 0%,#071a35 55%,#041020 100%);border:2px solid #39d9ed;border-radius:15px;box-shadow:inset 0 0 24px #00c9e733,0 0 18px #00c9e755;color:#fff;text-align:center;text-decoration:none;"', opening, count=1, flags=re.I)
           inner = '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid #5de9f5;border-radius:999px;background:#0b6b80;color:#fff;font:800 clamp(8px,.9vw,13px)/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase"><span aria-hidden="true">✦</span> DVLA VEHICLE ENQUIRY</span>'
           inner += '<span aria-hidden="true" style="display:flex;align-items:center;justify-content:center;width:clamp(38px,5vw,70px);height:clamp(28px,3.8vw,52px);border:3px solid #e9f5ff;border-radius:7px;background:linear-gradient(90deg,#174a8b 0 18%,#f7fbff 18% 100%);box-shadow:0 3px 12px #0008;color:#10233d;font:900 clamp(13px,1.7vw,24px)/1 Arial,sans-serif;letter-spacing:.06em">GB<span style="font-size:.72em">▣</span></span>'
           inner += '<strong style="font:800 clamp(13px,1.75vw,25px)/1.08 Arial,sans-serif;letter-spacing:.01em">DVLA Vehicle Information</strong>'
