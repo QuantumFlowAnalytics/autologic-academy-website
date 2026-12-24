@@ -489,6 +489,41 @@ jobs:
           import re
           p = Path('/tmp/deploy/dashboard/index.html')
           html = p.read_text(encoding='utf-8')
+          pattern = re.compile(r'(<a\\b(?=[^>]*href=([' + chr(34) + chr(39) + r'])/app/\\2)[^>]*>)(.*?)(</a>)', re.I | re.S)
+          matches = list(pattern.finditer(html))
+          target = [m for m in matches if re.search(r'Parts\\s+Finder', re.sub(r'<[^>]+>', ' ', m.group(3)), re.I)]
+          if len(target) != 1:
+              raise SystemExit(f'Expected exactly one Quick Access Parts Finder link to /app/; found {len(target)}. Refusing to alter the dashboard.')
+          m = target[0]
+          opening = m.group(1)
+          inner = m.group(3)
+          opening = re.sub(r'href=([' + chr(34) + chr(39) + r'])/app/\\1', 'href=' + chr(34) + 'https://www.gov.uk/get-vehicle-information-from-dvla' + chr(34), opening, count=1, flags=re.I)
+          if re.search(r'\\btarget=', opening, re.I):
+              opening = re.sub(r'\\btarget=([' + chr(34) + chr(39) + r'])[^' + chr(34) + chr(39) + r']*\\1', 'target=' + chr(34) + '_blank' + chr(34), opening, count=1, flags=re.I)
+          else:
+              opening = opening[:-1] + ' target=' + chr(34) + '_blank' + chr(34) + '>'
+          if re.search(r'\\brel=', opening, re.I):
+              opening = re.sub(r'\\brel=([' + chr(34) + chr(39) + r'])[^' + chr(34) + chr(39) + r']*\\1', 'rel=' + chr(34) + 'noopener noreferrer' + chr(34), opening, count=1, flags=re.I)
+          else:
+              opening = opening[:-1] + ' rel=' + chr(34) + 'noopener noreferrer' + chr(34) + '>'
+          if re.search(r'\\baria-label=', opening, re.I):
+              opening = re.sub(r'\\baria-label=([' + chr(34) + chr(39) + r'])[^' + chr(34) + chr(39) + r']*\\1', 'aria-label=' + chr(34) + 'Open official DVLA vehicle registration lookup on GOV.UK' + chr(34), opening, count=1, flags=re.I)
+          else:
+              opening = opening[:-1] + ' aria-label=' + chr(34) + 'Open official DVLA vehicle registration lookup on GOV.UK' + chr(34) + '>'
+          inner = re.sub(r'Parts\\s+Finder', 'DVLA Vehicle Lookup', inner, flags=re.I)
+          icon = '<svg aria-hidden=' + chr(34) + 'true' + chr(34) + ' viewBox=' + chr(34) + '0 0 24 24' + chr(34) + ' width=' + chr(34) + '20' + chr(34) + ' height=' + chr(34) + '20' + chr(34) + ' focusable=' + chr(34) + 'false' + chr(34) + ' style=' + chr(34) + 'vertical-align:middle;margin-right:7px' + chr(34) + '><path d=' + chr(34) + 'M3 11l1.5-4.5A2 2 0 0 1 6.4 5h11.2a2 2 0 0 1 1.9 1.5L21 11v7h-2v-2H5v2H3zm2.1-1h13.8l-1-3H6.1zM6 12.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2m12 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2' + chr(34) + '/></svg>'
+          if '<svg' not in inner.lower():
+              inner = icon + inner
+          html = html[:m.start()] + opening + inner + m.group(4) + html[m.end():]
+          p.write_text(html, encoding='utf-8')
+          print('Quick Access Parts Finder replaced with a GOV.UK DVLA Vehicle Lookup link and vehicle-search icon.')
+          PY
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('/tmp/deploy/dashboard/index.html')
+          html = p.read_text(encoding='utf-8')
           required = (
               'AutoLogic Academy — Interactive Diagnostic Platform v2.4',
               'data:image/jpeg;base64,',
