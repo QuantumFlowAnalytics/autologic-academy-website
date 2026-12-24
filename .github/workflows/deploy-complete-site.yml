@@ -473,17 +473,53 @@ jobs:
           test -s /tmp/deploy/index.html
           echo "Root homepage present; application and navigation were validated in their dedicated build checks."
 
-      - name: Publish the approved interactive six-panel dashboard
+      - name: Publish the approved exact-artwork six-panel dashboard
         run: |
+          # The approved ZIP is committed at the Academy website repository root.
+          # Extract its dashboard/index.html as the public /dashboard/ entry point.
+          test -s ../v4/AutoLogic_dashboard_upload.zip
+          rm -rf /tmp/approved-dashboard
+          mkdir -p /tmp/approved-dashboard
+          unzip -q ../v4/AutoLogic_dashboard_upload.zip -d /tmp/approved-dashboard
+          test -s /tmp/approved-dashboard/dashboard/index.html
+
+          # Preserve the previously published dashboard as a separate legacy page.
           test -s ../v4/dashboard/autologic-dashboard.html
-          mkdir -p /tmp/deploy/dashboard
-          cp ../v4/dashboard/autologic-dashboard.html /tmp/deploy/dashboard/index.html
+          mkdir -p /tmp/deploy/dashboard/legacy
+          cp ../v4/dashboard/autologic-dashboard.html /tmp/deploy/dashboard/legacy/index.html
+
+          # Publish the newly approved artwork and its 12 transparent interactive hotspots.
+          cp /tmp/approved-dashboard/dashboard/index.html /tmp/deploy/dashboard/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path('/tmp/deploy/dashboard/index.html')
+          html = p.read_text(encoding='utf-8')
+          required = (
+              'AutoLogic Academy — Interactive Diagnostic Platform v2.4',
+              'data:image/jpeg;base64,',
+              'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
+              'https://autologicacademy.co.uk/code-reader/',
+              'https://autologicacademy.co.uk/virtual-workshop/',
+              'https://autologicacademy.co.uk/technical-procedures/',
+              'https://autologicacademy.co.uk/learning-centre/',
+              'https://payhip.com/u17946713629011872610340',
+          )
+          missing = [item for item in required if item not in html]
+          hotspots = len(re.findall(r'class="hotspot"', html))
+          if missing:
+              raise SystemExit('Approved dashboard validation failed; missing: ' + ', '.join(missing))
+          if hotspots != 12:
+              raise SystemExit(f'Approved dashboard validation failed; expected 12 hotspots, found {hotspots}.')
+          if 'https://autologicacademy.co.uk/' not in html:
+              raise SystemExit('Approved dashboard validation failed; homepage return link missing.')
+          print(f'Approved exact-artwork dashboard validated: {hotspots} hotspots; embedded artwork present.')
+          PY
           test -s /tmp/deploy/dashboard/index.html
-          grep -q "Interactive Diagnostic Dashboard" /tmp/deploy/dashboard/index.html
-          grep -q "/vehicle-lookup/" /tmp/deploy/dashboard/index.html
-          grep -q "/electric-vehicle-diagnostics/" /tmp/deploy/dashboard/index.html
+          test -s /tmp/deploy/dashboard/legacy/index.html
           grep -q 'href="/dashboard/"' /tmp/deploy/index.html
-          echo "Published dashboard at /dashboard/; DVLA lookup and EV hotspot destinations retained."
+          grep -q "/vehicle-lookup/" /tmp/deploy/dashboard/legacy/index.html
+          echo "Published the approved v2.4 six-panel dashboard at /dashboard/ and preserved the previous dashboard at /dashboard/legacy/; homepage and DVLA route retained."
 
       - name: Verify branded Apple touch icon and web manifest in final Pages root
         run: |
