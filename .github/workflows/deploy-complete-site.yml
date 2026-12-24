@@ -497,7 +497,7 @@ jobs:
           m = target[0]
           opening = m.group(1)
           inner = m.group(3)
-          opening = re.sub(r'href=([' + chr(34) + chr(39) + r'])/app/\1', 'href=' + chr(34) + 'https://www.gov.uk/get-vehicle-information-from-dvla' + chr(34), opening, count=1, flags=re.I)
+          opening = re.sub(r'href=([' + chr(34) + chr(39) + r'])/app/\1', 'href=' + chr(34) + 'https://vehicleenquiry.service.gov.uk/' + chr(34), opening, count=1, flags=re.I)
           if re.search(r'\btarget=', opening, re.I):
               opening = re.sub(r'\btarget=([' + chr(34) + chr(39) + r'])[^' + chr(34) + chr(39) + r']*\1', 'target=' + chr(34) + '_blank' + chr(34), opening, count=1, flags=re.I)
           else:
