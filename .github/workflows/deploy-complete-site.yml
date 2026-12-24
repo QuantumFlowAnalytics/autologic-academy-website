@@ -489,7 +489,7 @@ jobs:
           import re
           p = Path('/tmp/deploy/dashboard/index.html')
           html = p.read_text(encoding='utf-8')
-          pattern = re.compile(r'(<a\\b(?=[^>]*aria-label="Parts Finder[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
+          pattern = re.compile(r'(<a\b(?=[^>]*aria-label="Parts Finder[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
           matches = list(pattern.finditer(html))
           if len(matches) != 1:
               raise SystemExit(f'Expected exactly one Parts Finder dashboard hotspot identified by aria-label; found {len(matches)}. Refusing to alter the dashboard.')
