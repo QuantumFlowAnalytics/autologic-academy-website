@@ -504,7 +504,7 @@ jobs:
           p.write_text(html, encoding='utf-8')
           print('Parts Finder hotspot converted into a visible DVLA Vehicle Lookup button with vehicle icon and direct registration-search destination.')
           # Replace the central Fault Code Analysis artwork panel with a direct DVLA vehicle-information panel.
-          pattern = re.compile(r'(<a\b(?=[^>]*aria-label="Fault Code Analysis[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
+          pattern = re.compile(r'(<a\b(?=[^>]*href="https://autologicacademy\.co\.uk/code-reader/")[^>]*>)(.*?)(</a>)', re.I | re.S)
           matches = list(pattern.finditer(html))
           if len(matches) != 1:
               raise SystemExit(f'Expected exactly one Fault Code Analysis panel hotspot; found {len(matches)}. Refusing to alter the dashboard.')
