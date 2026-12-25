@@ -1138,6 +1138,19 @@ jobs:
           print('Legacy /app routes now mirror the canonical TraceMethod pages; app metadata and documentation are rebranded.')
           PY
 
+      - name: Refresh root vehicle context asset after TraceMethod branding sync
+        run: |
+          # The app asset is rebranded in the preceding synchronisation step.
+          # Copy that final version to the shared root URL, replacing the earlier pre-sync copy.
+          test -s /tmp/deploy/app/assets/vehicle-context.js
+          mkdir -p /tmp/deploy/assets
+          cp /tmp/deploy/app/assets/vehicle-context.js /tmp/deploy/assets/vehicle-context.js
+          if grep -q 'AutoLogic Academy\|autologicacademy.co.uk' /tmp/deploy/assets/vehicle-context.js; then
+            echo "Stale AutoLogic branding remains in the shared vehicle-context asset."
+            exit 1
+          fi
+          echo "Shared root vehicle-context asset is TraceMethod-branded."
+
       - name: Enforce consistent public TraceMethod branding
         run: |
           python3 - <<'PY'
