@@ -1044,6 +1044,24 @@ jobs:
           print('Diagnostic Assistant release checks passed: canonical, brand metadata, updated description, title, consent script, vehicle-context asset and guides-hub discovery link.')
           PY
 
+      - name: Publish and verify electrical calculators in final Pages artifact
+        run: |
+          # The Academy root is assembled later in this workflow, so publish these tools
+          # only after the final root rebuild to prevent them being overwritten.
+          for tool in loaded-voltage-drop-calculator parasitic-current-draw-estimator; do
+            source="../diagnostics/website/tools/$tool/index.html"
+            target="/tmp/deploy/tools/$tool/index.html"
+            test -s "$source"
+            mkdir -p "$(dirname "$target")"
+            cp "$source" "$target"
+            test -s "$target"
+          done
+          grep -q "Loaded Voltage-Drop Calculator" /tmp/deploy/tools/loaded-voltage-drop-calculator/index.html
+          grep -q "Parasitic Current-Draw Estimator" /tmp/deploy/tools/parasitic-current-draw-estimator/index.html
+          grep -q 'href="/tools/loaded-voltage-drop-calculator/"' /tmp/deploy/index.html
+          grep -q 'href="/tools/parasitic-current-draw-estimator/"' /tmp/deploy/index.html
+          echo "Final Pages artifact contains both calculators and both homepage navigation links."
+
       - name: Set up Pages
         uses: actions/configure-pages@v5
 
