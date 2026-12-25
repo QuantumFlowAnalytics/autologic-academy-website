@@ -1083,16 +1083,61 @@ jobs:
           print('Diagnostic Assistant release checks passed: canonical, brand metadata, updated description, title, consent script, vehicle-context asset and guides-hub discovery link.')
           PY
 
+      - name: Synchronise legacy app routes with canonical TraceMethod pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('/tmp/deploy')
+          routes = (
+              'about', 'car-help', 'code-reader', 'diagnostic-assistant',
+              'electric-vehicle-diagnostics', 'electrical-foundations',
+              'electrical-foundations-assessment', 'guides', 'learning-centre',
+              'technical-procedures', 'virtual-workshop',
+              'winter-diagnostic-challenge', 'vehicle-lookup',
+          )
+          for route in routes:
+              source = root / route / 'index.html'
+              if not source.is_file():
+                  raise SystemExit(f'Canonical TraceMethod route missing: {route}')
+              target = root / 'app' / route / 'index.html'
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(source.read_bytes())
+          for name in ('index.html', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest'):
+              source = root / 'website' / name
+              if source.is_file():
+                  target = root / 'app' / 'website' / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(source.read_bytes())
+          replacements = {
+              'AutoLogic Academy': 'TraceMethod – Automotive Diagnostics Academy',
+              'AUTOLOGIC ACADEMY': 'TRACEMETHOD',
+              'AutoLogic': 'TraceMethod',
+              'autologicacademy.co.uk': 'tracemethod.co.uk',
+          }
+          for relative in ('app/README_UK.txt', 'app/manifest.webmanifest',
+                           'app/obd2-code-reference.html',
+                           'app/dvla-uat-preview-test/index.html',
+                           'app/assets/vehicle-context.js'):
+              path = root / relative
+              if not path.is_file():
+                  continue
+              content = path.read_text(encoding='utf-8')
+              for old, new in replacements.items():
+                  content = content.replace(old, new)
+              path.write_text(content, encoding='utf-8')
+          print('Legacy /app routes now mirror the canonical TraceMethod pages; app metadata and documentation are rebranded.')
+          PY
+
       - name: Enforce consistent public TraceMethod branding
         run: |
           python3 - <<'PY'
           from pathlib import Path
           root = Path('/tmp/deploy')
-          excluded = {root / 'app', root / 'dashboard' / 'legacy'}
+          excluded = {root / 'dashboard' / 'legacy'}
           stale = ('AutoLogic Academy', 'AUTOLOGIC ACADEMY', 'autologicacademy.co.uk')
           problems = []
           for path in root.rglob('*'):
-              if not path.is_file() or path.suffix.lower() not in {'.html', '.xml', '.webmanifest', '.txt'}:
+              if not path.is_file() or path.suffix.lower() not in {'.html', '.xml', '.webmanifest', '.txt', '.js', '.svg'}:
                   continue
               if any(parent == path or parent in path.parents for parent in excluded):
                   continue
