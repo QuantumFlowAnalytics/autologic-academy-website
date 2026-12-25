@@ -31,3 +31,8 @@ The diagnostic-library source was updated at commit `f0557c5522f4d943f2b1c90739c
 - The matching branch in `QuantumFlowAnalytics/autologic-diagnostic-library` is checked out by the preview build workflow.
 - Pull-request builds on non-main refs upload an isolated `tracemethod-preview` artifact; they do not publish to GitHub Pages.
 - Production publication remains restricted to the `main` branch and requires explicit owner approval after rendered preview inspection.
+
+
+## Refreshed TraceMethod artwork preview — 25 December 2026
+
+The matching diagnostic-library preview branch now contains the corrected embedded toolkit poster: TraceMethod branding, £16.99 promotional price, AUTOFIRST3 checkout code and the 18 January 2027 offer end date. Re-run the isolated full-site assembly workflow against this matching branch before final visual approval. This remains a preview-only change; production publication is still restricted to `main`.
