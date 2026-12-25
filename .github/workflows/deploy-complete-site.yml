@@ -502,7 +502,7 @@ jobs:
           html = p.read_text(encoding='utf-8')
           checks = {
               'TraceMethod canonical': '<link rel="canonical" href="https://tracemethod.co.uk/vehicle-lookup/">' in html,
-              'UAT-only disclosure': 'UAT test mode' in html and 'not yet a live customer service' in html,
+              'customer-facing lookup notice': 'Vehicle information is supplied by the DVLA Vehicle Enquiry Service.' in html,
               'existing DVLA Worker endpoint': 'autologic-dvla-ves-proxy.autologic-academy.workers.dev/api/vehicle-enquiry' in html,
               'homepage lookup link': 'href="/vehicle-lookup/"' in Path('/tmp/deploy/index.html').read_text(encoding='utf-8'),
           }
