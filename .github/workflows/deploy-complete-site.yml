@@ -292,7 +292,7 @@ jobs:
               pos = html.lower().find('</head>')
               if pos < 0:
                   raise SystemExit('Approved homepage has no closing head tag')
-              html = html[:pos] + '\\n'.join(additions) + '\\n' + html[pos:]
+              html = html[:pos] + '\n'.join(additions) + '\n' + html[pos:]
           p.write_text(html, encoding='utf-8')
           PY
 
@@ -317,7 +317,7 @@ jobs:
               raise SystemExit('Approved homepage validation failed: ' + ', '.join(missing))
           if '<base href="../">' in html:
               raise SystemExit('Homepage still contains the preview-only parent base URL.')
-          if r'\\n<link rel=' in html:
+          if r'\n<link rel=' in html:
               raise SystemExit('Homepage head contains literal escaped newline text.')
           head = html[:html.lower().find('</head>')]
           if head.count('rel="apple-touch-icon"') != 1:
