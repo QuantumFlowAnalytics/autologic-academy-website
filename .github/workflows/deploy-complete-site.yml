@@ -490,6 +490,28 @@ jobs:
           test -s /tmp/deploy/index.html
           echo "Root homepage present; application and navigation were validated in their dedicated build checks."
 
+      - name: Publish and verify the DVLA Vehicle Registration Lookup at the final root path
+        run: |
+          # The earlier draft copy is moved into /app during final assembly; restore the lookup at its customer-facing root URL here.
+          test -s ../v4/vehicle-lookup/index.html
+          mkdir -p /tmp/deploy/vehicle-lookup
+          cp ../v4/vehicle-lookup/index.html /tmp/deploy/vehicle-lookup/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/vehicle-lookup/index.html')
+          html = p.read_text(encoding='utf-8')
+          checks = {
+              'TraceMethod canonical': '<link rel="canonical" href="https://tracemethod.co.uk/vehicle-lookup/">' in html,
+              'UAT-only disclosure': 'UAT test mode' in html and 'not yet a live customer service' in html,
+              'existing DVLA Worker endpoint': 'autologic-dvla-ves-proxy.autologic-academy.workers.dev/api/vehicle-enquiry' in html,
+              'homepage lookup link': 'href="/vehicle-lookup/"' in Path('/tmp/deploy/index.html').read_text(encoding='utf-8'),
+          }
+          failed = [name for name, ok in checks.items() if not ok]
+          if failed:
+              raise SystemExit('DVLA lookup publication validation failed: ' + ', '.join(failed))
+          print('DVLA lookup is present at /vehicle-lookup/; UAT boundary and existing Worker endpoint preserved.')
+          PY
+
       - name: Publish the approved exact-artwork six-panel dashboard
         run: |
           test -s ../v4/AutoLogic_dashboard_upload.zip
