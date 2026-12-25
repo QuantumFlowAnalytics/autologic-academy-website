@@ -283,6 +283,7 @@ jobs:
           html = p.read_text(encoding='utf-8')
           html = html.replace('<base href="../">', '')
           html = html.replace('src="./autologic-hero-small.jpg"', 'src="./autologic-hero-approved.jpg"')
+          html = html.replace('<meta name="robots" content="noindex,follow">', '<meta name="robots" content="index,follow">')
           additions = []
           if 'rel="apple-touch-icon"' not in html:
               additions.append('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">')
@@ -320,6 +321,8 @@ jobs:
           if r'\n<link rel=' in html:
               raise SystemExit('Homepage head contains literal escaped newline text.')
           head = html[:html.lower().find('</head>')]
+          if '<meta name="robots" content="index,follow">' not in head or 'noindex' in head.lower():
+              raise SystemExit('Public homepage must be indexable; preview noindex directive remains.')
           if head.count('rel="apple-touch-icon"') != 1:
               raise SystemExit('Homepage must contain exactly one Apple touch-icon link.')
           if head.count('rel="manifest"') != 1:
