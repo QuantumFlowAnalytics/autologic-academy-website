@@ -1061,6 +1061,37 @@ jobs:
           print('Diagnostic Assistant release checks passed: canonical, brand metadata, updated description, title, consent script, vehicle-context asset and guides-hub discovery link.')
           PY
 
+      - name: Enforce consistent public TraceMethod branding
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('/tmp/deploy')
+          excluded = {root / 'app', root / 'dashboard' / 'legacy'}
+          stale = ('AutoLogic Academy', 'AUTOLOGIC ACADEMY', 'autologicacademy.co.uk')
+          problems = []
+          for path in root.rglob('*'):
+              if not path.is_file() or path.suffix.lower() not in {'.html', '.xml', '.webmanifest', '.txt'}:
+                  continue
+              if any(parent == path or parent in path.parents for parent in excluded):
+                  continue
+              try:
+                  content = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              found = [token for token in stale if token in content]
+              if found:
+                  problems.append(f'{path.relative_to(root)}: {", ".join(found)}')
+          app = (root / 'app/index.html').read_text(encoding='utf-8')
+          if 'TraceMethod' not in app or 'autologicacademy.co.uk' in app:
+              problems.append('app/index.html: diagnostic application branding/domain check failed')
+          manifest = (root / 'manifest.webmanifest').read_text(encoding='utf-8')
+          if 'TraceMethod' not in manifest:
+              problems.append('manifest.webmanifest: TraceMethod name missing')
+          if problems:
+              raise SystemExit('Public branding audit failed:\\n' + '\\n'.join(problems))
+          print('Public TraceMethod branding, canonical-domain references and app manifest checks passed.')
+          PY
+
       - name: Publish and verify electrical calculators in final Pages artifact
         run: |
           # The Academy root is assembled later in this workflow, so publish these tools
