@@ -1,6 +1,6 @@
-# AutoLogic Academy Website
+# TraceMethod – Automotive Diagnostics Academy Website
 
-Public AutoLogic Academy business website and GitHub Pages publishing workflow.
+Public TraceMethod – Automotive Diagnostics Academy business website and GitHub Pages publishing workflow.
 
 ## Publishing architecture
 
