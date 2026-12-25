@@ -499,6 +499,19 @@ jobs:
           mkdir -p /tmp/deploy/dashboard/legacy
           cp ../v4/dashboard/autologic-dashboard.html /tmp/deploy/dashboard/legacy/index.html
           cp /tmp/approved-dashboard/dashboard/index.html /tmp/deploy/dashboard/index.html
+          # Rebrand public dashboard HTML without modifying its embedded approved artwork.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('/tmp/deploy/dashboard/index.html')
+          html = p.read_text(encoding='utf-8')
+          html = html.replace('AutoLogic Academy', 'TraceMethod – Automotive Diagnostics Academy')
+          html = html.replace('AUTOLOGIC ACADEMY', 'TRACEMETHOD')
+          html = html.replace('autologicacademy.co.uk', 'tracemethod.co.uk')
+          p.write_text(html, encoding='utf-8')
+          if 'autologicacademy.co.uk' in html or 'AutoLogic Academy' in html or 'AUTOLOGIC ACADEMY' in html:
+              raise SystemExit('Dashboard public rebrand check failed.')
+          print('Dashboard public text and internal destinations rebranded; embedded artwork preserved byte-for-byte.')
+          PY
           python3 - <<'PY'
           from pathlib import Path
           import re
