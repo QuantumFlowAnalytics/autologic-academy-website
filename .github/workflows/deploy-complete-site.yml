@@ -644,6 +644,16 @@ jobs:
           print('Final /app service-worker cache:', os.environ['CACHE_VERSION'])
           PY
 
+      - name: Publish shared vehicle context script at the root asset URL
+        run: |
+          # Customer-facing Code Reader and /app pages request this script from /assets/.
+          # The source is assembled under /app/assets, so mirror it to the root URL before validation.
+          test -s /tmp/deploy/app/assets/vehicle-context.js
+          mkdir -p /tmp/deploy/assets
+          cp /tmp/deploy/app/assets/vehicle-context.js /tmp/deploy/assets/vehicle-context.js
+          test -s /tmp/deploy/assets/vehicle-context.js
+          echo "Shared vehicle context script is available at /assets/vehicle-context.js."
+
       - name: Validate final deployed app paths, data and cache worker
         run: |
           python3 - <<'PY'
