@@ -1049,6 +1049,7 @@ jobs:
               'canonical URL': '<link rel="canonical" href="https://tracemethod.co.uk/diagnostic-assistant/">' in html,
               'full Academy brand in social metadata': '<meta property="og:site_name" content="TraceMethod – Automotive Diagnostics Academy">' in html,
               'updated search description': "Use TraceMethod – Automotive Diagnostics Academy's free guided car symptom checker" in html,
+              'current toolkit promotion': '£16.99' in html and '18 January 2027' in html,
               'page title': '<title>Free Car Symptom Checker | TraceMethod – Automotive Diagnostics Academy</title>' in html,
               'analytics consent script': '<script src="/analytics-consent.js" defer></script>' in html,
               'existing diagnostic context API': 'window.AutoLogicVehicleContext?.updateDiagnostic' in html and 'TraceMethodVehicleContext' not in html,
