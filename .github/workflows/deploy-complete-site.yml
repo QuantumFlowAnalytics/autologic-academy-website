@@ -149,6 +149,21 @@ jobs:
           test -s /tmp/deploy/assets/E175ECAE-7041-4A0F-B69A-F7EFB58748DD.png
           echo "Published the mobile OBD-II code reader at /code-reader/ and its artwork at /assets/."
 
+      - name: Publish the two reviewed electrical diagnostic calculators
+        run: |
+          # These calculator sources are maintained in the diagnostic-library repository.
+          # Copy only the two approved standalone pages; do not alter the PWA or service worker.
+          for tool in loaded-voltage-drop-calculator parasitic-current-draw-estimator; do
+            source="../diagnostics/website/tools/$tool/index.html"
+            test -s "$source"
+            mkdir -p "/tmp/deploy/tools/$tool"
+            cp "$source" "/tmp/deploy/tools/$tool/index.html"
+            test -s "/tmp/deploy/tools/$tool/index.html"
+          done
+          grep -q "Loaded Voltage-Drop Calculator" /tmp/deploy/tools/loaded-voltage-drop-calculator/index.html
+          grep -q "Parasitic Current-Draw Estimator" /tmp/deploy/tools/parasitic-current-draw-estimator/index.html
+          echo "Published both approved electrical diagnostic calculators under /tools/."
+
       - name: Add Google Search Console verification to main app
         run: |
           python3 - <<'PY'
