@@ -36,7 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QuantumFlowAnalytics/autologic-academy-website
-          ref: ${{ github.ref_name }}
+          ref: ${{ github.head_ref || github.ref_name }}
           path: v4
 
       - name: Install unzip and python3
