@@ -283,12 +283,16 @@ jobs:
           html = p.read_text(encoding='utf-8')
           html = html.replace('<base href="../">', '')
           html = html.replace('src="./autologic-hero-small.jpg"', 'src="./autologic-hero-approved.jpg"')
-          additions = '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">\\n<link rel="manifest" href="/manifest.webmanifest">\\n'
-          if 'rel="apple-touch-icon"' not in html or 'rel="manifest"' not in html:
+          additions = []
+          if 'rel="apple-touch-icon"' not in html:
+              additions.append('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">')
+          if 'rel="manifest"' not in html:
+              additions.append('<link rel="manifest" href="/manifest.webmanifest">')
+          if additions:
               pos = html.lower().find('</head>')
               if pos < 0:
                   raise SystemExit('Approved homepage has no closing head tag')
-              html = html[:pos] + additions + html[pos:]
+              html = html[:pos] + '\\n'.join(additions) + '\\n' + html[pos:]
           p.write_text(html, encoding='utf-8')
           PY
 
@@ -313,6 +317,13 @@ jobs:
               raise SystemExit('Approved homepage validation failed: ' + ', '.join(missing))
           if '<base href="../">' in html:
               raise SystemExit('Homepage still contains the preview-only parent base URL.')
+          if r'\\n<link rel=' in html:
+              raise SystemExit('Homepage head contains literal escaped newline text.')
+          head = html[:html.lower().find('</head>')]
+          if head.count('rel="apple-touch-icon"') != 1:
+              raise SystemExit('Homepage must contain exactly one Apple touch-icon link.')
+          if head.count('rel="manifest"') != 1:
+              raise SystemExit('Homepage must contain exactly one web-manifest link.')
           image = Path('/tmp/deploy/autologic-hero-approved.jpg')
           if not image.is_file() or image.stat().st_size < 10000:
               raise SystemExit('Approved hero image is missing or unexpectedly small.')
