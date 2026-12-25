@@ -1,4 +1,4 @@
-name: Deploy AutoLogic PWA to GitHub Pages
+name: Deploy TraceMethod diagnostic PWA to GitHub Pages
 
 on:
   push:
@@ -69,7 +69,7 @@ jobs:
           echo "=== Deploy directory ==="
           find /tmp/deploy -type f
 
-      - name: Overlay reviewed AutoLogic 0.4.1 application source
+      - name: Overlay reviewed TraceMethod 0.4.1 application source
         run: |
           test -s releases/0.4.1/index.html
           test -s releases/0.4.1/app.js
@@ -202,14 +202,14 @@ jobs:
               raise SystemExit('Cannot find </head> while adding app canonical metadata')
           head = html[:head_end]
           if 'rel="canonical"' not in head.lower():
-              html = html[:head_end] + '<link rel="canonical" href="https://autologicacademy.co.uk/app/">\n' + html[head_end:]
+              html = html[:head_end] + '<link rel="canonical" href="https://tracemethod.co.uk/app/">\n' + html[head_end:]
               head_end = html.lower().find('</head>')
           if 'name="robots"' not in html[:head_end].lower():
               html = html[:head_end] + '<meta name="robots" content="index,follow">\n' + html[head_end:]
           guidance = """
           <section id="autologic-reference-guide" aria-labelledby="reference-guide-title" style="max-width:1100px;margin:2rem auto;padding:1.25rem;line-height:1.6">
             <h2 id="reference-guide-title">About the AutoLogic OBD-II fault-code reference</h2>
-            <p>Search the AutoLogic library of 9,533 generic OBD-II diagnostic trouble-code records. Enter a five-character code such as P0100, P0300, P0700 or U0100 to look up its generic reference description. You can also search by words or phrases when you are researching a system or symptom.</p>
+            <p>Search the TraceMethod diagnostic library of 9,533 generic OBD-II diagnostic trouble-code records. Enter a five-character code such as P0100, P0300, P0700 or U0100 to look up its generic reference description. You can also search by words or phrases when you are researching a system or symptom.</p>
             <p>OBD-II codes are diagnostic clues, not proof that a particular component has failed. The same code can have different possible causes depending on the vehicle, engine, control module and operating conditions. Confirm the definition and test procedure using manufacturer service information for the exact vehicle before replacing parts.</p>
             <p>AutoLogic is an informational reference. It does not connect to a vehicle, read live ECU data, clear fault codes, run active tests or program control modules. For a beginner introduction, read the <a href="/guides/obd2-fault-code-guide/">OBD-II fault-code guide</a> and <a href="/guides/how-to-use-obd2-scanner/">OBD-II scanner guide</a>. For warning-light advice, see <a href="/guides/why-is-my-engine-management-light-on/">the engine management light guide</a>.</p>
           </section>
@@ -330,7 +330,7 @@ jobs:
           from pathlib import Path
           html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
           required = (
-              '<title>AutoLogic Academy',
+              '<title>TraceMethod – Automotive Diagnostics Academy',
               'STOP GUESSING.',
               'START DIAGNOSING.',
               'AUTOFIRST3',
@@ -432,7 +432,7 @@ jobs:
               learning.write_text(html, encoding='utf-8')
           # Add the new canonical destination to the public root sitemap.
           xml = sitemap.read_text(encoding='utf-8')
-          canonical = 'https://autologicacademy.co.uk/electrical-foundations-assessment/'
+          canonical = 'https://tracemethod.co.uk/electrical-foundations-assessment/'
           if canonical not in xml:
               import xml.etree.ElementTree as ET
               tree = ET.parse(sitemap)
@@ -526,13 +526,13 @@ jobs:
           p = Path('/tmp/deploy/dashboard/index.html')
           html = p.read_text(encoding='utf-8')
           required = (
-              'AutoLogic Academy — Interactive Diagnostic Platform v2.4',
+              'TraceMethod – Automotive Diagnostics Academy — Interactive Diagnostic Platform v2.4',
               'data:image/jpeg;base64,',
-              'https://autologicacademy.co.uk/electric-vehicle-diagnostics/',
-              'https://autologicacademy.co.uk/code-reader/',
-              'https://autologicacademy.co.uk/virtual-workshop/',
-              'https://autologicacademy.co.uk/technical-procedures/',
-              'https://autologicacademy.co.uk/learning-centre/',
+              'https://tracemethod.co.uk/electric-vehicle-diagnostics/',
+              'https://tracemethod.co.uk/code-reader/',
+              'https://tracemethod.co.uk/virtual-workshop/',
+              'https://tracemethod.co.uk/technical-procedures/',
+              'https://tracemethod.co.uk/learning-centre/',
               'https://payhip.com/u17946713629011872610340',
           )
           missing = [item for item in required if item not in html]
@@ -731,7 +731,7 @@ jobs:
               const copy = document.createElement("div");
               copy.className = "al-consent-copy";
               const heading = document.createElement("strong");
-              heading.textContent = "Help improve AutoLogic Academy?";
+              heading.textContent = "Help improve TraceMethod – Automotive Diagnostics Academy?";
               const message = document.createElement("p");
               message.appendChild(document.createTextNode("Optional Google Analytics helps us understand how visitors use this website. It only starts if you accept. You can reject and continue using the site. "));
               const privacyLink = document.createElement("a");
@@ -798,20 +798,20 @@ jobs:
           <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width,initial-scale=1">
-          <title>Privacy Notice | AutoLogic Academy</title>
-          <meta name="description" content="How AutoLogic Academy uses optional Google Analytics and handles website usage information.">
-          <link rel="canonical" href="https://autologicacademy.co.uk/privacy/">
+          <title>Privacy Notice | TraceMethod – Automotive Diagnostics Academy</title>
+          <meta name="description" content="How TraceMethod – Automotive Diagnostics Academy uses optional Google Analytics and handles website usage information.">
+          <link rel="canonical" href="https://tracemethod.co.uk/privacy/">
           <meta name="robots" content="noindex,nofollow">
           <style>body{margin:0;background:#070b10;color:#f4f8fb;font:17px/1.7 Arial,sans-serif}.wrap{width:min(820px,92%);margin:40px auto}a{color:#63dff0}h1,h2{line-height:1.2}section{background:#101d28;border:1px solid #29485d;border-radius:10px;padding:20px;margin:22px 0}small{color:#b7c6d0}</style>
           <script src="/analytics-consent.js" defer></script>
           </head>
           <body><main class="wrap">
-          <p><a href="/">AutoLogic Academy</a></p>
+          <p><a href="/">TraceMethod – Automotive Diagnostics Academy</a></p>
           <h1>Privacy notice</h1>
-          <p><small>Website: autologicacademy.co.uk · Last updated: 8 December 2026</small></p>
+          <p><small>Website: tracemethod.co.uk · Last updated: 8 December 2026</small></p>
           <section><h2>Information this website handles</h2>
-          <p>The public diagnostic tools do not ask you to create an account. The symptom checker's vehicle details and answers remain in your browser session and are not submitted to an AutoLogic Academy application server. The OBD-II reference application searches its published reference data; it does not connect to your vehicle or collect live ECU data.</p>
-          <p>If you email AutoLogic Academy, the message may contain your email address, name if supplied, and the information you choose to include. Please do not email passwords, payment-card details or unnecessary sensitive information.</p>
+          <p>The public diagnostic tools do not ask you to create an account. The symptom checker's vehicle details and answers remain in your browser session and are not submitted to an TraceMethod – Automotive Diagnostics Academy application server. The OBD-II reference application searches its published reference data; it does not connect to your vehicle or collect live ECU data.</p>
+          <p>If you email TraceMethod – Automotive Diagnostics Academy, the message may contain your email address, name if supplied, and the information you choose to include. Please do not email passwords, payment-card details or unnecessary sensitive information.</p>
           <p>The website is hosted using GitHub Pages. GitHub may process technical request information needed to deliver, maintain and protect the hosting service. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages information</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's Privacy Statement</a>.</p>
           </section>
           <section><h2>Purposes and lawful bases</h2>
@@ -819,7 +819,7 @@ jobs:
           <p>Email correspondence is used to answer and manage your enquiry. The intended lawful basis is legitimate interests in responding to messages and administering the service. Technical hosting information is processed as needed to deliver and protect the website.</p>
           </section>
           <section><h2>Retention and consent choices</h2>
-          <p>In the AutoLogic Academy Google Analytics 4 property, the configured event-data retention period is 2 months and the configured user-data retention period is 14 months. The setting to reset user data on new activity is enabled. These are the retention controls shown in the property's Data retention settings; they do not describe the retention periods that may apply separately to records held by Google for other purposes or to email and hosting records.</p>
+          <p>In the TraceMethod – Automotive Diagnostics Academy Google Analytics 4 property, the configured event-data retention period is 2 months and the configured user-data retention period is 14 months. The setting to reset user data on new activity is enabled. These are the retention controls shown in the property's Data retention settings; they do not describe the retention periods that may apply separately to records held by Google for other purposes or to email and hosting records.</p>
           <p>Email correspondence is kept only for as long as reasonably needed to respond to and resolve the enquiry, and longer only where a legal obligation or the establishment, exercise or defence of legal claims requires it. Technical hosting records are subject to the hosting provider's applicable retention arrangements.</p>
           <p>Your analytics choice is stored locally in this browser until you change it or clear the website's local storage. You can withdraw analytics consent using the “Change analytics preferences” control below. Withdrawing consent stops optional analytics from starting on subsequent page loads; you can also clear the saved choice in your browser.</p>
           </section>
@@ -831,7 +831,7 @@ jobs:
           <p>The educational symptom checker organises answers into suggested next checks. It does not make decisions about you that produce legal or similarly significant effects.</p>
           </section>
           <section><h2>Who is responsible for this website?</h2>
-          <p>The data controller for this website is Michael McKenzie. AutoLogic Academy is the name used for the website and its services.</p>
+          <p>The data controller for this website is Michael McKenzie. TraceMethod – Automotive Diagnostics Academy is the name used for the website and its services.</p>
           <p>For privacy questions or to exercise your data protection rights, contact Michael McKenzie at <a href="mailto:autologic.academy@gmail.com">autologic.academy@gmail.com</a>.</p>
           </section>
           <section><h2>Your rights and complaints</h2>
@@ -843,7 +843,7 @@ jobs:
           <p>You can reject optional analytics and continue to use the website. To change your choice later, use the button below to reopen the consent choices.</p>
           <p><button type="button" onclick="try{localStorage.removeItem('autologic_analytics_consent_v1')}finally{location.reload()}">Change analytics preferences</button></p>
           </section>
-          <p><a href="/">Return to AutoLogic Academy</a></p>
+          <p><a href="/">Return to TraceMethod – Automotive Diagnostics Academy</a></p>
           </main></body></html>
           HTML
           python3 - <<'PY'
@@ -864,7 +864,7 @@ jobs:
           smroot = tree.getroot()
           ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
           locs = {e.text for e in smroot.findall('.//{%s}loc' % ns)}
-          privacy_url = 'https://autologicacademy.co.uk/privacy/'
+          privacy_url = 'https://tracemethod.co.uk/privacy/'
           # The privacy notice is deliberately noindex until legal details are verified.
           # Keep it reachable from the consent banner, but out of the XML sitemap.
           for entry in list(smroot.findall('{%s}url' % ns)):
@@ -958,7 +958,7 @@ jobs:
           PY
 
       - name: Add custom domain for GitHub Pages
-        run: echo 'autologicacademy.co.uk' > /tmp/deploy/CNAME
+        run: echo 'tracemethod.co.uk' > /tmp/deploy/CNAME
 
       - name: Publish IndexNow verification key
         run: cp 59992ad8b3a841b9ad00203cdb4a9438.txt /tmp/deploy/59992ad8b3a841b9ad00203cdb4a9438.txt
@@ -1031,10 +1031,10 @@ jobs:
               raise SystemExit('Diagnostic Assistant release blocked; missing required files: ' + ', '.join(missing))
           html = assistant.read_text(encoding='utf-8')
           checks = {
-              'canonical URL': '<link rel="canonical" href="https://autologicacademy.co.uk/diagnostic-assistant/">' in html,
-              'full Academy brand in social metadata': '<meta property="og:site_name" content="AutoLogic Academy">' in html,
-              'updated search description': "Use AutoLogic Academy's free guided car symptom checker" in html,
-              'page title': '<title>Free Car Symptom Checker | AutoLogic Academy</title>' in html,
+              'canonical URL': '<link rel="canonical" href="https://tracemethod.co.uk/diagnostic-assistant/">' in html,
+              'full Academy brand in social metadata': '<meta property="og:site_name" content="TraceMethod – Automotive Diagnostics Academy">' in html,
+              'updated search description': "Use TraceMethod – Automotive Diagnostics Academy's free guided car symptom checker" in html,
+              'page title': '<title>Free Car Symptom Checker | TraceMethod – Automotive Diagnostics Academy</title>' in html,
               'analytics consent script': '<script src="/analytics-consent.js" defer></script>' in html,
               'guides hub links to assistant': 'href="/diagnostic-assistant/"' in guides.read_text(encoding='utf-8'),
           }
