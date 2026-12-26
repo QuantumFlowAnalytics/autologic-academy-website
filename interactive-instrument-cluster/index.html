@@ -1,81 +1,466 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07131d">
-<meta name="description" content="Interactive TraceMethod vehicle instrument cluster and UK dashboard warning-light learning guide.">
-<title>Interactive Instrument Cluster | TraceMethod Academy</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>TraceMethod Virtual Cockpit | Interactive Instrument Cluster</title>
 <style>
-:root{color-scheme:dark;--bg:#06111a;--panel:#0d1e2b;--panel2:#102637;--line:#214456;--cyan:#21d4e8;--lime:#c6f36a;--white:#eff8fb;--muted:#a7bdc8;--red:#ff525e;--amber:#ffb52e;--green:#35d69a;--blue:#4c9cff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#163b4b 0,#07131d 48%,#040b12 100%);color:var(--white);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 48px}
-.wrap{max-width:1120px;margin:auto}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;color:var(--white);font-weight:800;font-size:clamp(1rem,3vw,1.35rem);letter-spacing:.02em}.brand-mark{width:42px;height:42px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:22px;box-shadow:0 0 18px #21d4e844}.brand span span{color:var(--cyan)}header{text-align:center;margin:0 auto 22px}h1{font-size:clamp(1.65rem,4vw,2.55rem);line-height:1.12;letter-spacing:-.035em;margin:12px 0 8px}header p{color:var(--muted);max-width:760px;margin:0 auto}.eyebrow{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.cluster{background:linear-gradient(145deg,#142536,#08121d 65%);border:1px solid #315166;border-radius:30px;padding:clamp(14px,3vw,28px);box-shadow:0 24px 65px #0009,inset 0 1px #ffffff18;position:relative;overflow:hidden}.cluster:before{content:"";position:absolute;inset:8px;border:1px solid #29485a;border-radius:24px;pointer-events:none}.cluster-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 8px 18px;color:#8faab8;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}.status{color:var(--green);font-weight:800}.pods{display:grid;grid-template-columns:minmax(150px,1fr) minmax(260px,1.35fr) minmax(150px,1fr);gap:clamp(10px,2vw,22px);align-items:center}.gauge{aspect-ratio:1;border-radius:50%;border:7px solid #25384a;background:radial-gradient(circle,#142333 0 53%,#07111a 55% 100%);box-shadow:inset 0 0 25px #000,0 0 0 3px #0a1622;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0;padding:14px}.gauge:before{content:"";position:absolute;inset:12px;border:1px dashed #547083;border-radius:50%;opacity:.65}.gauge h2{z-index:1;color:#9db6c4;font-size:.68rem;letter-spacing:.15em;margin:0;text-transform:uppercase}.gauge .value{z-index:1;font-size:clamp(1.7rem,4vw,2.7rem);font-weight:800;line-height:1.15}.gauge small{z-index:1;color:#8ca5b3;font-size:.7rem;letter-spacing:.1em}.gauge-lamps{z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.mfd{background:linear-gradient(180deg,#07121c,#0b1a27);border:1px solid #2c4d60;border-radius:20px;padding:16px;box-shadow:inset 0 0 24px #000b;min-width:0}.mfd-head{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #234050;padding-bottom:9px;margin-bottom:12px;color:#9eb6c2;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}.lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.lamp{border:1px solid #284254;background:#0d1c29;border-radius:11px;min-height:62px;color:var(--lamp);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 3px;cursor:pointer;transition:.16s ease}.lamp .glyph{font-size:1.45rem;line-height:1.25;font-weight:900}.lamp .short{font-size:.54rem;letter-spacing:.06em;color:#d4e2e8}.lamp:hover,.lamp:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;transform:translateY(-2px)}.lamp[aria-pressed=true]{background:#183143;border-color:var(--lamp);box-shadow:0 0 18px color-mix(in srgb,var(--lamp) 35%,transparent)}.lamp.dim{opacity:.18}.red{--lamp:var(--red)}.amber{--lamp:var(--amber)}.green{--lamp:var(--green)}.blue{--lamp:var(--blue)}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.control{background:#0c1d2a;border:1px solid #254456;border-radius:14px;padding:12px}.control label{display:block;color:#9db6c4;font-size:.76rem;margin-bottom:6px}.control select{width:100%;background:#142b3b;color:var(--white);border:1px solid #456275;border-radius:9px;padding:11px;font:inherit}.testbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b1b28;border:1px solid #254456;border-radius:14px;padding:12px 14px;margin:0 0 18px}.testbar p{margin:0;color:var(--muted);font-size:.84rem}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--lime);color:#10200a;font-weight:850;font-size:.9rem;cursor:pointer}.btn.secondary{background:#183448;color:var(--white);border:1px solid #3a5b70}.btn:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-.readout{display:grid;grid-template-columns:72px 1fr;gap:18px;background:linear-gradient(140deg,#112839,#0b1b28);border:1px solid #315267;border-radius:20px;padding:22px;margin-top:18px;min-height:245px}.readout-icon{width:68px;height:68px;border-radius:18px;background:#071722;border:1px solid #355367;display:grid;place-items:center;font-size:2rem;color:var(--lamp,var(--cyan))}.readout h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tag{border:1px solid #4a6170;border-radius:999px;padding:3px 10px;font-size:.73rem;font-weight:750;color:#dceaf0}.tag.sev-red{color:#ff9aa1;border-color:#a43c49;background:#5a1d2938}.tag.sev-amber{color:#ffd28a;border-color:#986522;background:#68441438}.tag.sev-green{color:#8beac5;border-color:#267b5d;background:#14533b38}.tag.sev-blue{color:#9bc9ff;border-color:#376da8;background:#193f6838}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail{background:#091722;border:1px solid #203c4e;border-radius:12px;padding:12px}.detail h3{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin:0 0 5px}.detail p{margin:0;color:#d2e0e7;font-size:.9rem}.note{font-size:.78rem;color:#9fb5c0;margin:14px 0 0}.foot{margin:16px auto 0;color:#8fa7b3;font-size:.76rem;max-width:900px;text-align:center}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){body{padding:18px 10px 36px}.pods{grid-template-columns:1fr 1fr}.mfd{grid-column:1/-1;grid-row:2}.gauge{max-width:240px;width:100%;margin:auto}.gauge-lamps{gap:5px}.lamps{grid-template-columns:repeat(5,minmax(0,1fr))}.lamp{min-height:56px}.controls{grid-template-columns:1fr}.readout{grid-template-columns:1fr;padding:17px}.readout-icon{width:56px;height:56px}.detail-grid{grid-template-columns:1fr}.cluster-top{font-size:.6rem}}
-@media(max-width:390px){.lamps{grid-template-columns:repeat(4,minmax(0,1fr))}.gauge{padding:8px;border-width:5px}.gauge-lamps{gap:4px}.gauge-lamps .lamp{min-height:48px}.lamp .glyph{font-size:1.2rem}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+:root{--bg:#070b14;--panel:#0e1728;--panel2:#111d31;--tile:#080e1a;--line:#263650;--text:#f5f8ff;--muted:#93a2b8;--cyan:#39bdf3;--amber:#ffb52e;--red:#ff4564;--green:#25d68a;--blue:#6b9cff}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 36px;background:radial-gradient(ellipse at 50% 0,#20384b 0,#09131e 48%,#040910 100%);color:var(--text);font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit}.shell{max-width:1040px;margin:auto;border:1px solid #293a56;border-radius:25px;overflow:hidden;background:#0a101d;box-shadow:0 22px 60px #0009}
+header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:clamp(18px,3vw,24px);font-weight:850;letter-spacing:-.4px}.strap{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}.status{font:700 12px/1.5 ui-monospace,monospace;background:#1a2940;border:1px solid #304462;color:var(--cyan);padding:8px 11px;border-radius:13px;white-space:nowrap}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 9px var(--green);animation:pulse 1.3s infinite}@keyframes pulse{50%{opacity:.25}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.btn,.select{background:#1a263a;color:#eef5ff;border:1px solid #344965;border-radius:10px;padding:9px 12px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#38bdf3,#258ee1);color:#061321;border-color:transparent}.btn.on{background:#10382f;color:#5af0b4;border-color:#16875e}.btn.danger{border-color:#783345;color:#ff9bad}.select{min-width:150px}.select option{background:#101a2d}
+.gauges{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:54px 24px 48px;background:radial-gradient(ellipse at 50% 40%,#1c3a50 0%,#10283b 34%,#091827 67%,#040a12 100%);border-top:1px solid #3c5b70;border-bottom:1px solid #3c5b70;overflow:hidden}.gauges:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:34px;background:linear-gradient(180deg,#263d4d,#0a1724 72%);border-bottom:1px solid #476a80;clip-path:polygon(0 0,100% 0,100% 58%,88% 58%,83% 100%,17% 100%,12% 58%,0 58%)}.gauges:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:32px;background:linear-gradient(0deg,#263f50,#091723 78%);border-top:1px solid #4b7188;clip-path:polygon(0 40%,13% 40%,18% 0,82% 0,87% 40%,100% 40%,100% 100%,0 100%)}.gauge-card{background:transparent;border:0;border-radius:0;padding:0 8px 6px;min-width:0;position:relative}.g-title{text-align:center;font-size:clamp(10px,1.25vw,15px);font-weight:800;letter-spacing:.12em;color:#e5f0f7;text-transform:uppercase;margin-bottom:7px}.gauge{display:block;width:min(100%,430px);margin:auto;overflow:visible;filter:drop-shadow(0 5px 7px #000b) drop-shadow(0 0 13px #37bdf344)}.gauge .dial-face{fill:url(#dialGradient);stroke:#52758b;stroke-width:4}.gauge .rim{stroke:url(#bezelGradient);stroke-width:3.5;opacity:.92}.gauge .dial-inner{fill:none;stroke:#29495e;stroke-width:2}.gauge .tick-major{stroke:#d7f1ff;stroke-width:3.4;stroke-linecap:round;filter:drop-shadow(0 0 2px #7bdcff88)}.gauge .tick-minor{stroke:#66899d;stroke-width:1.5;stroke-linecap:round}.gauge .dial-number{fill:#f2f7fb;font-size:18px;font-weight:650;text-anchor:middle}.gauge .needle{transform-origin:180px 180px;transition:transform .16s linear;filter:url(#needleGlow)}.gauge .needle-shaft{fill:url(#needleGradient);stroke:#ff9ca5;stroke-opacity:.52;stroke-width:.8}.gauge .needle-hub{fill:#d9f5ff;stroke:#2c718e;stroke-width:5;filter:drop-shadow(0 0 7px #4bcfff)}.gauge .rim{fill:none;stroke:#a5c9db;stroke-width:2;opacity:.65}.gauge .red-zone{fill:none;stroke:#ff4561;stroke-width:10;stroke-linecap:round;opacity:.95;filter:drop-shadow(0 0 5px #ff294d)}.gauge .accent-arc{fill:none;stroke:#4ec9f2;stroke-width:3;opacity:.8}.g-foot{display:flex;justify-content:space-around;align-items:center;gap:5px;color:#9eb1c0;font-size:clamp(8px,.9vw,12px);padding:0 2px}.g-foot b{color:#75d9ff;font-size:clamp(9px,1vw,13px);letter-spacing:.05em;text-shadow:0 0 8px #38bdf355}
+.cluster-rail{position:absolute;bottom:7px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;color:#9aafbf;font-size:11px;letter-spacing:.04em;text-transform:uppercase}.cluster-rail b{color:#eaf7ff;font-weight:800}.telemetry{margin:8px 18px 17px;padding:14px 16px;background:#050a13;border:1px solid #263650;border-radius:15px;font:600 12px/1.6 ui-monospace,monospace}.tele-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:1px solid #1d2b41;padding-bottom:8px;margin-bottom:9px}.telemetry strong{color:var(--cyan)}.tele-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}.k{color:#aab8ca}.v{color:var(--cyan);font-weight:800}.amber{color:var(--amber)!important}.red{color:var(--red)!important}.green{color:var(--green)!important}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:11px}.meterbox{color:#9fb0c7;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.meterbox b{display:block;color:#eaf4ff;font:800 13px ui-monospace,monospace;margin-top:2px}.track{height:5px;background:#1b2940;border-radius:8px;margin-top:5px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#29b8ed,#25d68a);transition:width .15s}
+.controls{margin:0 18px 17px;padding:14px 15px;background:#101a2b;border:1px solid #263650;border-radius:16px}.controls-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.controls h2,.lamps h2,.diagnostics h2{font-size:15px;margin:0}.mode{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.1em}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.slider label{display:flex;justify-content:space-between;gap:5px;font-size:11px;color:#b7c5d8;font-weight:700}.slider output{color:var(--cyan);font-family:ui-monospace,monospace}.slider input{width:100%;accent-color:#39bdf3;margin:9px 0 0}.control-note{font-size:10px;color:#8192aa;margin-top:8px}
+.lamps{padding:17px 18px 20px;background:#101a2d;border-top:1px solid var(--line)}.lamp-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:12px}.lamp-head span{font-size:10px;color:var(--muted)}.lamp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:40px}.lamp{min-height:68px;border:1px solid #293953;border-radius:12px;background:#080e1a;color:#8797ad;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;cursor:pointer}.lamp:hover{border-color:#55739b}.lamp{min-width:0;touch-action:manipulation}.lamp .code{font:800 12px ui-monospace,monospace}.lamp .name{font-size:10px;line-height:1.25;color:#bac6d7}.lamp .state{font-size:8px;letter-spacing:.12em;font-weight:900;display:none}.lamp.active .state{display:block}.lamp.active.amber{border:1.5px solid var(--amber);background:#211a0e}.lamp.active.amber .code,.lamp.active.amber .state{color:var(--amber)}.lamp.active.red{border:1.5px solid var(--red);background:#24101a}.lamp.active.red .code,.lamp.active.red .state{color:var(--red)}.lamp.active.green{border:1.5px solid var(--green);background:#0d211b}.lamp.active.green .code,.lamp.active.green .state{color:var(--green)}.lamp.active.blue{border:1.5px solid var(--blue);background:#101b2d}.lamp.active.blue .code,.lamp.active.blue .state{color:var(--blue)}
+.diagnostics{padding:18px;background:#0a1220;border-top:1px solid var(--line)}.diag-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:12px}.diag-card{background:#101a2b;border:1px solid #263650;border-radius:14px;padding:13px}.diag-card h3{margin:0 0 7px;color:var(--cyan);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.diag-card p,.diag-card li{font-size:12px;color:#d7e1ee}.diag-card ul{padding-left:18px;margin:5px 0}.pills{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.pill{font-size:10px;padding:4px 8px;border:1px solid #344964;border-radius:30px;color:#c7d4e5;background:#0b1423}
+.footer{padding:12px 18px;text-align:center;background:#070c15;color:#71829a;font-size:10px}
+@media(max-width:650px){body{padding:7px 5px 25px}.shell{border-radius:18px}.head{align-items:flex-start}.brand{font-size:19px;line-height:1.2;max-width:210px}.strap{font-size:9px;max-width:210px}.status{font-size:9px;padding:6px 7px}.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.toolbar .select,.toolbar .btn{width:100%;min-width:0;min-height:42px;font-size:12px;padding:8px 7px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:38px 7px 37px}.gauge-card{padding:0 1px 4px}.gauge{width:100%;max-width:none}.g-title{font-size:clamp(7px,2.1vw,10px);letter-spacing:.07em;line-height:1.35;min-height:27px}.g-foot{font-size:clamp(7px,1.8vw,9px);gap:2px;flex-wrap:wrap}.g-foot b{font-size:clamp(8px,2vw,10px)}.gauges:before{height:25px}.gauges:after{height:25px}.cluster-rail{font-size:8px;bottom:5px;left:10px;right:10px}.telemetry{margin:8px;padding:12px 10px;font-size:10px}.tele-grid{grid-template-columns:1fr 1fr;gap:8px}.meters{grid-template-columns:1fr 1fr;gap:9px}.controls{margin:0 8px 12px;padding:12px}.sliders{grid-template-columns:1fr;gap:11px}.slider{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.slider input{margin:0;min-height:28px;touch-action:pan-y}.lamps{padding:14px 9px}.lamp-head{align-items:flex-start;flex-direction:column;gap:3px}.lamp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.lamp{min-height:66px;padding:8px 5px}.lamp .code{font-size:11px}.lamp .name{font-size:10px}.diagnostics{padding:14px 9px}.diag-layout{grid-template-columns:1fr}.diagnostics .toolbar{display:flex}.diagnostics .toolbar .btn{flex:1}.footer{font-size:9px}}
+@media(max-width:380px){.gauges{padding-left:4px;padding-right:4px;gap:0}.g-title{font-size:7px}.g-foot{font-size:7px}.cluster-rail{font-size:7px}.brand{font-size:17px}.status{font-size:8px}.tele-top{font-size:9px}.tele-grid{grid-template-columns:1fr}.slider{grid-template-columns:88px minmax(0,1fr)}.gauge{width:min(100%,275px)}}\n:focus-visible{outline:3px solid #70d8ff;outline-offset:2px}
+
+/* V10 panoramic instrument architecture */
+.cockpit-v10{min-height:540px;display:grid;grid-template-columns:1fr 1.22fr 1fr;grid-template-rows:34px minmax(390px,1fr) 34px;gap:0 10px;align-items:center;padding:0 22px 0;background:radial-gradient(ellipse at 50% 48%,#18364a 0%,#0b1a27 48%,#03080e 100%);border-color:#426276}
+.telemetry-topline{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:24px;color:#9db4c4;font-size:10px;letter-spacing:.11em;border-bottom:1px solid #456174;position:relative}
+.telemetry-topline:before,.telemetry-topline:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#7395a8)}
+.telemetry-topline strong{color:#c5dbe7;font-weight:600}
+.rpm-module,.speed-module,.system-module{position:relative;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.rpm-module .gauge-card,.speed-module .gauge-card{width:100%;padding:0}
+.rpm-module .gauge{max-width:360px;width:100%;filter:drop-shadow(0 0 12px #36c7f455) drop-shadow(0 7px 12px #000b)}
+.speed-module .gauge{max-width:440px;width:100%;filter:drop-shadow(0 0 18px #43cfff66) drop-shadow(0 8px 14px #000c)}
+.speed-module .gauge .dial-face{stroke:#7198ad;stroke-width:3}
+.speed-module .gauge .accent-arc{stroke-width:9;opacity:.95}
+.speed-module .gauge .dial-inner{stroke:#4e8199;stroke-width:2}
+.speed-module .gauge #mph{filter:drop-shadow(0 0 12px #a6efff);font-size:64px}
+.rpm-module .gauge-card .g-title,.speed-module .gauge-card .g-title{font-size:11px;letter-spacing:.08em}
+.rpm-module .rpm-readout{position:absolute;right:1%;top:46%;display:flex;flex-direction:column;align-items:flex-start;color:#d8e8f1;font-size:11px;line-height:1.2}
+.rpm-readout strong{font-size:25px;color:#f4fbff;text-shadow:0 0 12px #a6efff55}
+.rpm-readout small{margin-top:9px;color:#9bb0bd;font-size:10px}
+.rpm-module .gauge-card .g-title{position:absolute;top:2px;left:0;right:0}
+.rpm-module .gauge-card .gauge{margin-top:18px}
+.rpm-module .gauge .red-zone{stroke-width:12;filter:drop-shadow(0 0 7px #ff3d54)}
+.speed-module .gauge-card .g-title{position:absolute;top:2px;left:0;right:0}
+.speed-module .gauge-card .gauge{margin-top:15px}
+.speed-module .speed-state{position:absolute;bottom:26px;border:1px solid #64d9ff;border-radius:20px;padding:4px 15px;color:#a9efff;background:#0b3446aa;box-shadow:0 0 13px #42cfff55;font-size:11px}
+.system-module{align-items:stretch;padding:10px 4px}
+.system-module .g-title{text-align:center;font-size:11px;letter-spacing:.08em;margin:0 0 12px}
+.segmented-ring{position:absolute;inset:8% -2% 5% 0;border:2px solid #5a8295;border-left-color:transparent;border-radius:50%;transform:rotate(-22deg);opacity:.8;filter:drop-shadow(0 0 8px #57c8ed55);pointer-events:none}
+.segmented-ring i{position:absolute;width:27%;height:23%;right:3%;top:3%;border:1px solid #8ac5da;background:linear-gradient(135deg,#a4eaff44,#152d3c99);clip-path:polygon(0 0,100% 12%,88% 100%,0 84%)}
+.segmented-ring i:nth-child(2){top:20%;right:-2%;transform:rotate(15deg)}
+.segmented-ring i:nth-child(3){top:39%;right:-3%;transform:rotate(8deg)}
+.segmented-ring i:nth-child(4){top:58%;right:-1%;transform:rotate(-8deg)}
+.segmented-ring i:nth-child(5){top:76%;right:7%;transform:rotate(-18deg)}
+.segmented-ring i:nth-child(6){top:77%;right:40%;transform:rotate(-35deg)}
+.segmented-ring i:nth-child(7){top:2%;right:39%;transform:rotate(18deg)}
+.segmented-ring i:nth-child(8){top:4%;right:20%;transform:rotate(10deg)}
+.segmented-ring i:nth-child(9){top:25%;right:1%;transform:rotate(18deg)}
+.segmented-ring i:nth-child(10){top:53%;right:1%;transform:rotate(-5deg)}
+.system-readouts{position:relative;z-index:1;margin:auto 6px;max-width:175px;width:100%;font-size:11px;color:#d3e4ed}
+.ecu-live{font-size:11px;white-space:nowrap}.ecu-live b{color:#8fe5ac}.live-led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#36e98d;box-shadow:0 0 8px #36e98d;margin-right:5px}
+.load-label{margin-top:20px;color:#9db3c1;font-size:10px}.load-meter{height:13px;border:1px solid #7793a2;border-radius:4px;background:repeating-linear-gradient(90deg,#244257 0 9px,#07131c 9px 12px);overflow:hidden;margin:5px 0 17px}.load-meter i{display:block;width:62%;height:100%;background:linear-gradient(90deg,#4ca5d2,#8feaff);box-shadow:0 0 8px #55d6ff}
+.dtc-count{border-top:1px solid #456072;padding-top:10px;font-weight:700;white-space:nowrap}.dtc-count b{color:#ffb34e}
+.warning-alert{display:inline-block;margin-top:8px;padding:4px 9px;border:1px solid #b9853e;border-radius:5px;color:#ffd18a;background:#5b391b88;white-space:nowrap;font-size:10px}
+.system-foot{margin-top:34px;text-align:center;font-size:11px;color:#e0edf4}.system-foot small{font-size:9px;color:#91a8b8}
+.road-perspective{grid-column:2;grid-row:2;align-self:end;width:72%;height:100px;margin:0 auto -4px;opacity:.65;pointer-events:none}
+.road-perspective svg{width:100%;height:100%}
+.cluster-bottomline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #547286;color:#91a9b8;font-size:10px;padding:0 12px}
+.cluster-bottomline b{color:#effaff}
+.cockpit-v10 .rpm-module .gauge-card,.cockpit-v10 .speed-module .gauge-card{display:contents}
+.cockpit-v10 .rpm-module .gauge-card>svg,.cockpit-v10 .speed-module .gauge-card>svg{order:2}
+.cockpit-v10 .rpm-module .gauge-card>.g-title,.cockpit-v10 .speed-module .gauge-card>.g-title{order:1}
+.cockpit-v10 .rpm-module .gauge-card>.rpm-readout,.cockpit-v10 .speed-module .gauge-card>.speed-state{order:3}
+@media(max-width:700px){
+ .cockpit-v10{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:30px auto auto 28px;gap:0 4px;padding:0 7px;min-height:0}
+ .telemetry-topline{font-size:8px;gap:7px}
+ .rpm-module{grid-column:1;grid-row:2;min-height:270px}
+ .speed-module{grid-column:2;grid-row:2;min-height:270px}
+ .system-module{grid-column:1/-1;grid-row:3;min-height:170px;padding:10px 16px}
+ .system-module .g-title{text-align:left}
+ .system-readouts{max-width:260px;margin:0 auto}
+ .segmented-ring{inset:0 15% 0 15%;opacity:.38}
+ .road-perspective{grid-column:1/-1;grid-row:3;justify-self:center;width:30%;height:55px;align-self:end;opacity:.32;z-index:0}
+ .cluster-bottomline{grid-row:4;font-size:8px;padding:0 3px}
+ .rpm-module .gauge{max-width:none}
+ .speed-module .gauge{max-width:none}
+ .rpm-module .g-title,.speed-module .g-title{font-size:8px!important;letter-spacing:.03em!important}
+ .rpm-module .rpm-readout{right:0;top:auto;bottom:22px;font-size:8px}
+ .rpm-readout strong{font-size:17px}
+ .rpm-readout small{font-size:7px;margin-top:3px}
+ .speed-module .speed-state{bottom:3px;font-size:8px;padding:2px 7px}
+ .system-module .system-foot{margin-top:10px}
+}
+
+ 
+/* V11: reference-led asymmetric three-zone cockpit */
+.cockpit-v10{grid-template-columns:1.02fr 1.42fr 1.08fr;grid-template-rows:34px minmax(390px,1fr) 34px;gap:0 2px;padding:0 15px;background:radial-gradient(ellipse at 50% 47%,#102635 0%,#07141e 55%,#02070c 100%);border:1px solid #334c5b;box-shadow:inset 0 0 55px #000b,inset 0 1px 0 #b9edff33}
+.rpm-module,.speed-module,.system-module{min-height:390px}
+.rpm-module{clip-path:polygon(0 8%,78% 8%,100% 22%,100% 78%,78% 92%,0 92%);background:linear-gradient(115deg,#142b38aa,#07121c88);border:1px solid #57748766}
+.rpm-module .gauge{max-width:370px;width:100%;filter:drop-shadow(0 0 12px #45bfe855)}
+.rpm-module .g-title{top:0!important}
+.rpm-module .rpm-readout{right:3%;top:43%;text-align:right;align-items:flex-end}
+.rpm-module .rpm-readout strong{font-size:27px}
+.speed-module .gauge{max-width:460px;width:100%;filter:drop-shadow(0 0 18px #44cfff77) drop-shadow(0 5px 12px #000)}
+.speed-module .g-title{top:0!important}
+.speed-module .gauge .tick-major{stroke:#d9f5ff;stroke-width:3.2}
+.speed-module .speed-state{bottom:16px}
+.system-module{clip-path:polygon(0 22%,20% 8%,100% 8%,100% 92%,20% 92%,0 78%);background:linear-gradient(90deg,#142b38aa,#07131e88);border:1px solid #57748766;padding:20px 12px}
+.system-module .g-title{margin-top:0}
+.segmented-ring{inset:7% 0 7% 3%;border:2px solid #6e9bad;border-left-color:transparent;border-radius:0 55% 55% 0;clip-path:polygon(35% 0,100% 0,100% 100%,35% 100%,0 50%);opacity:.6}
+.segmented-ring i{width:30%;height:17%;right:2%;border:1px solid #8edbf0;background:linear-gradient(140deg,#b4f1ff55,#173244aa);box-shadow:inset 0 0 12px #71dfff33}
+.system-readouts{max-width:185px}
+.road-perspective{grid-column:2;grid-row:2;width:72%;height:105px;z-index:2;align-self:end;margin-bottom:-3px}
+.cluster-bottomline{border-top:1px solid #65899c;box-shadow:0 -5px 18px #49cfff12}
+.gauge .tick-major{filter:drop-shadow(0 0 2px #7bdcff88)}
+@media(max-width:700px){
+ .cockpit-v10{grid-template-columns:.95fr 1.05fr;grid-template-rows:28px 265px 165px 28px;padding:0 4px}
+ .rpm-module{grid-column:1;grid-row:2;min-height:255px}
+ .speed-module{grid-column:2;grid-row:2;min-height:255px}
+ .system-module{grid-column:1/-1;grid-row:3;min-height:160px;clip-path:none;border-radius:14px;margin:3px 4px;padding:8px 12px}
+ .rpm-module{clip-path:polygon(0 10%,78% 10%,100% 22%,100% 78%,78% 90%,0 90%)}
+ .rpm-module .g-title,.speed-module .g-title{font-size:7px!important;top:5px!important}
+ .rpm-module .rpm-readout{right:0;top:48%}
+ .rpm-readout strong{font-size:15px}
+ .rpm-readout small{font-size:7px}
+ .speed-module .speed-state{bottom:3px;font-size:7px}
+ .system-readouts{max-width:270px;margin:0 auto}
+ .segmented-ring{inset:0 10% 0 10%;opacity:.3}
+ .road-perspective{grid-column:1/-1;grid-row:3;width:28%;height:55px;opacity:.25;z-index:0}
+ .cluster-bottomline{grid-row:4;font-size:7px}
+}
+
+
+.fascia-stage{padding:14px 14px 12px;background:radial-gradient(ellipse at 50% 45%,#102b3b 0%,#06121d 68%,#02070c 100%);border-top:1px solid #416174;border-bottom:1px solid #416174}
+.fascia-image{position:relative;width:100%;max-width:1160px;margin:0 auto;aspect-ratio:1672/941;overflow:hidden;background:#02080d;border:1px solid #355366;border-radius:12px;box-shadow:0 0 24px #2bcfff22,inset 0 0 22px #000}
+.fascia-image>img{display:block;width:100%;height:100%;object-fit:contain}
+.fascia-live{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;color:#f4fbff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;text-shadow:0 0 12px #6ce7ff88;line-height:1.05;pointer-events:none}
+.fascia-live small{display:block;font-weight:600;color:#b8d9e8;text-shadow:none;font-size:clamp(7px,.9vw,13px);margin-top:2px}
+.rpm-live{left:17.2%;top:43.5%;width:15%;height:9%;flex-direction:column;background:radial-gradient(ellipse,#061722 0%,#061722 70%,#06172200 100%);font-size:clamp(13px,2.8vw,34px)}
+.speed-live{left:42.2%;top:34.5%;width:15.5%;height:21%;flex-direction:column;border-radius:50%;background:radial-gradient(ellipse,#061722 0%,#061722 72%,#06172200 100%);font-size:clamp(25px,6vw,78px);letter-spacing:-.045em}
+.speed-live small{font-size:clamp(8px,1.15vw,16px);margin-top:3px}
+.dtc-live{left:76.7%;top:49.5%;width:4.5%;height:4.5%;background:#071824;color:#ffca57;font-size:clamp(10px,1.5vw,18px)}
+.ecu-live{left:74.5%;top:36.4%;width:17%;height:4%;justify-content:flex-start;text-align:left;background:#071824;color:#83f0b9;font-size:clamp(8px,1.15vw,15px);text-shadow:0 0 8px #56e6a5}
+.state-live{left:43.2%;top:62%;width:14%;height:5%;color:#b9f4ff;font-size:clamp(7px,.95vw,13px);text-shadow:0 0 8px #48dfff}
+.fascia-caption{display:flex;justify-content:space-between;gap:12px;max-width:1160px;margin:9px auto 0;color:#9db3c3;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.fascia-compat{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:650px){
+ .fascia-stage{padding:9px 7px 10px}
+ .fascia-image{border-radius:8px}
+ .rpm-live{font-size:clamp(12px,3.2vw,22px);left:16.7%;top:43.2%;width:16%;height:10%}
+ .speed-live{font-size:clamp(23px,7vw,48px);left:42%;top:34%;width:16%;height:22%}
+ .speed-live small{font-size:clamp(7px,1.8vw,11px)}
+ .dtc-live{left:76.4%;top:49.3%;width:5%;height:5%;font-size:clamp(9px,2.2vw,14px)}
+ .ecu-live{left:74.5%;top:36.1%;width:18%;height:5%;font-size:clamp(7px,1.8vw,11px)}
+ .state-live{left:42.5%;top:62%;width:16%;height:5%;font-size:clamp(6px,1.6vw,10px)}
+ .fascia-caption{font-size:7px;letter-spacing:.06em}
+}
+
+
+.fascia-image{position:relative;width:100%;max-width:1160px;margin:0 auto;aspect-ratio:1648/896;overflow:hidden;background:#02080d;border:1px solid #355366;border-radius:12px;box-shadow:0 0 28px #2bcfff30,inset 0 0 22px #000}
+.fascia-image>img{display:block;width:100%;height:100%;object-fit:fill}
+.fascia-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fascia-overlay .rpm-number{font-size:54px;font-weight:800;fill:#f5fbff;filter:url(#glow)}
+.fascia-overlay .speed-number{font-size:116px;font-weight:800;fill:#f5fbff;filter:url(#glow)}
+.fascia-overlay .unit-label{font-size:25px;font-weight:600;fill:#b8d9e8}
+.fascia-overlay .speed-unit{font-size:24px}
+.fascia-overlay .minor-label{font-size:20px;fill:#9eb8c8}
+.fascia-overlay .state-pill{fill:#073448;stroke:#63dfff;stroke-width:2;filter:url(#glow)}
+.fascia-overlay .state-text{font-size:17px;font-weight:700;fill:#c8f8ff;letter-spacing:1px}
+.fascia-overlay .right-main{font-size:25px;font-weight:700;fill:#e9faff}
+.fascia-overlay .right-label{font-size:19px;fill:#a9c4d3;letter-spacing:1px}
+.fascia-overlay .right-value{font-size:25px;font-weight:700;fill:#eafaff}
+.fascia-overlay .bar-bg{fill:#071521;stroke:#5c91a9;stroke-width:2}
+.fascia-overlay .bar-fill{fill:#55dfff;filter:url(#glow)}
+.fascia-overlay .warning-pill{fill:#102b36;stroke:#4ed7f0;stroke-width:2}
+.fascia-overlay .warning-text{font-size:17px;font-weight:700;fill:#bdf6ff}
+.fascia-caption{display:flex;justify-content:space-between;gap:12px;max-width:1160px;margin:9px auto 0;color:#9db3c3;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+@media(max-width:650px){
+ .fascia-stage{padding:8px 6px 9px}
+ .fascia-image{border-radius:7px}
+ .fascia-overlay .rpm-number{font-size:54px}
+ .fascia-overlay .speed-number{font-size:116px}
+ .fascia-overlay .unit-label{font-size:25px}
+ .fascia-overlay .speed-unit{font-size:24px}
+ .fascia-overlay .right-main{font-size:25px}
+ .fascia-overlay .right-label{font-size:19px}
+ .fascia-overlay .right-value{font-size:25px}
+ .fascia-overlay .state-text{font-size:17px}
+ .fascia-caption{font-size:7px;letter-spacing:.04em}
+}
+
+
+.fascia-compat{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fascia-overlay #liveRoadRange{font-variant-numeric:tabular-nums} .fascia-overlay #roadSpeedArc{transition:stroke-dashoffset .22s linear}
+.fascia-overlay #liveSpeed,.fascia-overlay #liveRpm{font-variant-numeric:tabular-nums}
+
+.fascia-overlay .road-segment{fill:#ff263f;fill-opacity:0;stroke:none;transition:fill-opacity .24s ease}
+.fascia-overlay .road-segment.active{fill:#ff263f;fill-opacity:.66;filter:url(#segmentGlow)}
+.fascia-overlay .road-segment.partial{fill:#ff263f;fill-opacity:.34}
+
+
 </style>
 </head>
 <body>
-<main class="wrap">
-<div class="brand"><div class="brand-mark" aria-hidden="true">⌁</div><span>TraceMethod <span>Academy</span></span></div>
-<header><div class="eyebrow">Driver awareness · Diagnostic learning</div><h1>Interactive Instrument Cluster</h1><p>Select a dashboard symbol to understand its meaning, likely causes, urgency and the safest next action. This is a learning simulator, not a live vehicle display.</p></header>
-<section class="cluster" aria-label="Interactive simulated vehicle instrument cluster">
-<div class="cluster-top"><span>Vehicle system status · Demonstration</span><span class="status">● SIMULATION ACTIVE</span></div>
-<div class="pods">
-<div class="gauge"><h2>Engine speed</h2><div class="value">0.8</div><small>×1000 RPM</small><div class="gauge-lamps" id="leftLamps"></div></div>
-<div class="mfd"><div class="mfd-head"><span>Warning &amp; status lamps</span><span>Tap a symbol</span></div><div class="lamps" id="centreLamps"></div></div>
-<div class="gauge"><h2>Road speed</h2><div class="value">0</div><small>MPH · STATIONARY</small><div class="gauge-lamps" id="rightLamps"></div></div>
+<main class="shell">
+<header>
+ <div class="head"><div><div class="brand">TraceMethod Virtual Cockpit</div><div class="strap">Interactive ICE · Hybrid · EV diagnostic simulator</div></div><div class="status"><span class="led"></span>SIM CAN · 500 kbps<br><span id="voltage">14.2 V</span> · <span id="clock">00:00</span></div></div>
+ <div class="toolbar">
+  <select class="select" id="oem" aria-label="Manufacturer reference group"><option value="Universal OBD-II">Universal OBD-II</option><option>VAG</option><option>BMW</option><option>Ford</option><option>Mercedes-Benz</option><option>Stellantis</option><option>Toyota / Lexus</option><option>Classic / Generic</option></select>
+  <select class="select" id="powertrain" aria-label="Powertrain type"><option value="ICE">ICE / Petrol-Diesel</option><option value="Hybrid">Hybrid</option><option value="EV">Electric Vehicle</option></select>
+  <button class="btn primary on" id="drive">Live Drive: ON</button>
+  <button class="btn" id="ignition">Ignition Check</button>
+  <button class="btn" id="clear">Clear DTCs</button>
+  <button class="btn" id="copy">Copy HTML</button>
+  <button class="btn" id="download">Download HTML</button>
+ </div>
+</header>
+
+<section class="fascia-stage" aria-label="Illustrated live instrument fascia">
+  
+<div class="fascia-image">
+  <img src="fascia-v21.png" alt="TraceMethod panoramic illuminated instrument fascia" />
+  <svg class="fascia-overlay" viewBox="0 0 1648 896" preserveAspectRatio="none" role="img" aria-label="Live simulated engine speed, road speed and system diagnostics">
+    <g id="dynamicInstrumentLayer" pointer-events="none">
+      <defs>
+        <linearGradient id="needleRed" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ffb0a5"/>
+          <stop offset=".45" stop-color="#ff4a4a"/>
+          <stop offset="1" stop-color="#ff1e3c"/>
+        </linearGradient>
+        <filter id="needleGlow" x="-250%" y="-250%" width="600%" height="600%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="segmentGlow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3.2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Eight individually addressable red road-speed segments: 20 mph per segment. -->
+      <g id="roadSpeedSegments" pointer-events="none">
+        <defs>
+          <linearGradient id="roadSpeedGradient" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#ff7048"/>
+            <stop offset="48%" stop-color="#ff3049"/>
+            <stop offset="100%" stop-color="#ff6479"/>
+          </linearGradient>
+        </defs>
+        <path id="roadSpeedArcTrack"
+          d="M 1360 681
+             C 1400 654, 1440 618, 1474 578
+             C 1512 532, 1543 480, 1555 426
+             C 1567 367, 1561 309, 1538 265
+             C 1512 216, 1464 190, 1408 184
+             C 1380 181, 1354 181, 1334 182"
+          pathLength="1000" fill="none" stroke="#ff263f" stroke-opacity=".10"
+          stroke-width="27" stroke-linecap="round"/>
+        <path id="roadSpeedArc"
+          d="M 1360 681
+             C 1400 654, 1440 618, 1474 578
+             C 1512 532, 1543 480, 1555 426
+             C 1567 367, 1561 309, 1538 265
+             C 1512 216, 1464 190, 1408 184
+             C 1380 181, 1354 181, 1334 182"
+          pathLength="1000" fill="none" stroke="url(#roadSpeedGradient)"
+          stroke-width="21" stroke-linecap="round" stroke-dasharray="1000"
+          stroke-dashoffset="1000" filter="url(#segmentGlow)"/>
+      </g>
+
+      <!-- Moving tachometer needle, pivoted on the left instrument dial. -->
+      <g id="rpmNeedle" transform="rotate(178 330 450)" filter="url(#needleGlow)">
+        <path d="M323 452 L330 441 L337 452 L330 265 Z" fill="url(#needleRed)" stroke="#ffd0cc" stroke-width="1.4"/>
+      </g>
+      <circle cx="330" cy="450" r="13" fill="#dffaff" stroke="#56dfff" stroke-width="4" filter="url(#needleGlow)"/>
+
+      <!-- Moving road-speed needle, pivoted on the central speedometer. -->
+      <g id="speedNeedle" transform="rotate(234 824 445)" filter="url(#needleGlow)">
+        <path d="M818 448 L824 435 L830 448 L824 235 Z" fill="url(#needleRed)" stroke="#ffd0cc" stroke-width="1.4"/>
+      </g>
+      <circle cx="824" cy="445" r="14" fill="#e5fbff" stroke="#55dcff" stroke-width="4" filter="url(#needleGlow)"/>
+    </g>
+
+    <g class="dial-labels" text-anchor="middle">
+      <g fill="#d8f4ff" font-size="29" font-weight="600">
+        <text x="340" y="738">0</text><text x="215" y="724">1</text><text x="145" y="637">2</text>
+        <text x="110" y="520">3</text><text x="110" y="400">4</text><text x="132" y="282">5</text>
+        <text x="190" y="198">6</text><text x="270" y="164">7</text><text x="340" y="181">8</text>
+        <text x="538" y="657">0</text><text x="492" y="506">20</text><text x="500" y="322">40</text>
+        <text x="585" y="205">60</text><text x="824" y="165">80</text><text x="1060" y="205">100</text>
+        <text x="1144" y="322">120</text><text x="1146" y="506">140</text><text x="1070" y="657">160</text>
+      </g>
+    </g>
+    <g text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif">
+      <text x="275" y="435" class="rpm-number" id="liveRpm">850</text>
+      <text x="275" y="470" class="unit-label">RPM</text>
+      <text x="275" y="505" class="minor-label" id="liveRpmState">IDLE</text>
+      <text x="824" y="445" class="speed-number" id="liveSpeed">0</text>
+      <text x="824" y="490" class="unit-label speed-unit">MPH (UK)</text>
+      <rect x="733" y="515" width="182" height="38" rx="19" class="state-pill"/>
+      <text x="824" y="540" class="state-text" id="liveState">STATIONARY</text>
+    </g>
+    <g font-family="system-ui,Segoe UI,sans-serif">
+      <circle cx="1218" cy="296" r="8" fill="#45edaa" filter="url(#glow)"/>
+      <text x="1240" y="304" class="right-main" id="liveEcu">ECM · SIM</text>
+      <text x="1240" y="374" class="right-label">IDLE / ENGINE LOAD</text>
+      <rect x="1240" y="389" width="250" height="32" rx="6" class="bar-bg"/>
+      <rect x="1244" y="393" width="0" height="24" rx="4" class="bar-fill" id="liveLoadBar"/>
+      <text x="1240" y="474" class="right-main">ACTIVE DTCs: <tspan id="liveDtc">3</tspan></text>
+      <rect x="1240" y="495" width="188" height="42" rx="8" class="warning-pill"/>
+      <text x="1334" y="523" class="warning-text" text-anchor="middle" id="liveWarning">SYSTEM NORMAL</text>
+      <text x="1235" y="594" class="right-label">ROAD SPEED</text>
+      <text x="1235" y="628" class="right-value" id="liveRoadRange">0 MPH</text>
+    </g>
+    <defs>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+  </svg>
 </div>
-</section>
-<div class="controls">
-<div class="control"><label for="severity">Filter warning lights</label><select id="severity"><option value="all">All 25 symbols</option><option value="red">Red · Stop / urgent</option><option value="amber">Amber · Caution / service</option><option value="green">Green · System active</option><option value="blue">Blue · System active</option></select></div>
-<div class="control"><label for="symbolSelect">Choose a warning light</label><select id="symbolSelect"></select></div>
+
+<div id="fasciaCompatMarker" class="fascia-compat" aria-hidden="true">
+  <span id="clusterDtc">3</span><span id="clusterEcu">ECM · SIM</span>
+  <span id="rpm">850</span><span id="mph">0</span>
+  <span id="rpmSideValue">850</span><span id="rpmState">IDLE</span>
+  <span id="speedState">STATIONARY</span>
+  <span id="rneedle"></span><span id="sneedle"></span>
 </div>
-<div class="testbar"><p><strong>Ignition self-check</strong><br>Demonstrates a generic lamp-check sequence. Actual sequences vary by vehicle.</p><button class="btn" id="testBtn" type="button">Run cluster test</button></div>
-<section class="readout" id="readout" aria-live="polite">
-<div class="readout-icon" id="readoutIcon" aria-hidden="true">⚠</div><div><h2 id="readoutTitle">Select a warning light</h2><div class="tags" id="readoutTags"></div><div class="detail-grid" id="readoutDetails"></div><p class="note" id="readoutNote">Always consult the vehicle handbook and manufacturer repair information for the exact model and system.</p></div>
+<div class="fascia-caption"><span>ILLUSTRATED FASCIA · LIVE SIMULATED VALUES</span><span>NOT CONNECTED TO A VEHICLE ECU</span></div>
 </section>
-<p class="foot">TraceMethod Academy · General UK driver education. Warning symbols, colours and operating logic can differ between manufacturers, model years and instrument clusters. This simulator does not diagnose a vehicle or replace the handbook, inspection or professional testing.</p>
+
+<section class="telemetry" aria-live="polite">
+ <div class="tele-top"><span>ACTIVE DTCs: <strong id="dtcCount">3</strong></span><span>RPM: <strong id="rpmTop">850</strong></span><span>SPEED: <strong id="mphTop">0 MPH</strong></span><span>ECU: <strong id="ecu">ECM · SIM</strong></span></div>
+ <div class="tele-grid"><div><span class="k">FOCUS: </span><strong class="v amber" id="focus">Check Engine</strong></div><div><span class="k">FAULT CODES: </span><strong class="v" id="codes">P0300 · P0171</strong></div><div><span class="k">LAMP STATE: </span><strong class="v red" id="lampState">ILLUMINATED</strong></div><div><span class="k">PROFILE: </span><strong class="v" id="profile">Universal OBD-II · ICE</strong></div></div>
+ <div class="meters">
+  <div class="meterbox">Coolant <b id="coolant">89 °C</b><div class="track"><i id="coolantBar"></i></div></div>
+  <div class="meterbox">Engine load <b id="load">18%</b><div class="track"><i id="loadBar"></i></div></div>
+  <div class="meterbox">Throttle <b id="throttleValue">4%</b><div class="track"><i id="throttleBar"></i></div></div>
+  <div class="meterbox">12V system <b id="voltRead">14.2 V</b><div class="track"><i id="voltBar"></i></div></div>
+ </div>
+</section>
+<section class="controls">
+ <div class="controls-head"><h2>Driver input & simulation controls</h2><span class="mode" id="modeLabel">AUTO DRIVE SIMULATION</span></div>
+ <div class="sliders">
+  <div class="slider"><label for="throttle">Throttle <output id="throttleOut">12%</output></label><input id="throttle" type="range" min="0" max="100" value="12"></div>
+  <div class="slider"><label for="brake">Brake input <output id="brakeOut">0%</output></label><input id="brake" type="range" min="0" max="100" value="0"></div>
+  <div class="slider"><label for="rpmSet">RPM target <output id="rpmOut">850 RPM</output></label><input id="rpmSet" type="range" min="650" max="7000" step="50" value="850"></div>
+ </div>
+ <div class="control-note">Manual input takes control when you move a slider. Select Live Drive to return to the automatic drive cycle. RPM target simulates engine revs; road speed responds to throttle, braking and simulated gearing.</div>
+</section>
+<section class="lamps"><div class="lamp-head"><h2>Instrument warning & status panel</h2><span id="lampCount">30 indicators · select any tile</span></div><div class="lamp-grid" id="lampGrid"></div></section>
+<section class="diagnostics">
+ <h2>Diagnostic information & guided fault tracing</h2>
+ <div class="diag-layout">
+  <article class="diag-card"><h3 id="detailTitle">MIL · Check Engine</h3><div class="pills"><span class="pill" id="detailSystem">ICE · Engine management</span><span class="pill" id="detailSeverity">AMBER</span><span class="pill" id="detailStatus">ACTIVE</span></div><p id="detailText">The MIL indicates that the engine or emissions control system has detected a condition requiring investigation.</p><h3 style="margin-top:12px">TraceMethod test sequence</h3><ul id="steps"><li>Confirm warning behaviour and operating conditions.</li><li>Read and record DTCs and freeze-frame data.</li><li>Test the system before replacing components.</li></ul></article>
+  <article class="diag-card"><h3>Safety / technical note</h3><p id="safety">A warning tile is a training representation, not proof of a particular component failure. Follow manufacturer procedures, especially for SRS and high-voltage systems.</p><h3 style="margin-top:12px">Scenario controls</h3><div class="toolbar"><button class="btn" id="single">Single Fault</button><button class="btn" id="multi">Multi-Fault</button><button class="btn danger" id="reset">Reset Simulator</button></div><p style="margin-top:10px;color:#91a0b6;font-size:10px" id="mot">MOT information is educational only. Always check the current DVSA inspection manual and the exact vehicle category.</p></article>
+ </div>
+</section>
+<footer class="footer">TRACE METHOD TRAINING SIMULATOR · SIMULATED DATA ONLY · NOT CONNECTED TO A VEHICLE ECU OR CAN NETWORK</footer>
 </main>
 <script>
-const lights=[
-{id:"oil",name:"Engine oil pressure",glyph:"▱",short:"OIL",color:"red",zone:"left",urgency:"Critical · Stop safely and switch off",meaning:"The engine lubrication system may not be maintaining adequate oil pressure. Continuing to run the engine can cause rapid and severe internal damage.",causes:"Low oil level; oil leak; oil pump or pickup restriction; incorrect oil; wiring or pressure-switch fault. A pressure warning must not be dismissed as a sensor fault without testing.",action:"Stop somewhere safe and switch off the engine as soon as possible. Check the oil level when safe. Do not restart or drive if the warning remains; arrange recovery and verify pressure mechanically.",context:"Normally illuminates with ignition on and engine stopped, then extinguishes after the engine starts and pressure builds. Exact behaviour varies."},
-{id:"coolant",name:"Coolant temperature / overheating",glyph:"♨",short:"TEMP",color:"red",zone:"left",urgency:"Critical · Stop safely",meaning:"The engine may be overheating or the cooling system may have detected an abnormal temperature or coolant condition.",causes:"Coolant loss; leak; thermostat fault; pump or drive fault; radiator restriction; fan-control fault; sensor or circuit fault.",action:"Stop safely and switch off if overheating is indicated. Never remove a pressurised coolant cap when hot. Allow the engine to cool and arrange inspection; do not continue if temperature remains high or coolant is escaping.",context:"Some vehicles use separate high-temperature and low-coolant warnings. Read the displayed message and handbook."},
-{id:"battery",name:"Charging system",glyph:"▣",short:"CHARGE",color:"red",zone:"left",urgency:"Urgent · Electrical supply may be limited",meaning:"The battery may not be receiving charge from the vehicle electrical generation system.",causes:"Alternator or regulator fault; belt or drive issue; wiring or connection resistance; battery fault; intelligent charging-system control fault.",action:"Reduce electrical loads where safe and head to a safe place for assessment. The engine may stop when available electrical energy is exhausted. If steering, braking or temperature warnings appear, stop safely.",context:"Usually expected to extinguish after the engine starts. Smart charging systems can behave differently; follow vehicle messages."},
-{id:"brake",name:"Brake system / parking brake",glyph:"(!)",short:"BRAKE",color:"red",zone:"right",urgency:"Critical · Stop and assess",meaning:"The parking brake may be applied, brake fluid may be low, or a brake-system fault may have been detected.",causes:"Parking brake not released; low fluid; hydraulic leak; switch or wiring fault; electronic parking-brake or brake-control fault.",action:"Check that the parking brake is fully released. If the warning remains, or braking feel or performance is abnormal, stop safely and do not continue driving. Arrange professional inspection or recovery.",context:"A red brake warning can have different meanings. Do not assume it is only the handbrake."},
-{id:"airbag",name:"Airbag / SRS restraint system",glyph:"SRS",short:"SRS",color:"red",zone:"right",urgency:"Urgent · Restraint protection may be impaired",meaning:"The supplemental restraint system has detected a fault. One or more airbags or seat-belt pretensioners may not operate as intended in a collision.",causes:"Circuit or connector fault; clock spring; sensor; pretensioner; control module; low-voltage event or stored crash data, depending on system.",action:"Arrange an SRS-capable diagnostic check promptly. Do not probe airbag circuits with a conventional test lamp or ohmmeter; follow manufacturer safety and isolation procedures.",context:"The lamp normally illuminates during an ignition self-check and should then extinguish if no fault is detected."},
-{id:"eps",name:"Electric power steering",glyph:"◉",short:"STEER",color:"red",zone:"left",urgency:"High · Steering assistance may be reduced",meaning:"The steering assistance system may be unavailable or operating with a fault. Steering effort can increase substantially.",causes:"Low system voltage; motor or ECU fault; torque or angle sensor issue; wiring, fuse or communication fault; hydraulic fault on applicable systems.",action:"Expect heavier steering. Stop safely if control is affected or a red warning/message is displayed. Follow the handbook and arrange diagnosis; do not rely on a restart to repair the fault.",context:"Some vehicles display an amber warning for a less urgent steering-system issue."},
-{id:"seatbelt",name:"Seat-belt reminder",glyph:"♟",short:"BELT",color:"red",zone:"centre",urgency:"Immediate · Fasten seat belts",meaning:"A seat belt is not fastened, or the occupant/buckle sensing system believes that one is not fastened.",causes:"Unfastened belt; buckle switch; occupancy sensor; wiring or connector fault; heavy object on a passenger seat.",action:"All occupants should fasten their seat belts before moving. If the warning persists with belts correctly fastened, have the sensing system checked.",context:"The warning and audible reminder strategy varies by seating position and vehicle."},
-{id:"door",name:"Door, bonnet or boot open",glyph:"▱",short:"OPEN",color:"red",zone:"centre",urgency:"Immediate · Secure before moving",meaning:"A door, tailgate or bonnet may not be fully closed or its latch status is not being recognised.",causes:"Unlatched panel; latch microswitch; wiring; alignment or locking fault.",action:"Stop safely and check each door, tailgate and bonnet is correctly closed and latched. Do not drive if a panel is insecure.",context:"The displayed graphic may identify the particular open panel."},
-{id:"mil",name:"Engine management / malfunction indicator (MIL)",glyph:"▰",short:"ENGINE",color:"amber",zone:"centre",urgency:"Caution · Flashing requires immediate attention",meaning:"The engine or emissions control system has detected a condition that has triggered the malfunction indicator.",causes:"Ignition misfire; fuel or air metering; emissions control; sensor, actuator, wiring or system-performance fault. The lamp alone does not identify the failed component.",action:"If steady and the vehicle behaves normally, drive gently and arrange a diagnostic scan. If flashing, reduce load and stop when safe; a catalyst-damaging misfire may be present. Follow any stop message.",context:"Read stored and pending DTCs, freeze-frame data and live parameters before deciding on a repair."},
-{id:"abs",name:"Anti-lock braking system (ABS)",glyph:"ABS",short:"ABS",color:"amber",zone:"centre",urgency:"Caution · ABS function may be unavailable",meaning:"A fault has been detected in the anti-lock braking system. Conventional braking may remain, but anti-lock intervention may not be available.",causes:"Wheel-speed sensor or encoder; wiring; tone ring; supply voltage; hydraulic control unit; network or configuration fault.",action:"Increase following distance and avoid harsh braking. If the red brake warning also appears or braking is abnormal, stop safely. Obtain an ABS-capable scan and inspect the relevant circuits.",context:"The lamp commonly illuminates during self-check and extinguishes if the system passes."},
-{id:"tpms",name:"Tyre pressure monitoring (TPMS)",glyph:"(!)",short:"TPMS",color:"amber",zone:"right",urgency:"Caution · Check tyres promptly",meaning:"One or more tyres may be under-inflated, or the monitoring system may have detected a fault.",causes:"Pressure loss or puncture; temperature-related pressure change; sensor battery or communication fault; incorrect relearn or configuration.",action:"Stop somewhere safe and visually inspect tyres. Check pressures when appropriate against the vehicle placard, not the tyre sidewall maximum. If a tyre is damaged or losing pressure, do not continue on it.",context:"A flashing-then-solid lamp often indicates a system fault, but consult the vehicle handbook for the exact strategy."},
-{id:"esc",name:"Electronic stability / traction control",glyph:"ϟ",short:"ESC",color:"amber",zone:"centre",urgency:"Caution · Interpret flashing versus steady",meaning:"A flashing lamp commonly indicates active traction or stability intervention. A steady lamp can indicate the system is switched off or has a fault.",causes:"Low grip and active intervention; driver-selected off/limited mode; wheel-speed, steering-angle or yaw sensor fault; voltage or network issue.",action:"When flashing, ease the accelerator and drive smoothly. If steady unexpectedly, check the handbook and arrange diagnosis; adapt driving because stability assistance may be reduced.",context:"A separate OFF indicator may be used when the driver has deliberately disabled the system."},
-{id:"dpf",name:"Diesel particulate filter (DPF)",glyph:"▤",short:"DPF",color:"amber",zone:"centre",urgency:"Caution · Follow vehicle-specific instructions",meaning:"The diesel particulate filter or its regeneration system requires attention. The warning may indicate soot loading or a regeneration-related fault.",causes:"Repeated interrupted regeneration; short journeys; sensor or pressure-hose fault; temperature sensor; EGR or engine fault; ash accumulation.",action:"Read the vehicle handbook and any dashboard message. Only undertake a regeneration drive if the manufacturer specifies it and the warning level permits it. Do not apply a universal speed, time or rpm rule; stop and seek diagnosis if other warnings or reduced-power messages appear.",context:"A flashing DPF lamp or a DPF lamp with engine-management warning may require workshop diagnosis rather than a drive cycle."},
-{id:"glow",name:"Diesel pre-heat / glow-plug indicator",glyph:"ϟ",short:"GLOW",color:"amber",zone:"left",urgency:"Normal briefly at start · Investigate if flashing",meaning:"On many diesels, the coil symbol indicates pre-heating. If it flashes or remains on while driving, it may indicate an engine-management fault.",causes:"Normal cold-start pre-heat; glow-plug or relay fault; engine-management, boost, fuel or emissions fault depending on manufacturer.",action:"For a normal pre-heat indication, wait for it to extinguish before starting if the handbook instructs. If it flashes while driving, read fault codes and follow vehicle warnings.",context:"The same symbol can have different meanings across manufacturers."},
-{id:"fuel",name:"Low fuel level",glyph:"⛽",short:"FUEL",color:"amber",zone:"right",urgency:"Low · Refuel soon",meaning:"Fuel level has reached the vehicle's reserve threshold.",causes:"Low fuel quantity; sender or wiring fault if the indication is implausible.",action:"Refuel with the correct fuel as soon as practical. Avoid repeatedly running the tank very low, particularly on diesel systems.",context:"Remaining range is an estimate and can change with driving conditions."},
-{id:"adblue",name:"AdBlue / SCR system",glyph:"DEF",short:"AdBlue",color:"amber",zone:"centre",urgency:"Caution · Act before any restart restriction",meaning:"The selective catalytic reduction system may have low AdBlue fluid or a system fault. Some vehicles display a distance countdown before restart is inhibited.",causes:"Low fluid; incorrect or contaminated fluid; dosing injector; pump; heater; NOx sensor; wiring or SCR efficiency fault.",action:"Follow the exact dashboard message. Refill only with ISO 22241-compliant AdBlue using the correct filler. If a system fault or countdown remains, arrange diagnosis before the limit is reached.",context:"Do not put AdBlue in the diesel tank. Do not assume a refill will clear a system fault."},
-{id:"pads",name:"Brake pad wear indicator",glyph:"◉",short:"PADS",color:"amber",zone:"right",urgency:"Service soon · Inspect braking system",meaning:"A pad-wear circuit may indicate that friction material has reached its wear threshold.",causes:"Pad wear; damaged sensor lead; open circuit; incorrect pad or sensor fitment.",action:"Arrange prompt inspection of pads, discs and wear-sensor circuit. If braking noise, reduced performance or a red brake warning occurs, stop safely.",context:"Not all vehicles have electronic pad-wear monitoring; the symbol and circuit design vary."},
-{id:"washer",name:"Screenwash level",glyph:"✣",short:"WASH",color:"amber",zone:"centre",urgency:"Low · Top up",meaning:"The washer-fluid reservoir level may be low.",causes:"Normal use; leak; level sensor or wiring fault.",action:"Top up with suitable screenwash for the season. Check that washers operate and clear the windscreen effectively.",context:"A low-fluid warning is distinct from a washer-system failure."},
-{id:"bulb",name:"Exterior lighting fault",glyph:"◉",short:"LAMP",color:"amber",zone:"centre",urgency:"Caution · Check exterior lights",meaning:"The vehicle may have detected a failed exterior lamp or a lighting circuit fault.",causes:"Failed bulb or LED module; fuse; connector; earth; wiring; trailer circuit or lamp-monitoring incompatibility.",action:"Check headlamps, tail lamps, brake lamps, indicators, fog lamps and number-plate lights. Repair any failed obligatory lamp before driving where required.",context:"Some vehicles identify the affected lamp in a text message."},
-{id:"lowbeam",name:"Dipped-beam headlights active",glyph:"☼",short:"DIPPED",color:"green",zone:"centre",urgency:"Information · Normal system status",meaning:"The dipped-beam headlamps are switched on.",causes:"Manual selection or automatic lighting control.",action:"No fault action is normally required. Ensure the correct lights are selected for visibility and road conditions.",context:"Green generally indicates an active function, not a fault."},
-{id:"cruise",name:"Cruise control active",glyph:"◷",short:"CRUISE",color:"green",zone:"centre",urgency:"Information · Driver assistance active",meaning:"Cruise control is switched on or a speed has been set, depending on the vehicle's display logic.",causes:"Driver activation through steering-wheel, stalk or switch controls.",action:"Remain attentive and ready to brake. Cancel using the control or brake pedal as described in the handbook.",context:"Adaptive cruise may use a different symbol or additional following-distance indicators."},
-{id:"highbeam",name:"Main-beam headlights active",glyph:"☼",short:"MAIN",color:"blue",zone:"centre",urgency:"Information · Dip when required",meaning:"Main-beam headlights are selected or active.",causes:"Driver has selected main beam or automatic high-beam assistance has activated it.",action:"Dip when approaching or following other road users and whenever required to avoid dazzling. Follow the Highway Code.",context:"Blue is commonly used for main beam, but always confirm the symbol in the handbook."},
-{id:"indicator",name:"Direction indicators / hazard lamps",glyph:"⇄",short:"SIGNAL",color:"green",zone:"centre",urgency:"Information · Normal system status",meaning:"A direction indicator or hazard-warning function is operating.",causes:"Indicator stalk or hazard switch activated; trailer indicator monitoring may also be shown.",action:"Use indicators to communicate intentions. If the flash rate is unusually fast or a lamp warning appears, check the indicator lamps and circuit.",context:"Left and right arrows may flash separately; both may flash together for hazards."},
-{id:"fog",name:"Rear fog lamp active",glyph:"≋",short:"FOG",color:"green",zone:"centre",urgency:"Information · Use only when appropriate",meaning:"The rear fog lamp is switched on.",causes:"Rear fog-lamp switch activated.",action:"Use only when visibility is seriously reduced and switch off when conditions improve so following drivers are not dazzled.",context:"Front fog-lamp tell-tales may differ in colour and orientation."},
-{id:"immobiliser",name:"Security / immobiliser indicator",glyph:"▣",short:"SECURITY",color:"amber",zone:"centre",urgency:"Context dependent · Check handbook",meaning:"The security or immobiliser system is indicating its status or a possible key-recognition issue.",causes:"Normal armed-system flashing; unrecognised key; key-fob battery; antenna or immobiliser communication fault.",action:"Try the approved spare key or key-recognition procedure in the handbook. If the vehicle will not start, obtain a security-system diagnostic check.",context:"A flashing indicator with ignition off can be normal deterrent operation; behaviour is vehicle-specific."}
+(()=> {
+'use strict';
+const D=[
+['MIL','Check Engine','ICE','amber','Engine management','MIL indicates an engine or emissions control concern.','Confirm lamp behaviour; read current/pending/permanent DTCs; capture freeze-frame; test the implicated system.','A flashing MIL can indicate a catalyst-damaging misfire. Follow vehicle-maker guidance.',['P0300','P0171']],
+['OIL','Oil Pressure','ICE','red','Lubrication','Oil-pressure warning; this is not simply an oil-level indicator.','Stop engine safely; verify oil level; investigate actual pressure using the specified procedure.','Do not continue running an engine with a genuine oil-pressure warning.',['P0520']],
+['TMP','Coolant Temp','ALL','red','Cooling system','Excessive coolant temperature or cooling-system warning.','Stop safely; allow cooling; check for leaks and test fan, thermostat, pump and sensor as specified.','Never remove a pressurised hot cooling-system cap.',['P0217']],
+['BAT','12V Charging','ALL','red','Charging system','Charging-system fault or abnormal 12 V supply.','Check belt drive where fitted, connections, battery and smart-charging control.','Charging voltage is strategy-dependent; there is no single universal threshold.',['P0562']],
+['BRK','Brake System','ALL','red','Service brakes','Brake hydraulic or system warning.','Check warning context, fluid level and visible leaks; inspect braking system.','If braking performance is impaired, stop safely and arrange recovery.',['C brake']],
+['ABS','ABS Fault','ALL','amber','Anti-lock brakes','ABS fault; anti-lock function may be unavailable.','Read ABS module faults; inspect wheel-speed signals, wiring, supply and components.','Do not assume ABS is operational because base braking feels normal.',['C0035']],
+['SRS','Airbag / SRS','ALL','red','Restraint system','Possible restraint-system fault.','Read SRS faults with compatible equipment; follow exact OEM isolation procedure.','Never probe airbag squib circuits with an ordinary multimeter or test lamp.',['B0001']],
+['ESC','Stability / ESC','ALL','amber','Stability control','Stability-control fault or disabled state, depending on lamp behaviour.','Check switch state and related ABS, steering-angle and yaw-sensor data.','A flashing indicator can mean active intervention, not a fault.',['C1234']],
+['TPMS','Tyre Pressure','ALL','amber','Tyre monitoring','Low tyre pressure or TPMS system issue.','Check pressures cold; inspect tyres; identify direct/indirect TPMS and diagnose accordingly.','Do not infer a sensor failure from the warning alone.',['C0750']],
+['EPB','Park Brake','ALL','amber','Electronic parking brake','EPB fault or operating restriction.','Read EPB faults; check supply, switch, actuator and service-mode requirements.','Use prescribed service mode before rear brake work.',['C2005']],
+['EPS','Power Steering','ALL','amber','Electric steering','Electric steering assistance fault or reduced assistance.','Check supply, EPS DTCs, connectors, torque/angle data and calibration.','Steering effort may increase; stop if control is compromised.',['C1604']],
+['DPF','DPF Soot Load','ICE','amber','Diesel particulate filter','Soot loading, inhibited regeneration or DPF fault.','Read soot/ash estimates and differential pressure; identify cause before service regeneration.','Regeneration conditions and procedures are vehicle-specific.',['P2463']],
+['GLW','Glow Plug / Coil','ICE','amber','Diesel preheat','Preheat or engine-management concern; symbol behaviour varies.','Read engine ECU faults; test preheat supply, control and components to OEM specification.','On some vehicles a flashing coil symbol indicates broader engine-management faults.',['P0380']],
+['DEF','AdBlue / SCR','ICE','amber','SCR aftertreatment','SCR/AdBlue warning, fault or remaining-distance alert.','Read SCR and NOx faults; verify fluid quality, dosing and sensor plausibility.','Topping up alone may not clear an SCR system fault.',['P20EE']],
+['HV!','HV System Fault','EV','red','High-voltage system','High-voltage system warning in this training scenario.','Read HV control-module faults and follow documented isolation and verification procedures.','HV work requires appropriate training, approved equipment and OEM procedures.',['P0A0A']],
+['RDY','EV Ready Mode','EV','green','Ready state','Electrified vehicle is in ready-to-drive state.','Confirm vehicle state and interlocks; explain possible silent movement.','Ready indication is a state, not a fault.',[]],
+['LIM','Reduced Power','EV','amber','Power limitation','Propulsion power limited by thermal, battery or protection strategy.','Read powertrain/BMS faults; compare commanded and actual limits and temperatures.','Do not bypass protective system limits.',['P0A7F']],
+['CHG','Charge Cable','EV','blue','Charging connection','Charging cable connected or charge state, depending on vehicle.','Confirm connector lock, charge status and vehicle-specific indicator meaning.','Indicator colours vary by manufacturer; generic training convention only.',[]],
+['SOC','Traction Battery','EV','amber','Traction battery','Traction-battery status or battery-related warning.','Review BMS faults, cell data, temperatures and isolation status through approved access.','Do not open or probe a traction-battery pack.',['P0A80']],
+['RGN','Regen Limited','Hybrid','amber','Regenerative braking','Regenerative braking limited or unavailable.','Check battery temperature/SOC, brake blending and hybrid/EV faults.','Regeneration and friction-brake blending are vehicle-dependent.',['P0A94']],
+['AVAS','AVAS Sounder','EV','amber','Acoustic warning','Acoustic vehicle alerting system warning.','Check DTCs, wiring, sounder operation and applicable market requirements.','Do not disable required pedestrian warning functions.',['B1Axx']],
+['TCM','Gearbox Temp','ICE','red','Transmission','High transmission temperature or related warning.','Reduce load/stop as directed; scan TCM and inspect cooling strategy per OEM.','Do not assume a universal temperature threshold.',['P0711']],
+['FUEL','Low Fuel','ICE','amber','Fuel level','Low fuel reserve indication.','Verify level and sender plausibility if indication is inconsistent.','A low-fuel warning is not itself a DTC.',[]],
+['BELT','Seatbelt','ALL','red','Restraint reminder','Seatbelt reminder or buckle/occupancy state.','Check belt and buckle status; diagnose switch/sensor only if warning persists incorrectly.','Never defeat a restraint reminder.',[]],
+['DOOR','Door / Bonnet','ALL','amber','Closure status','Door, bonnet or tailgate reported open.','Check closures and latch-switch live data if indication is incorrect.','Secure closures before driving.',[]],
+['LAMP','Exterior Bulb','ALL','amber','Exterior lighting','Monitored exterior lighting circuit fault.','Check lamp, fuse, wiring, connector and load compatibility.','LED conversions and bulb monitoring vary by vehicle.',[]],
+['WSH','Washer Fluid','ALL','blue','Washer fluid','Low washer-fluid level where a level sensor is fitted.','Fill reservoir; inspect sensor/circuit if warning remains.','Informational status; meaning varies by vehicle.',[]],
+['KEY','Key / Immobiliser','ALL','amber','Key authorisation','Key recognition or immobiliser authorisation concern.','Try documented spare-key procedure; check key battery and module data.','Do not attempt immobiliser bypasses.',[]],
+['HBM','Main Beam','ALL','blue','Headlamp status','Main-beam headlights active.','Confirm beam selection and use dipped beam when required.','Status indicator, not a fault warning.',[]],
+['ICE','Frost / <4°C','ALL','blue','Ambient temperature','Low-temperature or ice-risk advisory.','Treat as a road-condition advisory and adjust driving.','Threshold and behaviour vary by vehicle.',[]],
+['CRUISE','Cruise Control','ALL','green','Driver assistance','Cruise control engaged or available, depending on vehicle.','Confirm system status and driver override operation.','Status indicator, not proof of autonomous driving.',[]]
 ];
-const $=id=>document.getElementById(id);let selected="mil",testTimer=null;
-const zoneIds={left:"leftLamps",centre:"centreLamps",right:"rightLamps"};
-function makeLamp(item){const b=document.createElement("button");b.type="button";b.className="lamp "+item.color;b.dataset.id=item.id;b.setAttribute("aria-label",item.name);b.title=item.name;b.innerHTML='<span class="glyph" aria-hidden="true"></span><span class="short"></span>';b.querySelector(".glyph").textContent=item.glyph;b.querySelector(".short").textContent=item.short;b.addEventListener("click",()=>selectLight(item.id));return b}
-function render(){Object.values(zoneIds).forEach(id=>$(id).replaceChildren());$("symbolSelect").replaceChildren();lights.forEach(item=>{const lamp=makeLamp(item);$(zoneIds[item.zone]).append(lamp);const opt=document.createElement("option");opt.value=item.id;opt.textContent=item.name;$("symbolSelect").append(opt)});applyFilter();selectLight(selected)}
-function applyFilter(){const f=$("severity").value;document.querySelectorAll(".lamp").forEach(b=>{const item=lights.find(x=>x.id===b.dataset.id);b.classList.toggle("dim",f!=="all"&&item.color!==f);b.disabled=f!=="all"&&item.color!==f});}
-function selectLight(id){const item=lights.find(x=>x.id===id);if(!item)return;selected=id;$("symbolSelect").value=id;document.querySelectorAll(".lamp").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));const colorNames={red:"Red warning",amber:"Amber caution",green:"Green status",blue:"Blue status"};$("readoutIcon").textContent=item.glyph;$("readoutIcon").style.setProperty("--lamp","var(--"+item.color+")");$("readoutTitle").textContent=item.name;$("readoutTags").innerHTML='<span class="tag sev-'+item.color+'">'+colorNames[item.color]+'</span><span class="tag">'+item.urgency+'</span>';$("readoutDetails").replaceChildren();[["Fault meaning",item.meaning],["Possible causes",item.causes],["Recommended action",item.action],["System behaviour",item.context]].forEach(([title,body])=>{const box=document.createElement("div");box.className="detail";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=body;box.append(h,p);$("readoutDetails").append(box)});}
-$("severity").addEventListener("change",()=>{applyFilter();const first=lights.find(x=>$("severity").value==="all"||x.color===$("severity").value);if(first)selectLight(first.id)});$("symbolSelect").addEventListener("change",e=>selectLight(e.target.value));
-$("testBtn").addEventListener("click",()=>{if(testTimer){clearInterval(testTimer);testTimer=null}$("testBtn").disabled=true;$("testBtn").textContent="Self-check running…";const buttons=[...document.querySelectorAll(".lamp")];let step=0;buttons.forEach(b=>b.classList.remove("dim"));testTimer=setInterval(()=>{buttons.forEach(b=>b.style.opacity="0.25");if(step<buttons.length){buttons[step].style.opacity="1";buttons[step].focus({preventScroll:true});step++}else{clearInterval(testTimer);testTimer=null;buttons.forEach(b=>b.style.opacity="");$("testBtn").disabled=false;$("testBtn").textContent="Run cluster test";selectLight(selected)}},115)});render();
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+let active=new Set(['MIL','ABS','TPMS']),selected='MIL',auto=true,manual=false,ignitionTimer=null,phase=0,elapsed=0,last=performance.now(),rpmNow=850,speedNow=0,throttle=12,brake=0,rpmTarget=850;
+const dtcOverrides={'MIL':['P0300','P0171'],'OIL':['P0520'],'TMP':['P0217'],'BAT':['P0562'],'ABS':['C0035'],'SRS':['B0001'],'TPMS':['C0750'],'DPF':['P2463'],'HV!':['P0A0A'],'SOC':['P0A80']};
+function polar(r,a){let t=(a-90)*Math.PI/180;return[180+r*Math.cos(t),180+r*Math.sin(t)]}
+function scale(tickId,labelId,max,majorStep,minorStep){
+ const subdivisions=Math.round(max/minorStep);
+ const majorEvery=Math.round(majorStep/minorStep);
+ for(let i=0;i<=subdivisions;i++){
+  const value=max*i/subdivisions;
+  const major=(i%majorEvery)===0;
+  const angle=-135+270*i/subdivisions;
+  const p1=polar(major?132:137,angle);
+  const p2=polar(major?146:144,angle);
+  const line=document.createElementNS(ns,'line');
+  line.setAttribute('x1',p1[0]);line.setAttribute('y1',p1[1]);
+  line.setAttribute('x2',p2[0]);line.setAttribute('y2',p2[1]);
+  line.setAttribute('class',major?'tick-major':'tick-minor');
+  $(tickId).append(line);
+  if(major){
+   const p=polar(108,angle);
+   const label=document.createElementNS(ns,'text');
+   label.setAttribute('x',p[0]);label.setAttribute('y',p[1]+6);
+   label.setAttribute('class','dial-number');
+   label.textContent=String(Math.round(value));
+   $(labelId).append(label);
+  }
+ }
+}
+// V14 fascia uses a pre-rendered SVG dial face; its graduations are already drawn.
+ // Do not run the legacy dynamic tick generator against non-existent SVG groups.
+function powertrain(){return $('powertrain').value}
+function allowed(d){let p=powertrain();return !(p==='ICE'&&d[2]==='EV')&&!(p==='EV'&&d[2]==='ICE')&&!(p==='Hybrid'&&d[2]==='EV')}
+function codes(){let a=[];active.forEach(c=>{let d=D.find(x=>x[0]===c);if(d&&d[8].length)a.push(...d[8])});return [...new Set(a)]}
+function renderLamps(){let g=$('lampGrid');g.innerHTML='';D.filter(allowed).forEach(d=>{let b=document.createElement('button'),on=active.has(d[0]);b.type='button';b.className='lamp '+(on?'active '+d[3]:'');b.setAttribute('aria-pressed',String(on));b.innerHTML=`<span class="code">${d[0]} · ${d[2]}</span><span class="name">${d[1]}</span><span class="state">${on?'ACTIVE':'INACTIVE'}</span>`;b.onclick=()=>{selected=d[0];renderDetail()};g.append(b)});$('lampCount').textContent=`${g.children.length} indicators · select any tile`}
+function renderDetail(){let d=D.find(x=>x[0]===selected)||D[0];$('detailTitle').textContent=d[0]+' · '+d[1];$('detailSystem').textContent=d[2]+' · '+d[4];$('detailSeverity').textContent=d[3].toUpperCase();$('detailStatus').textContent=active.has(d[0])?'ACTIVE IN SCENARIO':'NOT ACTIVE';$('detailText').textContent=d[5];$('safety').textContent=d[7];$('steps').innerHTML=d[6].split('; ').map(x=>'<li>'+x+'</li>').join('');$('focus').textContent=d[1];$('focus').className='v '+(d[3]==='red'?'red':d[3]==='amber'?'amber':'green');$('lampState').textContent=active.has(d[0])?'ILLUMINATED':'OFF';$('lampState').className='v '+(active.has(d[0])?'red':'green');$('mot').textContent=d[0]==='MIL'?'MOT note: MIL inspection treatment depends on vehicle class, date and exact warning behaviour. Consult the current DVSA MOT inspection manual; this simulator does not determine an MOT result.':'MOT note: inspection treatment depends on vehicle category and applicable DVSA criteria. Consult the current inspection manual.';renderLamps();updateTelemetry()}
+function updateTelemetry(){let c=codes();$('dtcCount').textContent=c.length;$('liveDtc').textContent=c.length;$('clusterDtc').textContent=c.length;$('clusterEcu').textContent=(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';$('liveEcu').textContent='ECU: '+(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';$('codes').textContent=c.length?c.join(' · '):'NONE';$('profile').textContent=$('oem').value+' · '+powertrain();$('ecu').textContent=(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';}
+function meter(id,v,max){$(id).style.width=Math.max(0,Math.min(100,v/max*100))+'%'}
+function update(){let volts=auto?14.15+Math.sin(phase*.7)*.18:13.9+Math.sin(phase)*.12,load=Math.min(100,Math.max(0,10+throttle*.72+Math.sin(phase*1.5)*2)),cool=89+Math.sin(phase*.13)*2+(load>70?3:0);
+ // Needle sweeps follow the instrument scales: tachometer 0-8, speedometer 0-160 mph.
+ const rpmClamped=Math.max(0,Math.min(8000,rpmNow));
+ const speedClamped=Math.max(0,Math.min(160,speedNow));
+ const rpmAngle=177+(rpmClamped/8000)*222;
+ const speedAngle=234+(speedClamped/160)*258;
+ $('rpmNeedle').setAttribute('transform',`rotate(${rpmAngle} 330 450)`);
+ $('speedNeedle').setAttribute('transform',`rotate(${speedAngle} 824 445)`);
+ // Eight progressive red segments, each representing 20 mph of simulated road speed.
+ const roadArc=$('roadSpeedArc');
+ if(roadArc){
+   const progress=Math.max(0,Math.min(1,speedClamped/160));
+   roadArc.style.strokeDashoffset=String(1000*(1-progress));
+ }
+ $('liveLoadBar').setAttribute('width',(250*load/100).toFixed(1));$('liveWarning').textContent=codes().length?'WARNING ALERT':'SYSTEM NORMAL';$('liveWarning').parentElement.setAttribute('class',codes().length?'warning-pill warning-active':'warning-pill');$('rpm').textContent=Math.round(rpmNow).toLocaleString('en-GB');$('liveRpm').textContent=Math.round(rpmNow).toLocaleString('en-GB');if($('rpmSideValue'))$('rpmSideValue').textContent=Math.round(rpmNow).toLocaleString('en-GB');$('mph').textContent=String(Math.round(speedNow));$('liveSpeed').textContent=String(Math.round(speedNow));$('liveState').textContent=speedNow<1?'STATIONARY':'RUNNING / MOVING';$('liveRpmState').textContent=rpmNow<1100?'IDLE':rpmNow>6500?'HIGH RPM':'RUNNING';$('liveRoadRange').textContent=Math.round(speedNow)+' MPH';$('rneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(8000,rpmNow))/8000*270}deg)`;$('sneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(160,speedNow))/160*270}deg)`;$('rpmTop').textContent=Math.round(rpmNow);$('mphTop').textContent=Math.round(speedNow)+' MPH';$('rpmState').textContent=rpmNow<1100?'IDLE':rpmNow>6500?'HIGH RPM':'RUNNING';$('speedState').textContent=speedNow<1?'STATIONARY':'MOVING';$('voltage').textContent=volts.toFixed(1)+' V';$('voltRead').textContent=volts.toFixed(1)+' V';$('coolant').textContent=cool.toFixed(0)+' °C';$('load').textContent=load.toFixed(0)+'%';if($('loadMeterBar'))$('loadMeterBar').style.width=load.toFixed(0)+'%';$('throttleValue').textContent=throttle.toFixed(0)+'%';meter('coolantBar',cool,120);meter('loadBar',load,100);meter('throttleBar',throttle,100);meter('voltBar',volts,16);$('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('throttleOut').textContent=throttle.toFixed(0)+'%';$('brakeOut').textContent=brake.toFixed(0)+'%';$('rpmOut').textContent=Math.round(rpmTarget)+' RPM';}
+function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(auto){phase+=dt;let c=phase%32,autoThrottle=c<7?Math.min(72,c*10):c<19?35:c<26?Math.max(0,35-(c-19)*5):0;throttle=autoThrottle;$('throttle').value=throttle;let targetSpd=Math.max(0,Math.min(85,(autoThrottle*1.05)-(brake*1.25)));speedNow+=(targetSpd-speedNow)*Math.min(1,dt*1.2);let targetRpm=850+throttle*42+(speedNow>3?speedNow*15:0);rpmNow+=(targetRpm-rpmNow)*Math.min(1,dt*2.5);rpmTarget=targetRpm;$('rpmSet').value=Math.max(650,Math.min(7000,rpmTarget));}
+else if(manual){let targetSpeed=Math.max(0,Math.min(160,throttle*1.6-brake*1.8));speedNow+=(targetSpeed-speedNow)*Math.min(1,dt*1.4);let requestedRpm=powertrain()==='EV'?Math.max(0,throttle*65):Math.max(850,Math.min(7000,rpmTarget+throttle*36+speedNow*9));let targetRpm=powertrain()==='EV'?requestedRpm*(1-brake/100):850+(requestedRpm-850)*(1-brake/100);rpmNow+=(targetRpm-rpmNow)*Math.min(1,dt*3)}
+else{speedNow+=(0-speedNow)*Math.min(1,dt*2);rpmNow+=(850-rpmNow)*Math.min(1,dt*2)}
+if(auto||manual)elapsed+=dt;update();requestAnimationFrame(frame)}
+function setManual(){auto=false;manual=true;$('drive').textContent='Live Drive: OFF';$('drive').classList.remove('on');$('modeLabel').textContent='MANUAL INPUT CONTROL'}
+$('throttle').addEventListener('input',e=>{throttle=+e.target.value;setManual();update()});$('brake').addEventListener('input',e=>{brake=+e.target.value;setManual();update()});$('rpmSet').addEventListener('input',e=>{rpmTarget=+e.target.value;setManual();if(powertrain()==='ICE'||powertrain()==='Hybrid')rpmNow=rpmTarget;update()});
+$('drive').onclick=()=>{auto=!auto;manual=false;$('drive').textContent='Live Drive: '+(auto?'ON':'OFF');$('drive').classList.toggle('on',auto);$('modeLabel').textContent=auto?'AUTO DRIVE SIMULATION':'SIMULATION PAUSED';if(!auto){throttle=0;$('throttle').value=0}};
+$('ignition').onclick=()=>{if(ignitionTimer)clearTimeout(ignitionTimer);let saved=new Set(active);active=new Set(D.map(d=>d[0]));selected='MIL';renderDetail();$('ignition').textContent='Bulb Check Running';$('ignition').disabled=true;ignitionTimer=setTimeout(()=>{active=saved;$('ignition').disabled=false;$('ignition').textContent='Ignition Check';renderDetail();ignitionTimer=null},2200)};
+$('clear').onclick=()=>{active.clear();if(ignitionTimer){clearTimeout(ignitionTimer);ignitionTimer=null;$('ignition').disabled=false;$('ignition').textContent='Ignition Check'}renderDetail()};
+$('single').onclick=()=>{active=new Set(['MIL']);selected='MIL';renderDetail()};$('multi').onclick=()=>{active=new Set(['MIL','ABS','TPMS']);selected='MIL';renderDetail()};
+$('reset').onclick=()=>{active=new Set(['MIL','ABS','TPMS']);selected='MIL';throttle=12;brake=0;rpmTarget=850;rpmNow=850;speedNow=0;phase=0;elapsed=0;auto=true;manual=false;$('throttle').value=12;$('brake').value=0;$('rpmSet').value=850;$('drive').textContent='Live Drive: ON';$('drive').classList.add('on');$('modeLabel').textContent='AUTO DRIVE SIMULATION';renderDetail()};
+$('oem').onchange=updateTelemetry;$('powertrain').onchange=()=>{let p=powertrain();if(p==='EV'){rpmNow=0;rpmTarget=0}else{rpmNow=850;rpmTarget=850}renderDetail()};
+$('copy').onclick=async()=>{let source='<!doctype html>\\n'+document.documentElement.outerHTML;try{await navigator.clipboard.writeText(source);$('copy').textContent='HTML Copied'}catch(e){let t=document.createElement('textarea');t.value=source;document.body.append(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='HTML Copied'}setTimeout(()=>$('copy').textContent='Copy HTML',1800)};
+$('download').onclick=()=>{let source='<!doctype html>\\n'+document.documentElement.outerHTML,blob=new Blob([source],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='tracemethod-virtual-cockpit.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+renderDetail();update();requestAnimationFrame(frame);
+})();
+
 </script>
-</body>
-</html>
+</body></html>
