@@ -22,4 +22,4 @@ A successful source merge is not proof of publication. A successful workflow is 
 
 ## Current source sync
 
-The diagnostic-library source was updated at commit `90dcfbbbad0a8eb060bcf71487cc3c3b904a754d` to replace the legacy AutoLogic wordmark on the Code Reader with TraceMethod Academy branding. This Academy repository change records that source sync and triggers a fresh assembled-site publication.
+The diagnostic-library source was updated at commit `086c6e825f528340df4b6b5d0170e275b073bc6b` to refine the TraceMethod Academy overlay so it fully covers the legacy AutoLogic wordmark on the Code Reader. This Academy repository change records that source sync and triggers a fresh assembled-site publication.
