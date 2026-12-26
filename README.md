@@ -22,4 +22,4 @@ A successful source merge is not proof of publication. A successful workflow is 
 
 ## Current source sync
 
-The diagnostic-library source was updated at commit `f0557c5522f4d943f2b1c90739c7422fe5c3ed3b` to add source-linked, scope-limited OEM and SAE evidence notes to the P0171, P0300, battery-discharge, starting-fault and OBD-II guides. This Academy repository change records that source sync and triggers a fresh assembled-site publication.
+The diagnostic-library source was updated at commit `90dcfbbbad0a8eb060bcf71487cc3c3b904a754d` to replace the legacy AutoLogic wordmark on the Code Reader with TraceMethod Academy branding. This Academy repository change records that source sync and triggers a fresh assembled-site publication.
