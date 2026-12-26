@@ -147,7 +147,9 @@ jobs:
           cp ../v4/interactive-instrument-cluster/fascia-v21.png /tmp/deploy/interactive-instrument-cluster/fascia-v21.png
           # Validate the responsive simulator, animated gauges, road-speed arc and warning-light dataset.
           grep -q 'Interactive Instrument Cluster' /tmp/deploy/interactive-instrument-cluster/index.html
-          grep -q 'roadSpeedArc' /tmp/deploy/interactive-instrument-cluster/index.html
+          grep -q 'roadSpeedSegments' /tmp/deploy/interactive-instrument-cluster/index.html
+          for segment in 1 2 3 4 5 6 7 8; do grep -q "roadSpeedSegment${segment}" /tmp/deploy/interactive-instrument-cluster/index.html; done
+          grep -q '31 indicators' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'requestAnimationFrame(frame)' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'id="throttle"' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'id="brake"' /tmp/deploy/interactive-instrument-cluster/index.html
