@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: main
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
