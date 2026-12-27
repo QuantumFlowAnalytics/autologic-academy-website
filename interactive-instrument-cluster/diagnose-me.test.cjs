@@ -110,3 +110,124 @@ test('interactive module is isolated and includes required progression controls'
   assert.match(appSource, /aria-pressed/);
   assert.match(appSource, /SIMULATED TRAINING DATA/);
 });
+
+
+function createInteractionHarness() {
+  const rootHandlers = {};
+  const lampHandlers = {};
+  const externalHandlers = {};
+  const journeyItems = Array.from({ length: 4 }, () => ({
+    attributes: {},
+    getAttribute(name) { return this.attributes[name] || null; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  }));
+  const root = {
+    innerHTML: '',
+    addEventListener(name, handler) { rootHandlers[name] = handler; },
+    scrollIntoView() {}
+  };
+  const lampGrid = {
+    addEventListener(name, handler) { lampHandlers[name] = handler; }
+  };
+  const tryButton = {
+    addEventListener(name, handler) { externalHandlers[name] = handler; }
+  };
+  const document = {
+    getElementById(id) {
+      if (id === 'diagnoseMe') return root;
+      if (id === 'lampGrid') return lampGrid;
+      if (id === 'dm-try-another') return tryButton;
+      return null;
+    },
+    querySelectorAll(selector) {
+      return selector === '[data-journey-stage]' ? journeyItems : [];
+    }
+  };
+  const window = { DIAGNOSE_ME_SCENARIOS: scenarios };
+  vm.runInNewContext(appSource, { window, document }, { filename: 'diagnose-me.js' });
+
+  function rootClick(selector, attribute, value) {
+    const matched = {
+      disabled: false,
+      getAttribute(name) { return name === attribute ? value : null; }
+    };
+    const target = {
+      closest(query) { return query === selector ? matched : null; }
+    };
+    rootHandlers.click({ target });
+  }
+
+  return { root, rootHandlers, lampHandlers, externalHandlers, journeyItems, window, rootClick };
+}
+
+test('P0300 interaction completes all four stages in the required order', () => {
+  const ui = createInteractionHarness();
+  ui.rootClick('[data-scenario-id]', 'data-scenario-id', 'p0300-misfire');
+  assert.match(ui.root.innerHTML, /STAGE 1/);
+  assert.match(ui.root.innerHTML, /Review diagnostic evidence/);
+
+  ui.rootClick('[data-action]', 'data-action', 'next-evidence');
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 1);
+  assert.match(ui.root.innerHTML, /STAGE 2/);
+  assert.match(ui.root.innerHTML, /STFT Bank 1/);
+
+  ui.rootClick('[data-action]', 'data-action', 'next-evidence');
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 2);
+  assert.match(ui.root.innerHTML, /STAGE 3/);
+  assert.match(ui.root.innerHTML, /Check answer/);
+
+  ui.rootClick('[data-option-id]', 'data-option-id', 'b');
+  ui.rootClick('[data-action]', 'data-action', 'check-answer');
+  assert.match(ui.root.innerHTML, /Not the best next test/);
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().wrongAnswers, 1);
+
+  ui.rootClick('[data-option-id]', 'data-option-id', 'a');
+  ui.rootClick('[data-action]', 'data-action', 'check-answer');
+  assert.match(ui.root.innerHTML, /Idle-sensitive correction pattern observed/);
+  assert.match(ui.root.innerHTML, /NEXT TARGETED TEST/);
+
+  ui.rootClick('[data-action]', 'data-action', 'run-next-test');
+  assert.match(ui.root.innerHTML, /Required test sequence completed/);
+  ui.rootClick('[data-action]', 'data-action', 'view-conclusion');
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 3);
+  assert.match(ui.root.innerHTML, /Intake manifold gasket leak/);
+  assert.match(ui.root.innerHTML, /Post-repair verification/);
+});
+
+test('P0171 scenario can be selected and completed independently', () => {
+  const ui = createInteractionHarness();
+  ui.rootClick('[data-scenario-id]', 'data-scenario-id', 'p0171-lean-bank1');
+  assert.match(ui.root.innerHTML, /System Too Lean/);
+  ui.rootClick('[data-action]', 'data-action', 'next-evidence');
+  ui.rootClick('[data-action]', 'data-action', 'next-evidence');
+  ui.rootClick('[data-option-id]', 'data-option-id', 'a');
+  ui.rootClick('[data-action]', 'data-action', 'check-answer');
+  assert.match(ui.root.innerHTML, /Airflow plausible; fuel pressure within this scenario reference/);
+  ui.rootClick('[data-action]', 'data-action', 'run-next-test');
+  ui.rootClick('[data-action]', 'data-action', 'view-conclusion');
+  assert.match(ui.root.innerHTML, /Post-MAF intake duct leak/);
+});
+
+test('Try Another Scenario resets the challenge to the scenario picker', () => {
+  const ui = createInteractionHarness();
+  ui.rootClick('[data-scenario-id]', 'data-scenario-id', 'p0300-misfire');
+  ui.externalHandlers.click();
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().scenarioId, null);
+  assert.match(ui.root.innerHTML, /Choose a diagnostic challenge/);
+});
+
+test('selecting the MIL warning tile launches the P0300 challenge', () => {
+  const ui = createInteractionHarness();
+  const lamp = {
+    querySelector(selector) {
+      return selector === '.code' ? { textContent: 'MIL · ICE' } : null;
+    }
+  };
+  ui.lampHandlers.click({
+    target: {
+      closest(selector) { return selector === 'button.lamp' ? lamp : null; }
+    }
+  });
+  assert.equal(ui.window.TraceMethodDiagnoseMe.getState().scenarioId, 'p0300-misfire');
+  assert.match(ui.root.innerHTML, /Random \/ Multiple Cylinder Misfire/);
+});
