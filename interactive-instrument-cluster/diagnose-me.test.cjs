@@ -95,6 +95,7 @@ test('cockpit integration references the original V21 fascia and all three local
   assert.match(html, /class="diagnose-layout"/);
   assert.match(html, /id="dm-journey-strip"/);
   assert.match(html, /id="dm-try-another"/);
+  assert.match(html, /id="dm-live-telemetry-grid"/);
 });
 
 test('the new layout has mobile breakpoints and reduced-motion support', () => {
@@ -139,11 +140,13 @@ function createInteractionHarness() {
   const tryButton = {
     addEventListener(name, handler) { externalHandlers[name] = handler; }
   };
+  const telemetryGrid = { innerHTML: '' };
   const document = {
     getElementById(id) {
       if (id === 'diagnoseMe') return root;
       if (id === 'lampGrid') return lampGrid;
       if (id === 'dm-try-another') return tryButton;
+      if (id === 'dm-live-telemetry-grid') return telemetryGrid;
       return null;
     },
     querySelectorAll(selector) {
@@ -164,7 +167,7 @@ function createInteractionHarness() {
     rootHandlers.click({ target });
   }
 
-  return { root, rootHandlers, lampHandlers, externalHandlers, journeyItems, window, rootClick };
+  return { root, rootHandlers, lampHandlers, externalHandlers, journeyItems, telemetryGrid, window, rootClick };
 }
 
 test('P0300 interaction completes all four stages in the required order', () => {
@@ -172,6 +175,7 @@ test('P0300 interaction completes all four stages in the required order', () => 
   ui.rootClick('[data-scenario-id]', 'data-scenario-id', 'p0300-misfire');
   assert.match(ui.root.innerHTML, /STAGE 1/);
   assert.match(ui.root.innerHTML, /Review diagnostic evidence/);
+  assert.match(ui.telemetryGrid.innerHTML, /\\+12\\.4/);
 
   ui.rootClick('[data-action]', 'data-action', 'next-evidence');
   assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 1);
@@ -208,6 +212,7 @@ test('P0171 scenario can be selected and completed independently', () => {
   const ui = createInteractionHarness();
   ui.rootClick('[data-scenario-id]', 'data-scenario-id', 'p0171-lean-bank1');
   assert.match(ui.root.innerHTML, /System Too Lean/);
+  assert.match(ui.telemetryGrid.innerHTML, /\\+19\\.5/);
   ui.rootClick('[data-action]', 'data-action', 'next-evidence');
   ui.rootClick('[data-action]', 'data-action', 'next-evidence');
   ui.rootClick('[data-option-id]', 'data-option-id', 'a');
