@@ -137,6 +137,10 @@
         status: 'Verified by the recorded simulated test sequence',
         limitations: 'This is a pre-authored training outcome. It is not a diagnosis of a real vehicle and does not prove that every P0300 or adjacent-cylinder misfire is caused by an intake gasket.'
       },
+      alternativeRoutes: [
+        { title: 'If the smoke test finds no intake leak', condition: 'The intake tract passes the smoke test, but cylinder 2 and 3 misfire activity remains.', nextTest: 'Investigate ignition: inspect plug condition and coil supply/ground; where the coil design permits, perform a controlled coil swap and see whether the misfire follows the component.', purpose: 'A misfire that follows a component supports an ignition-component fault. If it remains on the same cylinders, continue with injector and mechanical tests.' },
+        { title: 'If ignition testing does not isolate the fault', condition: 'Misfire activity remains on the same cylinders and ignition performance is satisfactory.', nextTest: 'Perform an injector balance or suitable injector electrical/flow test, followed by relative compression and cylinder leak-down testing where indicated.', purpose: 'These tests help distinguish fuel delivery from cylinder sealing or mechanical faults. Use the vehicle-specific procedure and specifications.' }
+      ],
       learningObjectives: [
         'Distinguish an observed misfire from its possible causes.',
         'Interpret positive fuel correction without assuming causation.',
@@ -273,6 +277,10 @@
         status: 'Verified by the recorded simulated test sequence',
         limitations: 'This is a pre-authored training outcome. It is not a real vehicle diagnosis. The MAF and pressure reference values are not universal specifications.'
       },
+      alternativeRoutes: [
+        { title: 'If the intake smoke test finds no leak', condition: 'The intake tract passes the smoke test but positive correction remains.', nextTest: 'Check for an exhaust leak upstream of the oxygen sensor and verify the sensor type, heater operation and response plausibility using the correct test method.', purpose: 'This helps distinguish a misleading oxygen-sensor signal or exhaust dilution from a genuine mixture fault.' },
+        { title: 'If sensor and exhaust checks are satisfactory', condition: 'Airflow and sensor signals are plausible but the lean correction persists, particularly under load.', nextTest: 'Measure fuel pressure and delivery volume under the specified load; assess injector balance and MAF signal integrity against exact vehicle data.', purpose: 'This investigates inadequate fuel delivery, injector restriction or airflow measurement error without assuming a universal pressure or airflow threshold.' }
+      ],
       learningObjectives: [
         'Interpret P0171 as a system-level lean indication rather than a failed-component diagnosis.',
         'Understand the limitations of a narrowband oxygen-sensor voltage.',
