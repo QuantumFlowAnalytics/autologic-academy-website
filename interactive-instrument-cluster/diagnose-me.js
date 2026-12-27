@@ -273,8 +273,9 @@
       }
     } else if (action === 'back') {
       if (state.stage > 0) {
+        const scenarioForBack = currentScenario();
         state.stage -= 1;
-        const focusTarget = state.stage === 2 && state.completedTestIds.length === scenario.testSequence.length
+        const focusTarget = state.stage === 2 && scenarioForBack && state.completedTestIds.length === scenarioForBack.testSequence.length
           ? '[data-action="view-conclusion"]'
           : state.stage === 2 ? '[data-action="check-answer"]' : '[data-action="next-evidence"]';
         render(focusTarget);
