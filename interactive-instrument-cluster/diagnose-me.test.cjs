@@ -123,7 +123,12 @@ function createInteractionHarness() {
   }));
   const root = {
     innerHTML: '',
+    lastFocused: null,
     addEventListener(name, handler) { rootHandlers[name] = handler; },
+    querySelector(selector) {
+      const self = this;
+      return { focus() { self.lastFocused = selector; } };
+    },
     scrollIntoView() {}
   };
   const lampGrid = {
@@ -175,6 +180,7 @@ test('P0300 interaction completes all four stages in the required order', () => 
   assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 2);
   assert.match(ui.root.innerHTML, /STAGE 3/);
   assert.match(ui.root.innerHTML, /Check answer/);
+  assert.equal(ui.root.lastFocused, '[data-option-id="a"]');
 
   ui.rootClick('[data-option-id]', 'data-option-id', 'b');
   ui.rootClick('[data-action]', 'data-action', 'check-answer');
