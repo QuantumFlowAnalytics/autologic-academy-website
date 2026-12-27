@@ -191,6 +191,7 @@ test('P0300 interaction completes all four stages in the required order', () => 
 
   ui.rootClick('[data-option-id]', 'data-option-id', 'a');
   ui.rootClick('[data-action]', 'data-action', 'check-answer');
+  assert.match(ui.root.innerHTML, /Correct selection/);
   assert.match(ui.root.innerHTML, /Idle-sensitive correction pattern observed/);
   assert.match(ui.root.innerHTML, /NEXT TARGETED TEST/);
 
