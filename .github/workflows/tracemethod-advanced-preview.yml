@@ -1,0 +1,53 @@
+name: TraceMethod Advanced Cockpit Preview Package
+
+on:
+  pull_request:
+    branches:
+      - feature/tracemethod-advanced-virtual-cockpit-v2
+    paths:
+      - 'advanced-virtual-cockpit/**'
+      - 'interactive-instrument-cluster/fascia-v21.png'
+      - '.github/workflows/tracemethod-advanced-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: |
+          node --check advanced-virtual-cockpit/diagnose-me.js
+          node --check advanced-virtual-cockpit/diagnose-me-data.js
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('advanced-virtual-cockpit/index.html', 'utf8');
+          const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+          if (!match) throw new Error('Inline simulator script not found');
+          new Function(match[1]);
+          console.log('Inline cockpit JavaScript syntax: PASS');
+          NODE
+      - name: Verify required assets
+        run: |
+          test -s advanced-virtual-cockpit/index.html
+          test -s advanced-virtual-cockpit/diagnose-me.css
+          test -s advanced-virtual-cockpit/diagnose-me.js
+          test -s advanced-virtual-cockpit/diagnose-me-data.js
+          test -s interactive-instrument-cluster/fascia-v21.png
+      - name: Build Cloudflare upload package
+        run: |
+          zip -r tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit interactive-instrument-cluster/fascia-v21.png
+      - name: Upload preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracemethod-advanced-vehicle-effects
+          path: tracemethod-advanced-vehicle-effects.zip
+          if-no-files-found: error
+          retention-days: 14
