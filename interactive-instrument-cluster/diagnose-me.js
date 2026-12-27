@@ -186,6 +186,11 @@
       '<div class="dm-stage-content" id="dm-stage-content">' + content + '</div>' +
       (state.stage > 0 ? '<div class="dm-navigation">' + button('← Back', 'back', 'dm-button dm-button-secondary') + '</div>' : '') +
       '<p class="dm-simulation-note">SIMULATED TRAINING DATA — NOT CONNECTED TO A VEHICLE</p>';
+    const journey = document.querySelectorAll('[data-journey-stage]');
+    journey.forEach(function (item) {
+      const index = Number(item.getAttribute('data-journey-stage'));
+      item.setAttribute('data-state', index < state.stage ? 'complete' : index === state.stage ? 'current' : 'upcoming');
+    });
   };
 
   const chooseScenario = function (id) {
@@ -277,6 +282,20 @@
         chooseScenario('p0300-misfire');
         root.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+    });
+  }
+
+  const tryAnotherButton = document.getElementById('dm-try-another');
+  if (tryAnotherButton) {
+    tryAnotherButton.addEventListener('click', function () {
+      state.scenarioId = null;
+      state.stage = 0;
+      state.selectedOptionId = null;
+      state.completedTestIds = [];
+      state.feedback = null;
+      state.wrongAnswers = 0;
+      render();
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
