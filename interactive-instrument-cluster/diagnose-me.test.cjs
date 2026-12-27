@@ -81,6 +81,8 @@ test('each scenario contains repair verification, conclusion and learning object
     assert.ok(scenario.conclusion.explanation);
     assert.ok(scenario.conclusion.limitations);
     assert.ok(scenario.learningObjectives.length >= 3);
+    assert.ok(scenario.alternativeRoutes.length >= 2);
+    assert.ok(scenario.alternativeRoutes.every(route => route.condition && route.nextTest && route.purpose));
   }
 });
 
@@ -198,6 +200,7 @@ test('P0300 interaction completes all four stages in the required order', () => 
   assert.equal(ui.window.TraceMethodDiagnoseMe.getState().stage, 3);
   assert.match(ui.root.innerHTML, /Intake manifold gasket leak/);
   assert.match(ui.root.innerHTML, /Post-repair verification/);
+  assert.match(ui.root.innerHTML, /What if the tests had not found this fault/);
 });
 
 test('P0171 scenario can be selected and completed independently', () => {
