@@ -140,6 +140,10 @@
 
     let output = '<div class="dm-intro"><p class="dm-kicker">STAGE 3 · INVESTIGATE</p><h3>Diagnostic test sequence</h3>' +
       '<p>Read each result carefully. A screening result supports or weakens a hypothesis; it does not automatically prove a root cause.</p></div>';
+    if (state.feedback && state.feedback.correct) {
+      output += '<div class="dm-feedback positive" role="status"><strong>Correct selection</strong><p>' +
+        escapeHtml(state.feedback.text) + '</p></div>';
+    }
     completed.forEach(function (test, index) { output += renderTestResult(test, index); });
 
     if (completed.length < scenario.testSequence.length) {
@@ -245,6 +249,7 @@
     const nextTest = scenario.testSequence[state.completedTestIds.length];
     if (!nextTest) return;
     state.completedTestIds.push(nextTest.id);
+    state.feedback = null;
     const focusTarget = state.completedTestIds.length < scenario.testSequence.length
       ? '[data-action="run-next-test"]'
       : '[data-action="view-conclusion"]';
