@@ -203,6 +203,15 @@
       '<div class="dm-stage-content" id="dm-stage-content" aria-live="polite" aria-atomic="false">' + content + '</div>' +
       (state.stage > 0 ? '<div class="dm-navigation">' + button('← Back', 'back', 'dm-button dm-button-secondary') + '</div>' : '') +
       '<p class="dm-simulation-note">SIMULATED TRAINING DATA — NOT CONNECTED TO A VEHICLE</p>';
+    const telemetryGrid = document.getElementById('dm-live-telemetry-grid');
+    if (telemetryGrid) {
+      telemetryGrid.innerHTML = scenario
+        ? scenario.telemetry.slice(0, 6).map(function (item) {
+            return '<div class="dm-live-reading"><span>' + escapeHtml(item.label) + '</span><strong>' +
+              escapeHtml(item.value) + ' ' + escapeHtml(item.unit) + '</strong></div>';
+          }).join('')
+        : '<p class="dm-live-empty">Choose a diagnostic scenario to load its simulated measurements.</p>';
+    }
     const journey = document.querySelectorAll('[data-journey-stage]');
     journey.forEach(function (item) {
       const index = Number(item.getAttribute('data-journey-stage'));
