@@ -65,6 +65,13 @@ test('each diagnostic test has a procedure, result and valid next-test link', ()
   }
 });
 
+test('P0300 misfire counts include all cylinders and an explicit observation window', () => {
+  const scenario = scenarios.find(item => item.id === 'p0300-misfire');
+  const counters = scenario.telemetry.filter(item => item.id.startsWith('misfire-cyl'));
+  assert.equal(counters.length, 4);
+  assert.ok(counters.every(item => item.observationWindow === '10-second warm-idle capture'));
+});
+
 test('each scenario contains repair verification, conclusion and learning objectives', () => {
   for (const scenario of scenarios) {
     assert.ok(scenario.repair.action);
