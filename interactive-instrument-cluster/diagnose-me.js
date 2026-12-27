@@ -176,7 +176,7 @@
       button('Restart this scenario', 'restart-scenario', 'dm-button dm-button-secondary');
   };
 
-  const render = function () {
+  const render = function (focusSelector) {
     const scenario = currentScenario();
     let content = '';
     if (state.stage === 0) content = scenario ? renderStageOne(scenario) : renderScenarioPicker();
@@ -189,7 +189,7 @@
       '<h2>Diagnose Me!</h2><p>Work through a real-world style diagnostic challenge.</p></div>' +
       '<span class="dm-stage-badge">Step ' + (state.stage + 1) + ' of 4</span></div>' +
       renderProgress() +
-      '<div class="dm-stage-content" id="dm-stage-content">' + content + '</div>' +
+      '<div class="dm-stage-content" id="dm-stage-content" aria-live="polite" aria-atomic="false">' + content + '</div>' +
       (state.stage > 0 ? '<div class="dm-navigation">' + button('← Back', 'back', 'dm-button dm-button-secondary') + '</div>' : '') +
       '<p class="dm-simulation-note">SIMULATED TRAINING DATA — NOT CONNECTED TO A VEHICLE</p>';
     const journey = document.querySelectorAll('[data-journey-stage]');
@@ -197,6 +197,10 @@
       const index = Number(item.getAttribute('data-journey-stage'));
       item.setAttribute('data-state', index < state.stage ? 'complete' : index === state.stage ? 'current' : 'upcoming');
     });
+    if (focusSelector && typeof root.querySelector === 'function') {
+      const focusTarget = root.querySelector(focusSelector);
+      if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
+    }
   };
 
   const chooseScenario = function (id) {
@@ -208,7 +212,7 @@
     state.feedback = null;
     state.wrongAnswers = 0;
     state.started = true;
-    render();
+    render('[data-action="next-evidence"]');
   };
 
   const checkAnswer = function () {
@@ -219,13 +223,13 @@
     if (!option.correct) {
       state.wrongAnswers += 1;
       state.feedback = { correct: false, text: option.feedback };
-      render();
+      render('[data-action="check-answer"]');
       return;
     }
     state.feedback = { correct: true, text: option.feedback };
     const firstTest = scenario.testSequence[0];
     if (firstTest) state.completedTestIds = [firstTest.id];
-    render();
+    render('[data-action="run-next-test"]');
   };
 
   const runNextTest = function () {
@@ -234,7 +238,10 @@
     const nextTest = scenario.testSequence[state.completedTestIds.length];
     if (!nextTest) return;
     state.completedTestIds.push(nextTest.id);
-    render();
+    const focusTarget = state.completedTestIds.length < scenario.testSequence.length
+      ? '[data-action="run-next-test"]'
+      : '[data-action="view-conclusion"]';
+    render(focusTarget);
   };
 
   root.addEventListener('click', function (event) {
@@ -247,7 +254,7 @@
     if (optionButton) {
       state.selectedOptionId = optionButton.getAttribute('data-option-id');
       state.feedback = null;
-      render();
+      render('[data-option-id="' + state.selectedOptionId + '"]');
       return;
     }
     const actionButton = event.target.closest('[data-action]');
@@ -255,17 +262,23 @@
     const action = actionButton.getAttribute('data-action');
     if (action === 'check-answer') checkAnswer();
     else if (action === 'next-evidence') {
-      if (currentScenario() && state.stage < 2) { state.stage += 1; state.selectedOptionId = null; state.feedback = null; render(); }
+      if (currentScenario() && state.stage < 2) { state.stage += 1; state.selectedOptionId = null; state.feedback = null; render(state.stage === 2 ? '[data-option-id="a"]' : '[data-action="next-evidence"]'); }
     }
     else if (action === 'run-next-test') runNextTest();
     else if (action === 'view-conclusion') {
       const scenario = currentScenario();
       if (scenario && state.completedTestIds.length === scenario.testSequence.length) {
         state.stage = 3;
-        render();
+        render('[data-action="back"]');
       }
     } else if (action === 'back') {
-      if (state.stage > 0) { state.stage -= 1; render(); }
+      if (state.stage > 0) {
+        state.stage -= 1;
+        const focusTarget = state.stage === 2 && state.completedTestIds.length === scenario.testSequence.length
+          ? '[data-action="view-conclusion"]'
+          : state.stage === 2 ? '[data-action="check-answer"]' : '[data-action="next-evidence"]';
+        render(focusTarget);
+      }
     } else if (action === 'another-scenario') {
       state.scenarioId = null;
       state.stage = 0;
@@ -273,7 +286,7 @@
       state.completedTestIds = [];
       state.feedback = null;
       state.wrongAnswers = 0;
-      render();
+      render('[data-scenario-id]');
     } else if (action === 'restart-scenario') {
       const id = state.scenarioId;
       chooseScenario(id);
@@ -303,7 +316,7 @@
       state.completedTestIds = [];
       state.feedback = null;
       state.wrongAnswers = 0;
-      render();
+      render('[data-scenario-id]');
       root.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
@@ -317,7 +330,7 @@
       state.completedTestIds = [];
       state.feedback = null;
       state.wrongAnswers = 0;
-      render();
+      render('[data-scenario-id]');
     },
     getState: function () {
       return {
