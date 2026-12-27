@@ -246,3 +246,18 @@ test('selecting the MIL warning tile launches the P0300 challenge', () => {
   assert.equal(ui.window.TraceMethodDiagnoseMe.getState().scenarioId, 'p0300-misfire');
   assert.match(ui.root.innerHTML, /Random \/ Multiple Cylinder Misfire/);
 });
+
+
+test('mobile layout places the guided diagnostic challenge before the cockpit', () => {
+  assert.match(css, /@media\(max-width:820px\)[\s\S]*?#diagnoseMe\{order:1\}[\s\S]*?\.diagnose-cockpit-column\{order:2\}/);
+  assert.match(css, /min-height:48px/);
+  assert.match(css, /@media\(max-width:480px\)[\s\S]*?\.dm-telemetry-grid\{grid-template-columns:1fr\}/);
+});
+
+test('beginner glossary and professional interpretation guidance are present', () => {
+  assert.match(appSource, /plain-English guide/);
+  assert.match(appSource, /Short-term fuel trim/);
+  assert.match(appSource, /Long-term fuel trim/);
+  assert.match(appSource, /Professional interpretation/);
+  assert.match(appSource, /OEM test specifications/);
+});
