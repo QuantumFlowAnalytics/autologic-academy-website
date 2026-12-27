@@ -73,7 +73,8 @@
         return '<div class="dm-dtc-row"><strong>' + escapeHtml(dtc.code) + '</strong><span>' +
           escapeHtml(dtc.description) + '</span><em>' + escapeHtml(dtc.status) + '</em></div>';
       }).join('') + '</div>' +
-      '<p class="dm-guidance">Your task is to establish why the warning is present. The code identifies the system-level fault; it does not, by itself, identify a failed component.</p>';
+      '<p class="dm-guidance">Your task is to establish why the warning is present. The code identifies the system-level fault; it does not, by itself, identify a failed component.</p>' +
+      button('Review diagnostic evidence <span aria-hidden="true">→</span>', 'next-evidence', 'dm-button dm-button-primary');
   };
 
   const renderStageTwo = function (scenario) {
@@ -96,13 +97,17 @@
           escapeHtml(item.position) + '</span></summary><p><b>Supporting evidence:</b> ' + escapeHtml(item.supports) +
           '</p><p><b>Evidence still needed / limitations:</b> ' + escapeHtml(item.against) + '</p></details>';
       }).join('') + '</div>' +
-      '<div class="dm-cautions"><h4>Interpretation limits</h4>' + list(scenario.evidenceCautions) + '</div>';
+      '<div class="dm-cautions"><h4>Interpretation limits</h4>' + list(scenario.evidenceCautions) + '</div>' +
+      button('Choose a diagnostic test <span aria-hidden="true">→</span>', 'next-evidence', 'dm-button dm-button-primary');
   };
 
   const renderTestResult = function (test, index) {
     const result = test.result;
     return '<article class="dm-test-result"><div class="dm-test-result-head"><span>TEST ' + (index + 1) +
       ' COMPLETED · SIMULATED RESULT</span><h4>' + escapeHtml(result.title) + '</h4></div>' +
+      '<p class="dm-test-purpose"><b>Purpose:</b> ' + escapeHtml(test.purpose) + '</p>' +
+      '<p class="dm-test-purpose"><b>Equipment:</b> ' + escapeHtml(test.equipment) + '</p>' +
+      '<div class="dm-test-procedure"><b>Procedure performed</b>' + list(test.procedure) + '</div>' +
       '<div class="dm-result-readings">' + result.readings.map(function (reading) {
         return '<div><span>' + escapeHtml(reading.label) + '</span><strong>' + escapeHtml(reading.value) + '</strong></div>';
       }).join('') + '</div><p>' + escapeHtml(result.interpretation) + '</p>' +
@@ -248,6 +253,9 @@
     if (!actionButton || actionButton.disabled) return;
     const action = actionButton.getAttribute('data-action');
     if (action === 'check-answer') checkAnswer();
+    else if (action === 'next-evidence') {
+      if (currentScenario() && state.stage < 2) { state.stage += 1; state.selectedOptionId = null; state.feedback = null; render(); }
+    }
     else if (action === 'run-next-test') runNextTest();
     else if (action === 'view-conclusion') {
       const scenario = currentScenario();
