@@ -43,9 +43,9 @@ jobs:
           const fs = require('fs');
           const html = fs.readFileSync('advanced-virtual-cockpit/index.html', 'utf8');
           const start = html.indexOf('const D=[');
-          const end = html.indexOf('\\n];', start);
+          const end = html.indexOf('\n];', start);
           if (start < 0 || end < 0) throw new Error('Indicator data array not found');
-          const count = (html.slice(start, end).match(/^\\[/gm) || []).length;
+          const count = (html.slice(start, end).match(/^\[/gm) || []).length;
           if (count !== 31) throw new Error(`Expected 31 indicators, found ${count}`);
           const render = html.slice(html.indexOf('function renderLamps'), html.indexOf('function renderDetail'));
           if (!render.includes('D.forEach(d=>')) throw new Error('Unfiltered 31-indicator renderer missing');
