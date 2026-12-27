@@ -169,6 +169,13 @@
         return '<div><span>' + escapeHtml(item.label) + '</span><strong>' + escapeHtml(item.value) + '</strong></div>';
       }).join('') + '</div></div>' +
       '<div class="dm-cautions"><h4>Important limitation</h4><p>' + escapeHtml(scenario.conclusion.limitations) + '</p></div>' +
+      '<details class="dm-alt-routes"><summary>What if the tests had not found this fault?</summary>' +
+      '<p>These are the next evidence-led routes if the simulated findings differ. They are not tests performed in the successful path above.</p>' +
+      scenario.alternativeRoutes.map(function (route) {
+        return '<article><h5>' + escapeHtml(route.title) + '</h5><p><b>Condition:</b> ' +
+          escapeHtml(route.condition) + '</p><p><b>Next investigation:</b> ' + escapeHtml(route.nextTest) +
+          '</p><p><b>Purpose:</b> ' + escapeHtml(route.purpose) + '</p></article>';
+      }).join('') + '</details>' +
       '<div class="dm-learning"><h4>What you have learned</h4>' + list(scenario.learningObjectives) + '</div>' +
       '<div class="dm-score"><span>Challenge result</span><strong>' + score + '/100</strong><small>' +
       (state.wrongAnswers ? state.wrongAnswers + ' incorrect selection(s) reviewed' : 'First-choice diagnostic selection') + '</small></div>' +
