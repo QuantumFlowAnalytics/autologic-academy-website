@@ -50,7 +50,8 @@
   const renderScenarioPicker = function () {
     return '<div class="dm-intro"><p class="dm-kicker">STAGE 1 · IDENTIFY THE FAULT</p>' +
       '<h3>Choose a diagnostic challenge</h3>' +
-      '<p>Select a scenario, or select the illuminated MIL warning indicator in the instrument warning panel. These are simulated training cases.</p></div>' +
+      '<p>Select a scenario to begin. TraceMethod will guide you through the complaint, evidence, test selection and conclusion. You can work through the plain-English explanation first, then open the technical details as your confidence grows.</p></div>' +
+      '<div class="dm-pro-note"><strong>For every level:</strong> You do not need to know the answer in advance. Follow the evidence, choose a test and learn why it is appropriate. Professionals can inspect the measurement interpretation, test rationale and alternative diagnostic routes.</div>' +
       '<div class="dm-scenario-list">' + scenarios.map(function (scenario) {
         return '<button type="button" class="dm-scenario-choice" data-scenario-id="' + escapeHtml(scenario.id) + '">' +
           '<span class="dm-scenario-code">' + escapeHtml(scenario.targetIndicator.dtc) + '</span>' +
@@ -91,6 +92,16 @@
           '<p>' + escapeHtml(item.interpretation) + '</p><small class="dm-source">Source: ' + escapeHtml(item.source) +
           (item.observationWindow ? ' · Observation window: ' + escapeHtml(item.observationWindow) : '') + '</small></details>';
       }).join('') + '</div>' +
+      '<details class="dm-glossary"><summary>New to these measurements? Open the plain-English guide</summary>' +
+      '<p><strong>RPM:</strong> Engine speed, measured in revolutions per minute.</p>' +
+      '<p><strong>Coolant temperature:</strong> The measured engine-coolant temperature. Check warm-up state before comparing readings.</p>' +
+      '<p><strong>Calculated load:</strong> The ECU estimate of engine load; it is not a direct torque measurement.</p>' +
+      '<p><strong>STFT:</strong> Short-term fuel trim — the ECU’s immediate correction to fuelling.</p>' +
+      '<p><strong>LTFT:</strong> Long-term fuel trim — the learned/adaptive fuelling correction.</p>' +
+      '<p><strong>O2 / lambda sensor:</strong> An exhaust sensor used by the ECU to assess mixture. Sensor type and control strategy determine how its signal should be interpreted.</p>' +
+      '<p><strong>Misfire count:</strong> Events detected by the ECU misfire monitor during the stated capture window. Counts are not automatically comparable between vehicles or scan tools.</p>' +
+      '</details>' +
+      '<div class="dm-pro-note"><strong>Professional interpretation:</strong> Compare like-for-like operating conditions, confirm sensor type and ECU strategy, use OEM test specifications, and treat fuel trims and DTCs as evidence rather than component verdicts.</div>' +
       '<div class="dm-evidence"><h4>Evidence summary</h4><p>' + escapeHtml(scenario.evidenceSummary) + '</p></div>' +
       '<div class="dm-section-heading">Possible explanations <span>NOT YET CONFIRMED</span></div>' +
       '<div class="dm-hypotheses">' + scenario.hypotheses.map(function (item) {
