@@ -88,7 +88,8 @@
       '<div class="dm-telemetry-grid">' + scenario.telemetry.map(function (item) {
         return '<details class="dm-reading"><summary><span>' + escapeHtml(item.label) + '</span><strong>' +
           escapeHtml(item.value) + ' <small>' + escapeHtml(item.unit) + '</small></strong></summary>' +
-          '<p>' + escapeHtml(item.interpretation) + '</p><small class="dm-source">Source: ' + escapeHtml(item.source) + '</small></details>';
+          '<p>' + escapeHtml(item.interpretation) + '</p><small class="dm-source">Source: ' + escapeHtml(item.source) +
+          (item.observationWindow ? ' · Observation window: ' + escapeHtml(item.observationWindow) : '') + '</small></details>';
       }).join('') + '</div>' +
       '<div class="dm-evidence"><h4>Evidence summary</h4><p>' + escapeHtml(scenario.evidenceSummary) + '</p></div>' +
       '<div class="dm-section-heading">Possible explanations <span>NOT YET CONFIRMED</span></div>' +
