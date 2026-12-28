@@ -1,1956 +1,247 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trace Method · ACCD-01 Climate Control Workbench</title>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TraceMethod | ACCD-01 Climate Control Lab</title><meta name="description" content="Interactive automotive refrigeration and evidence-led diagnostic training workbench.">
 <style>
-:root{color-scheme:dark;--bg:#08121f;--panel:#102239;--edge:#2b4761;--cyan:#55e3ed;--ink:#e8f2fb;--muted:#aabdd0;--amber:#ffd47b;--green:#8ff0bd;--red:#ff9a91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#18364d,transparent 60%),var(--bg);font:15px/1.5 system-ui,sans-serif;color:var(--ink)}header,main,footer{max-width:1320px;margin:auto;padding:16px 20px}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--edge)}.brand{font-weight:800;letter-spacing:1.8px;color:var(--cyan);font-size:21px}.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:700}.badge{padding:6px 10px;background:#223b4d;color:var(--cyan);border-radius:99px;font-size:12px;font-weight:bold}h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:7px 0}h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:12px 0 5px}p{margin:5px 0 11px;color:var(--muted)}.panel{background:linear-gradient(150deg,#122941,var(--panel));border:1px solid var(--edge);border-radius:16px;padding:16px;min-width:0;box-shadow:0 10px 25px #0003}.toolbar{display:grid;grid-template-columns:1.25fr 1.2fr 1fr auto;gap:10px;align-items:end;margin-top:14px}.toolbar label, .field label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:5px}select,input,button{font:inherit;color:var(--ink);background:#0b1b2d;border:1px solid #456788;border-radius:8px;min-width:0;max-width:100%;padding:10px}select,input{width:100%}button{cursor:pointer;min-height:44px;font-weight:650}button:hover,button:focus-visible{border-color:var(--cyan);outline:2px solid #55e3ed55}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#165a6c;border-color:#49cdd6;color:#fff}.danger{color:var(--amber)}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:14px 0}.stages{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0}.stage{padding:8px 6px;font-size:11px;line-height:1.25;min-width:0}.stage strong{display:block;font-size:16px;color:var(--cyan)}.stage.current{background:#235567;border-color:var(--cyan)}.stage.done{border-color:var(--green)}.stage-note{min-height:64px;padding:10px;border-left:3px solid var(--cyan);background:#0c1e30;border-radius:8px;margin-bottom:12px}.stage-note label{display:flex;align-items:center;gap:10px;font-weight:bold;cursor:pointer}.stage-note input{width:22px;height:22px}.safety{border-left:3px solid var(--amber);background:#46391c44;padding:10px 12px;margin-top:14px;line-height:1.4;font-size:13px}.safety strong{color:var(--amber)}.svgbox{background:#081725;border:1px solid #29485d;border-radius:14px;overflow:hidden;min-width:0}svg{display:block;width:100%;height:auto}svg [role=button]{cursor:pointer}svg [role=button]:focus rect{stroke:white;stroke-width:3}.node{fill:#142e45;stroke:#577e98;stroke-width:1.5}.hot{stroke:#ff9a91;fill:none;stroke-width:6;stroke-linecap:round}.cold{stroke:#5ddfec;fill:none;stroke-width:6;stroke-linecap:round}.signal{stroke:#ffd47b;stroke-width:2;fill:none;stroke-dasharray:7 5}.svgtext{fill:var(--ink);font-family:system-ui;font-size:15px;font-weight:700}.svgs{fill:#b5cbea;font-size:11px}.tpnum{fill:#08121f;font-size:11px;font-weight:900}.tag{font-size:12px;padding:4px 7px;border-radius:6px;background:#293d51;color:#c3d9e9;display:inline-block}.tag.mandatory{background:#503c15;color:var(--amber)}.tag.complete{background:#153b32;color:var(--green)}.tp-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.tp-btn{text-align:left;display:flex;flex-direction:column;align-items:start;gap:2px;font-size:13px}.tp-btn.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}.tp-btn small{font-weight:normal;color:var(--muted)}.measurement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{background:#091726;border:1px solid #2f5066;border-radius:10px;padding:9px;min-width:0}.field .value{font-size:21px;font-weight:800;color:var(--cyan);word-break:break-word}.field .label{font-size:12px;color:var(--muted)}.field input,.field select{padding:8px;font-size:14px}.field.locked{border-style:dashed;color:var(--amber)}.meter-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.meter{background:#091726;border:1px solid var(--edge);padding:10px;border-radius:10px;text-align:center}.meter b{font-size:clamp(18px,3vw,27px);display:block;color:var(--cyan)}.meter span{font-size:11px;color:var(--muted)}.stats{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}.stats span{border:1px solid var(--edge);padding:5px 8px;border-radius:7px}.outcome{padding:12px;background:#091726;border:1px solid var(--edge);border-radius:10px;margin-top:12px}.outcome.good{border-color:var(--green)}.outcome.warn{border-color:var(--amber)}.outcome.bad{border-color:var(--red)}.outcome strong{display:block;color:var(--ink);font-size:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions>*{flex:1}.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chiprow span{font-size:11px}.empty{color:var(--muted);padding:10px;text-align:center;border:1px dashed var(--edge);border-radius:10px}.notice{color:var(--amber);font-size:13px}details{border:1px solid var(--edge);border-radius:10px;margin-top:9px;padding:9px}summary{cursor:pointer;font-weight:600}.log{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}ul{padding-left:24px}li{margin:4px 0}footer{color:var(--muted);font-size:12px;border-top:1px solid var(--edge)}a{color:var(--cyan)}@media(max-width:850px){.layout{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr 1fr}.stages{grid-template-columns:repeat(4,1fr)}}@media(max-width:450px){header,main,footer{padding:12px}.panel{padding:12px}.toolbar{grid-template-columns:1fr}.tp-list,.measurement-grid{grid-template-columns:1fr}.stage{padding:7px 5px;font-size:10px}.meter-group{gap:5px}.meter{padding:8px 3px}}
-</style></head><body>
-<header><div><div class="brand">TRACE METHOD</div><div class="eyebrow">Automotive Diagnostics Academy · STOP GUESSING. START DIAGNOSING.</div></div><div><span class="badge">ACCD-01 · v1.4 review</span> <a href="https://tracemethod.co.uk/" aria-label="Return to Trace Method homepage">Return to Trace Method</a></div></header>
-<main>
-<div class="eyebrow">Evidence-led diagnostics · Interactive simulation</div><h1>Automotive Climate Control Diagnostics</h1><p>Trace the physical outcome back through airflow, refrigeration and control. Collect evidence before submitting a defensible conclusion.</p>
-<div class="safety"><strong>Training only.</strong> This is a reconstructed review candidate using the supplied v1.3 cases, not live vehicle data or a universal pressure reference. Roles change simulated access only; they do not certify an operator. Never vent refrigerant, connect DIY top-up equipment or probe high-voltage conductors. Real service work requires appropriate qualifications, equipment and manufacturer procedures.</div>
-<div class="panel toolbar">
-<div><label for="scenario">Workshop case</label><select id="scenario"></select></div>
-<div><label for="architecture">Architecture to investigate</label><select id="architecture"></select></div>
-<div><label for="role">Operator access</label><select id="role"><option value="owner">Vehicle owner / observations</option><option value="technician">Qualified technician (simulation)</option></select></div>
-<button id="reset">Reset case</button>
+:root{color-scheme:dark;--bg:#07121e;--panel:#0e1d2c;--panel2:#142638;--border:#294256;--text:#eef5fa;--muted:#9eb3c4;--cyan:#50d7f5;--blue:#4e9dff;--amber:#ffbf62;--red:#ff7669;--green:#66e0b0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% -15%,#1a3d50 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.5 Arial,system-ui,sans-serif}button,input,select{font:inherit}button,select,input[type=range]{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}button{color:inherit;background:#182f42;border:1px solid #3b566a;border-radius:9px;padding:10px 15px;font-weight:700;transition:background .2s,transform .2s}button:hover{background:#24445b}button:active{transform:translateY(1px)}button.primary{background:var(--cyan);border-color:var(--cyan);color:#06212a}button.secondary{background:transparent}button.active{background:#163a4b;border-color:var(--cyan);color:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}select{display:block;width:100%;min-height:44px;background:#091827;border:1px solid #38536a;color:var(--text);border-radius:9px;padding:10px 12px}label{display:block;font-size:14px;font-weight:700;color:#bfd0dd;margin-bottom:6px}.shell{max-width:1580px;margin:auto;padding:0 24px 32px}.mast{padding:22px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--border)}.brand{font-weight:800;font-size:23px;letter-spacing:-.6px}.brand span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:700}.private{font-size:12px;color:var(--amber);border:1px solid #785f38;background:#30271d;padding:6px 12px;border-radius:99px;white-space:nowrap}.intro{display:flex;justify-content:space-between;align-items:end;padding:22px 0;gap:18px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800;text-transform:uppercase}h1{font-size:clamp(27px,3.1vw,46px);letter-spacing:-1.5px;line-height:1.08;margin:7px 0 8px}h2{font-size:20px;letter-spacing:-.2px;margin:0}h3{font-size:16px;margin:0 0 6px}p{margin:0 0 8px}.sub{color:var(--muted);max-width:720px}.tabs{display:flex;padding:4px;background:#091624;border:1px solid var(--border);border-radius:12px;gap:4px;flex-shrink:0}.tabs button{background:none;border:0;font-size:14px;white-space:nowrap}.tabs .active{background:#224055;color:var(--cyan)}.toprow{display:grid;grid-template-columns:1.48fr .86fr .85fr;gap:14px;margin-bottom:14px}.panel{background:linear-gradient(155deg,#142638 0%,#0d1b29 70%);border:1px solid var(--border);border-radius:15px;box-shadow:0 15px 35px #0003;min-width:0}.pad{padding:17px}.case{display:flex;gap:16px;flex-wrap:wrap;align-items:end}.case>div{flex:1;min-width:160px}.symptom{margin-top:10px;padding:10px 12px;border-left:3px solid var(--cyan);background:#0a1827;color:#e0edf5;border-radius:4px}.meta{font-size:13px;color:var(--muted)}.statebuttons{display:flex;gap:7px;flex-wrap:wrap}.statebuttons button{font-size:14px;flex:1;padding:9px 10px}.smallhead{font-size:13px;letter-spacing:1px;color:var(--muted);font-weight:800;text-transform:uppercase;margin-bottom:8px}.statusline{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:14px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #66e0b088;display:inline-block}.workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:14px;align-items:start}.boxhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 17px 12px}.boxhead p{font-size:13px;margin:1px 0 0;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:18px;height:4px;border-radius:4px;vertical-align:middle;margin-right:5px}.plant{margin:0 12px;background:#081520;border:1px solid #284258;border-radius:12px;overflow:hidden;position:relative}.plant svg{display:block;width:100%;height:auto}.plant text{font-family:Arial,sans-serif}.tap{cursor:pointer;outline:none}.tap .hit{fill:#142a3e;stroke:#76c4dc;stroke-width:2}.tap:hover .hit,.tap:focus .hit{stroke:white;stroke-width:3}.tap.done .hit{fill:#17543e;stroke:var(--green)}.tap text{pointer-events:none}.pipe{fill:none;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}.flow{fill:none;stroke-width:2.7;stroke-linecap:round;stroke-dasharray:5 19;animation:flow 1.3s linear infinite}.paused .flow{animation-play-state:paused;opacity:.28}.fan{transform-origin:350px 200px;animation:spin 1.4s linear infinite}.fan.stopped{animation-play-state:paused}.wheel{animation:spin 2s linear infinite;transform-origin:112px 208px}.paused .wheel{animation-play-state:paused}@keyframes flow{to{stroke-dashoffset:-48}}@keyframes spin{to{transform:rotate(360deg)}}.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:12px}.gauge{background:#0a1928;border:1px solid #263e52;border-radius:10px;padding:9px 10px;min-width:0;position:relative}.gauge .gname{font-size:12px;color:var(--muted);font-weight:700}.gauge strong{display:block;font-size:clamp(22px,2.8vw,32px);font-variant-numeric:tabular-nums;line-height:1.2;margin:5px 0}.gauge .unit{font-size:12px;color:var(--muted)}.meter{height:4px;background:#253b4f;border-radius:4px;margin:8px 0 4px;overflow:hidden}.meter>div{height:100%;width:0;background:var(--cyan);transition:width .3s}.hi{color:var(--amber)}.lo{color:var(--cyan)}.teal{color:var(--green)}.probegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 12px 12px}.probegrid button{text-align:left;padding:10px 9px;background:#0d2030;min-height:79px;font-size:13px}.probegrid button.done{border-color:var(--green);background:#103327}.probegrid b{display:block;color:var(--cyan);font-size:12px}.probegrid .done b{color:var(--green)}.probegrid small{display:block;color:var(--muted);font-size:11px;font-weight:400}.notice{border:1px solid #765e35;background:#292519;color:#ffdb9e;border-radius:9px;padding:10px 12px;margin:0 12px 12px;font-size:13px}.lab{padding:0 17px 17px}.sliders{display:grid;grid-template-columns:1fr 1fr;gap:15px}.slider{padding:12px;background:#091827;border:1px solid #2a4153;border-radius:9px}.slider label{display:flex;justify-content:space-between;gap:4px}.slider output{color:var(--cyan);font-variant-numeric:tabular-nums}.slider input{width:100%;accent-color:var(--cyan)}.lab-controls{margin-bottom:13px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.calc>div{background:#0a1a27;border:1px solid #30475b;border-radius:9px;padding:12px}.calc strong{font-size:23px;color:var(--cyan);display:block}.verdict{padding:16px;background:#172a3a;border:1px solid #3a566d;border-radius:12px;margin:0 15px 12px}.verdict.good{background:#12352d;border-color:#2f7e64}.verdict.warn{background:#382b1e;border-color:#8e6b37}.verdict.bad{background:#3a2228;border-color:#9b4b50}.verdict b{display:block;font-size:20px}.verdict .meta{margin-top:4px}.completion{display:flex;align-items:center;gap:11px;padding:0 15px 13px}.progress{flex:1;height:8px;background:#263e52;border-radius:8px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .2s}.gate{padding:0 15px 15px;display:grid;gap:8px}.gateitem{background:#0a1927;border:1px solid #2a4154;border-radius:11px;padding:12px}.gateitem header{display:flex;justify-content:space-between;gap:7px;align-items:center;margin-bottom:4px;font-weight:700}.gateitem header span{color:var(--cyan);font-family:monospace;font-size:12px}.gateitem p,.gateitem li{font-size:14px;color:#b8cbd9;margin:0}.gateitem ul{margin:5px 0 0;padding-left:18px}.gateitem .check{color:var(--green)}.trial{margin:0 15px 15px;padding:12px;border-top:1px solid var(--border)}.trial button{width:100%;margin-top:8px}.log{margin-top:14px}.loglist{padding:0 15px 15px;max-height:310px;overflow:auto}.entry{border-top:1px solid var(--border);padding:10px 2px;font-size:14px;display:grid;grid-template-columns:76px 1fr;gap:8px}.entry b{color:var(--cyan)}.entry span{color:#c0d1dd}.stages{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;padding:0 0 15px}.stage{background:#0a1b2a;border:1px solid #2c4254;border-radius:7px;padding:8px 6px;text-align:center;font-size:11px;color:var(--muted);min-height:52px}.stage b{display:block;color:var(--cyan);font:700 11px monospace}.stage.done{border-color:#499477;background:#12352c;color:#e4f7ed}.stage.current{border-color:var(--cyan);color:#edfaff}.foot{margin-top:18px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:15px}.foot a{color:var(--cyan)}details{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:13px;background:#0b1b2b}summary{cursor:pointer;font-weight:700;color:#d9edf5}.helpbody{margin-top:10px;color:var(--muted);font-size:14px}.helpbody p{margin:8px 0}.hidden{display:none!important}.alert{color:#ff9b92;font-weight:700;margin-top:9px}.chip{font-size:12px;white-space:nowrap;color:var(--cyan);border:1px solid #346374;border-radius:20px;padding:5px 9px;background:#123044}.rightcol{min-width:0}.rightcol .boxhead{border-bottom:0}.mobilehint{display:none}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.log{margin-top:0}.toprow{grid-template-columns:1fr 1fr}.toprow>.panel:first-child{grid-column:span 2}.stage{font-size:10px}}@media(max-width:640px){.shell{padding:0 13px 24px}.mast{padding:15px 0}.brand{font-size:20px}.brand small{font-size:9px;letter-spacing:1px}.private{font-size:10px;padding:5px 7px}.intro{align-items:stretch;flex-direction:column;padding:17px 0 13px;gap:12px}.tabs{width:100%}.tabs button{flex:1;padding:10px 4px}.toprow{grid-template-columns:1fr;gap:9px}.toprow>.panel:first-child{grid-column:span 1}.pad{padding:13px}.case{gap:10px}.stages{grid-template-columns:repeat(4,1fr);padding-bottom:12px}.stage{min-height:44px}.boxhead{padding:13px 12px 9px;align-items:start;flex-wrap:wrap}.legend{gap:9px}.plant{margin:0 8px;overflow-x:auto}.plant svg{min-width:0}.plant.enlarged svg{min-width:780px}.mobilehint button{padding:6px 9px;font-size:12px}.mobilehint{display:block;font-size:12px;color:var(--muted);padding:0 12px 7px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px}.gauge strong{font-size:28px}.probegrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 9px 9px}.probegrid button:last-child{grid-column:span 2}.rightcol{display:block}.log{margin-top:12px}.sliders{grid-template-columns:1fr}.lab-controls{grid-template-columns:1fr}.stage{font-size:11px}.entry{grid-template-columns:60px 1fr}.lab{padding:0 12px 12px}.case>div{flex-basis:100%}}@media(prefers-reduced-motion:reduce){.flow,.fan,.wheel{animation:none}*{transition:none!important}}
+</style></head><body><div class="shell">
+<header class="mast"><div class="brand">Trace<span>Method</span><small>AUTOMOTIVE DIAGNOSTICS ACADEMY</small></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a href="/simulator-centre/" style="color:#50d7f5;font-size:14px;font-weight:700;text-decoration:none">Simulator Centre</a><span class="private">ENGINEERING REVIEW</span></div></header>
+<section class="intro"><div><div class="eyebrow">ACCD-01 · Climate control</div><h1>Refrigeration Diagnostic Lab</h1><p class="sub">Trace the energy path. Measure, challenge competing explanations, then prove the conclusion.</p></div><div class="tabs" role="group" aria-label="Learning mode"><button id="trainTab" class="active">Fault investigation</button><button id="labTab">Open laboratory</button></div></section>
+<div class="toprow">
+<section class="panel pad"><div class="smallhead">Vehicle complaint</div><div class="case"><div><label for="case">Select investigation</label><select id="case"></select></div><div><label for="architecture">Identify architecture</label><select id="architecture"><option value="">Select architecture</option><option value="ICE_ECV">ICE · clutchless ECV</option><option value="ICE_CLUTCH">ICE · clutch operated</option><option value="BEV_HV">EV · HV scroll & chiller</option></select></div></div><div id="symptom" class="symptom"></div><div class="meta" id="vehicle"></div><div id="archAlert" class="alert hidden" role="alert"></div></section>
+<section class="panel pad"><div class="smallhead">Operating state</div><div class="statebuttons" role="group" aria-label="Operating state"><button data-state="idle" class="active">Idle</button><button data-state="road">Road speed</button><button data-state="off">A/C off</button><button id="chargeState" data-state="charge" class="hidden">DC charging</button><button id="recoverState" data-state="recover" class="hidden">After charging</button></div><div id="stateText" class="statusline"><i class="dot"></i><span>Plant running</span></div><div class="statebuttons" style="margin-top:10px"><button id="timeBtn">Advance 15 min</button><button id="resetBtn" class="secondary">Reset evidence</button></div></section>
+<section class="panel pad"><div class="smallhead">Workshop conditions</div><div class="meta">Refrigerant identity · vehicle label</div><div id="conditions" style="font-size:23px;font-weight:800;margin:5px 0"></div><div class="meta" id="context"></div><div class="statusline"><span class="chip">SIMULATED DATA</span><span>Not live vehicle readings</span></div></section>
 </div>
-<nav class="stages" id="stages" aria-label="Eight diagnostic stages"></nav>
-<section class="stage-note" id="stageNote"></section>
-<div class="layout"><section class="panel">
-<h2>Layer A · Refrigeration &amp; air-path workbench</h2><div class="eyebrow" id="archName"></div><p id="history"></p>
-<div class="svgbox" id="diagram"></div>
-<div class="meter-group"><div class="meter"><span>TP-03 DISCHARGE</span><b id="high">—</b><span>bar (case)</span></div><div class="meter"><span>TP-05 SUCTION</span><b id="low">—</b><span>bar (case)</span></div><div class="meter"><span>TP-05 MASS</span><b id="mass">—</b><span>g (case)</span></div></div>
-<div class="tp-list" id="tpList"></div>
-<h3>Test point measurements</h3>
-<div class="chiprow" id="probeMeta"></div>
-<p id="probeDescription"></p><button class="primary" id="capture">Capture simulated test</button>
-<div id="measurements" class="measurement-grid" style="margin-top:12px"></div>
-<div class="actions"><button id="clearProbe" class="danger">Clear selected probe</button><button id="restoreProbe">Restore fixture values</button></div>
-</section><section class="panel">
-<h2>Layer B · Evidence reasoning</h2><p>Evidence is evaluated from measured numbers and observations, not test-point clicks. Select a diagnosis only after investigating.</p>
-<div class="stats" aria-live="polite" id="stats"></div>
-<div id="gate" class="outcome" role="status"></div><p id="next"></p>
-<h3>Diagnostic conclusion</h3><label for="claim" class="eyebrow">Choose your hypothesis</label><select id="claim"><option value="">Choose a hypothesis</option></select>
-<div class="actions"><button id="submit" class="primary">Submit evidence-led conclusion</button><button id="verification" disabled>Log verification step</button></div>
-<div class="outcome" id="final" aria-live="polite">No conclusion submitted.</div>
-<details><summary>Review evidence log and contradictions</summary><div id="reviewLog"></div></details>
-<details><summary>Layer C · Canonical architecture and case policy</summary><div id="policy"></div></details>
-<details><summary>Measurement provenance &amp; limitations</summary><p>All six case fixtures derive from the uploaded TraceMethod v1.3 rules JSON and its evidence statements. Quantitative tolerances are scenario-specific review assumptions for testing the reasoning engine, not derived OEM service thresholds. Real vehicles require vehicle-specific data; the simulator has no real-vehicle mode, refrigerant property solver or live sensor connection. Physically distinct component failures remain a fault family until separately proven.</p><p>TP-03 uses a simulated OBD pressure transducer record. TP-05 represents technician-only recovery/service evidence. BEV measurements here are safe simulated ECU readouts only; no physical HV probe exists.</p></details>
-</section></div>
-</main><footer>TRACE METHOD · ACCD-01 v1.4 candidate · Three-tier architecture · No live deployment · Source: supplied v1.3 JSON + approved v1.4 change specification</footer>
-<script type="application/json" id="kb">{
-  "schema_metadata": {
-    "module_id": "ACCD-01",
-    "module_name": "TraceMethod Automotive Climate Control Diagnostics",
-    "layer": "Layer C — Canonical Technical Knowledge Base",
-    "version": "1.4.0-review",
-    "validation_status": "RECONSTRUCTED_REVIEW_CANDIDATE; SOFTWARE VALIDATION ONLY",
-    "regulatory_compliance": {
-      "standard": "UK IMI IMIMET08 / F-Gas Regulations",
-      "invasive_scope_requirement": "Certified Technician with Calibrated Recovery Equipment",
-      "customer_scope_restriction": "Non-invasive observations only; zero refrigerant venting, DIY top-up cans, or HV probing"
-    },
-    "governing_engineering_mandates": [
-      "Never confuse an observed symptom with a confirmed component failure.",
-      "Never recommend replacing a component until the 5-Point Evidence Confidence Gate is satisfied.",
-      "Universal fixed pressure tables and generic high-pressure cut-out thresholds are prohibited; evaluate against OEM ambient load curves and active ECU inhibition flags.",
-      "R134a and R1234yf share closely aligned pressure-temperature saturation curves; require electronic gas analysis rather than pressure guessing.",
-      "Specify exact OEM-approved lubricant dielectric rating and viscosity per vehicle; never assume a universal oil for HV/EV compressors."
-    ],
-    "source": "TraceMethod-ACCD01-LayerC-Rules-v1.3.json (user-provided, unchanged); v1.4 engineering change specification. Case telemetry is authored simulation data, not OEM-calibrated real vehicle evidence.",
-    "reference_units": "Pressure values are retained from the v1.3 case fixtures and not universal thresholds; do not use to service a real vehicle."
-  },
-  "system_architectures": [
-    {
-      "arch_id": "ICE_ECV",
-      "name": "Internal Combustion Engine — Clutchless Variable Displacement (PWM ECV)",
-      "compressor_drive": "Continuous belt-driven pulley with mechanical/thermal shear limiter hub",
-      "capacity_control": "Pulse-Width Modulated (PWM) Electronic Control Valve (ECV) regulating crankcase-to-suction pressure differential",
-      "diagnostic_constraints": [
-        "Pulley rotates continuously whenever engine runs; do not test for magnetic clutch click.",
-        "Verify ECV electrical command via PWM duty cycle (%) and current draw (A), plus physical shear-hub integrity."
-      ]
-    },
-    {
-      "arch_id": "ICE_CLUTCH",
-      "name": "Internal Combustion Engine — Clutch-Operated Compressor (Fixed or Internally Variable)",
-      "compressor_drive": "Electromagnetic clutch hub engaged via 12V relay/ECU driver",
-      "capacity_control": "Clutch cycling or internal mechanical wobble-plate control valve",
-      "diagnostic_constraints": [
-        "Verify 12V supply, ground integrity, and clutch coil resistance before condemning compressor.",
-        "Check Engine/HVAC ECU 'Compressor Shut-Off Reason' PID for intentional load-shedding or pressure cut-out."
-      ]
-    },
-    {
-      "arch_id": "BEV_HV",
-      "name": "Battery Electric / Plug-In Hybrid — High-Voltage Electric Scroll + Thermal Chiller",
-      "compressor_drive": "300V–800V DC Inverter-driven hermetically sealed scroll compressor",
-      "capacity_control": "Inverter RPM modulation paired with electronic Thermal Management Shut-Off Valves (SOV) / EXVs",
-      "diagnostic_constraints": [
-        "CRITICAL SAFETY: High-voltage orange cabling (300V–800V) and strict OEM dielectric lubricant requirements.",
-        "Thermal Management ECU routinely prioritizes HV battery cooling over cabin evaporator during DC fast charging or high thermal load."
-      ]
-    }
-  ],
-  "diagnostic_test_points": [
-    {
-      "tp_id": "TP-01",
-      "name": "Compressor Control & Drive Verification",
-      "access_scope": "OBD_AND_ELECTRICAL_NON_INVASIVE",
-      "parameters_measured": [
-        "ECV PWM duty cycle (%)",
-        "ECV current (A)",
-        "Clutch 12V command",
-        "HV compressor RPM",
-        "Shear hub mechanical integrity",
-        "ECU shut-off reason PID"
-      ]
-    },
-    {
-      "tp_id": "TP-02",
-      "name": "Condenser Heat Rejection & Airflow Inspection",
-      "access_scope": "VISUAL_AND_OBD_NON_INVASIVE",
-      "parameters_measured": [
-        "Condenser fan rotational speed (RPM/state)",
-        "Fan supply voltage & PWM command",
-        "Condenser-to-radiator core stack cleanliness",
-        "Active grille shutter position"
-      ]
-    },
-    {
-      "tp_id": "TP-03",
-      "name": "High-Side Discharge Pressure Evaluation",
-      "access_scope": "IMI_IMIMET08_OR_OBD_TRANSDUCER",
-      "parameters_measured": [
-        "High-side static pressure (bar)",
-        "High-side operating discharge pressure (bar)",
-        "Comparison against OEM ambient load curve"
-      ]
-    },
-    {
-      "tp_id": "TP-04",
-      "name": "Cabin Vent Thermal Split & Evaporator Sensor Plausibility",
-      "access_scope": "NON_INVASIVE_THERMAL_AND_OBD",
-      "parameters_measured": [
-        "Ambient temperature (Tamb °C)",
-        "Centre/Left/Right vent outlet temperatures (°C)",
-        "Evaporator thermal drop (Delta-T in K)",
-        "Evaporator Core Temp Sensor PID (°C)",
-        "Blend flap actuator position feedback (%)"
-      ]
-    },
-    {
-      "tp_id": "TP-05",
-      "name": "Low-Side Suction Pressure & Calibrated Refrigerant Mass",
-      "access_scope": "IMI_IMIMET08_CERTIFIED_WORKSHOP_ONLY",
-      "parameters_measured": [
-        "Low-side suction pressure (bar)",
-        "Refrigerant purity via electronic gas analyzer",
-        "Recovered refrigerant mass (g) vs OEM specification (±10g)"
-      ]
-    }
-  ],
-  "evidence_confidence_gate_rules": {
-    "gate_1_supporting_evidence": "Requires >= 1 objective quantitative measurement (bar, g, °C/K, A, %, RPM) aligning with hypothesis.",
-    "gate_2_contradicting_evidence": "E_con is an actual array; [] indicates no active contradiction. Any contradiction blocks promotion.",
-    "gate_3_competing_hypotheses": "H_alt is an actual array; alternatives remain until their discriminating measurement conditions pass.",
-    "gate_4_discriminating_test": "Recommend least-invasive uncovered measurement group able to discriminate remaining alternatives; do not expose hypothesis solution in candidate chooser.",
-    "gate_5_stage_8_outcomes": [
-      {
-        "outcome_code": "CONFIRMED_FAULT",
-        "criteria": "E_sup contains direct component/circuit proof AND E_con is empty AND H_alt is empty."
-      },
-      {
-        "outcome_code": "PROBABLE_FAULT",
-        "criteria": "E_sup strongly aligns AND E_con is empty, but invasive teardown is required to eliminate remaining H_alt."
-      },
-      {
-        "outcome_code": "UNRESOLVED",
-        "criteria": "Insufficient measurements collected OR E_con invalidates active hypothesis."
-      },
-      {
-        "outcome_code": "NO_FAULT_REPRODUCED",
-        "criteria": "System thermal Delta-T, pressures, and ECU strategy match OEM specifications under test conditions."
-      }
-    ]
-  },
-  "validated_scenarios": [
-    {
-      "scenario_id": "SCN_01_ECV_STALL",
-      "title": "Compressor ECV Stroke / Control Valve Mechanical Seizure",
-      "compatible_architectures": [
-        "ICE_ECV"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": true,
-        "context": "Warm air from all vents following auxiliary drive belt service; 0 DTCs logged."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-1234yf",
-        "oem_charge_g": 480,
-        "ambient_temp_c": 24,
-        "low_side_bar": 5.5,
-        "high_side_bar": 5.6,
-        "vent_temp_c": 23.6,
-        "thermal_drop_k": 0.4,
-        "ecv_pwm_pct": 88,
-        "ecv_current_a": 0.72,
-        "recovered_mass_g": 476
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "ECV commanded at 88% PWM with verified 0.72 A current draw at valve connector (TP-01).",
-          "Compressor pulley shear hub physically intact and rotating (TP-01).",
-          "Pressures equalized at static saturation (~5.5 / 5.6 bar at 24°C) showing zero pumping lift (TP-03, TP-05).",
-          "Recovered refrigerant mass = 476g, within ±10g of 480g OEM specification (TP-05)."
-        ],
-        "contradicting_evidence_checks": [
-          "If ECV current = 0 A -> Contradicts mechanical ECV seizure; indicates open circuit or ECU inhibition.",
-          "If recovered mass \u003c 350g -> Contradicts ECV seizure; indicates refrigerant leak."
-        ],
-        "eliminated_hypotheses": [
-          "Low refrigerant charge",
-          "Open-circuit ECV wiring or blown fuse",
-          "Sheared compressor torque-limiter hub",
-          "Condenser cooling fan failure"
-        ],
-        "stage_8_outcome": "CONFIRMED_FAULT",
-        "engineering_verdict": "Confirmed mechanical seizure of Compressor Electronic Control Valve (ECV) / internal swashplate stroke failure.",
-        "mandatory_probes": [
-          "TP-01",
-          "TP-03",
-          "TP-05"
-        ],
-        "supplementary_probes": [
-          "TP-04",
-          "TP-02"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 01 · Warm air after belt service",
-        "defaultArch": "ICE_ECV",
-        "history": "Warm air from all vents after auxiliary drive belt service. No DTCs logged.",
-        "mandatory": [
-          "TP-01",
-          "TP-03",
-          "TP-05"
-        ],
-        "supplementary": [
-          "TP-04",
-          "TP-02"
-        ],
-        "measurements": [
-          {
-            "key": "ecv_pwm_pct",
-            "label": "ECV PWM command",
-            "unit": "%",
-            "tp": "TP-01",
-            "value": 88,
-            "min": 0,
-            "max": 100,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "ecv_current_a",
-            "label": "ECV measured current",
-            "unit": "A",
-            "tp": "TP-01",
-            "value": 0.72,
-            "min": 0,
-            "max": 5,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "hub_state",
-            "label": "Shear hub observation",
-            "unit": "",
-            "tp": "TP-01",
-            "value": "intact rotating",
-            "mode": "choice",
-            "options": [
-              "intact rotating",
-              "failed or not rotating",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "high_side_bar",
-            "label": "Discharge pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 5.6,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_bar",
-            "label": "Suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 5.5,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "recovered_mass_g",
-            "label": "Recovered mass",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 476,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "oem_charge_g",
-            "label": "Specified charge (case label)",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 480,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "vent_temp_c",
-            "label": "Vent outlet",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 23.6,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "ambient_temp_c",
-            "label": "Ambient",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 24,
-            "min": -30,
-            "max": 60,
-            "mode": "number",
-            "access": "observation"
-          }
-        ],
-        "hypotheses": [
-          "Low refrigerant charge",
-          "Open-circuit ECV wiring or blown fuse",
-          "Sheared compressor torque-limiter hub",
-          "Condenser cooling fan failure"
-        ],
-        "rules": [
-          {
-            "id": "ecv-command",
-            "label": "Verified control command and current",
-            "keys": [
-              "ecv_pwm_pct",
-              "ecv_current_a"
-            ],
-            "condition": [
-              {
-                "key": "ecv_pwm_pct",
-                "operator": "within_tolerance",
-                "value": 88,
-                "value2": 3
-              },
-              {
-                "key": "ecv_current_a",
-                "operator": "within_tolerance",
-                "value": 0.72,
-                "value2": 0.1
-              }
-            ],
-            "eliminates": [
-              "Open-circuit ECV wiring or blown fuse"
-            ],
-            "direct": false
-          },
-          {
-            "id": "hub",
-            "label": "Drive physically transmitting",
-            "keys": [
-              "hub_state"
-            ],
-            "condition": [
-              {
-                "key": "hub_state",
-                "operator": "eq",
-                "value": "intact rotating"
-              }
-            ],
-            "eliminates": [
-              "Sheared compressor torque-limiter hub"
-            ],
-            "direct": false
-          },
-          {
-            "id": "zero-lift",
-            "label": "Equalised pressures under active command, no compression lift",
-            "keys": [
-              "high_side_bar",
-              "low_side_bar"
-            ],
-            "condition": [
-              {
-                "key": "high_side_bar",
-                "operator": "difference_within",
-                "otherKey": "low_side_bar",
-                "value": 0.3
-              },
-              {
-                "key": "high_side_bar",
-                "operator": "within_tolerance",
-                "value": 5.6,
-                "value2": 0.3
-              },
-              {
-                "key": "low_side_bar",
-                "operator": "within_tolerance",
-                "value": 5.5,
-                "value2": 0.3
-              }
-            ],
-            "eliminates": [
-              "Condenser cooling fan failure"
-            ],
-            "direct": true
-          },
-          {
-            "id": "mass",
-            "label": "Recovered mass agrees with case charge label",
-            "keys": [
-              "recovered_mass_g",
-              "oem_charge_g"
-            ],
-            "condition": [
-              {
-                "key": "recovered_mass_g",
-                "operator": "difference_within",
-                "otherKey": "oem_charge_g",
-                "value": 10
-              },
-              {
-                "key": "oem_charge_g",
-                "operator": "eq",
-                "value": 480
-              }
-            ],
-            "eliminates": [
-              "Low refrigerant charge"
-            ],
-            "direct": false
-          }
-        ],
-        "verdict": "Confirmed loss of compressor displacement/pumping despite control current, intact drive and correct charge. Internal ECV/swashplate fault family; exact failed internal part still requires separate proof.",
-        "claim": "Loss of compressor pumping / internal displacement-control fault family",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    },
-    {
-      "scenario_id": "SCN_02_DELTA_OVERCHARGE",
-      "title": "Service-Induced Refrigerant Overcharge (Delta-State Intervention Audit)",
-      "compatible_architectures": [
-        "ICE_CLUTCH",
-        "ICE_ECV"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": true,
-        "pre_intervention_state": "Asymmetric cooling (Passenger cold, Driver warm) — proves prior compressor pumping capability.",
-        "intervention_event": "Refrigerant recovery, vacuum, and recharge.",
-        "post_intervention_state": "Complete loss of cooling; compressor cycles off after 3 seconds."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-134a",
-        "oem_charge_g": 520,
-        "erroneous_charge_applied_g": 780,
-        "ambient_temp_c": 26,
-        "low_side_bar": 3.9,
-        "high_side_bar": 27.4,
-        "vent_temp_c": 24.8,
-        "thermal_drop_k": 1.2,
-        "recovered_mass_g": 775
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "Recovered refrigerant mass = 775g vs 520g OEM single-evaporator specification (+255g overcharge due to dual-evaporator spec confusion) (TP-05).",
-          "High-side discharge pressure spikes rapidly from 6.1 bar static to 27.4 bar within 3 seconds, exceeding OEM ambient load curve (TP-03).",
-          "Condenser cooling fans verified running at 100% speed with clean core stack (TP-02).",
-          "Engine ECU logs active High-Pressure Cut-Out inhibition flag (TP-01)."
-        ],
-        "contradicting_evidence_checks": [
-          "If condenser fans are inoperative (0 RPM) -> Must resolve fan fault before attributing high-pressure spike solely to overcharge."
-        ],
-        "eliminated_hypotheses": [
-          "Mechanical compressor failure (ruled out by pre-service cooling + rapid 27.4 bar pressure generation)",
-          "Condenser cooling fan failure",
-          "Compressor clutch coil open circuit"
-        ],
-        "stage_8_outcome": "CONFIRMED_FAULT",
-        "engineering_verdict": "Confirmed service-induced refrigerant overcharge triggering ECU high-pressure protection cut-out. Evacuate and recharge to exact 520g OEM specification.",
-        "mandatory_probes": [
-          "TP-01",
-          "TP-02",
-          "TP-03",
-          "TP-05"
-        ],
-        "supplementary_probes": [
-          "TP-04"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 02 · Cooling stopped after recharge",
-        "defaultArch": "ICE_CLUTCH",
-        "history": "Passenger side cold, driver side warm before refrigerant recovery, vacuum and recharge. Now all vents warm; compressor switches off after three seconds.",
-        "mandatory": [
-          "TP-01",
-          "TP-02",
-          "TP-03",
-          "TP-05"
-        ],
-        "supplementary": [
-          "TP-04"
-        ],
-        "measurements": [
-          {
-            "key": "ecu_inhibit",
-            "label": "Compressor shut-off reason PID",
-            "unit": "",
-            "tp": "TP-01",
-            "value": "high pressure cut-out",
-            "mode": "choice",
-            "options": [
-              "high pressure cut-out",
-              "engine load shed",
-              "none",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "fan_speed_pct",
-            "label": "Fan speed state",
-            "unit": "%",
-            "tp": "TP-02",
-            "value": 100,
-            "min": 0,
-            "max": 100,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "core_state",
-            "label": "Condenser core inspection",
-            "unit": "",
-            "tp": "TP-02",
-            "value": "clear",
-            "mode": "choice",
-            "options": [
-              "clear",
-              "obstructed",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "static_high_bar",
-            "label": "Static high-side pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 6.1,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "high_side_bar",
-            "label": "Pressure after 3 seconds",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 27.4,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_bar",
-            "label": "Suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 3.9,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "recovered_mass_g",
-            "label": "Recovered mass",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 775,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "oem_charge_g",
-            "label": "Specified charge (case label)",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 520,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "vent_temp_c",
-            "label": "Vent outlet",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 24.8,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "ambient_temp_c",
-            "label": "Ambient",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 26,
-            "min": -30,
-            "max": 60,
-            "mode": "number",
-            "access": "observation"
-          }
-        ],
-        "hypotheses": [
-          "Mechanically failed compressor",
-          "Condenser cooling fan failure",
-          "Compressor command failure"
-        ],
-        "rules": [
-          {
-            "id": "mass",
-            "label": "Measured excess refrigerant mass compared with case label",
-            "keys": [
-              "recovered_mass_g",
-              "oem_charge_g"
-            ],
-            "condition": [
-              {
-                "key": "oem_charge_g",
-                "operator": "eq",
-                "value": 520
-              },
-              {
-                "key": "recovered_mass_g",
-                "operator": "difference_gt",
-                "otherKey": "oem_charge_g",
-                "value": 10
-              }
-            ],
-            "eliminates": [],
-            "direct": true
-          },
-          {
-            "id": "pressure",
-            "label": "Pressure rises sharply under demand; fixture-specific comparison",
-            "keys": [
-              "static_high_bar",
-              "high_side_bar"
-            ],
-            "condition": [
-              {
-                "key": "static_high_bar",
-                "operator": "within_tolerance",
-                "value": 6.1,
-                "value2": 0.4
-              },
-              {
-                "key": "high_side_bar",
-                "operator": "within_tolerance",
-                "value": 27.4,
-                "value2": 1
-              },
-              {
-                "key": "high_side_bar",
-                "operator": "difference_gt",
-                "otherKey": "static_high_bar",
-                "value": 15
-              }
-            ],
-            "eliminates": [
-              "Mechanically failed compressor"
-            ],
-            "direct": false
-          },
-          {
-            "id": "airflow",
-            "label": "Fans running and condenser clear",
-            "keys": [
-              "fan_speed_pct",
-              "core_state"
-            ],
-            "condition": [
-              {
-                "key": "fan_speed_pct",
-                "operator": "within_tolerance",
-                "value": 100,
-                "value2": 5
-              },
-              {
-                "key": "core_state",
-                "operator": "eq",
-                "value": "clear"
-              }
-            ],
-            "eliminates": [
-              "Condenser cooling fan failure"
-            ],
-            "direct": false
-          },
-          {
-            "id": "inhibit",
-            "label": "ECU confirms deliberate high-pressure inhibit",
-            "keys": [
-              "ecu_inhibit"
-            ],
-            "condition": [
-              {
-                "key": "ecu_inhibit",
-                "operator": "eq",
-                "value": "high pressure cut-out"
-              }
-            ],
-            "eliminates": [
-              "Compressor command failure"
-            ],
-            "direct": false
-          }
-        ],
-        "verdict": "Confirmed excess refrigerant mass and case pressure/protection behaviour. Service-induced overcharge is demonstrated; qualified workshop to resolve against exact vehicle label, then verify.",
-        "claim": "Service-induced overcharge",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    },
-    {
-      "scenario_id": "SCN_03_CONDENSER_FAN",
-      "title": "Insufficient Condenser Heat Rejection (Cooling Fan Assembly Failure)",
-      "compatible_architectures": [
-        "ICE_ECV",
-        "ICE_CLUTCH"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": false,
-        "context": "Ice cold at 60 mph motorway speed; blows warm after 2 minutes stationary in traffic."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-1234yf",
-        "oem_charge_g": 500,
-        "ambient_temp_c": 28,
-        "low_side_idle_bar": 3.4,
-        "high_side_idle_bar": 24.8,
-        "high_side_airflow_bar": 13.5,
-        "vent_temp_road_c": 6.2,
-        "vent_temp_idle_c": 25.8,
-        "thermal_drop_road_k": 21.8,
-        "thermal_drop_idle_k": 2.2
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "Condenser cooling fan stationary (0 RPM) at idle despite verified 12.4V power supply and PWM control signal at fan module (TP-02).",
-          "Condenser-to-radiator core stack gap inspected and clear of debris (TP-02).",
-          "High-side pressure climbs steadily to 24.8 bar stationary and drops to 13.5 bar under road airflow (TP-03)."
-        ],
-        "contradicting_evidence_checks": [
-          "If fan power/PWM signal is absent at connector -> Fault lies in relay, fuse, or ECU command circuit rather than fan motor."
-        ],
-        "eliminated_hypotheses": [
-          "Refrigerant undercharge",
-          "Compressor mechanical failure (proven by 21.8 K drop at road speed)",
-          "Cabin blend door fault"
-        ],
-        "stage_8_outcome": "CONFIRMED_FAULT",
-        "engineering_verdict": "Confirmed condenser cooling fan motor/module failure under load causing insufficient heat rejection at stationary/low-speed operation.",
-        "mandatory_probes": [
-          "TP-02",
-          "TP-03",
-          "TP-04"
-        ],
-        "supplementary_probes": [
-          "TP-05"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 03 · Warm in traffic",
-        "defaultArch": "ICE_ECV",
-        "history": "Cold at 60 mph, becomes warm after two minutes stationary in traffic.",
-        "mandatory": [
-          "TP-02",
-          "TP-03",
-          "TP-04"
-        ],
-        "supplementary": [
-          "TP-05"
-        ],
-        "measurements": [
-          {
-            "key": "fan_rpm",
-            "label": "Fan rotational speed at idle",
-            "unit": "RPM",
-            "tp": "TP-02",
-            "value": 0,
-            "min": 0,
-            "max": 10000,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "fan_supply_v",
-            "label": "Supply at module under demand",
-            "unit": "V",
-            "tp": "TP-02",
-            "value": 12.4,
-            "min": 0,
-            "max": 30,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "fan_pwm",
-            "label": "Fan PWM command observed",
-            "unit": "",
-            "tp": "TP-02",
-            "value": "present",
-            "mode": "choice",
-            "options": [
-              "present",
-              "absent",
-              "unknown"
-            ],
-            "access": "technician"
-          },
-          {
-            "key": "core_state",
-            "label": "Condenser core inspection",
-            "unit": "",
-            "tp": "TP-02",
-            "value": "clear",
-            "mode": "choice",
-            "options": [
-              "clear",
-              "obstructed",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "high_side_idle_bar",
-            "label": "Stationary discharge pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 24.8,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "high_side_airflow_bar",
-            "label": "Discharge pressure with road airflow",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 13.5,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_idle_bar",
-            "label": "Stationary suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 3.4,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "vent_temp_road_c",
-            "label": "Vent outlet with airflow",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 6.2,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "vent_temp_idle_c",
-            "label": "Vent outlet stationary",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 25.8,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "ambient_temp_c",
-            "label": "Ambient",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 28,
-            "min": -30,
-            "max": 60,
-            "mode": "number",
-            "access": "observation"
-          }
-        ],
-        "hypotheses": [
-          "Missing fan supply / PWM command",
-          "Obstructed condenser stack",
-          "Compressor not pumping",
-          "Cabin blend or refrigeration-side primary cause"
-        ],
-        "rules": [
-          {
-            "id": "fan-fail",
-            "label": "Fan stationary despite power and command",
-            "keys": [
-              "fan_rpm",
-              "fan_supply_v",
-              "fan_pwm"
-            ],
-            "condition": [
-              {
-                "key": "fan_rpm",
-                "operator": "eq",
-                "value": 0
-              },
-              {
-                "key": "fan_supply_v",
-                "operator": "within_tolerance",
-                "value": 12.4,
-                "value2": 0.4
-              },
-              {
-                "key": "fan_pwm",
-                "operator": "eq",
-                "value": "present"
-              }
-            ],
-            "eliminates": [
-              "Missing fan supply / PWM command"
-            ],
-            "direct": true
-          },
-          {
-            "id": "core",
-            "label": "Core stack clear",
-            "keys": [
-              "core_state"
-            ],
-            "condition": [
-              {
-                "key": "core_state",
-                "operator": "eq",
-                "value": "clear"
-              }
-            ],
-            "eliminates": [
-              "Obstructed condenser stack"
-            ],
-            "direct": false
-          },
-          {
-            "id": "airflow-pressure",
-            "label": "Pressure falls when road airflow returns",
-            "keys": [
-              "high_side_idle_bar",
-              "high_side_airflow_bar"
-            ],
-            "condition": [
-              {
-                "key": "high_side_idle_bar",
-                "operator": "within_tolerance",
-                "value": 24.8,
-                "value2": 0.8
-              },
-              {
-                "key": "high_side_airflow_bar",
-                "operator": "within_tolerance",
-                "value": 13.5,
-                "value2": 0.8
-              },
-              {
-                "key": "high_side_idle_bar",
-                "operator": "difference_gt",
-                "otherKey": "high_side_airflow_bar",
-                "value": 8
-              }
-            ],
-            "eliminates": [
-              "Compressor not pumping"
-            ],
-            "direct": false
-          },
-          {
-            "id": "thermal",
-            "label": "Road cooling returns under airflow",
-            "keys": [
-              "ambient_temp_c",
-              "vent_temp_road_c",
-              "vent_temp_idle_c"
-            ],
-            "condition": [
-              {
-                "key": "ambient_temp_c",
-                "operator": "difference_gt",
-                "otherKey": "vent_temp_road_c",
-                "value": 18
-              },
-              {
-                "key": "vent_temp_idle_c",
-                "operator": "difference_gt",
-                "otherKey": "vent_temp_road_c",
-                "value": 15
-              }
-            ],
-            "eliminates": [
-              "Cabin blend or refrigeration-side primary cause"
-            ],
-            "direct": false
-          }
-        ],
-        "verdict": "Confirmed insufficient stationary condenser airflow; fan motor/module fails to rotate under the recorded supply and demand. Verify ground integrity and module specification before exact part replacement.",
-        "claim": "Condenser fan motor/module fault family",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    },
-    {
-      "scenario_id": "SCN_04_EVAP_ICING",
-      "title": "Evaporator Core Freezing Caused by Temperature Sensor Drift",
-      "compatible_architectures": [
-        "ICE_ECV",
-        "ICE_CLUTCH"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": false,
-        "context": "Freezing cold for first 15 minutes of driving, then vent airflow drops to near-zero accompanied by visible mist."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-134a",
-        "oem_charge_g": 550,
-        "ambient_temp_c": 25,
-        "relative_humidity_pct": 78,
-        "low_side_bar": 1.1,
-        "high_side_bar": 11.2,
-        "evap_sensor_pid_c": 7.5,
-        "actual_core_temp_c": -3.2,
-        "ecv_pwm_pct": 92
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "Evaporator Core Temperature Sensor PID remains stuck at +7.5°C while physical core temperature drops to -3.2°C, freezing condensate across fins (TP-04).",
-          "Compressor remains commanded at 92% PWM continuously without de-stroking due to false warm sensor reading (TP-01).",
-          "Low-side suction pressure drops to 1.1 bar (sub-zero saturation) as ice restricts evaporator airflow (TP-05)."
-        ],
-        "contradicting_evidence_checks": [
-          "If airflow is weak immediately from cold start -> Eliminates evaporator icing; points to cabin filter or blower motor."
-        ],
-        "eliminated_hypotheses": [
-          "Cabin pollen filter blockage",
-          "Blower motor failure",
-          "Air distribution mode flap failure"
-        ],
-        "stage_8_outcome": "CONFIRMED_FAULT",
-        "engineering_verdict": "Confirmed Evaporator Core Temperature Sensor drift (+7.5°C implausible signal) preventing compressor de-stroke and causing core icing.",
-        "mandatory_probes": [
-          "TP-01",
-          "TP-04"
-        ],
-        "supplementary_probes": [
-          "TP-03",
-          "TP-05"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 04 · Cooling declines after 15 minutes",
-        "defaultArch": "ICE_ECV",
-        "history": "Starts ice cold, then airflow drops almost to zero after 15 minutes and visible mist develops.",
-        "mandatory": [
-          "TP-01",
-          "TP-04"
-        ],
-        "supplementary": [
-          "TP-03",
-          "TP-05"
-        ],
-        "measurements": [
-          {
-            "key": "ecv_pwm_pct",
-            "label": "Compressor control demand",
-            "unit": "%",
-            "tp": "TP-01",
-            "value": 92,
-            "min": 0,
-            "max": 100,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "compressor_demand",
-            "label": "Demand remains active",
-            "unit": "",
-            "tp": "TP-01",
-            "value": "continuous",
-            "mode": "choice",
-            "options": [
-              "continuous",
-              "reduced or stopped",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "start_airflow",
-            "label": "Initial airflow observation",
-            "unit": "",
-            "tp": "TP-04",
-            "value": "normal",
-            "mode": "choice",
-            "options": [
-              "normal",
-              "weak",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "late_airflow",
-            "label": "After 15 minutes",
-            "unit": "",
-            "tp": "TP-04",
-            "value": "near zero with mist",
-            "mode": "choice",
-            "options": [
-              "near zero with mist",
-              "normal",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "evap_sensor_pid_c",
-            "label": "Evaporator sensor PID",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 7.5,
-            "min": -30,
-            "max": 70,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "actual_core_temp_c",
-            "label": "Measured core temperature",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": -3.2,
-            "min": -30,
-            "max": 70,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "high_side_bar",
-            "label": "Discharge pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 11.2,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_bar",
-            "label": "Suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 1.1,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          }
-        ],
-        "hypotheses": [
-          "Pollen filter blockage",
-          "Blower motor failure",
-          "Air distribution flap failure",
-          "Normal sensor measurement"
-        ],
-        "rules": [
-          {
-            "id": "drift",
-            "label": "Measured core below freezing while sensor reports warm",
-            "keys": [
-              "actual_core_temp_c",
-              "evap_sensor_pid_c"
-            ],
-            "condition": [
-              {
-                "key": "actual_core_temp_c",
-                "operator": "lt",
-                "value": 0
-              },
-              {
-                "key": "evap_sensor_pid_c",
-                "operator": "within_tolerance",
-                "value": 7.5,
-                "value2": 1
-              },
-              {
-                "key": "evap_sensor_pid_c",
-                "operator": "difference_gt",
-                "otherKey": "actual_core_temp_c",
-                "value": 8
-              }
-            ],
-            "eliminates": [
-              "Normal sensor measurement"
-            ],
-            "direct": true
-          },
-          {
-            "id": "continued",
-            "label": "Compressor demand continues",
-            "keys": [
-              "compressor_demand"
-            ],
-            "condition": [
-              {
-                "key": "compressor_demand",
-                "operator": "eq",
-                "value": "continuous"
-              }
-            ],
-            "eliminates": [],
-            "direct": false
-          },
-          {
-            "id": "air-history",
-            "label": "Normal initial airflow then icing symptom",
-            "keys": [
-              "start_airflow",
-              "late_airflow"
-            ],
-            "condition": [
-              {
-                "key": "start_airflow",
-                "operator": "eq",
-                "value": "normal"
-              },
-              {
-                "key": "late_airflow",
-                "operator": "eq",
-                "value": "near zero with mist"
-              }
-            ],
-            "eliminates": [
-              "Pollen filter blockage",
-              "Blower motor failure",
-              "Air distribution flap failure"
-            ],
-            "direct": false
-          }
-        ],
-        "verdict": "Confirmed sensor/PID plausibility fault associated with core icing and sustained compressor demand in this case. Wiring, sensor and control pathway must be separated before selecting a part.",
-        "claim": "Evaporator temperature signal drift / icing",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    },
-    {
-      "scenario_id": "SCN_05_BEV_CHILLER_DIVERSION",
-      "title": "BEV High-Voltage Battery Chiller Priority Diversion (Normal Operating Strategy)",
-      "compatible_architectures": [
-        "BEV_HV"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": false,
-        "context": "Cabin vents blow warm during DC rapid charging in hot weather; normal cabin cooling resumes 10 minutes after unplugging."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-1234yf",
-        "oem_charge_g": 620,
-        "lubricant_spec": "OEM-Approved Non-Conductive Dielectric Oil (Vehicle Specific)",
-        "ambient_temp_c": 30,
-        "hv_battery_temp_c": 44,
-        "low_side_bar": 2.6,
-        "high_side_bar": 16.5,
-        "hv_compressor_rpm": 4200,
-        "recovered_mass_g": 618
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "HV Electric Scroll compressor active at 4,200 RPM with Thermal Management ECU flag indicating HV Battery Cooling Priority (TP-01).",
-          "Cabin Evaporator Shut-Off Valve (SOV) commanded closed by Thermal Management ECU to direct 100% refrigerant mass flow to battery chiller (TP-04).",
-          "Refrigerant mass verified at 618g (exact 620g OEM specification) (TP-05)."
-        ],
-        "contradicting_evidence_checks": [
-          "If Cabin SOV remains closed when HV battery temperature \u003c 28°C and charger disconnected -> Indicates mechanical SOV failure."
-        ],
-        "eliminated_hypotheses": [
-          "HV electric compressor failure",
-          "Refrigerant leak / undercharge",
-          "Cabin blend actuator fault"
-        ],
-        "stage_8_outcome": "NO_FAULT_REPRODUCED",
-        "engineering_verdict": "No fault reproduced. System is executing normal OEM thermal protection strategy by prioritizing HV battery cooling during DC rapid charging.",
-        "mandatory_probes": [
-          "TP-01",
-          "TP-04"
-        ],
-        "supplementary_probes": [
-          "TP-03",
-          "TP-05"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 05 · Warm during DC rapid charge",
-        "defaultArch": "BEV_HV",
-        "history": "Cabin warms during DC rapid charging in hot weather; normal cooling returns ten minutes after unplugging.",
-        "mandatory": [
-          "TP-01",
-          "TP-04"
-        ],
-        "supplementary": [
-          "TP-03",
-          "TP-05"
-        ],
-        "measurements": [
-          {
-            "key": "hv_compressor_rpm",
-            "label": "HV compressor speed PID",
-            "unit": "RPM",
-            "tp": "TP-01",
-            "value": 4200,
-            "min": 0,
-            "max": 15000,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "ecu_priority",
-            "label": "Thermal management priority PID",
-            "unit": "",
-            "tp": "TP-01",
-            "value": "battery cooling",
-            "mode": "choice",
-            "options": [
-              "battery cooling",
-              "cabin cooling",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "hv_battery_temp_c",
-            "label": "Battery temperature PID",
-            "unit": "°C",
-            "tp": "TP-01",
-            "value": 44,
-            "min": -30,
-            "max": 100,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "charging_state",
-            "label": "Charging context",
-            "unit": "",
-            "tp": "TP-04",
-            "value": "DC rapid charging",
-            "mode": "choice",
-            "options": [
-              "DC rapid charging",
-              "disconnected",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "sov_command",
-            "label": "Cabin shut-off valve command",
-            "unit": "",
-            "tp": "TP-04",
-            "value": "closed",
-            "mode": "choice",
-            "options": [
-              "closed",
-              "open",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "recovery",
-            "label": "Ten minutes after unplugging",
-            "unit": "",
-            "tp": "TP-04",
-            "value": "normal cabin cooling returns",
-            "mode": "choice",
-            "options": [
-              "normal cabin cooling returns",
-              "cabin still warm",
-              "unknown"
-            ],
-            "access": "observation"
-          },
-          {
-            "key": "high_side_bar",
-            "label": "Discharge pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 16.5,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_bar",
-            "label": "Suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 2.6,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "recovered_mass_g",
-            "label": "Recovered mass",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 618,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "oem_charge_g",
-            "label": "Specified charge (case label)",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 620,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          }
-        ],
-        "hypotheses": [
-          "HV compressor not operating",
-          "Cabin valve stuck closed",
-          "Cabin cooling permanently impaired"
-        ],
-        "rules": [
-          {
-            "id": "priority",
-            "label": "Thermal-management priority and compressor operation observed",
-            "keys": [
-              "hv_compressor_rpm",
-              "ecu_priority",
-              "hv_battery_temp_c"
-            ],
-            "condition": [
-              {
-                "key": "hv_compressor_rpm",
-                "operator": "within_tolerance",
-                "value": 4200,
-                "value2": 250
-              },
-              {
-                "key": "ecu_priority",
-                "operator": "eq",
-                "value": "battery cooling"
-              },
-              {
-                "key": "hv_battery_temp_c",
-                "operator": "within_tolerance",
-                "value": 44,
-                "value2": 2
-              }
-            ],
-            "eliminates": [
-              "HV compressor not operating"
-            ],
-            "direct": true
-          },
-          {
-            "id": "sov",
-            "label": "Cabin branch commanded closed during rapid charging",
-            "keys": [
-              "charging_state",
-              "sov_command"
-            ],
-            "condition": [
-              {
-                "key": "charging_state",
-                "operator": "eq",
-                "value": "DC rapid charging"
-              },
-              {
-                "key": "sov_command",
-                "operator": "eq",
-                "value": "closed"
-              }
-            ],
-            "eliminates": [],
-            "direct": false
-          },
-          {
-            "id": "recovery",
-            "label": "Cabin cooling returns after charging ends",
-            "keys": [
-              "recovery"
-            ],
-            "condition": [
-              {
-                "key": "recovery",
-                "operator": "eq",
-                "value": "normal cabin cooling returns"
-              }
-            ],
-            "eliminates": [
-              "Cabin valve stuck closed",
-              "Cabin cooling permanently impaired"
-            ],
-            "direct": false
-          }
-        ],
-        "extraRules": [
-          {
-            "id": "mass",
-            "label": "Supplementary recovered mass matches case label",
-            "keys": [
-              "recovered_mass_g",
-              "oem_charge_g"
-            ],
-            "condition": [
-              {
-                "key": "recovered_mass_g",
-                "operator": "difference_within",
-                "otherKey": "oem_charge_g",
-                "value": 10
-              },
-              {
-                "key": "oem_charge_g",
-                "operator": "eq",
-                "value": 620
-              }
-            ],
-            "eliminates": [],
-            "direct": false
-          }
-        ],
-        "verdict": "No fault reproduced under the supplied case conditions: the ECU deliberately prioritises traction-battery cooling and normal cabin output returns after unplugging. Not proof that all BEV systems behave this way.",
-        "claim": "Normal thermal-management priority",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    },
-    {
-      "scenario_id": "SCN_06_DUAL_ZONE_BLEND",
-      "title": "Dual-Zone Temperature Blend Actuator / Internal Flap Failure",
-      "compatible_architectures": [
-        "ICE_ECV",
-        "ICE_CLUTCH",
-        "BEV_HV"
-      ],
-      "delta_state_trigger": {
-        "intervention_reported": false,
-        "context": "Passenger vents blow ice cold (5.8°C) while Driver vents blow warm (22.4°C) on Dual-Zone Climate Control."
-      },
-      "telemetry_baseline": {
-        "refrigerant": "R-1234yf",
-        "oem_charge_g": 490,
-        "ambient_temp_c": 24,
-        "low_side_bar": 2.1,
-        "high_side_bar": 12.4,
-        "passenger_vent_c": 5.8,
-        "driver_vent_c": 22.4,
-        "driver_blend_feedback_pct": 82,
-        "recovered_mass_g": 488
-      },
-      "evidence_gate": {
-        "supporting_evidence": [
-          "Refrigerant mass verified at 488g (within ±10g of 490g OEM spec), eliminating partial evaporator starvation (TP-05).",
-          "Passenger vent outlet achieves 5.8°C (18.2 K drop), confirming normal refrigeration circuit performance (TP-04).",
-          "Driver blend actuator position feedback remains stuck at 82% (reheat position) despite full-cold (LO) command (TP-04)."
-        ],
-        "contradicting_evidence_checks": [
-          "If recovered refrigerant mass \u003c 380g -> Must recharge to OEM spec and re-test lateral split before condemning blend actuator."
-        ],
-        "eliminated_hypotheses": [
-          "Low refrigerant charge (partial evaporator starvation)",
-          "Compressor or condenser fault"
-        ],
-        "remaining_invasive_hypotheses": [
-          "Driver blend actuator motor/potentiometer failure",
-          "Stripped internal HVAC air-box blend flap shaft"
-        ],
-        "stage_8_outcome": "PROBABLE_FAULT",
-        "engineering_verdict": "Probable driver-side temperature blend actuator or internal flap linkage failure. Invasive access required to test actuator motor off-shaft prior to parts replacement.",
-        "mandatory_probes": [
-          "TP-04",
-          "TP-05"
-        ],
-        "supplementary_probes": [
-          "TP-03"
-        ]
-      },
-      "review_fixture": {
-        "brief": "Case 06 · Dual-zone temperature split",
-        "defaultArch": "ICE_ECV",
-        "history": "Passenger outlet ice cold; driver outlet warm with both zones set to LO.",
-        "mandatory": [
-          "TP-04",
-          "TP-05"
-        ],
-        "supplementary": [
-          "TP-03"
-        ],
-        "measurements": [
-          {
-            "key": "ambient_temp_c",
-            "label": "Ambient",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 24,
-            "min": -30,
-            "max": 60,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "passenger_vent_c",
-            "label": "Passenger outlet",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 5.8,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "driver_vent_c",
-            "label": "Driver outlet",
-            "unit": "°C",
-            "tp": "TP-04",
-            "value": 22.4,
-            "min": -20,
-            "max": 80,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "driver_blend_feedback_pct",
-            "label": "Driver blend feedback despite LO command",
-            "unit": "%",
-            "tp": "TP-04",
-            "value": 82,
-            "min": 0,
-            "max": 100,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "high_side_bar",
-            "label": "Discharge pressure",
-            "unit": "bar",
-            "tp": "TP-03",
-            "value": 12.4,
-            "min": 0,
-            "max": 50,
-            "mode": "number",
-            "access": "observation"
-          },
-          {
-            "key": "low_side_bar",
-            "label": "Suction pressure",
-            "unit": "bar",
-            "tp": "TP-05",
-            "value": 2.1,
-            "min": 0,
-            "max": 20,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "recovered_mass_g",
-            "label": "Recovered mass",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 488,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          },
-          {
-            "key": "oem_charge_g",
-            "label": "Specified charge (case label)",
-            "unit": "g",
-            "tp": "TP-05",
-            "value": 490,
-            "min": 0,
-            "max": 2000,
-            "mode": "number",
-            "access": "technician"
-          }
-        ],
-        "hypotheses": [
-          "Low refrigerant charge",
-          "Primary refrigeration circuit fault",
-          "Blend actuator motor/potentiometer",
-          "Internal blend flap shaft/linkage"
-        ],
-        "remaining": [
-          "Blend actuator motor/potentiometer",
-          "Internal blend flap shaft/linkage"
-        ],
-        "rules": [
-          {
-            "id": "mass",
-            "label": "Recovered mass agrees with exact case label",
-            "keys": [
-              "recovered_mass_g",
-              "oem_charge_g"
-            ],
-            "condition": [
-              {
-                "key": "recovered_mass_g",
-                "operator": "difference_within",
-                "otherKey": "oem_charge_g",
-                "value": 10
-              },
-              {
-                "key": "oem_charge_g",
-                "operator": "eq",
-                "value": 490
-              }
-            ],
-            "eliminates": [
-              "Low refrigerant charge"
-            ],
-            "direct": false
-          },
-          {
-            "id": "split",
-            "label": "Passenger side cools, driver side remains warm",
-            "keys": [
-              "ambient_temp_c",
-              "passenger_vent_c",
-              "driver_vent_c"
-            ],
-            "condition": [
-              {
-                "key": "ambient_temp_c",
-                "operator": "difference_gt",
-                "otherKey": "passenger_vent_c",
-                "value": 15
-              },
-              {
-                "key": "driver_vent_c",
-                "operator": "difference_gt",
-                "otherKey": "passenger_vent_c",
-                "value": 12
-              }
-            ],
-            "eliminates": [
-              "Primary refrigeration circuit fault"
-            ],
-            "direct": false
-          },
-          {
-            "id": "blend",
-            "label": "Feedback stuck near reheat despite LO command",
-            "keys": [
-              "driver_blend_feedback_pct"
-            ],
-            "condition": [
-              {
-                "key": "driver_blend_feedback_pct",
-                "operator": "within_tolerance",
-                "value": 82,
-                "value2": 5
-              }
-            ],
-            "eliminates": [],
-            "direct": true
-          }
-        ],
-        "verdict": "Probable driver-side blend control or internal air-box linkage fault. The actuator and flap shaft remain competing possibilities; invasive access and off-shaft verification are needed before replacement.",
-        "claim": "Probable blend actuator / flap linkage fault family",
-        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
-      }
-    }
-  ]
-}</script>
+<div class="stages" aria-label="Diagnostic workflow" id="stages"></div>
+<div class="workspace">
+<div class="leftcol">
+<section class="panel"><div class="boxhead"><div><h2>Interactive refrigeration circuit</h2><p>Choose a blue test point or use the probe bank below.</p></div><div class="legend"><span><i style="background:#ff9064"></i>High pressure</span><span><i style="background:#5ac9ff"></i>Low pressure</span></div></div><div class="mobilehint"><button id="zoomCircuit" type="button" class="secondary">Enlarge circuit</button><span id="zoomHint"> Tap to inspect the schematic in detail.</span></div>
+<div class="plant"><svg id="diagram" viewBox="0 0 1000 440" role="img" aria-label="Interactive refrigeration topology from compressor through condenser, receiver drier, expansion valve and evaporator.">
+<defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#1a3040" stroke-width=".7"/></pattern><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#4d697a"/><stop offset=".5" stop-color="#263f52"/><stop offset="1" stop-color="#172c3d"/></linearGradient><linearGradient id="fins"><stop stop-color="#1c3444"/><stop offset=".5" stop-color="#3b6071"/><stop offset="1" stop-color="#1c3444"/></linearGradient><linearGradient id="hot"><stop stop-color="#ff6f61"/><stop offset="1" stop-color="#ffba6a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="hotarr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#ff9f69"/></marker><marker id="coldarr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="#66d7ff"/></marker></defs>
+<rect width="1000" height="440" fill="#091722"/><rect width="1000" height="440" fill="url(#grid)"/>
+<rect x="14" y="14" width="694" height="406" rx="13" fill="#102434" fill-opacity=".45" stroke="#233f52"/><rect x="719" y="14" width="267" height="406" rx="13" fill="#102c40" fill-opacity=".5" stroke="#33586b" stroke-dasharray="6 5"/>
+<text x="28" y="36" fill="#9cb5c5" font-size="12" letter-spacing="2">ENGINE / THERMAL BAY</text><text x="733" y="36" fill="#9cb5c5" font-size="12" letter-spacing="2">CABIN HVAC</text>
+<!-- true circuit: compressor discharge -> condenser -> receiver -> TXV -> evaporator -> suction -->
+<path class="pipe" stroke="#ff8e65" d="M155 172V85H291V126 M410 251V285H493V234 M529 175V85H653"/>
+<path class="pipe" stroke="#66caff" d="M683 85H796V126 M913 269V350H155V241"/>
+<path class="flow" stroke="#fff0ce" d="M155 172V85H291V126 M410 251V285H493V234 M529 175V85H653"/>
+<path class="flow" stroke="#d5f7ff" d="M683 85H796V126 M913 269V350H155V241"/>
+<path d="M195 85H245M557 85H612" stroke="#ffb27e" fill="none" stroke-width="2" marker-end="url(#hotarr)"/><path d="M805 350H744M375 350H315" stroke="#8bdeff" fill="none" stroke-width="2" marker-end="url(#coldarr)"/>
+<!-- compressor -->
+<g><rect x="58" y="161" width="120" height="91" rx="17" fill="url(#metal)" stroke="#8aa7b8" stroke-width="2"/><rect x="69" y="175" width="88" height="62" rx="10" fill="#142737" stroke="#537085"/><g class="wheel"><circle cx="112" cy="208" r="25" fill="#0a1825" stroke="#aec4d1" stroke-width="3"/><path d="M112 185V231M89 208H135M96 192L128 224M128 192L96 224" stroke="#6b8797" stroke-width="5"/><circle cx="112" cy="208" r="9" fill="#bfd1dd"/></g><rect x="173" y="181" width="15" height="48" rx="3" fill="#476375" stroke="#9eb7c7"/><path d="M64 166V247M164 168V245" stroke="#b7c9d5" stroke-width="3" opacity=".6"/><rect x="132" y="137" width="44" height="22" rx="5" fill="#2d5263" stroke="#8ba9ba"/><text x="118" y="275" text-anchor="middle" fill="#eef5fa" font-weight="bold" font-size="15">Compressor</text><text id="compLabel" x="118" y="295" text-anchor="middle" fill="#9fb7c7" font-size="12">ECV variable displacement</text><text id="compFeedback" x="118" y="311" text-anchor="middle" fill="#8fe5ff" font-size="11">Control not measured</text></g>
+<!-- condenser coil and fan -->
+<rect x="275" y="120" width="150" height="145" rx="9" fill="url(#fins)" stroke="#97b5c6" stroke-width="2"/>
+<g stroke="#718d9a" opacity=".75"><path d="M284 129V256M294 129V256M304 129V256M314 129V256M324 129V256M334 129V256M344 129V256M354 129V256M364 129V256M374 129V256M384 129V256M394 129V256M404 129V256M414 129V256"/></g>
+<path d="M291 126V137H409Q419 137 419 146Q419 154 409 154H289Q280 154 280 163Q280 172 289 172H409Q419 172 419 181Q419 190 409 190H289Q280 190 280 199Q280 208 289 208H409Q419 208 419 217Q419 226 409 226H289Q280 226 280 235Q280 244 289 244H410V251" fill="none" stroke="url(#hot)" stroke-width="5"/>
+<circle cx="350" cy="200" r="48" fill="#0a1a27" fill-opacity=".85" stroke="#91a9b8" stroke-width="3"/>
+<g class="fan" id="fan"><path id="blade" d="M350 195C361 163 384 158 388 176C391 191 371 200 354 203Z" fill="#6f91a5" stroke="#aac4d4"/><use href="#blade" transform="rotate(90 350 200)"/><use href="#blade" transform="rotate(180 350 200)"/><use href="#blade" transform="rotate(270 350 200)"/><circle cx="350" cy="200" r="11" fill="#a6bdcc" stroke="#d0e1e8"/></g>
+<path d="M223 170H263M223 200H263M223 230H263" stroke="#f5ad76" stroke-width="3" opacity=".8" marker-end="url(#hotarr)"/><path d="M253 277V307M273 277V307" stroke="#f5ad76" stroke-width="2" marker-end="url(#hotarr)"/>
+<text x="350" y="306" text-anchor="middle" fill="#eef5fa" font-weight="bold" font-size="15">Condenser + fan</text><text id="fanFeedback" x="350" y="324" text-anchor="middle" fill="#9fb7c7" font-size="12">Airflow not measured</text>
+<!-- receiver/drier high-pressure -->
+<rect x="474" y="172" width="71" height="79" rx="18" fill="url(#metal)" stroke="#9ab5c4" stroke-width="2"/><rect x="482" y="190" width="55" height="43" rx="6" fill="#122c3d" stroke="#708e9f"/><path d="M489 223H530M489 216H530M489 209H530M489 202H530" stroke="#a1b8c5" stroke-dasharray="2 4" stroke-width="3"/><path d="M493 247V234M529 175V190" stroke="#ffa76b" stroke-width="5"/><text x="510" y="269" text-anchor="middle" fill="#e2edf4" font-size="13" font-weight="bold">Receiver-drier</text><text x="510" y="284" text-anchor="middle" fill="#9fb7c7" font-size="11">High-side liquid</text>
+<!-- metering -->
+<g><rect x="637" y="66" width="62" height="38" rx="7" fill="#263c4e" stroke="#adc1ce"/><path d="M646 73L668 85 646 97Z" fill="#ff9f69"/><path d="M690 73L668 85 690 97Z" fill="#73d7ff"/><circle cx="668" cy="85" r="5" fill="#c4e8f2"/><path d="M667 66V53Q730 39 773 65" fill="none" stroke="#9cb0bd" stroke-dasharray="3 3"/><text x="668" y="123" text-anchor="middle" fill="#edf7ff" font-weight="bold" font-size="13">TXV / EXV</text><text x="668" y="138" text-anchor="middle" fill="#9fb7c7" font-size="11">Pressure drop</text></g>
+<!-- evap and blower -->
+<rect x="778" y="120" width="146" height="151" rx="8" fill="url(#fins)" stroke="#80b9ce" stroke-width="2"/><g stroke="#658c9f"><path d="M787 127V262M797 127V262M807 127V262M817 127V262M827 127V262M837 127V262M847 127V262M857 127V262M867 127V262M877 127V262M887 127V262M897 127V262M907 127V262M917 127V262"/></g><path d="M796 126V136H911Q921 136 921 145Q921 153 911 153H791Q782 153 782 162Q782 171 791 171H911Q921 171 921 180Q921 189 911 189H791Q782 189 782 198Q782 207 791 207H911Q921 207 921 216Q921 225 911 225H791Q782 225 782 234Q782 243 791 243H913V269" fill="none" stroke="#66d6ff" stroke-width="5"/>
+<g id="ice" opacity="0" fill="#caefff" stroke="#7dc8e9"><path d="M781 131L801 149 783 161 803 177 782 191 804 213 785 233 804 262H781Z"/><path d="M921 125L901 147 920 160 900 176 920 197 903 213 921 232 903 260H923Z"/></g>
+<path d="M735 166H768M735 193H768M735 220H768" stroke="#ffa86e" stroke-width="3" marker-end="url(#hotarr)"/><path id="ventArrows" d="M932 166H969M932 193H969M932 220H969" stroke="#7bd7ff" stroke-width="3" marker-end="url(#coldarr)"/><text x="851" y="295" text-anchor="middle" fill="#eef5fa" font-size="15" font-weight="bold">Evaporator</text><text id="ventFeedback" x="851" y="311" text-anchor="middle" fill="#9fb7c7" font-size="12">Vent temperature unmeasured</text>
+<!-- HV optional parallel branch: separate metering device -->
+<g id="hvBranch" class="hidden"><path d="M600 85V166H631" stroke="#ffaf6b" stroke-width="5" fill="none"/><path d="M654 166H691V350" stroke="#68d0ff" stroke-width="5" fill="none"/><rect x="630" y="149" width="24" height="34" rx="4" fill="#27485c" stroke="#94d3e7"/><path d="M633 153L651 179M651 153L633 179" stroke="#94d3e7"/><rect x="638" y="211" width="63" height="91" rx="7" fill="#173d4b" stroke="#65c9d7"/><path d="M647 231H691M647 245H691M647 259H691M647 273H691" stroke="#63daf5" stroke-width="3"/><text x="669" y="202" text-anchor="middle" font-size="11" fill="#a7e5f5">Chiller EXV</text><text x="670" y="317" text-anchor="middle" font-size="12" fill="#cef6ff">HV battery</text><text id="sovLabel" x="739" y="68" font-size="11" fill="#ffcf81">Cabin SOV</text><rect x="737" y="77" width="19" height="16" rx="3" fill="#243b4d" stroke="#ffcf81"/><path id="sovClosed" d="M740 80L753 90M753 80L740 90" stroke="#ff7669" stroke-width="2" opacity="0"/></g>
+<!-- pressure labels -->
+<g><rect x="335" y="53" width="126" height="40" rx="7" fill="#2d2423" stroke="#97644e"/><text x="398" y="67" fill="#ffc2a1" text-anchor="middle" font-size="10">DISCHARGE</text><text id="svgHigh" x="398" y="84" fill="#ffd2b6" text-anchor="middle" font-size="16" font-weight="bold">— bar(g)</text></g>
+<g><rect x="431" y="364" width="141" height="42" rx="7" fill="#102b40" stroke="#39799d"/><text x="501" y="379" fill="#9de5ff" font-size="10" text-anchor="middle">SUCTION</text><text id="svgLow" x="501" y="397" fill="#b9ecff" text-anchor="middle" font-weight="bold" font-size="16">— bar(g)</text></g>
+<!-- service port high upstream condenser / low on suction -->
+<path d="M247 85V113" stroke="#ffa96f" stroke-width="4"/><path d="M246 350V366" stroke="#6fd2ff" stroke-width="4"/>
+<g data-probe="TP-01" class="tap" tabindex="0" role="button" aria-label="TP-01 compressor control"><rect class="hit" x="43" y="108" width="103" height="36" rx="10"/><text x="94" y="130" text-anchor="middle" font-size="13" fill="#e7fbff" font-weight="bold">TP-01 · CTRL</text></g>
+<g data-probe="TP-02" class="tap" tabindex="0" role="button" aria-label="TP-02 condenser airflow"><rect class="hit" x="280" y="328" width="130" height="34" rx="10"/><text x="345" y="350" text-anchor="middle" font-size="13" fill="#e7fbff" font-weight="bold">TP-02 · AIR</text></g>
+<g data-probe="TP-03" class="tap" tabindex="0" role="button" aria-label="TP-03 high pressure"><rect class="hit" x="194" y="109" width="104" height="34" rx="10"/><text x="246" y="131" text-anchor="middle" font-size="13" fill="#e7fbff" font-weight="bold">TP-03 · HP</text></g>
+<g data-probe="TP-04" class="tap" tabindex="0" role="button" aria-label="TP-04 cabin thermal and airflow"><rect class="hit" x="789" y="320" width="127" height="34" rx="10"/><text x="852" y="342" text-anchor="middle" font-size="13" fill="#e7fbff" font-weight="bold">TP-04 · TEMP</text></g>
+<g data-probe="TP-05" class="tap" tabindex="0" role="button" aria-label="TP-05 low pressure and charge mass"><rect class="hit" x="195" y="365" width="105" height="34" rx="10"/><text x="247" y="387" text-anchor="middle" font-size="13" fill="#e7fbff" font-weight="bold">TP-05 · LP</text></g>
+</svg></div>
+<div class="gauges"><div class="gauge"><div class="gname">HIGH SIDE · TP-03</div><strong id="hiRead" class="hi">—</strong><div class="unit">bar(g) · discharge</div><div class="meter"><div id="hiMeter" style="background:var(--amber)"></div></div></div><div class="gauge"><div class="gname">LOW SIDE · TP-05</div><strong id="loRead" class="lo">—</strong><div class="unit">bar(g) · suction</div><div class="meter"><div id="loMeter"></div></div></div><div class="gauge"><div class="gname">CABIN OUTLET · TP-04</div><strong id="ventRead" class="teal">—</strong><div class="unit">°C · driver / centre</div><div class="meter"><div id="ventMeter" style="background:var(--green)"></div></div></div><div class="gauge"><div class="gname">AIR TEMPERATURE DROP</div><strong id="dropRead">—</strong><div class="unit">K · inlet to outlet</div><div class="meter"><div id="dropMeter" style="background:var(--green)"></div></div></div></div>
+<div class="probegrid" id="probeGrid"></div><div class="notice" id="safety">Virtual tests only. Refrigerant recovery/mass and gauge connection represent competent, authorised workshop procedures. Never vent refrigerant or probe HV conductors.</div>
+<div id="labPane" class="lab hidden"><div class="boxhead" style="padding-left:0"><div><h2>Adjust the observed measurements</h2><p>Free exploration — sliders impose measurements. Idle/road do not override these values; A/C off equalises pressures. Changes invalidate prior evidence.</p></div><button id="preset" class="secondary">Reference preset</button></div><div class="lab-controls"><div><label for="labSymptom">Primary symptom</label><select id="labSymptom"><option>Warm at idle only</option><option>All vents warm</option><option>Driver warm / passenger cold</option><option>Airflow gradually drops</option><option>Cooling satisfactory</option></select></div><div><label for="labHistory">Service delta history</label><select id="labHistory"><option>No recent service</option><option>Recent recharge</option><option>Recent drive-belt repair</option></select></div><div><label for="ref">Refrigerant</label><select id="ref"><option value="R-134a">R134a</option><option value="R-1234yf">R1234yf</option></select></div></div><div class="sliders" id="sliders"></div><div class="calc"><div><span class="meta">Subcooling · liquid line</span><strong id="subcool">—</strong><span class="meta" id="condSat">Saturation —</span></div><div><span class="meta">Superheat · suction line</span><strong id="superheat">—</strong><span class="meta" id="evapSat">Saturation —</span></div></div><p id="calcNote" class="meta" style="margin-top:10px">Calculated from interpolated saturation data and separate simulated line temperatures, not vent temperature.</p></div>
+</section>
+<details><summary>Engineering notes &amp; safety boundaries</summary><div class="helpbody"><p>Follow the energy path backwards from the cabin outlet. Establish architecture and intervention history first; compare pressures under the same specified operating conditions.</p><p>High-side refrigerant remains high pressure through condenser and receiver-drier until the metering device. The evaporator and return line are low side. Cabin heat transfer is not a direct measure of refrigerant superheat.</p><p>Training values are illustrative case snapshots adapted from ACCD-01 v1.3, not manufacturer specifications. Gauge pressures use bar(g). Pressure-temperature interpolation uses the <a href="https://hychill.com.au/media/pages/info/pdf-library/0df958bdbd-1796362804/hychill-pressure-temperature-chart-automotive.pdf" target="_blank" rel="noopener" style="color:var(--cyan)">HyChill automotive pressure-temperature chart</a>; extrapolation outside its supported range is disabled.</p><p>IMI IMIMET08 / F-Gas boundaries are instructional scope labels, not certification. Use OEM procedures and qualified persons for real work. Do not apply generic pressure cut-out or mass tolerances to vehicles.</p></div></details>
+</div>
+<aside class="rightcol">
+<section class="panel"><div class="boxhead"><div><h2>Evidence confidence gate</h2><p>Five decision gates · no fabricated certainty</p></div><span class="chip" id="testCount">0 / 5 probes</span></div><div id="verdict" class="verdict" aria-live="polite"><b>UNRESOLVED</b><div class="meta">Collect evidence before issuing a conclusion.</div></div><div class="completion"><span class="meta">Probe coverage</span><div class="progress"><div id="coverage"></div></div><b class="meta" id="percent">0%</b></div>
+<div class="gate"><div class="gateitem"><header>Supporting evidence <span>E_sup</span></header><div id="support"></div></div><div class="gateitem"><header>Contradicting evidence <span>E_con</span></header><div id="contradictions"></div></div><div class="gateitem"><header>Competing hypotheses <span>H_alt</span></header><div id="alternatives"></div></div><div class="gateitem"><header>Next discriminating test <span>T_disc</span></header><p id="next"></p></div></div><div class="trial"><label for="hypothesis">Your engineering conclusion</label><select id="hypothesis"><option value="">Choose a hypothesis after testing</option><option value="drive">Compressor / displacement control not producing lift</option><option value="charge">Incorrect refrigerant charge</option><option value="fan">Condenser fan assembly / circuit fault</option><option value="ice">Evaporator temperature sensing / icing fault</option><option value="bev">Normal thermal-management priority</option><option value="blend">Temperature blend actuator / linkage</option><option value="unknown">Insufficient evidence / other fault</option></select><button class="primary" id="submit">Evaluate my conclusion</button><p id="submission" class="meta" aria-live="polite" style="margin-top:9px"></p></div></section>
+<section class="panel log"><div class="boxhead"><div><h2>Workshop evidence log</h2><p>Records remain attached to the tested operating state.</p></div><button id="export" class="secondary" style="font-size:12px;padding:7px 9px">Export</button></div><div class="loglist" id="log"></div></section>
+</aside></div>
+<footer class="foot">TRACE METHOD · STOP GUESSING. START DIAGNOSING. <br>ACCD-01 interactive owner-review build · v1.4-RP · derived from preserved v1.3 sources. Simulated educational workbench; independent vehicle-specific validation outstanding.</footer>
+</div>
+<script id="kb" type="application/json">{"schema_metadata":{"module_id":"ACCD-01","module_name":"TraceMethod Automotive Climate Control Diagnostics","layer":"Layer C — Validated Technical Knowledge Base","version":"1.3.0","validation_status":"AUDIT_VALIDATED","regulatory_compliance":{"standard":"UK IMI IMIMET08 / F-Gas Regulations","invasive_scope_requirement":"Certified Technician with Calibrated Recovery Equipment","customer_scope_restriction":"Non-invasive observations only; zero refrigerant venting, DIY top-up cans, or HV probing"},"governing_engineering_mandates":["Never confuse an observed symptom with a confirmed component failure.","Never recommend replacing a component until the 5-Point Evidence Confidence Gate is satisfied.","Universal fixed pressure tables and generic high-pressure cut-out thresholds are prohibited; evaluate against OEM ambient load curves and active ECU inhibition flags.","R134a and R1234yf share closely aligned pressure-temperature saturation curves; require electronic gas analysis rather than pressure guessing.","Specify exact OEM-approved lubricant dielectric rating and viscosity per vehicle; never assume a universal oil for HV/EV compressors."]},"system_architectures":[{"arch_id":"ICE_ECV","name":"Internal Combustion Engine — Clutchless Variable Displacement (PWM ECV)","compressor_drive":"Continuous belt-driven pulley with mechanical/thermal shear limiter hub","capacity_control":"Pulse-Width Modulated (PWM) Electronic Control Valve (ECV) regulating crankcase-to-suction pressure differential","diagnostic_constraints":["Pulley rotates continuously whenever engine runs; do not test for magnetic clutch click.","Verify ECV electrical command via PWM duty cycle (%) and current draw (A), plus physical shear-hub integrity."]},{"arch_id":"ICE_CLUTCH","name":"Internal Combustion Engine — Clutch-Operated Compressor (Fixed or Internally Variable)","compressor_drive":"Electromagnetic clutch hub engaged via 12V relay/ECU driver","capacity_control":"Clutch cycling or internal mechanical wobble-plate control valve","diagnostic_constraints":["Verify 12V supply, ground integrity, and clutch coil resistance before condemning compressor.","Check Engine/HVAC ECU 'Compressor Shut-Off Reason' PID for intentional load-shedding or pressure cut-out."]},{"arch_id":"BEV_HV","name":"Battery Electric / Plug-In Hybrid — High-Voltage Electric Scroll + Thermal Chiller","compressor_drive":"300V–800V DC Inverter-driven hermetically sealed scroll compressor","capacity_control":"Inverter RPM modulation paired with electronic Thermal Management Shut-Off Valves (SOV) / EXVs","diagnostic_constraints":["CRITICAL SAFETY: High-voltage orange cabling (300V–800V) and strict OEM dielectric lubricant requirements.","Thermal Management ECU routinely prioritizes HV battery cooling over cabin evaporator during DC fast charging or high thermal load."]}],"diagnostic_test_points":[{"tp_id":"TP-01","name":"Compressor Control & Drive Verification","access_scope":"OBD_AND_ELECTRICAL_NON_INVASIVE","parameters_measured":["ECV PWM duty cycle (%)","ECV current (A)","Clutch 12V command","HV compressor RPM","Shear hub mechanical integrity","ECU shut-off reason PID"]},{"tp_id":"TP-02","name":"Condenser Heat Rejection & Airflow Inspection","access_scope":"VISUAL_AND_OBD_NON_INVASIVE","parameters_measured":["Condenser fan rotational speed (RPM/state)","Fan supply voltage & PWM command","Condenser-to-radiator core stack cleanliness","Active grille shutter position"]},{"tp_id":"TP-03","name":"High-Side Discharge Pressure Evaluation","access_scope":"IMI_IMIMET08_OR_OBD_TRANSDUCER","parameters_measured":["High-side static pressure (bar)","High-side operating discharge pressure (bar)","Comparison against OEM ambient load curve"]},{"tp_id":"TP-04","name":"Cabin Vent Thermal Split & Evaporator Sensor Plausibility","access_scope":"NON_INVASIVE_THERMAL_AND_OBD","parameters_measured":["Ambient temperature (Tamb °C)","Centre/Left/Right vent outlet temperatures (°C)","Evaporator thermal drop (Delta-T in K)","Evaporator Core Temp Sensor PID (°C)","Blend flap actuator position feedback (%)"]},{"tp_id":"TP-05","name":"Low-Side Suction Pressure & Calibrated Refrigerant Mass","access_scope":"IMI_IMIMET08_CERTIFIED_WORKSHOP_ONLY","parameters_measured":["Low-side suction pressure (bar)","Refrigerant purity via electronic gas analyzer","Recovered refrigerant mass (g) vs OEM specification (±10g)"]}],"evidence_confidence_gate_rules":{"gate_1_supporting_evidence":"Requires >= 1 objective quantitative measurement (bar, g, °C/K, A, %, RPM) aligning with hypothesis.","gate_2_contradicting_evidence":"Must evaluate to empty set (E_con = null). Any physical or architectural contradiction immediately halts confirmation.","gate_3_competing_hypotheses":"All plausible alternative explanations (H_alt) must be explicitly tracked and eliminated via discriminating tests.","gate_4_discriminating_test":"Must select the least-invasive test capable of eliminating the maximum number of remaining H_alt.","gate_5_stage_8_outcomes":[{"outcome_code":"CONFIRMED_FAULT","criteria":"E_sup contains direct component/circuit proof AND E_con is empty AND H_alt is empty."},{"outcome_code":"PROBABLE_FAULT","criteria":"E_sup strongly aligns AND E_con is empty, but invasive teardown is required to eliminate remaining H_alt."},{"outcome_code":"UNRESOLVED","criteria":"Insufficient measurements collected OR E_con invalidates active hypothesis."},{"outcome_code":"NO_FAULT_REPRODUCED","criteria":"System thermal Delta-T, pressures, and ECU strategy match OEM specifications under test conditions."}]},"validated_scenarios":[{"scenario_id":"SCN_01_ECV_STALL","title":"Compressor ECV Stroke / Control Valve Mechanical Seizure","compatible_architectures":["ICE_ECV"],"delta_state_trigger":{"intervention_reported":true,"context":"Warm air from all vents following auxiliary drive belt service; 0 DTCs logged."},"telemetry_baseline":{"refrigerant":"R-1234yf","oem_charge_g":480,"ambient_temp_c":24.0,"low_side_bar":5.5,"high_side_bar":5.6,"vent_temp_c":23.6,"thermal_drop_k":0.4,"ecv_pwm_pct":88,"ecv_current_a":0.72,"recovered_mass_g":476},"evidence_gate":{"required_confirming_probes":["TP-01","TP-03","TP-05"],"supporting_evidence":["ECV commanded at 88% PWM with verified 0.72 A current draw at valve connector (TP-01).","Compressor pulley shear hub physically intact and rotating (TP-01).","Pressures equalized at static saturation (~5.5 / 5.6 bar at 24°C) showing zero pumping lift (TP-03, TP-05).","Recovered refrigerant mass = 476g, within ±10g of 480g OEM specification (TP-05)."],"contradicting_evidence_checks":["If ECV current = 0 A -> Contradicts mechanical ECV seizure; indicates open circuit or ECU inhibition.","If recovered mass < 350g -> Contradicts ECV seizure; indicates refrigerant leak."],"eliminated_hypotheses":["Low refrigerant charge","Open-circuit ECV wiring or blown fuse","Sheared compressor torque-limiter hub","Condenser cooling fan failure"],"stage_8_outcome":"CONFIRMED_FAULT","engineering_verdict":"Confirmed mechanical seizure of Compressor Electronic Control Valve (ECV) / internal swashplate stroke failure."}},{"scenario_id":"SCN_02_DELTA_OVERCHARGE","title":"Service-Induced Refrigerant Overcharge (Delta-State Intervention Audit)","compatible_architectures":["ICE_CLUTCH","ICE_ECV"],"delta_state_trigger":{"intervention_reported":true,"pre_intervention_state":"Asymmetric cooling (Passenger cold, Driver warm) — proves prior compressor pumping capability.","intervention_event":"Refrigerant recovery, vacuum, and recharge.","post_intervention_state":"Complete loss of cooling; compressor cycles off after 3 seconds."},"telemetry_baseline":{"refrigerant":"R-134a","oem_charge_g":520,"erroneous_charge_applied_g":780,"ambient_temp_c":26.0,"low_side_bar":3.9,"high_side_bar":27.4,"vent_temp_c":24.8,"thermal_drop_k":1.2,"recovered_mass_g":775},"evidence_gate":{"required_confirming_probes":["TP-02","TP-03","TP-05"],"supporting_evidence":["Recovered refrigerant mass = 775g vs 520g OEM single-evaporator specification (+255g overcharge due to dual-evaporator spec confusion) (TP-05).","High-side discharge pressure spikes rapidly from 6.1 bar static to 27.4 bar within 3 seconds, exceeding OEM ambient load curve (TP-03).","Condenser cooling fans verified running at 100% speed with clean core stack (TP-02).","Engine ECU logs active High-Pressure Cut-Out inhibition flag (TP-01)."],"contradicting_evidence_checks":["If condenser fans are inoperative (0 RPM) -> Must resolve fan fault before attributing high-pressure spike solely to overcharge."],"eliminated_hypotheses":["Mechanical compressor failure (ruled out by pre-service cooling + rapid 27.4 bar pressure generation)","Condenser cooling fan failure","Compressor clutch coil open circuit"],"stage_8_outcome":"CONFIRMED_FAULT","engineering_verdict":"Confirmed service-induced refrigerant overcharge triggering ECU high-pressure protection cut-out. Evacuate and recharge to exact 520g OEM specification."}},{"scenario_id":"SCN_03_CONDENSER_FAN","title":"Insufficient Condenser Heat Rejection (Cooling Fan Assembly Failure)","compatible_architectures":["ICE_ECV","ICE_CLUTCH"],"delta_state_trigger":{"intervention_reported":false,"context":"Ice cold at 60 mph motorway speed; blows warm after 2 minutes stationary in traffic."},"telemetry_baseline":{"refrigerant":"R-1234yf","oem_charge_g":500,"ambient_temp_c":28.0,"low_side_idle_bar":3.4,"high_side_idle_bar":24.8,"high_side_airflow_bar":13.5,"vent_temp_road_c":6.2,"vent_temp_idle_c":25.8,"thermal_drop_road_k":21.8,"thermal_drop_idle_k":2.2},"evidence_gate":{"required_confirming_probes":["TP-02","TP-03"],"supporting_evidence":["Condenser cooling fan stationary (0 RPM) at idle despite verified 12.4V power supply and PWM control signal at fan module (TP-02).","Condenser-to-radiator core stack gap inspected and clear of debris (TP-02).","High-side pressure climbs steadily to 24.8 bar stationary and drops to 13.5 bar under road airflow (TP-03)."],"contradicting_evidence_checks":["If fan power/PWM signal is absent at connector -> Fault lies in relay, fuse, or ECU command circuit rather than fan motor."],"eliminated_hypotheses":["Refrigerant undercharge","Compressor mechanical failure (proven by 21.8 K drop at road speed)","Cabin blend door fault"],"stage_8_outcome":"CONFIRMED_FAULT","engineering_verdict":"Confirmed condenser cooling fan motor/module failure under load causing insufficient heat rejection at stationary/low-speed operation."}},{"scenario_id":"SCN_04_EVAP_ICING","title":"Evaporator Core Freezing Caused by Temperature Sensor Drift","compatible_architectures":["ICE_ECV","ICE_CLUTCH"],"delta_state_trigger":{"intervention_reported":false,"context":"Freezing cold for first 15 minutes of driving, then vent airflow drops to near-zero accompanied by visible mist."},"telemetry_baseline":{"refrigerant":"R-134a","oem_charge_g":550,"ambient_temp_c":25.0,"relative_humidity_pct":78,"low_side_bar":1.1,"high_side_bar":11.2,"evap_sensor_pid_c":7.5,"actual_core_temp_c":-3.2,"ecv_pwm_pct":92},"evidence_gate":{"required_confirming_probes":["TP-01","TP-04"],"supporting_evidence":["Evaporator Core Temperature Sensor PID remains stuck at +7.5°C while physical core temperature drops to -3.2°C, freezing condensate across fins (TP-04).","Compressor remains commanded at 92% PWM continuously without de-stroking due to false warm sensor reading (TP-01).","Low-side suction pressure drops to 1.1 bar (sub-zero saturation) as ice restricts evaporator airflow (TP-05)."],"contradicting_evidence_checks":["If airflow is weak immediately from cold start -> Eliminates evaporator icing; points to cabin filter or blower motor."],"eliminated_hypotheses":["Cabin pollen filter blockage","Blower motor failure","Air distribution mode flap failure"],"stage_8_outcome":"CONFIRMED_FAULT","engineering_verdict":"Confirmed Evaporator Core Temperature Sensor drift (+7.5°C implausible signal) preventing compressor de-stroke and causing core icing."}},{"scenario_id":"SCN_05_BEV_CHILLER_DIVERSION","title":"BEV High-Voltage Battery Chiller Priority Diversion (Normal Operating Strategy)","compatible_architectures":["BEV_HV"],"delta_state_trigger":{"intervention_reported":false,"context":"Cabin vents blow warm during DC rapid charging in hot weather; normal cabin cooling resumes 10 minutes after unplugging."},"telemetry_baseline":{"refrigerant":"R-1234yf","oem_charge_g":620,"lubricant_spec":"OEM-Approved Non-Conductive Dielectric Oil (Vehicle Specific)","ambient_temp_c":30.0,"hv_battery_temp_c":44.0,"low_side_bar":2.6,"high_side_bar":16.5,"hv_compressor_rpm":4200,"recovered_mass_g":618},"evidence_gate":{"required_confirming_probes":["TP-01","TP-04"],"supporting_evidence":["HV Electric Scroll compressor active at 4,200 RPM with Thermal Management ECU flag indicating HV Battery Cooling Priority (TP-01).","Cabin Evaporator Shut-Off Valve (SOV) commanded closed by Thermal Management ECU to direct 100% refrigerant mass flow to battery chiller (TP-04).","Refrigerant mass verified at 618g (exact 620g OEM specification) (TP-05)."],"contradicting_evidence_checks":["If Cabin SOV remains closed when HV battery temperature < 28°C and charger disconnected -> Indicates mechanical SOV failure."],"eliminated_hypotheses":["HV electric compressor failure","Refrigerant leak / undercharge","Cabin blend actuator fault"],"stage_8_outcome":"NO_FAULT_REPRODUCED","engineering_verdict":"No fault reproduced. System is executing normal OEM thermal protection strategy by prioritizing HV battery cooling during DC rapid charging."}},{"scenario_id":"SCN_06_DUAL_ZONE_BLEND","title":"Dual-Zone Temperature Blend Actuator / Internal Flap Failure","compatible_architectures":["ICE_ECV","ICE_CLUTCH","BEV_HV"],"delta_state_trigger":{"intervention_reported":false,"context":"Passenger vents blow ice cold (5.8°C) while Driver vents blow warm (22.4°C) on Dual-Zone Climate Control."},"telemetry_baseline":{"refrigerant":"R-1234yf","oem_charge_g":490,"ambient_temp_c":24.0,"low_side_bar":2.1,"high_side_bar":12.4,"passenger_vent_c":5.8,"driver_vent_c":22.4,"driver_blend_feedback_pct":82,"recovered_mass_g":488},"evidence_gate":{"required_confirming_probes":["TP-04","TP-05"],"supporting_evidence":["Refrigerant mass verified at 488g (within ±10g of 490g OEM spec), eliminating partial evaporator starvation (TP-05).","Passenger vent outlet achieves 5.8°C (18.2 K drop), confirming normal refrigeration circuit performance (TP-04).","Driver blend actuator position feedback remains stuck at 82% (reheat position) despite full-cold (LO) command (TP-04)."],"contradicting_evidence_checks":["If recovered refrigerant mass < 380g -> Must recharge to OEM spec and re-test lateral split before condemning blend actuator."],"eliminated_hypotheses":["Low refrigerant charge (partial evaporator starvation)","Compressor or condenser fault"],"remaining_invasive_hypotheses":["Driver blend actuator motor/potentiometer failure","Stripped internal HVAC air-box blend flap shaft"],"stage_8_outcome":"PROBABLE_FAULT","engineering_verdict":"Probable driver-side temperature blend actuator or internal flap linkage failure. Invasive access required to test actuator motor off-shaft prior to parts replacement."}}]}</script>
 <script>
-(function(root){
 "use strict";
-const operator=(reading,condition,measurements)=>{
- const a=reading[condition.key], b=condition.value;
- if(a===undefined||a===null||a==="") return null;
- if(condition.operator==="eq") return a===b;
- if(typeof a!=="number"||!Number.isFinite(a))return false;
- switch(condition.operator){
- case "lt":return a<b; case "gt":return a>b;
- case "between":return a>=b&&a<=condition.value2;
- case "within_tolerance":return Math.abs(a-b)<=condition.value2+1e-9;
- case "difference_within":case "difference_gt":{
- const other=reading[condition.otherKey];if(typeof other!=="number"||!Number.isFinite(other))return null;
- return condition.operator==="difference_within"?Math.abs(a-other)<=b+1e-9:a-other>b;}
- default:return false;
- }
-};
-function evaluate(c,arch,measurements,role){
- const f=c.review_fixture, map=Object.fromEntries(f.measurements.map(m=>[m.key,m]));
- const E_sup=[],E_con=[],H_alt=[...f.hypotheses],judged=[],elimination=new Set();
- const accessible=m=>m.access!=="technician"||role==="technician";
- const read={};for(const [k,v] of Object.entries(measurements||{})){const m=map[k];if(!m||!accessible(m))continue;if(m.mode==="choice"?m.options.includes(v):typeof v==="number"&&Number.isFinite(v)&&v>=m.min&&v<=m.max)read[k]=v;else E_con.push("Invalid measurement: "+m.label);}
- if(!c.compatible_architectures.includes(arch))E_con.push("Architecture contradicts the selected case profile.");
- let direct=false,requiredPass=true;
- const all=f.rules.concat(f.extraRules||[]);
- for (const rule of all){
-  const values=rule.condition.map(cond=>operator(read,cond,map));
-  const supplementary=(f.extraRules||[]).some(r=>r.id===rule.id);
-  const result=values.includes(false)?"contradiction":values.includes(null)?"incomplete":"supports";
-  judged.push({id:rule.id,result,supplementary});
-  if(result==="supports"){E_sup.push(rule.label); if(rule.direct)direct=true; for(const h of rule.eliminates||[])elimination.add(h);}
-  if(result==="contradiction")E_con.push(rule.label+": numerical/observational evidence disagrees.");
-  if(!supplementary&&result!=="supports")requiredPass=false;
- }
- // Supplementary pressure readings are not universal thresholds. Case-specific comparisons only.
- for(const t of f.measurements.filter(m=>m.tp==="TP-03"||m.tp==="TP-05")){
-  if(!f.supplementary.includes(t.tp)||!(t.key in read)||!(t.key.includes("bar")))continue;
-  if(Math.abs(read[t.key]-t.value)>Math.max(.4,Math.abs(t.value)*.08))E_con.push("Supplementary pressure does not match the supplied case calibration: "+t.label);
- }
- const remaining=H_alt.filter(h=>!elimination.has(h));
- const pending=f.mandatory.filter(tp=>!f.measurements.filter(m=>m.tp===tp).some(m=>m.key in read));
- const allowed=(f.remaining||[]).slice().sort().join("|");
- const complete=E_sup.length>0&&!E_con.length&&!pending.length&&requiredPass&&direct&&remaining.slice().sort().join("|")===allowed;
- const outcome=complete?c.evidence_gate.stage_8_outcome:"UNRESOLVED";
- const missing=f.mandatory.filter(tp=>f.measurements.some(m=>m.tp===tp&&!(m.key in read)));
- const score={ "TP-04":0,"TP-02":1,"TP-01":2,"TP-03":3,"TP-05":4 };
- const T_disc=missing.filter(tp=>f.measurements.some(m=>m.tp===tp&&accessible(m)&&!(m.key in read))).sort((a,b)=>score[a]-score[b])[0]||null;
- return {E_sup,E_con,H_alt:remaining,T_disc,outcome,complete,pending,judged,missing,direct};
+const KB=JSON.parse(document.getElementById("kb").textContent);
+const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):"—", clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const PT={"R-134a":[[-30,-.17],[-20,.31],[-10,.99],[0,1.91],[10,3.13],[20,4.70],[24,5.44],[30,6.69],[40,9.15],[50,12.17],[60,15.8],[70,20.15],[80,25.32],[90,31.43]],"R-1234yf":[[-30,-.0227],[-20,.496],[-10,1.205],[0,2.145],[10,3.362],[20,4.904],[24,5.623],[30,6.822],[40,9.171],[50,12.01],[60,15.41],[70,19.43],[80,24.18],[90,29.79]]};
+function interpolate(table,x,col){const a=col,b=1-col;if(x<table[0][a]||x>table.at(-1)[a])return NaN;for(let i=1;i<table.length;i++){let l=table[i-1],r=table[i];if(x<=r[a])return l[b]+(r[b]-l[b])*(x-l[a])/(r[a]-l[a]);}return NaN;}
+const sat=(ref,p)=>interpolate(PT[ref],p,1), pressure=(ref,t)=>interpolate(PT[ref],t,0);
+const CASES=[
+{label:"A · No cooling after belt work",actual:"ICE_ECV",key:"drive",history:"Auxiliary belt service",symptom:"All vents warm immediately after auxiliary belt work. No fault codes reported.",vent:23.6,lo:5.5,hi:5.6,fan:950,mass:476,cmd:88,amp:.72,hub:true},
+{label:"B · No cooling after recharge",actual:"ICE_CLUTCH",key:"charge",history:"Passenger cool / driver warm before recharge → all warm afterwards",symptom:"Cooling disappeared following recovery and recharge. Compressor engages, then cuts out.",vent:24.8,lo:3.9,hi:27.4,fan:2200,mass:775,cmd:100,amp:3.4},
+{label:"C · Warm only in traffic",actual:"ICE_ECV",key:"fan",history:"No recent service",symptom:"Cold at motorway speed, warm after two minutes stationary in traffic.",vent:25.8,lo:3.4,hi:24.8,fan:0,mass:498,cmd:78,amp:.65},
+{label:"D · Airflow fades over time",actual:"ICE_ECV",key:"ice",history:"No recent service",symptom:"Cold initially; after 15 minutes airflow fades and mist appears from the vents.",vent:6.5,lo:1.1,hi:11.2,fan:1100,mass:548,cmd:92,amp:.76},
+{label:"E · Warm during rapid charging",actual:"BEV_HV",key:"bev",history:"DC rapid charging on hot afternoon",symptom:"Cabin becomes warm during DC fast charging, then returns to cold afterwards.",vent:28.2,lo:2.6,hi:16.5,fan:1900,mass:618,cmd:4200,amp:null},
+{label:"F · Driver warm, passenger cold",actual:"ICE_ECV",key:"blend",history:"No recent service",symptom:"Dual-zone system set to LO on both sides. Passenger side cold; driver side warm.",vent:22.4,lo:2.1,hi:12.4,fan:1300,mass:488,cmd:68,amp:.58}
+];
+const PROBES=[["TP-01","Control & drive","Scan data / safe inspection"],["TP-02","Condenser airflow","Visual / LV circuit"],["TP-03","High-side pressure","OBD or workshop gauge"],["TP-04","Cabin thermal","Vent / sensor feedback"],["TP-05","Low side & mass","Certified workshop simulation"]];
+const hypotheses={drive:"Compressor / displacement control",charge:"Charge quantity or refrigerant circuit",fan:"Condenser fan / airflow",ice:"Evaporator icing / sensing",bev:"Thermal-management priority",blend:"Blend / distribution",unknown:"Other or insufficient evidence"};
+let idx=2, mode="training", state="idle", elapsed=0, arch="", records=[], submitted=null, last=null, lab={lo:2.4,hi:20.5,vent:17.5,ambient:28,suction:14.5,liquid:62.5,mass:500,nom:500,fan:0,command:80};
+const SLIDERS=[["lo","Low-side pressure","bar(g)",-.1,8,.1],["hi","High-side pressure","bar(g)",0,30,.1],["vent","Centre vent temperature","°C",0,45,.1],["ambient","Cabin inlet / ambient","°C",15,45,1],["suction","Suction line temperature","°C",-10,40,.1],["liquid","Liquid line temperature","°C",10,90,.1],["mass","Recovered refrigerant mass","g",0,900,1],["nom","Vehicle label charge","g",200,900,1],["fan","Fan feedback speed","RPM",0,3000,50],["command","Fan command","%",0,100,1]];
+const stageNames=["Consultation","Architecture","Inspection","Thermal baseline","Refrigeration","Electrical / control","Distribution","Evidence verdict"];
+function data(){return KB.validated_scenarios[idx].telemetry_baseline}
+function c(){return CASES[idx]}
+function plant(){
+ let d=data(),v={ref:d.refrigerant,ambient:d.ambient_temp_c,lo:c().lo,hi:c().hi,vent:c().vent,fan:c().fan,mass:c().mass,nom:d.oem_charge_g,cmd:c().cmd,amp:c().amp,hub:c().hub??true,fanCommand:idx===2?80:60,supply:12.4,groundDrop:.08,fanPWM:true,core:null,pid:null,feedback:null,passenger:null,flow:100,priority:false,cut:false,drive:true};
+ if(idx===1)v.cut=true;
+ if(idx===2&&state==="road"){v.lo=2.1;v.hi=d.high_side_airflow_bar;v.vent=d.vent_temp_road_c;}
+ if(idx===3){v.core=elapsed>=15?d.actual_core_temp_c:1.5;v.pid=d.evap_sensor_pid_c;v.flow=elapsed>=15?8:100;v.vent=elapsed>=15?24:6.5;v.lo=elapsed>=15?d.low_side_bar:2.1;}
+ if(idx===4){v.priority=state==="charge";v.vent=v.priority?28.2:7.2;v.hi=v.priority?16.5:13.4;v.lo=v.priority?2.6:2.1;v.cmd=v.priority?4200:2600;}
+ if(idx===5){v.passenger=d.passenger_vent_c;v.feedback=d.driver_blend_feedback_pct;}
+ if(state==="off"){const p=pressure(v.ref,v.ambient);v.lo=p;v.hi=p;v.vent=v.ambient;v.cmd=0;v.amp=0;v.fan=0;v.fanCommand=0;v.drive=false;v.cut=false;v.priority=false;v.flow=100;v.core=v.ambient;v.passenger=v.ambient;v.feedback=null;}
+ if(mode==="lab"){v={...v,ref:$("ref").value,ambient:lab.ambient,lo:lab.lo,hi:lab.hi,vent:lab.vent,fan:lab.fan,mass:lab.mass,nom:lab.nom,fanCommand:lab.command,cmd:NaN,amp:null,hub:null,fanPWM:null,supply:null,groundDrop:null,core:null,pid:null,feedback:null,passenger:null,priority:null,cut:null,drive:state!=="off",flow:null};}
+ return v;
 }
-root.ACCD={evaluate};
-})(globalThis);
-</script>
-<script>
-(() => {
-"use strict";
-const KB=JSON.parse(document.getElementById("kb").textContent), cases=KB.validated_scenarios, tps=KB.diagnostic_test_points, archs=KB.system_architectures;
-const $=id=>document.getElementById(id), esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-let c=cases[0],arch=c.review_fixture.defaultArch,role="owner",tp="TP-01",measurements={},stage=0,checked=new Set(),submitted=null,verified=false;
-const names=["Consultation","Architecture","Inspection","Thermal baseline","Refrigeration","Electrical / control","Distribution / reheat","Conclusion"];
-const notes=["Record the reported change and service intervention before attributing the cause.","Classify the drive, compressor and metering architecture. An incompatible selection blocks the verdict.","Record safe visual observations; inspect symptoms and system context.","Capture temperature and airflow data appropriate to this case.","Inspect distinct high-side and low-side observations. Owner access never enables refrigerant recovery.","Inspect simulated operating command and relevant controller signals.","Compare zone temperatures, evaporation and distribution behaviour.","Submit only after evidence gates and diagnostic stages are complete."];
-const claims=cases.map(x=>x.review_fixture.claim).sort();
-const fmt=v=>typeof v==="number"?String(Number(v.toFixed(2))):String(v);
-const accessible=m=>role==="technician"||m.access!=="technician";
-function selectedMeasurements(){return c.review_fixture.measurements.filter(m=>m.tp===tp)}
-function invalidate(){submitted=null;verified=false;}
-function fresh(next){c=next;arch=c.review_fixture.defaultArch;tp="TP-01";measurements={};stage=0;checked.clear();invalidate();$("architecture").value=arch;$("claim").value="";render()}
-$("scenario").innerHTML=cases.map((x,i)=>'<option value="'+i+'">'+esc(x.review_fixture.brief)+'</option>').join("");
-$("architecture").innerHTML=archs.map(a=>'<option value="'+a.arch_id+'">'+esc(a.arch_id.replaceAll("_"," ")+" · "+a.name.split(" — ")[0])+'</option>').join("");
-$("claim").innerHTML='<option value="">Choose a hypothesis</option>'+claims.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
-$("scenario").onchange=()=>fresh(cases[Number($("scenario").value)]);
-$("architecture").onchange=()=>{arch=$("architecture").value;invalidate();checked.delete(1);render()};
-$("role").onchange=()=>{role=$("role").value;for(const m of c.review_fixture.measurements)if(!accessible(m))delete measurements[m.key];invalidate();render()};
-$("reset").onclick=()=>fresh(c);
-function probe(id){tp=id;render()}
-function diagram(){
- const bev=arch==="BEV_HV";
- const box=(x,y,w,h,lines,id)=>'<g role="button" tabindex="0" aria-label="'+id+' measurement" data-probe="'+id+'"><rect class="node" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12"/><circle cx="'+(x+15)+'" cy="'+(y+15)+'" r="10" fill="#55e3ed"/><text class="tpnum" x="'+(x+15)+'" y="'+(y+19)+'" text-anchor="middle">'+id.slice(-2)+'</text>'+lines.map((l,i)=>'<text x="'+(x+w/2)+'" y="'+(y+35+i*17)+'" class="'+(i?"svgs":"svgtext")+'" text-anchor="middle">'+esc(l)+'</text>').join("")+'</g>';
- return '<svg viewBox="0 0 620 350" role="img" aria-label="Refrigerant flow schematic with selectable test points"><path class="hot" d="M145 100 V72 H295 M445 72 H515 V156"/><path class="cold" d="M515 225 V273 H370 M219 273 H145 V170"/><path class="signal" d="M320 162 L145 135 M320 162 L365 95 M320 162 L515 190"/>'+box(42,97,206,79,[bev?"HV scroll compressor":arch==="ICE_CLUTCH"?"Clutch compressor":"Variable compressor",bev?"Inverter RPM / ECU":"Control & drive"],"TP-01")+box(292,30,158,80,["Condenser","Heat rejection / fan"],"TP-02")+box(454,114,120,76,["Discharge","High-side PID"],"TP-03")+box(454,190,120,66,["Metering","TXV / EXV"],"TP-04")+box(220,232,153,76,["Evaporator","Cabin thermal output"],"TP-04")+box(42,232,160,76,["Suction / mass","Technician evidence"],"TP-05")+'<rect class="node" x="274" y="129" width="120" height="49" rx="8"/><text class="svgtext" x="334" y="150" text-anchor="middle">HVAC ECU</text><text class="svgs" x="334" y="165" text-anchor="middle">Control signals</text>'+(bev?'<path class="cold" d="M515 256 V321 H394"/><rect class="node" x="318" y="302" width="168" height="37" rx="7"/><text class="svgs" x="402" y="317" text-anchor="middle">Cabin SOV / battery chiller</text><text class="svgs" x="402" y="330" text-anchor="middle">Thermal priority loop</text>':'')+'<text class="svgs" x="20" y="24">HOT / HIGH</text><text class="svgs" x="20" y="38">COOL / LOW  ·  signal dashed</text></svg>';
+function keyState(){return state+"@"+elapsed}
+function snapshot(tp,v){const common={tp,state,elapsed,lo:v.lo,hi:v.hi,vent:v.vent,ambient:v.ambient,drive:v.drive,ref:v.ref};let info={},message="";
+ if(tp==="TP-01"){info={cmd:v.cmd,amp:v.amp,hub:v.hub,cut:v.cut,priority:v.priority};message=mode==="lab"?"Control circuit not modelled in open lab.":arch==="BEV_HV"? "Thermal ECU · compressor "+v.cmd+" RPM · "+(v.priority?"battery-priority request active; cabin SOV closed":"normal cabin cooling request; SOV open"):arch==="ICE_CLUTCH"?"Clutch command "+v.cmd+"% · "+(v.cut?"high-pressure inhibit recorded during cycling":"no cut-out recorded at test state"):"ECV command "+v.cmd+"% · "+fmt(v.amp,2)+" A · mechanical drive "+(v.hub?"intact":"not verified");}
+ if(tp==="TP-02"){info={fan:v.fan,fanCommand:v.fanCommand,supply:v.supply,groundDrop:v.groundDrop,fanPWM:v.fanPWM};message="Fan request "+v.fanCommand+"% · actual "+v.fan+" RPM"+(mode==="training"?" · loaded supply "+fmt(v.supply)+" V, ground drop "+fmt(v.groundDrop,2)+" V · PWM verified · core stack clear":" · electrical supply not tested");}
+ if(tp==="TP-03"){message="High-side "+fmt(v.hi)+" bar(g) · "+(state==="off"?"equalised static":state.replace("recover","after charging"))+" snapshot.";}
+ if(tp==="TP-04"){info={core:v.core,pid:v.pid,feedback:v.feedback,passenger:v.passenger,flow:v.flow};message="Inlet "+fmt(v.ambient)+"°C · driver/centre "+fmt(v.vent)+"°C · air temperature drop "+fmt(v.ambient-v.vent)+" K"+(v.passenger!=null?" · passenger "+fmt(v.passenger)+"°C":"")+(v.feedback!=null?" · LO requested; blend feedback "+v.feedback+"%":"")+(v.core!=null&&v.pid!=null?" · independent core "+fmt(v.core)+"°C vs ECU PID "+fmt(v.pid)+"°C":"")+(v.flow!=null?" · airflow index "+v.flow+"%":"");}
+ if(tp==="TP-05"){info={mass:v.mass,nom:v.nom};message="Low-side "+fmt(v.lo)+" bar(g) · virtual recovered mass "+v.mass+" g vs case label "+v.nom+" g. Separate simulated recovery observation; not simultaneous with running pressure.";}
+ return {...common,...info,message};
 }
+function latest(tp,filter=()=>true){return records.filter(r=>r.tp===tp&&filter(r)).at(-1)}
+function current(tp){return latest(tp,r=>r.state===state&&r.elapsed===elapsed)}
+function record(tp){if(mode==="training"&&!arch){$("archAlert").textContent="Identify the architecture before taking measurements.";$("archAlert").classList.remove("hidden");$("architecture").focus();return}if(mode==="training"&&arch!==c().actual){$("archAlert").textContent="Architecture contradiction: selected hardware does not match the vehicle identification. Reclassify before probing.";$("archAlert").classList.remove("hidden");return}
+ const v=plant();records=records.filter(r=>!(r.tp===tp&&r.state===state&&r.elapsed===elapsed));records.push(snapshot(tp,v));submitted=null;render();}
+function evaluate(){
+ const sup=[],con=[],alt=[],next=[];
+ const p=latest("TP-03",r=>r.drive),l=latest("TP-05",r=>r.drive),ctrl=latest("TP-01",r=>r.drive),fan=latest("TP-02",r=>r.drive),temp=latest("TP-04",r=>r.drive);
+ const same=(a,b)=>a&&b&&a.state===b.state&&a.elapsed===b.elapsed;
+ const paired=same(p,l);
+ if(mode==="training"&&arch&&arch!==c().actual)con.push("Architecture incompatible with case vehicle.");
+ if(paired&&p.hi+0.2<l.lo)con.push("Discharge pressure is below suction pressure during requested operation; recheck connection, units and test state.");
+ if(mode==="lab"){
+  if(paired){let lift=p.hi-l.lo;sup.push("Measured pressure lift "+fmt(lift)+" bar under the selected test state.");}
+  if(temp)sup.push("Measured inlet/outlet temperature difference "+fmt(temp.ambient-temp.vent)+" K.");
+  if(fan&&fan.fanCommand>=50&&fan.fan===0)sup.push("Fan command present with zero speed feedback; supply/ground and fan circuit proof still required.");
+  if(l&&Math.abs(l.mass-l.nom)>10)sup.push("Recovered mass differs from illustrative case charge label by "+(l.mass-l.nom)+" g; compare with OEM tolerance.");
+  if($("labHistory").value!=="No recent service")next.push("Prioritise the change introduced by service; verify label charge and disturbed connections.");
+  return {sup,con,alt:["Fan/control circuit, charge, compressor, restrictions, blend and sensor strategy remain possible as applicable."],next:next[0]||"Capture matched operating conditions and a direct discriminating component test. Open laboratory uses manually imposed measurements.",outcome:"UNRESOLVED",key:"unknown",ready:false,verdict:"Manual values are educational observations only; no component will be condemned."};
+ }
+ if(!arch)return {sup,con,alt:["All relevant system and control hypotheses remain open."],next:"Identify the vehicle architecture from the workshop conditions.",outcome:"UNRESOLVED",key:c().key,ready:false,verdict:"Architecture identification required."};
+ if(con.length)return {sup,con,alt:["Resolve architecture or measurement contradiction before progressing."],next:"Correct inconsistent evidence.",outcome:"UNRESOLVED",key:c().key,ready:false,verdict:"Contradicting evidence prevents a verdict."};
+ const push=(condition,text)=>{if(condition)sup.push(text);return !!condition};
+ let ready=false,outcome="UNRESOLVED",verdict="More evidence required.";
+ switch(idx){
+ case 0:{
+ const command=push(ctrl&&ctrl.cmd>50&&ctrl.amp>.3&&ctrl.hub,"ECV electrically commanded; current and drive verified.");
+ const lift=push(paired&&Math.abs(p.hi-l.lo)<=.3,"Matched running pressures show negligible pumping lift.");
+ const mass=push(l&&Math.abs(l.mass-l.nom)<=10,"Recovered mass within this case's illustrative label tolerance.");
+ if(!command)next.push("TP-01: inspect drive and check ECV current/command.");
+ if(!lift)next.push("TP-03 and TP-05: compare pressures under the same running state.");
+ if(!mass)next.push("TP-05: verify charge mass.");
+ if(lift&&mass&&command){ready=true;outcome="PROBABLE FAULT";verdict="Compressor displacement mechanism or ECV control valve not producing pressure lift. Direct mechanical/valve discrimination is required before replacement.";alt.push("Mechanical compressor internals vs ECV valve malfunction.");}
+ else alt.push("Drive/command, charge quantity and internal displacement fault.");break;}
+ case 1:{
+ const charge=push(l&&l.mass-l.nom>10,"Recovered mass exceeds this case's label by "+((l?.mass??0)-(l?.nom??0))+" g.");
+ const f=push(fan&&fan.fan>500&&fan.fanCommand>0,"Condenser fan rotating during demand; airflow inspection recorded.");
+ const hp=push(p&&p.hi>15,"Elevated recorded high-side event for this case (not a universal threshold).");
+ const cut=push(ctrl&&ctrl.cut,"ECU recorded high-pressure inhibition.");
+ if(!charge)next.push("TP-05: compare recovered mass with the exact vehicle label.");
+ if(!f)next.push("TP-02: check condenser airflow.");
+ if(!hp||!cut)next.push("TP-03 and TP-01: record the pressure event and ECU shut-off reason.");
+ if(charge&&f&&hp&&cut){ready=true;outcome="CONFIRMED FAULT";verdict="Incorrect refrigerant mass is measured directly. This confirms overcharge in the simulated case; verify correction and retest before condemning other parts.";alt.push("Any additional fault remains subject to post-correction retest.");}else alt.push("Wrong charge, heat rejection and commanded inhibition.");break;}
+ case 2:{
+ const f=latest("TP-02",r=>r.drive&&r.state==="idle"),i=latest("TP-03",r=>r.state==="idle"),road=latest("TP-03",r=>r.state==="road");
+ const electric=push(f&&f.fanCommand>50&&f.fan===0&&f.supply>11&&f.groundDrop<.2&&f.fanPWM,"Fan stationary with loaded supply, ground and PWM command verified.");
+ const compare=push(i&&road&&i.hi-road.hi>5,"High-side falls "+fmt((i?.hi??0)-(road?.hi??0))+" bar when road-speed airflow is applied.");
+ const idleTemp=latest("TP-04",r=>r.state==="idle"),roadTemp=latest("TP-04",r=>r.state==="road");
+ const thermal=push(idleTemp&&roadTemp&&idleTemp.vent-roadTemp.vent>5,"Cabin outlet improves "+fmt((idleTemp?.vent??0)-(roadTemp?.vent??0))+" K at road speed.");
+ if(!electric)next.push("At idle, use TP-02 to verify fan command, feedback and loaded circuit.");
+ if(!i)next.push("At idle, capture TP-03 high-side pressure.");
+ if(!road)next.push("Select Road speed and repeat TP-03 to compare airflow effects.");
+ if(!idleTemp||!roadTemp)next.push("Capture TP-04 at idle and road speed to demonstrate symptom change.");
+ if(electric&&compare&&thermal){ready=true;outcome="CONFIRMED FAULT";verdict="Cooling fan assembly verified commanded but stationary; airflow-sensitive loss of cooling corroborated. Isolate fan module vs motor according to vehicle design before selecting a replacement part.";alt.push("Fan assembly internal motor vs controller remains component-specific.");}else alt.push("Fan supply/command, blocked heat exchanger, charge and compressor control.");break;}
+ case 3:{
+ const t=latest("TP-04",r=>r.drive&&r.elapsed>=15),base=latest("TP-04",r=>r.drive&&r.elapsed<15);
+ const diff=push(t&&t.core<0&&t.pid-t.core>5,"Independent evaporator reference below freezing while ECU PID reads warmer by "+fmt((t?.pid??0)-(t?.core??0))+" K.");
+ const flow=push(base&&t&&base.flow-t.flow>50,"Airflow index collapses as icing develops.");
+ const command=push(ctrl&&ctrl.cmd>=80,"Compressor remains strongly commanded.");
+ if(!base)next.push("Reset case if required; record TP-04 before icing develops.");
+ if(!t)next.push("Advance 15 minutes and repeat TP-04.");
+ if(!command)next.push("TP-01: verify compressor command during the complaint.");
+ if(diff&&flow&&command){ready=true;outcome="PROBABLE FAULT";verdict="Evaporator freezing with implausible temperature feedback. Verify sensor placement, circuit and sensor resistance against OEM information before parts replacement.";alt.push("Sensor element, wiring/connector or sensor placement.");}else alt.push("Blower/air obstruction, evaporator icing, sensor/control strategy.");break;}
+ case 4:{
+ const chargeCtrl=latest("TP-01",r=>r.state==="charge"),postCtrl=latest("TP-01",r=>r.state==="recover"),chargeT=latest("TP-04",r=>r.state==="charge"),postT=latest("TP-04",r=>r.state==="recover"),postHP=latest("TP-03",r=>r.state==="recover"),postLP=latest("TP-05",r=>r.state==="recover");
+ const priority=push(chargeCtrl&&chargeCtrl.priority&&postCtrl&&!postCtrl.priority,"Simulated thermal ECU changes from battery priority to cabin cooling after charge demand ends.");
+ const thermal=push(chargeT&&postT&&chargeT.vent-postT.vent>10,"Cabin cooling returns after battery-priority demand ends.");
+ const pressures=push(postHP&&postLP&&same(postHP,postLP)&&postHP.hi>postLP.lo&&Math.abs(postLP.mass-postLP.nom)<=10,"Matched recovery-state pressure lift and charge mass consistent with this illustrative case.");
+ if(!priority)next.push("Log TP-01 during DC charging and after charging.");
+ if(!thermal)next.push("Log TP-04 in both charge states.");
+ if(!pressures)next.push("After charging, record paired TP-03 / TP-05 and compare case label.");
+ if(priority&&thermal&&pressures){ready=true;outcome="NO FAULT REPRODUCED";verdict="Simulated battery-priority control explains transient cabin warming and normal cooling returns. Real OEM strategy must be verified; a different fault may still exist.";alt.push("No unresolved fault reproduced within the scripted operating states.");}else alt.push("Battery thermal priority, SOV fault, charge and compressor control.");break;}
+ case 5:{
+ const split=push(temp&&temp.passenger!=null&&temp.vent-temp.passenger>10&&temp.feedback>70,"Large left/right vent split with LO request and hot-position feedback.");
+ const charge=push(l&&Math.abs(l.mass-l.nom)<=10,"Measured mass aligns with illustrative case label tolerance.");
+ if(!split)next.push("TP-04: compare both vents and blend feedback.");
+ if(!charge)next.push("TP-05: check refrigerant mass before isolating distribution.");
+ if(split&&charge){ready=true;outcome="PROBABLE FAULT";verdict="Temperature blend actuator / internal linkage fault is probable. Test actuator off-load and flap travel according to OEM procedure before parts replacement.";alt.push("Actuator motor/potentiometer vs stripped or jammed blend linkage.");}else alt.push("Partial evaporator starvation, airflow/distribution and blend actuation.");break;}
+ }
+ return {sup,con,alt,next:ready?"Evidence sufficient for the supported outcome. Choose your conclusion to evaluate it.":next[0]||"Record the next least-invasive measurement.",outcome,key:c().key,ready,verdict};
+}
+function text(id,str){$(id).textContent=str}
+function list(id,arr,fallback){let root=$(id);root.replaceChildren();if(!arr.length){let p=document.createElement("p");p.textContent=fallback;root.append(p);return}let ul=document.createElement("ul");for(let a of arr){let li=document.createElement("li");li.textContent=a;ul.append(li)}root.append(ul);}
+function gauge(id,meter,val,max,unit){text(id,Number.isFinite(val)?fmt(val):"—");$(meter).style.width=Number.isFinite(val)?clamp(val/max*100,0,100)+"%":"0%";}
 function render(){
- const f=c.review_fixture,r=ACCD.evaluate(c,arch,measurements,role), compatible=c.compatible_architectures.includes(arch);
- $("archName").textContent=archs.find(x=>x.arch_id===arch).name;
- $("history").textContent=f.history;
- $("diagram").innerHTML=diagram();
- $("diagram").querySelectorAll("[data-probe]").forEach(x=>{x.onclick=()=>probe(x.dataset.probe);x.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();probe(x.dataset.probe)}}});
- $("stages").innerHTML=names.map((x,i)=>'<button data-stage="'+i+'" class="stage '+(i===stage?'current ':'')+(checked.has(i)?'done':'')+'" aria-current="'+(i===stage?"step":"false")+'"><strong>'+String(i+1).padStart(2,"0")+'</strong>'+esc(x)+(checked.has(i)?" ✓":"")+'</button>').join("");
- $("stages").querySelectorAll("button").forEach(x=>x.onclick=()=>{stage=Number(x.dataset.stage);render()});
- $("stageNote").innerHTML='<p>'+esc(notes[stage])+'</p>'+(stage===7?'<div class="eyebrow">Stage 8 is satisfied only by a supported submission.</div>':'<label><input id="stageDone" type="checkbox" '+(checked.has(stage)?"checked":"")+(stage===1&&!compatible?" disabled":"")+'/> Record this stage reviewed</label>');
- const stageDone=$("stageDone");if(stageDone)stageDone.onchange=()=>{if(stageDone.checked)checked.add(stage);else checked.delete(stage);invalidate();render()};
- const readout=(keys,id)=>{const key=keys.find(k=>k in measurements&&accessible(f.measurements.find(m=>m.key===k)));$(id).textContent=key?fmt(measurements[key]):"—"};
- readout(["high_side_bar","high_side_idle_bar"],"high");readout(["low_side_bar","low_side_idle_bar"],"low");readout(["recovered_mass_g"],"mass");
- $("tpList").innerHTML=tps.map(t=>{
- const ms=f.measurements.filter(m=>m.tp===t.tp_id), needed=f.mandatory.includes(t.tp_id);
- const done=ms.length&&ms.every(m=>m.key in measurements);
- return '<button class="tp-btn '+(tp===t.tp_id?"active":"")+'" data-test="'+t.tp_id+'"><span>'+t.tp_id+' · '+esc(t.name)+'</span><small>'+(!ms.length?"Not in this case":needed?"Mandatory":f.supplementary.includes(t.tp_id)?"Supplementary":"Optional")+(done?" · captured":"")+(ms.length&&!ms.some(accessible)?" · locked":"")+'</small></button>';
- }).join("");
- $("tpList").querySelectorAll("button").forEach(x=>x.onclick=()=>probe(x.dataset.test));
- const meta=tps.find(x=>x.tp_id===tp), ms=selectedMeasurements();
- $("probeMeta").innerHTML='<span class="tag">'+tp+'</span><span class="tag '+(f.mandatory.includes(tp)?"mandatory":"")+'">'+(f.mandatory.includes(tp)?"Mandatory":f.supplementary.includes(tp)?"Supplementary":"Optional / unavailable")+'</span>';
- $("probeDescription").textContent=tp==="TP-03"?"Simulated high-side transducer scan record only; no manifold connection.":tp==="TP-05"?"Qualified technician simulation: separate suction, recovered charge mass and specification; no real-world intervention.":meta.name+" · simulated observations and applicable control signals.";
- $("capture").disabled=!ms.some(accessible)||!compatible;
- $("clearProbe").disabled=!ms.some(m=>m.key in measurements);
- $("restoreProbe").disabled=role!=="technician"||!ms.some(m=>m.key in measurements)||!compatible;
- $("measurements").innerHTML=ms.length?ms.map(m=>{
- const cap=m.key in measurements&&accessible(m), v=cap?measurements[m.key]:"",locked=!accessible(m);
- let field=locked?'<div class="notice">Technician access required.</div>':!cap?'<div class="value">—</div>':role==="owner"?'<div class="value">'+esc(fmt(v))+' '+esc(m.unit)+'</div>':m.mode==="choice"?'<select id="measure-'+m.key+'" data-key="'+m.key+'">'+m.options.map(o=>'<option '+(o===v?"selected":"")+'>'+esc(o)+'</option>').join("")+'</select>':'<input id="measure-'+m.key+'" data-key="'+m.key+'" type="number" step="any" min="'+m.min+'" max="'+m.max+'" value="'+esc(v)+'" aria-label="'+esc(m.label)+'"><span class="label">'+esc(m.unit)+' · editable</span>';
- return '<div class="field '+(locked?"locked":"")+'"><label for="measure-'+m.key+'">'+esc(m.label)+'</label>'+field+'</div>';
- }).join(""):'<div class="empty">No authored readings at this probe for this case.</div>';
- $("measurements").querySelectorAll("[data-key]").forEach(el=>el.onchange=()=>{const m=f.measurements.find(x=>x.key===el.dataset.key);if(role!=="technician"||!accessible(m)||!(m.key in measurements))return;if(el.value===""){delete measurements[m.key]}else if(m.mode==="choice")measurements[m.key]=el.value;else{const v=Number(el.value);if(!Number.isFinite(v)||v<m.min||v>m.max){el.setCustomValidity("Value outside simulated measurement range");el.reportValidity();return;}measurements[m.key]=v;}invalidate();render()});
- $("stats").innerHTML='<span>Supporting: '+r.E_sup.length+'</span><span>Contradictions: '+r.E_con.length+'</span><span>Alternatives: '+r.H_alt.length+'</span>';
- $("gate").className="outcome "+(r.E_con.length?"bad":r.complete?"good":"warn");
- $("gate").innerHTML='<strong>'+(!compatible?"Architecture mismatch":r.E_con.length?"Contradictory evidence":r.complete?"Evidence gate ready":"Evidence gate incomplete")+'</strong><div>'+(!compatible?"Reclassify the vehicle architecture.":r.E_con.length?"Resolve contradictions before submitting.":r.complete?"Choose the hypothesis and submit your own conclusion.":"Capture valid objective evidence. Mandatory readings incomplete or competing hypotheses remain.")+'</div>';
- $("next").textContent=r.T_disc?"Next available discriminating probe: "+r.T_disc:!r.complete&&!r.E_con.length&&role==="owner"?"Additional technician-only measurements may be required.":"";
- $("submit").disabled=!r.complete||checked.size<7||!$("claim").value;
- $("verification").disabled=!submitted||submitted!=="accepted"||verified;
- $("final").className="outcome "+(submitted==="accepted"?"good":submitted==="rejected"?"warn":"");
- $("final").innerHTML=submitted==="accepted"?'<strong>'+esc(r.outcome.replaceAll("_"," "))+'</strong><p>'+esc(f.verdict)+'</p>'+(verified?'<p>Verification record acknowledged. A real post-repair verification is not simulated by this fixture; return to measured performance under the original conditions.</p>':'<p>Next: plan the appropriate verification step before any parts decision.</p>'):submitted==="rejected"?'<strong>Hypothesis not supported</strong><p>Review the objective evidence and competing explanations; no solution disclosed.</p>':'No conclusion submitted.';
- $("reviewLog").innerHTML='<div class="log">E_sup: '+esc(JSON.stringify(submitted==="accepted"?r.E_sup:r.E_sup.map((_,i)=>"Evidence "+(i+1)),null,2))+'<br>E_con: '+esc(JSON.stringify(r.E_con,null,2))+'<br>H_alt: '+esc(JSON.stringify(submitted==="accepted"?r.H_alt:r.H_alt.map((_,i)=>"Alternative "+(i+1)),null,2))+'<br>T_disc: '+esc(r.T_disc||"[]")+'</div><p>Full support and remaining hypothesis labels appear after a correct submission.</p>';
- $("policy").innerHTML='<p>'+esc(archs.find(a=>a.arch_id===arch).compressor_drive)+'</p><ul>'+KB.schema_metadata.governing_engineering_mandates.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+ const v=plant(),ev=evaluate(),show=mode==="lab",h=show||current("TP-03"),l=show||current("TP-05"),t=show||current("TP-04"),control=show||current("TP-01"),f=show||current("TP-02");
+ text("symptom",mode==="lab"?$("labSymptom").value+" · "+$("labHistory").value:c().symptom);
+ text("vehicle","Vehicle identification: "+(c().actual==="ICE_ECV"?"belt-driven clutchless variable displacement, PWM valve":c().actual==="ICE_CLUTCH"?"belt-driven electromagnetic clutch":"HV electric scroll with battery chiller"));
+ text("conditions",v.ref+" · "+fmt(v.ambient,0)+"°C");text("context",v.nom+" g illustrative vehicle label · "+(show?$("labHistory").value:c().history));
+ text("archAlert",arch&&arch!==c().actual&&mode==="training"?"Architecture contradiction — reclassify to match vehicle identification.":"");$("archAlert").classList.toggle("hidden",!(mode==="training"&&arch&&arch!==c().actual));
+ $("trainTab").classList.toggle("active",!show);$("labTab").classList.toggle("active",show);$("labPane").classList.toggle("hidden",!show);$("hypothesis").disabled=show;$("submit").disabled=show;
+ $("chargeState").classList.toggle("hidden",idx!==4);$("recoverState").classList.toggle("hidden",idx!==4);
+ document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state===state));
+ $("stateText").querySelector("span").textContent=(state==="off"?"A/C off · equilibrium snapshot":state==="road"?"Road airflow applied":state==="charge"?"DC charging · thermal load":state==="recover"?"Charge demand reduced":"Stationary · cooling requested")+" · "+elapsed+" min";
+ $("timeBtn").textContent=elapsed>=15?"Return to cold start":"Advance 15 min";
+ $("diagram").classList.toggle("paused",state==="off"||idx===0||v.hi-v.lo<.3);$("fan").classList.toggle("stopped",v.fan===0);$("ice").setAttribute("opacity",idx===3&&elapsed>=15&&mode==="training"?.8:0);$("ventArrows").setAttribute("opacity",idx===3&&elapsed>=15&&mode==="training"?.25:1);
+ $("ventArrows").setAttribute("stroke",v.vent>v.ambient-5?"#ffc38b":"#7bd7ff");
+ $("hvBranch").classList.toggle("hidden",(arch||c().actual)!=="BEV_HV");text("sovLabel",v.priority?"Cabin SOV closed":"Cabin SOV open");$("sovClosed").setAttribute("opacity",v.priority?1:0);text("compLabel",(arch||c().actual)==="BEV_HV"?"HV electric scroll":(arch||c().actual)==="ICE_CLUTCH"?"Electromagnetic clutch":"ECV variable displacement");
+ text("compFeedback",control&&mode==="training"?(arch==="BEV_HV"?v.cmd+" RPM":"Command "+v.cmd+"%"):"Control not measured");
+ text("fanFeedback",f?v.fan+" RPM · request "+v.fanCommand+"%":"Airflow not measured");
+ text("ventFeedback",t?fmt(v.vent)+"°C · "+fmt(v.ambient-v.vent)+" K drop":"Vent temperature unmeasured");
+ text("svgHigh",h?fmt(v.hi)+" bar(g)":"— bar(g)");text("svgLow",l?fmt(v.lo)+" bar(g)":"— bar(g)");
+ gauge("hiRead","hiMeter",h?v.hi:NaN,30);gauge("loRead","loMeter",l?v.lo:NaN,8);gauge("ventRead","ventMeter",t?v.vent:NaN,45);gauge("dropRead","dropMeter",t?v.ambient-v.vent:NaN,30);
+ document.querySelectorAll("[data-probe]").forEach(el=>{el.classList.toggle("done",!!current(el.dataset.probe));el.setAttribute("aria-pressed",!!current(el.dataset.probe))});
+ const coverage=new Set(records.map(x=>x.tp)).size;text("testCount",coverage+" / 5 probes");text("percent",coverage*20+"%");$("coverage").style.width=coverage*20+"%";
+ list("support",ev.sup,"No discriminating evidence recorded yet.");list("contradictions",ev.con,records.length?"No checked contradiction recorded; absence is not proof.":"Not evaluated — no measurements.");list("alternatives",ev.alt,"No active competing hypotheses listed.");text("next",ev.next);
+ const badge=$("verdict");badge.className="verdict"+(ev.con.length?" bad":submitted&&submitted.correct?(ev.outcome==="CONFIRMED FAULT"||ev.outcome==="NO FAULT REPRODUCED"?" good":" warn"):"");
+ const title=ev.con.length?"CONTRADICTION":submitted?.correct?ev.outcome:ev.ready?"EVIDENCE READY":"UNRESOLVED";
+ badge.querySelector("b").textContent=title;badge.querySelector(".meta").textContent=ev.con.length?ev.con[0]:submitted?.correct?ev.verdict:ev.ready?"Evidence recorded. Submit your own conclusion to reveal the engineering verdict.":"Collect evidence before issuing a conclusion.";
+ $("log").replaceChildren();if(!records.length){let p=document.createElement("p");p.className="meta";p.textContent="No measurements yet. Select an architecture and begin with non-invasive tests.";$("log").append(p)}else records.slice().reverse().forEach(r=>{const row=document.createElement("div");row.className="entry";const b=document.createElement("b");b.textContent=r.tp;const s=document.createElement("span");s.textContent="["+r.state+" · "+r.elapsed+" min] "+r.message;row.append(b,s);$("log").append(row)});
+ const sets=[true,mode==="lab"||arch===c().actual,!!latest("TP-02"),!!latest("TP-04"),!!latest("TP-03")&&!!latest("TP-05"),!!latest("TP-01"),!!latest("TP-04"),!!submitted?.correct];$("stages").replaceChildren();stageNames.forEach((name,i)=>{let e=document.createElement("div");e.className="stage"+(sets[i]?" done":i===sets.indexOf(false)?" current":"");let b=document.createElement("b");b.textContent="STAGE "+(i+1);e.append(b,document.createTextNode(name));$("stages").append(e)});
+ if(show){const cs=sat(v.ref,v.hi),es=sat(v.ref,v.lo),running=state!=="off"&&v.hi-v.lo>.3;let sc=running?cs-lab.liquid:NaN,sh=running?lab.suction-es:NaN;
+ text("subcool",Number.isFinite(sc)?fmt(sc)+" K":"—");text("superheat",Number.isFinite(sh)?fmt(sh)+" K":"—");text("condSat","Condensing saturation "+fmt(cs)+"°C");text("evapSat","Evaporating saturation "+fmt(es)+"°C");
+ text("calcNote",!running?"No meaningful running superheat/subcooling calculation at equalised or A/C-off conditions.":!Number.isFinite(sc)||!Number.isFinite(sh)?"Pressure outside interpolation range. Calculation suppressed.":sc<0||sh<0?"Negative calculated value: temperature/pressure pair is not consistent with assumed single-phase line state. Check measurement location and operating state.":"Calculated from interpolated gauge-pressure saturation data and independent line temperatures. Educational values; no universal acceptable targets.");
+ SLIDERS.forEach(([k,n,u,,,step])=>text("out-"+k,fmt(lab[k],step<1?1:0)+" "+u));}
+ last=ev;
 }
-$("capture").onclick=()=>{if(!c.compatible_architectures.includes(arch))return;for(const m of selectedMeasurements())if(accessible(m)&&!(m.key in measurements))measurements[m.key]=m.value;invalidate();render()};
-$("restoreProbe").onclick=()=>{if(role!=="technician"||!c.compatible_architectures.includes(arch))return;for(const m of selectedMeasurements())if(accessible(m)&&m.key in measurements)measurements[m.key]=m.value;invalidate();render()};
-$("clearProbe").onclick=()=>{for(const m of selectedMeasurements())delete measurements[m.key];invalidate();render()};
-$("claim").onchange=()=>{invalidate();render()};
-$("submit").onclick=()=>{const r=ACCD.evaluate(c,arch,measurements,role);if(!r.complete||checked.size<7||!$("claim").value)return;submitted=$("claim").value===c.review_fixture.claim?"accepted":"rejected";render()};
-$("verification").onclick=()=>{if(submitted==="accepted"){verified=true;render()}};
-$("architecture").value=arch;render();
-})();
+function resetEvidence(){records=[];submitted=null;$("submission").textContent="";$("hypothesis").value="";render()}
+function loadCase(i){idx=i;arch="";$("architecture").value="";elapsed=0;state=idx===4?"charge":"idle";const v=data();$("ref").value=v.refrigerant;lab={lo:c().lo,hi:c().hi,vent:c().vent,ambient:v.ambient_temp_c,suction:clamp(sat(v.refrigerant,c().lo)+7,-10,40),liquid:clamp(sat(v.refrigerant,c().hi)-7,10,90),mass:c().mass,nom:v.oem_charge_g,fan:c().fan,command:80};syncSliders();resetEvidence();}
+function syncSliders(){SLIDERS.forEach(([k])=>{if($("range-"+k))$("range-"+k).value=lab[k]})}
+function setMode(m){mode=m;submitted=null;if(m==="lab"){arch=c().actual;$("architecture").value=arch;state="idle";preset();}else{arch="";$("architecture").value="";state=idx===4?"charge":"idle";elapsed=0;}resetEvidence();}
+function preset(){lab={lo:2.4,hi:20.5,vent:17.5,ambient:28,suction:14.5,liquid:62.5,mass:500,nom:500,fan:0,command:80};$("ref").value="R-134a";$("labSymptom").selectedIndex=0;$("labHistory").selectedIndex=0;state="idle";syncSliders();resetEvidence();}
+CASES.forEach((v,i)=>{let op=document.createElement("option");op.value=i;op.textContent=v.label;$("case").append(op)});
+PROBES.forEach(([id,name,scope])=>{let b=document.createElement("button");b.dataset.probe=id;b.type="button";let t=document.createElement("b");t.textContent=id;let sm=document.createElement("small");sm.textContent=scope;b.append(t,name,sm);$("probeGrid").append(b)});
+SLIDERS.forEach(([k,n,u,min,max,step])=>{let wrapper=document.createElement("div");wrapper.className="slider";let label=document.createElement("label");label.htmlFor="range-"+k;label.textContent=n;let output=document.createElement("output");output.id="out-"+k;label.append(output);let r=document.createElement("input");r.type="range";r.id="range-"+k;r.min=min;r.max=max;r.step=step;r.value=lab[k];r.addEventListener("input",()=>{lab[k]=+r.value;resetEvidence()});wrapper.append(label,r);$("sliders").append(wrapper)});
+document.querySelectorAll("[data-probe]").forEach(el=>{el.addEventListener("click",()=>record(el.dataset.probe));if(el.tagName.toLowerCase()==="g")el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();record(el.dataset.probe)}})});
+document.querySelectorAll("[data-state]").forEach(el=>el.addEventListener("click",()=>{state=el.dataset.state;submitted=null;$("submission").textContent="";if(mode==="lab"&&state==="off"){lab.lo=lab.hi=pressure($("ref").value,lab.ambient);lab.vent=lab.ambient;lab.fan=0;lab.command=0;syncSliders();records=[]}render()}));
+$("architecture").addEventListener("change",e=>{arch=e.target.value;resetEvidence()});$("case").addEventListener("change",e=>loadCase(+e.target.value));$("timeBtn").addEventListener("click",()=>{if(elapsed>=15&&idx===3&&mode==="training"){elapsed=0;submitted=null;render();return}elapsed=elapsed>=15?0:15;submitted=null;render()});$("resetBtn").addEventListener("click",resetEvidence);$("trainTab").addEventListener("click",()=>setMode("training"));$("labTab").addEventListener("click",()=>setMode("lab"));$("preset").addEventListener("click",preset);["ref","labSymptom","labHistory"].forEach(x=>$(x).addEventListener("change",resetEvidence));
+$("submit").addEventListener("click",()=>{const ev=evaluate(),choice=$("hypothesis").value;if(!choice){text("submission","Select your proposed conclusion first.");return}if(!ev.ready){submitted=null;text("submission","Not yet supported. "+ev.next);render();return}if(choice!==ev.key){submitted=null;text("submission","Your hypothesis does not explain all recorded evidence. Revisit the measurements; the fault has not been revealed.");render();return}submitted={correct:true};text("submission","Your conclusion is supported by the recorded evidence. Review the limitations in the verdict.");render()});
+$("hypothesis").addEventListener("change",()=>{submitted=null;text("submission","");render()});
+$("export").addEventListener("click",()=>{const ev=evaluate(),out=["TRACE METHOD / ACCD-01 evidence log","Mode: "+mode,"Case: "+c().label,"Architecture: "+(arch||"not identified"),...records.map(x=>x.tp+" ["+x.state+" "+x.elapsed+" min] "+x.message),"Supporting evidence: "+ev.sup.join("; "),"Contradictions: "+ev.con.join("; "),"Verdict: "+(submitted?.correct?ev.outcome+" — "+ev.verdict:"UNRESOLVED / not submitted"),"Educational simulated data; not vehicle repair certification."].join("\n");const u=URL.createObjectURL(new Blob([out],{type:"text/plain"}));let a=document.createElement("a");a.href=u;a.download="TraceMethod-ACCD01-Evidence.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("zoomCircuit").addEventListener("click",()=>{const el=document.querySelector(".plant");const expanded=el.classList.toggle("enlarged");text("zoomCircuit",expanded?"Fit circuit":"Enlarge circuit");text("zoomHint",expanded?" Swipe horizontally to inspect components.":" Tap to inspect the schematic in detail.");});$("case").value=idx;loadCase(idx);
 </script></body></html>
