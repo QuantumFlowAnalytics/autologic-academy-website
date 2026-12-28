@@ -247,3 +247,19 @@
   .dm-condition strong{font-size:14px}
   .dm-journey-step small{font-size:9px}
 }
+
+/* TraceMethod vehicle-state response panel */
+.vehicle-effect-panel{margin:10px 18px 17px;padding:15px;background:linear-gradient(135deg,#101f31,#0b1422);border:1px solid #31516a;border-radius:15px;box-shadow:inset 0 1px 0 #8bdfff12}
+.vfx-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.vfx-kicker{font:800 9px ui-monospace,monospace;letter-spacing:.13em;color:#55c9f5}
+.vfx-head h3{margin:4px 0;color:#f2f8ff;font-size:15px}
+.vfx-head p{margin:0;color:#aebed0;font-size:12px}
+.vfx-badge{border:1px solid #287c8c;background:#0b2c3b;color:#72ddf8;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800;white-space:nowrap}
+.vfx-readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.vfx-readouts>div{background:#07101c;border:1px solid #263b51;border-radius:9px;padding:8px;min-width:0}
+.vfx-readouts small{display:block;color:#8ea6bb;font-size:9px;letter-spacing:.07em}
+.vfx-readouts strong{display:block;color:#6bd8ff;font:800 14px ui-monospace,monospace;margin-top:3px}
+.vfx-effects{margin:0;padding:10px 12px 10px 28px;background:#091321;border-radius:9px;color:#d6e4f1;font-size:11px}
+.vfx-effects li{margin:4px 0}
+.vfx-disclaimer{margin:9px 0 0;color:#8295aa;font-size:9px}
+@media(max-width:650px){.vehicle-effect-panel{margin:8px;padding:12px}.vfx-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.vfx-head h3{font-size:14px}}

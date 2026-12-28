@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>TraceMethod Virtual Cockpit | Interactive Instrument Cluster</title>
+<title>Trace Method Advanced Virtual Cockpit | Interactive Instrument Cluster</title>
 <style>
 :root{--bg:#070b14;--panel:#0e1728;--panel2:#111d31;--tile:#080e1a;--line:#263650;--text:#f5f8ff;--muted:#93a2b8;--cyan:#39bdf3;--amber:#ffb52e;--red:#ff4564;--green:#25d68a;--blue:#6b9cff}
 *{box-sizing:border-box}body{margin:0;padding:18px 12px 36px;background:radial-gradient(ellipse at 50% 0,#20384b 0,#09131e 48%,#040910 100%);color:var(--text);font:500 14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -20,6 +20,15 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
 .footer{padding:12px 18px;text-align:center;background:#070c15;color:#71829a;font-size:10px}
 @media(max-width:650px){body{padding:7px 5px 25px}.shell{border-radius:18px}.head{align-items:flex-start}.brand{font-size:19px;line-height:1.2;max-width:210px}.strap{font-size:9px;max-width:210px}.status{font-size:9px;padding:6px 7px}.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.toolbar .select,.toolbar .btn{width:100%;min-width:0;min-height:42px;font-size:12px;padding:8px 7px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:38px 7px 37px}.gauge-card{padding:0 1px 4px}.gauge{width:100%;max-width:none}.g-title{font-size:clamp(7px,2.1vw,10px);letter-spacing:.07em;line-height:1.35;min-height:27px}.g-foot{font-size:clamp(7px,1.8vw,9px);gap:2px;flex-wrap:wrap}.g-foot b{font-size:clamp(8px,2vw,10px)}.gauges:before{height:25px}.gauges:after{height:25px}.cluster-rail{font-size:8px;bottom:5px;left:10px;right:10px}.telemetry{margin:8px;padding:12px 10px;font-size:10px}.tele-grid{grid-template-columns:1fr 1fr;gap:8px}.meters{grid-template-columns:1fr 1fr;gap:9px}.controls{margin:0 8px 12px;padding:12px}.sliders{grid-template-columns:1fr;gap:11px}.slider{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:8px}.slider input{margin:0;min-height:28px;touch-action:pan-y}.lamps{padding:14px 9px}.lamp-head{align-items:flex-start;flex-direction:column;gap:3px}.lamp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.lamp{min-height:66px;padding:8px 5px}.lamp .code{font-size:11px}.lamp .name{font-size:10px}.diagnostics{padding:14px 9px}.diag-layout{grid-template-columns:1fr}.diagnostics .toolbar{display:flex}.diagnostics .toolbar .btn{flex:1}.footer{font-size:9px}}
 @media(max-width:380px){.gauges{padding-left:4px;padding-right:4px;gap:0}.g-title{font-size:7px}.g-foot{font-size:7px}.cluster-rail{font-size:7px}.brand{font-size:17px}.status{font-size:8px}.tele-top{font-size:9px}.tele-grid{grid-template-columns:1fr}.slider{grid-template-columns:88px minmax(0,1fr)}.gauge{width:min(100%,275px)}}\n:focus-visible{outline:3px solid #70d8ff;outline-offset:2px}
+.lamp{position:relative;gap:4px;padding:9px 6px;min-height:82px}
+.lamp .lamp-icon{display:grid;place-items:center;width:29px;height:29px;margin-bottom:2px;border:1px solid #40536d;border-radius:9px;background:#101b2b;color:#dce9f6;font:700 19px/1 system-ui,sans-serif}
+.lamp.active .lamp-icon{border-color:currentColor;background:#172333}
+.lamp .code{font-size:11px;letter-spacing:.02em}
+.lamp .name{font-size:10px;min-height:25px;display:flex;align-items:center;justify-content:center}
+.lamp .state{display:block;font-size:8px;color:#71839a;letter-spacing:.09em}
+.lamp.active.amber .state,.lamp.active.red .state,.lamp.active.green .state,.lamp.active.blue .state{color:currentColor}
+@media(max-width:700px){.lamp{min-height:88px;padding:8px 5px}.lamp .lamp-icon{width:30px;height:30px;font-size:20px}.lamp .name{font-size:10px}}
+
 
 /* V10 panoramic instrument architecture */
 .cockpit-v10{min-height:540px;display:grid;grid-template-columns:1fr 1.22fr 1fr;grid-template-rows:34px minmax(390px,1fr) 34px;gap:0 10px;align-items:center;padding:0 22px 0;background:radial-gradient(ellipse at 50% 48%,#18364a 0%,#0b1a27 48%,#03080e 100%);border-color:#426276}
@@ -204,15 +213,15 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
 <body>
 <main class="shell">
 <header>
- <div class="head"><div><div class="brand">TraceMethod Virtual Cockpit</div><div class="strap">Interactive ICE · Hybrid · EV diagnostic simulator</div></div><div class="status"><span class="led"></span>SIM CAN · 500 kbps<br><span id="voltage">14.2 V</span> · <span id="clock">00:00</span></div></div>
+ <div class="head"><div><div class="brand">Trace Method Advanced Virtual Cockpit</div><div class="strap">Professional training · instrument laboratory & evidence-led cases</div></div><div class="status"><span class="led"></span>SIMULATION ONLY<br><span id="voltage">14.2 V</span> · <span id="clock">00:00</span></div></div>
  <div class="toolbar">
   <select class="select" id="oem" aria-label="Manufacturer reference group"><option value="Universal OBD-II">Universal OBD-II</option><option>VAG</option><option>BMW</option><option>Ford</option><option>Mercedes-Benz</option><option>Stellantis</option><option>Toyota / Lexus</option><option>Classic / Generic</option></select>
   <select class="select" id="powertrain" aria-label="Powertrain type"><option value="ICE">ICE / Petrol-Diesel</option><option value="Hybrid">Hybrid</option><option value="EV">Electric Vehicle</option></select>
   <button class="btn primary on" id="drive">Live Drive: ON</button>
   <button class="btn" id="ignition">Ignition Check</button>
   <button class="btn" id="clear">Clear DTCs</button>
-  <button class="btn" id="copy">Copy HTML</button>
-  <button class="btn" id="download">Download HTML</button>
+  
+  
  </div>
 </header>
 
@@ -308,7 +317,7 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
     <g font-family="system-ui,Segoe UI,sans-serif">
       <circle cx="1218" cy="296" r="8" fill="#45edaa" filter="url(#glow)"/>
       <text x="1240" y="304" class="right-main" id="liveEcu">ECM · SIM</text>
-      <text x="1240" y="374" class="right-label">IDLE / ENGINE LOAD</text>
+      <text x="1240" y="374" class="right-label">SIMULATED LOAD</text>
       <rect x="1240" y="389" width="250" height="32" rx="6" class="bar-bg"/>
       <rect x="1244" y="393" width="0" height="24" rx="4" class="bar-fill" id="liveLoadBar"/>
       <text x="1240" y="474" class="right-main">ACTIVE DTCs: <tspan id="liveDtc">3</tspan></text>
@@ -330,7 +339,7 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
   <span id="speedState">STATIONARY</span>
   <span id="rneedle"></span><span id="sneedle"></span>
 </div>
-<div class="fascia-caption"><span>ILLUSTRATED FASCIA · LIVE SIMULATED VALUES</span><span>NOT CONNECTED TO A VEHICLE ECU</span></div>
+<div class="fascia-caption"><span>INDEPENDENT INSTRUMENT LAB · SIMULATED VALUES</span><span>NOT CONNECTED TO A VEHICLE ECU</span></div>
 </section>
 
 <section class="telemetry" aria-live="polite">
@@ -343,21 +352,22 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
   <div class="meterbox">12V system <b id="voltRead">14.2 V</b><div class="track"><i id="voltBar"></i></div></div>
  </div>
 </section>
-<section class="dm-live-telemetry" aria-label="Selected scenario simulated telemetry">
-  <div class="dm-live-head"><strong><span aria-hidden="true">●</span> Live Telemetry</strong><span>SIMULATION · NOT CONNECTED TO A VEHICLE</span></div>
+<section class="dm-live-telemetry" aria-label="Selected case captured simulated telemetry">
+  <div class="dm-live-head"><strong><span aria-hidden="true">●</span> Case Data Capture</strong><span>SIMULATION · NOT CONNECTED TO A VEHICLE</span></div>
   <div id="dm-live-telemetry-grid" class="dm-live-grid"><p class="dm-live-empty">Choose a diagnostic scenario to load its simulated measurements.</p></div>
 </section>
+<section id="vehicleEffectPanel" class="vehicle-effect-panel" aria-live="polite" aria-label="Selected instrument simulated vehicle response"></section>
 </div>
 <aside id="diagnoseMe" aria-label="Diagnose Me interactive diagnostic challenge"></aside>
 </div>
 <nav class="dm-journey-strip" id="dm-journey-strip" aria-label="Four-stage diagnostic learning journey">
-  <div class="dm-journey-step" data-journey-stage="0"><span>1</span><strong>Choose a warning</strong><small>Select a dashboard indicator</small></div>
+  <div class="dm-journey-step" data-journey-stage="0"><span>1</span><strong>Choose a warning</strong><small>Select an evidence case</small></div>
   <div class="dm-journey-step" data-journey-stage="1"><span>2</span><strong>Review evidence</strong><small>Analyse the fault data</small></div>
   <div class="dm-journey-step" data-journey-stage="2"><span>3</span><strong>Select a test</strong><small>Choose the next diagnostic test</small></div>
   <div class="dm-journey-step" data-journey-stage="3"><span>4</span><strong>See explanation</strong><small>Review the result and conclusion</small></div>
 </nav>
 <div class="dm-cta-row">
-  <a class="dm-cta-card" href="/learning-centre/"><span class="dm-cta-icon" aria-hidden="true">◇</span><span><strong>Learn the Method</strong><small>Build diagnostic skills with TraceMethod learning resources.</small></span><span class="dm-cta-arrow" aria-hidden="true">→</span></a>
+  <a class="dm-cta-card" href="https://tracemethod.co.uk/learning-centre/"><span class="dm-cta-icon" aria-hidden="true">◇</span><span><strong>Learn the Method</strong><small>Build diagnostic skills with TraceMethod learning resources.</small></span><span class="dm-cta-arrow" aria-hidden="true">→</span></a>
   <button class="dm-cta-card" id="dm-try-another" type="button"><span class="dm-cta-icon dm-play" aria-hidden="true">▶</span><span><strong>Try Another Scenario</strong><small>Take on another diagnostic challenge and test your skills.</small></span><span class="dm-cta-arrow" aria-hidden="true">→</span></button>
 </div>
 <section class="controls">
@@ -387,7 +397,7 @@ const D=[
 ['OIL','Oil Pressure','ICE','red','Lubrication','Oil-pressure warning; this is not simply an oil-level indicator.','Stop engine safely; verify oil level; investigate actual pressure using the specified procedure.','Do not continue running an engine with a genuine oil-pressure warning.',['P0520']],
 ['TMP','Coolant Temp','ALL','red','Cooling system','Excessive coolant temperature or cooling-system warning.','Stop safely; allow cooling; check for leaks and test fan, thermostat, pump and sensor as specified.','Never remove a pressurised hot cooling-system cap.',['P0217']],
 ['BAT','12V Charging','ALL','red','Charging system','Charging-system fault or abnormal 12 V supply.','Check belt drive where fitted, connections, battery and smart-charging control.','Charging voltage is strategy-dependent; there is no single universal threshold.',['P0562']],
-['BRK','Brake System','ALL','red','Service brakes','Brake hydraulic or system warning.','Check warning context, fluid level and visible leaks; inspect braking system.','If braking performance is impaired, stop safely and arrange recovery.',['C brake']],
+['BRK','Brake System','ALL','red','Service brakes','Brake hydraulic or system warning.','Check warning context, fluid level and visible leaks; inspect braking system.','If braking performance is impaired, stop safely and arrange recovery.',[]],
 ['ABS','ABS Fault','ALL','amber','Anti-lock brakes','ABS fault; anti-lock function may be unavailable.','Read ABS module faults; inspect wheel-speed signals, wiring, supply and components.','Do not assume ABS is operational because base braking feels normal.',['C0035']],
 ['SRS','Airbag / SRS','ALL','red','Restraint system','Possible restraint-system fault.','Read SRS faults with compatible equipment; follow exact OEM isolation procedure.','Never probe airbag squib circuits with an ordinary multimeter or test lamp.',['B0001']],
 ['ESC','Stability / ESC','ALL','amber','Stability control','Stability-control fault or disabled state, depending on lamp behaviour.','Check switch state and related ABS, steering-angle and yaw-sensor data.','A flashing indicator can mean active intervention, not a fault.',['C1234']],
@@ -403,7 +413,7 @@ const D=[
 ['CHG','Charge Cable','EV','blue','Charging connection','Charging cable connected or charge state, depending on vehicle.','Confirm connector lock, charge status and vehicle-specific indicator meaning.','Indicator colours vary by manufacturer; generic training convention only.',[]],
 ['SOC','Traction Battery','EV','amber','Traction battery','Traction-battery status or battery-related warning.','Review BMS faults, cell data, temperatures and isolation status through approved access.','Do not open or probe a traction-battery pack.',['P0A80']],
 ['RGN','Regen Limited','Hybrid','amber','Regenerative braking','Regenerative braking limited or unavailable.','Check battery temperature/SOC, brake blending and hybrid/EV faults.','Regeneration and friction-brake blending are vehicle-dependent.',['P0A94']],
-['AVAS','AVAS Sounder','EV','amber','Acoustic warning','Acoustic vehicle alerting system warning.','Check DTCs, wiring, sounder operation and applicable market requirements.','Do not disable required pedestrian warning functions.',['B1Axx']],
+['AVAS','AVAS Sounder','EV','amber','Acoustic warning','Acoustic vehicle alerting system warning.','Check DTCs, wiring, sounder operation and applicable market requirements.','Do not disable required pedestrian warning functions.',[]],
 ['TCM','Gearbox Temp','ICE','red','Transmission','High transmission temperature or related warning.','Reduce load/stop as directed; scan TCM and inspect cooling strategy per OEM.','Do not assume a universal temperature threshold.',['P0711']],
 ['FUEL','Low Fuel','ICE','amber','Fuel level','Low fuel reserve indication.','Verify level and sender plausibility if indication is inconsistent.','A low-fuel warning is not itself a DTC.',[]],
 ['BELT','Seatbelt','ALL','red','Restraint reminder','Seatbelt reminder or buckle/occupancy state.','Check belt and buckle status; diagnose switch/sensor only if warning persists incorrectly.','Never defeat a restraint reminder.',[]],
@@ -416,7 +426,47 @@ const D=[
 ['CRUISE','Cruise Control','ALL','green','Driver assistance','Cruise control engaged or available, depending on vehicle.','Confirm system status and driver override operation.','Status indicator, not proof of autonomous driving.',[]]
 ];
 const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
-let active=new Set(['MIL','ABS','TPMS']),selected='MIL',auto=true,manual=false,ignitionTimer=null,phase=0,elapsed=0,last=performance.now(),rpmNow=850,speedNow=0,throttle=12,brake=0,rpmTarget=850;
+let active=new Set(),selected='MIL',auto=true,manual=false,ignitionTimer=null,phase=0,elapsed=0,last=performance.now(),rpmNow=850,speedNow=0,throttle=12,brake=0,rpmTarget=850;
+
+const VEHICLE_EFFECTS={
+'MIL':{system:'Engine management',summary:'Combustion instability / emissions-control fault',rpm:-260,load:12,volts:-.15,coolant:2,speed:-4,lines:['Engine speed becomes uneven; simulated misfire reduces torque.','Engine load rises as combustion quality deteriorates.','Misfire evidence and fuel-trim data become available.']},
+'OIL':{system:'Lubrication',summary:'Low oil-pressure condition',rpm:-90,load:3,volts:0,coolant:5,speed:-8,oil:.55,lines:['Oil pressure falls to a simulated 0.5 bar.','Lubrication warning is active; engine protection risk is elevated.','Training response: stop the engine safely and verify pressure mechanically.']},
+'TMP':{system:'Cooling system',summary:'Cooling-system over-temperature',rpm:-120,load:8,volts:0,coolant:22,speed:-10,lines:['Coolant temperature rises above the normal operating range.','Cooling fan / thermostat / pump investigation is indicated.','Thermal protection may reduce available engine output.']},
+'BAT':{system:'12 V charging',summary:'Alternator / DC-DC charging fault',rpm:0,load:2,volts:-2.1,coolant:0,speed:0,lines:['12 V bus voltage falls towards 12.0 V under load.','Charging status changes to NOT CHARGING.','Electrical consumers progressively increase battery discharge.']},
+'BRK':{system:'Service brakes',summary:'Brake-system hydraulic warning',rpm:0,load:0,volts:-.1,coolant:0,speed:-22,lines:['Simulated vehicle speed is restricted for the training scenario.','Brake-system warning is prominent; stopping distance may increase.','Training response: stop safely if braking performance is impaired.']},
+'ABS':{system:'Anti-lock braking',summary:'Wheel-speed sensor / ABS control fault',rpm:0,load:0,volts:-.05,coolant:0,speed:-8,lines:['ABS intervention is unavailable in this scenario.','Base hydraulic braking remains represented separately.','Wheel-speed signal becomes implausible in diagnostic evidence.']},
+'SRS':{system:'Restraint system',summary:'Airbag / restraint control fault',rpm:0,load:0,volts:-.15,coolant:0,speed:0,lines:['SRS warning illuminates; restraint-system readiness is reduced.','Powertrain values remain stable because this is a separate safety domain.','SRS diagnosis requires approved OEM isolation procedures.']},
+'ESC':{system:'Stability control',summary:'Stability / yaw-control fault',rpm:0,load:0,volts:-.05,coolant:0,speed:-12,lines:['Stability intervention is disabled in this scenario.','Simulated wheel-slip / yaw evidence is flagged.','Driver-assistance capability is reduced.']},
+'TPMS':{system:'Tyre monitoring',summary:'Front-left tyre pressure low',rpm:0,load:1,volts:0,coolant:0,speed:-5,tyre:24,lines:['Front-left tyre pressure changes to 24 PSI; other tyres remain nominal.','Rolling resistance and handling risk increase.','Check all tyre pressures cold before resetting TPMS.']},
+'EPB':{system:'Electronic parking brake',summary:'EPB actuator / control fault',rpm:0,load:0,volts:-.2,coolant:0,speed:-5,lines:['Parking-brake status becomes FAULT / NOT CONFIRMED.','Vehicle-hold function is not assumed to be available.','Actuator and supply checks are required.']},
+'EPS':{system:'Electric power steering',summary:'Reduced steering assistance',rpm:0,load:1,volts:-1.0,coolant:0,speed:-5,lines:['12 V supply to steering assistance is reduced.','Steering assistance is limited; steering effort may increase.','Check EPS supply, torque/angle data and DTCs.']},
+'DPF':{system:'Diesel aftertreatment',summary:'High particulate-filter soot loading',rpm:100,load:15,volts:0,coolant:4,speed:-10,lines:['Exhaust back-pressure / soot-load estimate rises.','Engine load increases and available torque may be limited.','Regeneration is inhibited until root cause and prerequisites are checked.']},
+'GLW':{system:'Diesel preheat',summary:'Glow-plug circuit fault / cold-start difficulty',rpm:150,load:5,volts:-.65,coolant:-12,speed:0,lines:['Cold-start preheat demand increases electrical load.','Cranking / initial running quality deteriorates in the scenario.','Glow-plug supply, relay control and current draw require testing.']},
+'DEF':{system:'SCR / AdBlue',summary:'SCR efficiency / dosing fault',rpm:0,load:4,volts:0,coolant:1,speed:-8,lines:['Aftertreatment warning and inducement state are shown.','Torque limitation may apply according to vehicle strategy.','NOx sensor, dosing and fluid-quality evidence is required.']},
+'HV!':{system:'High-voltage system',summary:'HV isolation / interlock fault',rpm:0,load:0,volts:0,coolant:0,speed:0,lines:['High-voltage propulsion is inhibited in this training state.','HV system status changes to NOT READY.','No hands-on HV procedure is implied; use trained-personnel isolation rules.']},
+'RDY':{system:'EV ready state',summary:'Electric vehicle ready-to-drive state',rpm:0,load:0,volts:0,coolant:0,speed:0,lines:['READY state is asserted; the vehicle may move silently.','Propulsion enable is available; simulated motor speed follows throttle.','This is an operating state, not a fault code.']},
+'LIM':{system:'Propulsion power limit',summary:'Battery / thermal protection power derate',rpm:-180,load:8,volts:-.3,coolant:5,speed:-28,lines:['Available propulsion torque is limited to 60% in this scenario.','Acceleration and maximum road speed are reduced.','Compare BMS temperatures, SOC and commanded/actual torque.']},
+'CHG':{system:'Charge connection',summary:'Charge cable connected / propulsion inhibited',rpm:0,load:0,volts:.25,coolant:0,speed:-160,lines:['Vehicle is held stationary while charge connection is present.','Charging-state indication becomes CONNECTED.','Drive enable is inhibited until the connector state clears.']},
+'SOC':{system:'Traction battery',summary:'Low traction-battery state of charge',rpm:0,load:8,volts:-.4,coolant:4,speed:-20,lines:['Illustrative traction-battery SOC falls to 22%.','Power availability is reduced to protect the battery.','Review cell spread, pack temperature and BMS limits.']},
+'RGN':{system:'Regenerative braking',summary:'Regeneration restricted',rpm:0,load:0,volts:-.1,coolant:0,speed:-4,lines:['Regenerative braking contribution falls to 15%.','More deceleration is assigned to friction brakes.','Check battery temperature, SOC and brake-blending requests.']},
+'AVAS':{system:'Pedestrian acoustic warning',summary:'AVAS sounder circuit fault',rpm:0,load:0,volts:-.05,coolant:0,speed:0,lines:['External acoustic warning output is unavailable in this scenario.','Powertrain performance remains unchanged.','Sounder supply, wiring and command state require checking.']},
+'TCM':{system:'Transmission',summary:'Transmission temperature high',rpm:120,load:12,volts:0,coolant:1,speed:-15,lines:['Simulated transmission temperature rises to 118 °C.','Torque transfer is limited to reduce thermal loading.','Inspect fluid condition, cooling and temperature-sensor plausibility.']},
+'FUEL':{system:'Fuel supply',summary:'Low fuel reserve',rpm:0,load:0,volts:0,coolant:0,speed:0,lines:['Fuel level falls to the 8% reserve region.','Engine output remains normal until fuel starvation is simulated.','Verify sender plausibility if the gauge does not match actual level.']},
+'BELT':{system:'Seatbelt reminder',summary:'Driver belt unfastened',rpm:0,load:0,volts:-.02,coolant:0,speed:0,lines:['Seatbelt reminder activates; chime state is represented.','Powertrain output is unchanged.','Buckle switch and occupancy data are available for diagnosis.']},
+'DOOR':{system:'Closure monitoring',summary:'Door / bonnet open signal',rpm:0,load:0,volts:-.02,coolant:0,speed:-10,lines:['Closure status changes to OPEN.','Vehicle speed is capped in the training scenario.','Latch switch and body-control-module status should agree.']},
+'LAMP':{system:'Exterior lighting',summary:'Monitored exterior lamp circuit open',rpm:0,load:0,volts:-.08,coolant:0,speed:0,lines:['One exterior lamp output is marked failed.','Electrical load decreases slightly; bulb-monitor warning is raised.','Check lamp, fuse, connector and output-driver operation.']},
+'WSH':{system:'Washer system',summary:'Washer-fluid reservoir low',rpm:0,load:0,volts:0,coolant:0,speed:0,lines:['Washer-fluid level changes to LOW (5%).','Powertrain and charging values remain unaffected.','Check reservoir and level-sensor circuit if the warning persists.']},
+'KEY':{system:'Immobiliser authorisation',summary:'Key not authorised',rpm:-850,load:0,volts:-.15,coolant:0,speed:0,lines:['Engine start authorisation is denied; engine speed falls to zero.','Fuel / start enable remains inhibited.','Use the documented spare-key and key-recognition diagnostic process.']},
+'HBM':{system:'Main-beam lighting',summary:'Main beam selected',rpm:0,load:0,volts:-.08,coolant:0,speed:0,lines:['Main-beam status becomes ON.','Electrical load rises slightly and 12 V voltage may respond.','This is a status condition, not a DTC by itself.']},
+'ICE':{system:'Ambient temperature',summary:'Low ambient temperature advisory',rpm:80,load:2,volts:-.25,coolant:-15,speed:0,lines:['Ambient temperature changes to 2 °C; cold-start demand increases.','Cold tyre / road-surface caution is displayed.','This is an advisory state, not a powertrain fault.']},
+'CRUISE':{system:'Cruise control',summary:'Cruise control engaged',rpm:0,load:-2,volts:0,coolant:0,speed:0,lines:['Cruise target is set to 60 mph in the training scenario.','Throttle demand is adjusted to maintain target speed.','Brake input overrides cruise control.']}
+};
+function renderVehicleEffect(){
+ const e=active.has(selected)&&!ignitionTimer?VEHICLE_EFFECTS[selected]:{system:'Instrument laboratory',summary:'Selected condition inactive',lines:['No selected condition applied.','Select an applicable tile to activate it; select again to clear it.']};
+ const box=$('vehicleEffectPanel'); if(!box)return;
+ box.innerHTML='<div class="vfx-head"><div><span class="vfx-kicker">SELECTED INSTRUMENT · SIMULATED RESPONSE</span><h3>'+e.system+'</h3><p>'+e.summary+'</p></div><span class="vfx-badge">SIM ONLY</span></div><div class="vfx-readouts"><div><small>ENGINE SPEED</small><strong id="vfx-rpm">—</strong></div><div><small>ROAD SPEED</small><strong id="vfx-speed">—</strong></div><div><small>12 V BUS</small><strong id="vfx-volts">—</strong></div><div><small>COOLANT</small><strong id="vfx-coolant">—</strong></div></div><ul class="vfx-effects">'+e.lines.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="vfx-disclaimer">Simplified illustrative instrument effects, not an engineering plant model. Not connected to a vehicle ECU, CAN network or live sensors.</p>';
+}
+
 const dtcOverrides={'MIL':['P0300','P0171'],'OIL':['P0520'],'TMP':['P0217'],'BAT':['P0562'],'ABS':['C0035'],'SRS':['B0001'],'TPMS':['C0750'],'DPF':['P2463'],'HV!':['P0A0A'],'SOC':['P0A80']};
 function polar(r,a){let t=(a-90)*Math.PI/180;return[180+r*Math.cos(t),180+r*Math.sin(t)]}
 function scale(tickId,labelId,max,majorStep,minorStep){
@@ -446,16 +496,49 @@ function scale(tickId,labelId,max,majorStep,minorStep){
 // V14 fascia uses a pre-rendered SVG dial face; its graduations are already drawn.
  // Do not run the legacy dynamic tick generator against non-existent SVG groups.
 function powertrain(){return $('powertrain').value}
-function allowed(d){let p=powertrain();return !(p==='ICE'&&d[2]==='EV')&&!(p==='EV'&&d[2]==='ICE')&&!(p==='Hybrid'&&d[2]==='EV')}
-function codes(){let a=[];active.forEach(c=>{let d=D.find(x=>x[0]===c);if(d&&d[8].length)a.push(...d[8])});return [...new Set(a)]}
-function renderLamps(){let g=$('lampGrid');g.innerHTML='';D.filter(allowed).forEach(d=>{let b=document.createElement('button'),on=active.has(d[0]);b.type='button';b.className='lamp '+(on?'active '+d[3]:'');b.setAttribute('aria-pressed',String(on));b.innerHTML=`<span class="code">${d[0]} · ${d[2]}</span><span class="name">${d[1]}</span><span class="state">${on?'ACTIVE':'INACTIVE'}</span>`;b.onclick=()=>{selected=d[0];renderDetail()};g.append(b)});$('lampCount').textContent=`${g.children.length} indicators · select any tile`}
-function renderDetail(){let d=D.find(x=>x[0]===selected)||D[0];$('detailTitle').textContent=d[0]+' · '+d[1];$('detailSystem').textContent=d[2]+' · '+d[4];$('detailSeverity').textContent=d[3].toUpperCase();$('detailStatus').textContent=active.has(d[0])?'ACTIVE IN SCENARIO':'NOT ACTIVE';$('detailText').textContent=d[5];$('safety').textContent=d[7];$('steps').innerHTML=d[6].split('; ').map(x=>'<li>'+x+'</li>').join('');$('focus').textContent=d[1];$('focus').className='v '+(d[3]==='red'?'red':d[3]==='amber'?'amber':'green');$('lampState').textContent=active.has(d[0])?'ILLUMINATED':'OFF';$('lampState').className='v '+(active.has(d[0])?'red':'green');$('mot').textContent=d[0]==='MIL'?'MOT note: MIL inspection treatment depends on vehicle class, date and exact warning behaviour. Consult the current DVSA MOT inspection manual; this simulator does not determine an MOT result.':'MOT note: inspection treatment depends on vehicle category and applicable DVSA criteria. Consult the current inspection manual.';renderLamps();updateTelemetry()}
+function allowed(d){let p=powertrain();return d[2]==='ALL'||d[2]===p||p==='Hybrid'||(p==='EV'&&d[2]==='Hybrid')}
+function codes(){let a=[];active.forEach(c=>{let d=D.find(x=>x[0]===c);if(d&&allowed(d)&&d[8].length&&!ignitionTimer)a.push(...d[8].filter(x=>/^[PBCU][0-9A-F]{4}$/.test(x)))});return [...new Set(a)]}
+function renderLamps(){const g=$('lampGrid');g.innerHTML='';const icons={
+MIL:'<path d="M7 18h4l3-5h13l4 5h4a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-3l-2 4H14l-2-4H9a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z"/><path d="M14 13V9h5l3-3h8v7M12 25h4m16 0h4"/>',
+OIL:'<path d="M5 19h24l5 5-4 5H9l-4-5Z"/><path d="M11 19v-6h10M34 18l4-5m-4 5 4 2M12 29l-2 5m8-5-2 5"/>',
+TMP:'<path d="M19 8a5 5 0 0 1 10 0v19a9 9 0 1 1-10 0Z"/><path d="M24 14v17m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM34 13h5m-5 7h4"/>',
+BAT:'<rect x="6" y="13" width="36" height="26" rx="3"/><path d="M15 13V9h18v4M13 25h10m-5-5v10m9-5h8"/>',
+BRK:'<circle cx="24" cy="24" r="18"/><path d="M18 14v20m12-20v20M18 14h12M18 34h12"/>',
+ABS:'<circle cx="24" cy="24" r="19"/><path d="M11 20a14 14 0 0 1 26 0M11 28a14 14 0 0 0 26 0"/><text x="24" y="29" text-anchor="middle" font-size="13" fill="currentColor" stroke="none" font-weight="800">ABS</text>',
+SRS:'<circle cx="24" cy="11" r="5"/><path d="M24 17v11m0-6-9 6m9-6 10 4M16 34l-5 7m18-7 7 7M31 20l7-4 3 4"/>',
+ESC:'<path d="M8 30 12 19h24l4 11M8 30h32l-2 8H10Z"/><circle cx="16" cy="34" r="3"/><circle cx="32" cy="34" r="3"/><path d="m17 10 4 4 7-7m-7 7-4 4"/>',
+TPMS:'<path d="M11 35a17 17 0 1 1 26 0"/><path d="M24 14v12m0 5v1"/><circle cx="24" cy="35" r="1"/>',
+EPB:'<circle cx="24" cy="24" r="18"/><text x="24" y="30" text-anchor="middle" font-size="18" fill="currentColor" stroke="none" font-weight="800">P</text>',
+EPS:'<circle cx="24" cy="24" r="13"/><path d="M24 11v8m-11 2 8 4m14-4-8 4M24 24v13M9 17l-4-4m34 4 4-4"/>',
+DPF:'<path d="M5 18h7l4-5h16l4 5h7M5 30h7l4 5h16l4-5h7"/><rect x="15" y="17" width="18" height="14" rx="2"/><path d="M20 21h8m-8 6h8"/>',
+GLW:'<path d="M13 10c-8 8 8 12 0 20m11-20c-8 8 8 12 0 20m11-20c-8 8 8 12 0 20"/>',
+DEF:'<path d="M7 31c5-4 10 4 15 0s10 4 19 0M8 37c5-4 10 4 15 0s10 4 17 0"/><path d="M24 7c-4 6-7 9-7 13a7 7 0 0 0 14 0c0-4-3-7-7-13Z"/>',
+'HV!':'<path d="M24 5 44 40H4Z"/><path d="m26 15-8 13h7l-3 9 9-15h-7Z"/>',
+RDY:'<path d="M8 30h32l-4-10H13Z"/><circle cx="15" cy="32" r="4"/><circle cx="33" cy="32" r="4"/><path d="M8 11h18m-6-5 6 5-6 5"/>',
+LIM:'<path d="M8 31a16 16 0 1 1 32 0"/><path d="M24 15v12l-8 5"/><path d="M13 39h22"/>',
+CHG:'<path d="M6 24h20a8 8 0 1 0-8-8"/><path d="M27 24h15M34 17l8 7-8 7"/>',
+SOC:'<rect x="6" y="13" width="34" height="25" rx="3"/><path d="M40 21h3v9h-3M24 17l-7 11h7l-2 7 10-13h-7Z"/>',
+RGN:'<path d="M37 18a15 15 0 0 0-26-5L7 17m4-4v8H3M11 30a15 15 0 0 0 26 5l4-4m-4 4v-8h8"/><circle cx="24" cy="24" r="5"/>',
+AVAS:'<path d="M7 20h8l12-9v26l-12-9H7Z"/><path d="M33 18q8 6 0 12m4-17q14 11 0 22"/>',
+TCM:'<circle cx="24" cy="24" r="15"/><path d="M24 14v20m-10-10h20M17 17l14 14m0-14L17 31"/>',
+FUEL:'<path d="M9 41V8h20v33M9 14h20M29 15h5l5 6v14a4 4 0 0 0 8 0V23l-7-7"/><path d="M14 20h10v9H14Z"/>',
+BELT:'<circle cx="17" cy="10" r="4"/><path d="m16 15 8 9 8-4 5 7M24 24l-5 13m5-13 9 15M13 18l-5 8m13-1 10 8"/>',
+DOOR:'<path d="M13 40V10l22-4v34M13 40h22M19 17h1m-1 7h1m-1 7h1"/>',
+LAMP:'<circle cx="24" cy="24" r="9"/><path d="M24 3v7m0 28v7M3 24h7m28 0h7M9 9l5 5m20 20 5 5M39 9l-5 5M14 34l-5 5"/>',
+WSH:'<path d="M7 31h34M10 31l4 8h20l4-8M16 23l-3-5m12 5-3-7m12 7-3-5"/>',
+KEY:'<circle cx="17" cy="19" r="8"/><path d="m23 25 15 15m-5-5 5-5m-9 1 5-5M29 9h10v12H29Z"/>',
+HBM:'<path d="M7 18h34M10 18l-4 8m36-8 4 8M15 18V9h18v9M15 27v12m18-12v12M24 18v21"/>',
+ICE:'<path d="M24 4v40M7 14l34 20M7 34l34-20M17 7l7 7 7-7M17 41l7-7 7 7M5 22l9 2-3-9M43 22l-9 2 3-9M5 26l9-2-3 9M43 26l-9-2 3 9"/>',
+CRUISE:'<circle cx="24" cy="25" r="17"/><path d="M24 25 35 16M13 35h22M24 8v4"/>'
+};
+D.forEach(d=>{const b=document.createElement('button'),on=active.has(d[0]),compatible=allowed(d);b.type='button';b.disabled=!compatible||!!ignitionTimer;b.className='lamp '+(on?'active '+d[3]:'');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',d[1]+'; '+d[2]+'; '+(on?'active':'inactive'));b.title=d[1]+' · '+d[2]+' · '+(on?'ACTIVE':'INACTIVE');b.innerHTML=`<span class="lamp-icon" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" role="presentation"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${icons[d[0]]||'<path d="M10 10h28v28H10z"/>'}</g></svg></span><span class="code">${d[0]} · ${d[2]}</span><span class="name">${d[1]}</span><span class="state">${!compatible?'OTHER POWERTRAIN':on?'ACTIVE':'INACTIVE'}</span>`;b.onclick=()=>{selected=d[0];if(active.has(d[0]))active.delete(d[0]);else active.add(d[0]);renderDetail();renderVehicleEffect();update()};g.append(b)});$('lampCount').textContent=`${g.children.length} indicators · ICE · Hybrid · EV · select any tile`}
+function renderDetail(){let d=D.find(x=>x[0]===selected)||D[0];$('detailTitle').textContent=d[0]+' · '+d[1];$('detailSystem').textContent=d[2]+' · '+d[4];$('detailSeverity').textContent=d[3].toUpperCase();$('detailStatus').textContent=active.has(d[0])?'ACTIVE IN SCENARIO':'NOT ACTIVE';$('detailText').textContent=d[5];$('safety').textContent=d[7];$('steps').innerHTML=d[6].split('; ').map(x=>'<li>'+x+'</li>').join('');$('focus').textContent=d[1];$('focus').className='v '+(d[3]==='red'?'red':d[3]==='amber'?'amber':'green');$('lampState').textContent=active.has(d[0])?'ILLUMINATED':'OFF';$('lampState').className='v '+(active.has(d[0])?'red':'green');$('mot').textContent=d[0]==='MIL'?'MOT note: MIL inspection treatment depends on vehicle class, date and exact warning behaviour. Consult the current DVSA MOT inspection manual; this simulator does not determine an MOT result.':'MOT note: inspection treatment depends on vehicle category and applicable DVSA criteria. Consult the current inspection manual.';renderLamps();updateTelemetry();renderVehicleEffect()}
 function updateTelemetry(){let c=codes();$('dtcCount').textContent=c.length;$('liveDtc').textContent=c.length;$('clusterDtc').textContent=c.length;$('clusterEcu').textContent=(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';$('liveEcu').textContent='ECU: '+(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';$('codes').textContent=c.length?c.join(' · '):'NONE';$('profile').textContent=$('oem').value+' · '+powertrain();$('ecu').textContent=(powertrain()==='EV'?'VCU':powertrain()==='Hybrid'?'HCU':'ECM')+' · SIM';}
 function meter(id,v,max){$(id).style.width=Math.max(0,Math.min(100,v/max*100))+'%'}
-function update(){let volts=auto?14.15+Math.sin(phase*.7)*.18:13.9+Math.sin(phase)*.12,load=Math.min(100,Math.max(0,10+throttle*.72+Math.sin(phase*1.5)*2)),cool=89+Math.sin(phase*.13)*2+(load>70?3:0);
+function update(){const effects=ignitionTimer?[]:[...active].map(c=>VEHICLE_EFFECTS[c]).filter(Boolean);const fx={};for(const e of effects)for(const k of ['rpm','load','volts','coolant','speed'])fx[k]=(fx[k]||0)+(e[k]||0);let volts=(auto?14.15+Math.sin(phase*.7)*.18:13.9+Math.sin(phase)*.12)+(fx.volts||0),load=Math.min(100,Math.max(0,10+throttle*.72+Math.sin(phase*1.5)*2+(fx.load||0))),cool=89+Math.sin(phase*.13)*2+(load>70?3:0)+(fx.coolant||0);const stopped=!ignitionTimer&&(active.has('KEY')||active.has('CHG'));const rpmValue=stopped||powertrain()==='EV'?0:Math.max(0,Math.min(8000,rpmNow+(fx.rpm||0))),speedValue=stopped?0:Math.max(0,Math.min(160,speedNow+(fx.speed||0)));
  // Needle sweeps follow the instrument scales: tachometer 0-8, speedometer 0-160 mph.
- const rpmClamped=Math.max(0,Math.min(8000,rpmNow));
- const speedClamped=Math.max(0,Math.min(160,speedNow));
+ const rpmClamped=Math.max(0,Math.min(8000,rpmValue));
+ const speedClamped=Math.max(0,Math.min(160,speedValue));
  const rpmAngle=177+(rpmClamped/8000)*222;
  const speedAngle=234+(speedClamped/160)*258;
  $('rpmNeedle').setAttribute('transform',`rotate(${rpmAngle} 330 450)`);
@@ -467,7 +550,7 @@ function update(){let volts=auto?14.15+Math.sin(phase*.7)*.18:13.9+Math.sin(phas
    const indicator=$('roadSpeedSegment'+segment);
    if(indicator) indicator.classList.toggle('active',segment<=activeSpeedSegments);
  }
- $('liveLoadBar').setAttribute('width',(250*load/100).toFixed(1));$('liveWarning').textContent=codes().length?'WARNING ALERT':'SYSTEM NORMAL';$('liveWarning').parentElement.setAttribute('class',codes().length?'warning-pill warning-active':'warning-pill');$('rpm').textContent=Math.round(rpmNow).toLocaleString('en-GB');$('liveRpm').textContent=Math.round(rpmNow).toLocaleString('en-GB');if($('rpmSideValue'))$('rpmSideValue').textContent=Math.round(rpmNow).toLocaleString('en-GB');$('mph').textContent=String(Math.round(speedNow));$('liveSpeed').textContent=String(Math.round(speedNow));$('liveState').textContent=speedNow<1?'STATIONARY':'RUNNING / MOVING';$('liveRpmState').textContent=rpmNow<1100?'IDLE':rpmNow>6500?'HIGH RPM':'RUNNING';$('liveRoadRange').textContent=Math.round(speedNow)+' MPH';$('rneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(8000,rpmNow))/8000*270}deg)`;$('sneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(160,speedNow))/160*270}deg)`;$('rpmTop').textContent=Math.round(rpmNow);$('mphTop').textContent=Math.round(speedNow)+' MPH';$('rpmState').textContent=rpmNow<1100?'IDLE':rpmNow>6500?'HIGH RPM':'RUNNING';$('speedState').textContent=speedNow<1?'STATIONARY':'MOVING';$('voltage').textContent=volts.toFixed(1)+' V';$('voltRead').textContent=volts.toFixed(1)+' V';$('coolant').textContent=cool.toFixed(0)+' °C';$('load').textContent=load.toFixed(0)+'%';if($('loadMeterBar'))$('loadMeterBar').style.width=load.toFixed(0)+'%';$('throttleValue').textContent=throttle.toFixed(0)+'%';meter('coolantBar',cool,120);meter('loadBar',load,100);meter('throttleBar',throttle,100);meter('voltBar',volts,16);$('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('throttleOut').textContent=throttle.toFixed(0)+'%';$('brakeOut').textContent=brake.toFixed(0)+'%';$('rpmOut').textContent=Math.round(rpmTarget)+' RPM';}
+ $('liveLoadBar').setAttribute('width',(250*load/100).toFixed(1));$('liveWarning').textContent=(!ignitionTimer&&D.some(d=>active.has(d[0])&&['red','amber'].includes(d[3])))?'WARNING ALERT':'SYSTEM NORMAL';$('liveWarning').parentElement.setAttribute('class',codes().length?'warning-pill warning-active':'warning-pill');$('rpm').textContent=Math.round(rpmValue).toLocaleString('en-GB');$('liveRpm').textContent=Math.round(rpmValue).toLocaleString('en-GB');if($('rpmSideValue'))$('rpmSideValue').textContent=Math.round(rpmValue).toLocaleString('en-GB');$('mph').textContent=String(Math.round(speedValue));$('liveSpeed').textContent=String(Math.round(speedValue));$('liveState').textContent=speedValue<1?'STATIONARY':'RUNNING / MOVING';$('liveRpmState').textContent=rpmValue<1100?'IDLE':rpmValue>6500?'HIGH RPM':'RUNNING';$('liveRoadRange').textContent=Math.round(speedValue)+' MPH';$('rneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(8000,rpmValue))/8000*270}deg)`;$('sneedle').style.transform=`rotate(${-135+Math.max(0,Math.min(160,speedValue))/160*270}deg)`;$('rpmTop').textContent=Math.round(rpmValue);$('mphTop').textContent=Math.round(speedValue)+' MPH';$('rpmState').textContent=rpmValue<1100?'IDLE':rpmValue>6500?'HIGH RPM':'RUNNING';$('speedState').textContent=speedValue<1?'STATIONARY':'MOVING';$('voltage').textContent=volts.toFixed(1)+' V';$('voltRead').textContent=volts.toFixed(1)+' V';$('coolant').textContent=cool.toFixed(0)+' °C';$('load').textContent=load.toFixed(0)+'%';if($('loadMeterBar'))$('loadMeterBar').style.width=load.toFixed(0)+'%';$('throttleValue').textContent=throttle.toFixed(0)+'%';meter('coolantBar',cool,120);meter('loadBar',load,100);meter('throttleBar',throttle,100);meter('voltBar',volts,16);if($('vfx-rpm'))$('vfx-rpm').textContent=Math.round(rpmValue).toLocaleString('en-GB')+' rpm';if($('vfx-speed'))$('vfx-speed').textContent=Math.round(speedValue)+' mph';if($('vfx-volts'))$('vfx-volts').textContent=volts.toFixed(1)+' V';if($('vfx-coolant'))$('vfx-coolant').textContent=cool.toFixed(0)+' °C';$('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');$('throttleOut').textContent=throttle.toFixed(0)+'%';$('brakeOut').textContent=brake.toFixed(0)+'%';$('rpmOut').textContent=Math.round(rpmTarget)+' RPM';}
 function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(auto){phase+=dt;let c=phase%32,autoThrottle=c<7?Math.min(72,c*10):c<19?35:c<26?Math.max(0,35-(c-19)*5):0;throttle=autoThrottle;$('throttle').value=throttle;let targetSpd=Math.max(0,Math.min(85,(autoThrottle*1.05)-(brake*1.25)));speedNow+=(targetSpd-speedNow)*Math.min(1,dt*1.2);let targetRpm=850+throttle*42+(speedNow>3?speedNow*15:0);rpmNow+=(targetRpm-rpmNow)*Math.min(1,dt*2.5);rpmTarget=targetRpm;$('rpmSet').value=Math.max(650,Math.min(7000,rpmTarget));}
 else if(manual){let targetSpeed=Math.max(0,Math.min(160,throttle*1.6-brake*1.8));speedNow+=(targetSpeed-speedNow)*Math.min(1,dt*1.4);let requestedRpm=powertrain()==='EV'?Math.max(0,throttle*65):Math.max(850,Math.min(7000,rpmTarget+throttle*36+speedNow*9));let targetRpm=powertrain()==='EV'?requestedRpm*(1-brake/100):850+(requestedRpm-850)*(1-brake/100);rpmNow+=(targetRpm-rpmNow)*Math.min(1,dt*3)}
 else{speedNow+=(0-speedNow)*Math.min(1,dt*2);rpmNow+=(850-rpmNow)*Math.min(1,dt*2)}
@@ -475,17 +558,49 @@ if(auto||manual)elapsed+=dt;update();requestAnimationFrame(frame)}
 function setManual(){auto=false;manual=true;$('drive').textContent='Live Drive: OFF';$('drive').classList.remove('on');$('modeLabel').textContent='MANUAL INPUT CONTROL'}
 $('throttle').addEventListener('input',e=>{throttle=+e.target.value;setManual();update()});$('brake').addEventListener('input',e=>{brake=+e.target.value;setManual();update()});$('rpmSet').addEventListener('input',e=>{rpmTarget=+e.target.value;setManual();if(powertrain()==='ICE'||powertrain()==='Hybrid')rpmNow=rpmTarget;update()});
 $('drive').onclick=()=>{auto=!auto;manual=false;$('drive').textContent='Live Drive: '+(auto?'ON':'OFF');$('drive').classList.toggle('on',auto);$('modeLabel').textContent=auto?'AUTO DRIVE SIMULATION':'SIMULATION PAUSED';if(!auto){throttle=0;$('throttle').value=0}};
-$('ignition').onclick=()=>{if(ignitionTimer)clearTimeout(ignitionTimer);let saved=new Set(active);active=new Set(D.map(d=>d[0]));selected='MIL';renderDetail();$('ignition').textContent='Bulb Check Running';$('ignition').disabled=true;ignitionTimer=setTimeout(()=>{active=saved;$('ignition').disabled=false;$('ignition').textContent='Ignition Check';renderDetail();ignitionTimer=null},2200)};
+$('ignition').onclick=()=>{if(ignitionTimer)clearTimeout(ignitionTimer);let saved=new Set(active);active=new Set(D.filter(allowed).map(d=>d[0]));$('ignition').textContent='Bulb Check Running';$('ignition').disabled=true;ignitionTimer=setTimeout(()=>{active=saved;ignitionTimer=null;$('ignition').disabled=false;$('ignition').textContent='Ignition Check';renderDetail()},2200);renderDetail()};
 $('clear').onclick=()=>{active.clear();if(ignitionTimer){clearTimeout(ignitionTimer);ignitionTimer=null;$('ignition').disabled=false;$('ignition').textContent='Ignition Check'}renderDetail()};
-$('single').onclick=()=>{active=new Set(['MIL']);selected='MIL';renderDetail()};$('multi').onclick=()=>{active=new Set(['MIL','ABS','TPMS']);selected='MIL';renderDetail()};
-$('reset').onclick=()=>{active=new Set(['MIL','ABS','TPMS']);selected='MIL';throttle=12;brake=0;rpmTarget=850;rpmNow=850;speedNow=0;phase=0;elapsed=0;auto=true;manual=false;$('throttle').value=12;$('brake').value=0;$('rpmSet').value=850;$('drive').textContent='Live Drive: ON';$('drive').classList.add('on');$('modeLabel').textContent='AUTO DRIVE SIMULATION';renderDetail()};
-$('oem').onchange=updateTelemetry;$('powertrain').onchange=()=>{let p=powertrain();if(p==='EV'){rpmNow=0;rpmTarget=0}else{rpmNow=850;rpmTarget=850}renderDetail()};
-$('copy').onclick=async()=>{let source='<!doctype html>\\n'+document.documentElement.outerHTML;try{await navigator.clipboard.writeText(source);$('copy').textContent='HTML Copied'}catch(e){let t=document.createElement('textarea');t.value=source;document.body.append(t);t.select();document.execCommand('copy');t.remove();$('copy').textContent='HTML Copied'}setTimeout(()=>$('copy').textContent='Copy HTML',1800)};
-$('download').onclick=()=>{let source='<!doctype html>\\n'+document.documentElement.outerHTML,blob=new Blob([source],{type:'text/html'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='tracemethod-virtual-cockpit.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
-renderDetail();update();requestAnimationFrame(frame);
+$('single').onclick=()=>{active=new Set([powertrain()==='EV'?'ABS':'MIL']);selected=[...active][0];renderDetail()};$('multi').onclick=()=>{active=new Set([powertrain()==='EV'?'BAT':'MIL','ABS','TPMS']);selected=[...active][0];renderDetail()};
+$('reset').onclick=()=>{active.clear();selected=powertrain()==='EV'?'ABS':'MIL';throttle=12;brake=0;rpmTarget=850;rpmNow=850;speedNow=0;phase=0;elapsed=0;auto=true;manual=false;$('throttle').value=12;$('brake').value=0;$('rpmSet').value=850;$('drive').textContent='Live Drive: ON';$('drive').classList.add('on');$('modeLabel').textContent='AUTO DRIVE SIMULATION';renderDetail()};
+$('oem').onchange=updateTelemetry;$('powertrain').onchange=()=>{let p=powertrain();if(ignitionTimer){clearTimeout(ignitionTimer);ignitionTimer=null;$('ignition').disabled=false;$('ignition').textContent='Ignition Check'}active=new Set([...active].filter(c=>D.some(d=>d[0]===c&&allowed(d))));if(!D.some(d=>d[0]===selected&&allowed(d)))selected=p==='EV'?'ABS':'MIL';if(p==='EV'){rpmNow=0;rpmTarget=0}else{rpmNow=850;rpmTarget=850}renderDetail()};
+renderDetail();renderVehicleEffect();update();requestAnimationFrame(frame);
 })();
 
 </script>
 <script src="diagnose-me-data.js"></script>
 <script src="diagnose-me.js"></script>
-</body></html>
+<style>
+.lamp:disabled{opacity:.45;cursor:not-allowed}.dm-case-note{padding:12px;border:1px solid #34516b;border-radius:10px;color:#c7d7e7;font-size:13px}.dm-evidence-check{display:block;padding:8px;border:1px solid #314459;border-radius:8px;margin:6px 0}.dm-case-input{display:block;width:100%;background:#0a1423;color:#e9f3ff;border:1px solid #34516b;padding:10px;border-radius:8px;font:inherit}.dm-button:disabled{opacity:.45;cursor:not-allowed}
+/* TraceMethod indicator panel — refined high-clarity instrument tiles */
+.lamps{padding:18px 14px 20px;background:#101a2d}
+.lamp-head{align-items:center;margin-bottom:14px}
+.lamp-head h2{font-size:15px;font-weight:850;letter-spacing:.01em}
+.lamp-head span{font-size:11px;color:#aebdd0}
+.lamp-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lamp{min-height:138px;padding:13px 8px 11px;gap:5px;border:1px solid #30425e;border-radius:11px;background:linear-gradient(155deg,#15233a,#101b2e 72%);color:#d4e4f5;justify-content:center}
+.lamp:hover{border-color:#6c91bd;background:linear-gradient(155deg,#1a2b45,#111f34)}
+.lamp .lamp-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 0 2px;border:0;border-radius:0;background:transparent;color:#c5ddf6;font-size:40px}
+.lamp .lamp-icon svg{display:block;width:100%;height:100%;overflow:visible}
+.lamp .code{font:800 12px/1.2 ui-monospace,monospace;letter-spacing:.025em;color:#f1f6ff}
+.lamp .name{min-height:0;font-size:11px;line-height:1.25;color:#c3d0e0}
+.lamp .state{display:block;font-size:9px;line-height:1.2;letter-spacing:.08em;font-weight:850;color:#9aabc0}
+.lamp.active.amber{border:1.5px solid var(--amber);background:linear-gradient(145deg,#2a2113,#171b25);box-shadow:inset 0 0 0 1px #ffb52e22}
+.lamp.active.red{border:1.5px solid var(--red);background:linear-gradient(145deg,#2b1520,#171b25)}
+.lamp.active.green{border:1.5px solid var(--green);background:linear-gradient(145deg,#102b25,#111d2c)}
+.lamp.active.blue{border:1.5px solid var(--blue);background:linear-gradient(145deg,#142542,#111d2c)}
+.lamp.active.amber .lamp-icon,.lamp.active.red .lamp-icon,.lamp.active.green .lamp-icon,.lamp.active.blue .lamp-icon{color:currentColor}
+@media(max-width:700px){
+ .lamps{padding:15px 10px 18px}
+ .lamp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .lamp{min-height:128px;padding:12px 7px}
+ .lamp .lamp-icon{width:50px;height:50px}
+ .lamp .code{font-size:11px}
+ .lamp .name{font-size:10px}
+ .lamp .state{font-size:8px}
+}
+@media(min-width:701px) and (max-width:900px){
+ .lamp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .lamp{min-height:128px}
+}
+
+</style></body></html>

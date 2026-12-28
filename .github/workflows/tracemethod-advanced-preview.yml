@@ -1,0 +1,91 @@
+name: TraceMethod Advanced Cockpit Preview Package
+
+on:
+  pull_request:
+    branches:
+      - feature/tracemethod-advanced-virtual-cockpit-v2
+    paths:
+      - 'advanced-virtual-cockpit/**'
+      - 'interactive-instrument-cluster/fascia-v21.png'
+      - '.github/workflows/tracemethod-advanced-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out exact pull-request source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate JavaScript syntax
+        run: |
+          node --check advanced-virtual-cockpit/diagnose-me.js
+          node --check advanced-virtual-cockpit/diagnose-me-data.js
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('advanced-virtual-cockpit/index.html', 'utf8');
+          const start = html.indexOf('<script>');
+          const end = html.indexOf('</script>', start);
+          if (start < 0 || end < 0) throw new Error('Inline simulator script not found');
+          new Function(html.slice(start + 8, end));
+          console.log('Inline cockpit JavaScript syntax: PASS');
+          NODE
+      - name: Verify 31-indicator source is packaged
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('advanced-virtual-cockpit/index.html', 'utf8');
+          const start = html.indexOf('const D=[');
+          const end = html.indexOf('\n];', start);
+          if (start < 0 || end < 0) throw new Error('Indicator data array not found');
+          const count = (html.slice(start, end).match(/^\[/gm) || []).length;
+          if (count !== 31) throw new Error(`Expected 31 indicators, found ${count}`);
+          const render = html.slice(html.indexOf('function renderLamps'), html.indexOf('function renderDetail'));
+          if (!render.includes('D.forEach(d=>')) throw new Error('Unfiltered 31-indicator renderer missing');
+          if (render.includes('D.filter(allowed)')) throw new Error('Obsolete powertrain filter detected');
+          if (!render.includes('lamp-icon')) throw new Error('Updated indicator icons missing');
+          console.log('31 indicators, unfiltered rendering and icons: PASS');
+          NODE
+      - name: Verify required assets
+        run: |
+          test -s advanced-virtual-cockpit/index.html
+          test -s advanced-virtual-cockpit/diagnose-me.css
+          test -s advanced-virtual-cockpit/diagnose-me.js
+          test -s advanced-virtual-cockpit/diagnose-me-data.js
+          test -s interactive-instrument-cluster/fascia-v21.png
+      - name: Install browser test runner
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise browser interaction and evidence gates
+        run: python advanced-virtual-cockpit/browser-review-test.py
+      - name: Upload review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracemethod-advanced-browser-review
+          path: |
+            mobile.png
+            desktop.png
+          if-no-files-found: ignore
+      - name: Build Cloudflare upload package
+        run: |
+          zip -r tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit interactive-instrument-cluster/fascia-v21.png
+          unzip -p tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit/index.html | grep -q 'D.forEach(d=>' 
+          unzip -p tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit/index.html | grep -q '31 indicators'
+          ! unzip -p tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit/index.html | grep -q 'D.filter(allowed)'
+          echo "Packaged ZIP verified against 31-indicator source."
+      - name: Upload preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracemethod-advanced-vehicle-effects
+          path: tracemethod-advanced-vehicle-effects.zip
+          if-no-files-found: error
+          retention-days: 14
