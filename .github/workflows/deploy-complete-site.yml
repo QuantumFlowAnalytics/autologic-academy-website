@@ -1156,6 +1156,9 @@ jobs:
                   continue
               content = path.read_text(encoding='utf-8')
               for old, new in replacements.items():
+                  # Preserve the shared JavaScript API identifier for all diagnostic callers.
+                  if relative == 'app/assets/vehicle-context.js' and old == 'AutoLogic':
+                      continue
                   content = content.replace(old, new)
               path.write_text(content, encoding='utf-8')
           print('Legacy /app routes now mirror the canonical TraceMethod pages; app metadata and documentation are rebranded.')
