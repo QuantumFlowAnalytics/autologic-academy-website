@@ -1234,6 +1234,93 @@ jobs:
           grep -q 'requestAnimationFrame(frame)' /tmp/deploy/interactive-instrument-cluster/index.html
           echo "Verified V21 simulator and fascia at the final public /interactive-instrument-cluster/ route."
 
+      - name: Stage Simulator Centre and reviewed specialist modules
+        run: |
+          # Add only independently reviewed pages after the final root rebuild.
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator; do
+            source="../v4/$page"
+            target="/tmp/deploy/$page"
+            test -s "$source/index.html"
+            mkdir -p "$target"
+            cp "$source/index.html" "$target/index.html"
+            test -s "$target/index.html"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('/tmp/deploy')
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator']
+          for route in routes:
+              assert (root / route / 'index.html').is_file(), route
+          home = (root / 'index.html').read_text(encoding='utf-8')
+          assert 'href="/simulator-centre/"' in home
+          assert 'href="/interactive-instrument-cluster/"' in home
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'a':
+                      href = dict(attrs).get('href')
+                      if href and href.startswith('/') and not href.startswith('//'):
+                          self.links.append(href)
+          p = Links()
+          p.feed((root / 'simulator-centre/index.html').read_text(encoding='utf-8'))
+          for href in p.links:
+              target = root / href.lstrip('/')
+              if href.endswith('/'): target /= 'index.html'
+              assert target.is_file(), f'Simulator Centre route missing: {href}'
+          print('Home navigation and all Simulator Centre destinations resolved.')
+          PY
+
+      - name: Set up Python for Simulator Centre browser review
+        if: github.ref != 'refs/heads/main'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Browser-check Simulator Centre navigation (review build only)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 -m http.server 8765 --directory /tmp/deploy --bind 127.0.0.1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import urllib.request, time
+          base = 'http://127.0.0.1:8765'
+          for _ in range(20):
+              try:
+                  urllib.request.urlopen(base, timeout=1).close()
+                  break
+              except Exception:
+                  time.sleep(.5)
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for width, height in [(390,844),(1440,900)]:
+                  page = browser.new_page(viewport={'width':width,'height':height})
+                  page.goto(base + '/', wait_until='domcontentloaded')
+                  if page.locator('.menu-toggle').is_visible():
+                      page.locator('.menu-toggle').click()
+                  page.locator('#main-nav summary').filter(has_text='Diagnostic Tools').click()
+                  page.locator('#main-nav a[href="/simulator-centre/"]').click()
+                  page.wait_for_url('**/simulator-centre/')
+                  assert page.locator('h1').inner_text() == 'Simulator Centre'
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                  for module in ('starting-charging-simulator','air-conditioning-simulator'):
+                      page.locator('main a[href="/'+module+'/"]').click()
+                      page.wait_for_url('**/'+module+'/')
+                      assert page.locator('body').inner_text().strip()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), module
+                      page.goto(base+'/simulator-centre/')
+                  assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
+                  page.close()
+              browser.close()
+          print('Desktop and mobile: homepage menu, Simulator Centre, both modules and free cockpit link verified.')
+          PY
+
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
