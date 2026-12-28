@@ -540,7 +540,7 @@ jobs:
           test -s /tmp/approved-dashboard/dashboard/index.html
           test -s ../v4/dashboard/autologic-dashboard.html
           mkdir -p /tmp/deploy/dashboard/legacy
-          cp ../v4/dashboard/autologic-dashboard.html /tmp/deploy/dashboard/legacy/index.html
+          cp ../v4/dashboard/legacy-redirect.html /tmp/deploy/dashboard/legacy/index.html
           cp /tmp/approved-dashboard/dashboard/index.html /tmp/deploy/dashboard/index.html
           # Rebrand public dashboard HTML without modifying its embedded approved artwork.
           python3 - <<'PY'
@@ -564,7 +564,7 @@ jobs:
           html = p.read_text(encoding='utf-8')
           required = (
               'TraceMethod – Automotive Diagnostics Academy — Interactive Diagnostic Platform v2.4',
-              'data:image/jpeg;base64,',
+              'data:image/svg+xml;base64,',
               'https://tracemethod.co.uk/electric-vehicle-diagnostics/',
               'https://tracemethod.co.uk/code-reader/',
               'https://tracemethod.co.uk/virtual-workshop/',
@@ -587,8 +587,9 @@ jobs:
           test -s /tmp/deploy/dashboard/index.html
           test -s /tmp/deploy/dashboard/legacy/index.html
           grep -q 'href="/dashboard/"' /tmp/deploy/index.html
-          grep -q "/vehicle-lookup/" /tmp/deploy/dashboard/legacy/index.html
-          echo "Published approved v2.4 dashboard at /dashboard/; preserved previous dashboard at /dashboard/legacy/ and retained homepage and DVLA route."
+          grep -q 'content="0; url=/dashboard/"' /tmp/deploy/dashboard/legacy/index.html
+          if grep -qi 'autologic\|data:image/' /tmp/deploy/dashboard/legacy/index.html; then exit 1; fi
+          echo "Published approved v2.4 dashboard at /dashboard/; redirected legacy dashboard to canonical Trace Method dashboard and retained homepage and DVLA route."
 
       - name: Verify branded Apple touch icon and web manifest in final Pages root
         run: |
@@ -1404,6 +1405,11 @@ jobs:
 
                   page.goto(base+'/dashboard/',wait_until='domcontentloaded')
                   assert page.locator('.hotspot').count()==12
+                  page.wait_for_function("document.querySelector('.artwork').complete && document.querySelector('.artwork').naturalWidth===1344")
+                  assert page.locator('.artwork').get_attribute('src').startswith('data:image/svg+xml;base64,')
+                  assert page.evaluate("()=>{const svg=atob(document.querySelector('.artwork').src.split(',')[1]);return svg.includes('tm-artwork-without-legacy-header') && svg.includes('Trace ') && svg.includes('Method</tspan>') && svg.includes('AUTOMOTIVE DIAGNOSTICS ACADEMY') && svg.includes('STOP GUESSING. START DIAGNOSING.');}")
+                  assert not page.get_by_text('AutoLogic Academy',exact=False).count()
+
                   assert page.locator('.tm-sim-caption').inner_text().startswith('Simulator Centre')
                   for tile,route,label in [('simulator','/simulator-centre/','Open Simulator Centre'),('vehicle','/vehicle-lookup/','Vehicle Lookup & Diagnosis')]:
                       tile_link=page.locator(f'.hotspot[data-tm-tile="{tile}"]')
@@ -1428,7 +1434,10 @@ jobs:
                   else:
                       assert not page.locator('.tm-dashboard-mobile-links').is_visible()
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                  print('Existing dashboard: 12 original hotspots, physical clicks on two new tile targets, responsive touch shortcuts and unchanged EV/Inspection links passed',width)
+                  page.goto(base+'/dashboard/legacy/',wait_until='domcontentloaded')
+                  page.wait_for_url(base+'/dashboard/')
+                  assert page.locator('.artwork').get_attribute('src').startswith('data:image/svg+xml;base64,')
+                  print('Existing dashboard: clipped Trace Method brand, legacy redirect, 12 original hotspots, physical clicks on two new tile targets, responsive touch shortcuts and unchanged EV/Inspection links passed',width)
                   page.close()
               browser.close()
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Overlay two approved controls on the archived v2.4 dashboard without changing artwork."""
+"""Overlay approved controls and a text-only brand on the archived dashboard."""
+import base64
 import re
 import sys
 from pathlib import Path
@@ -40,8 +41,47 @@ def replace_tile(html, old_label, new_label, target, tile, expected_style, insid
     opening = opening.replace("<a ", f'<a data-tm-tile="{tile}" ', 1)
     return html[:matches[0].start()] + opening + inside + "</a>" + html[matches[0].end():]
 
+def branded_artwork(source):
+    """Composite the image with a clipped-out legacy header, not a CSS hide layer.
+
+    The browser receives a single rendered SVG image. Its original JPEG is not the
+    directly downloadable image; the clipped composite is. The rest of the image
+    remains the approved JPEG, byte-for-byte, and no invented logo is introduced.
+    """
+    if not re.fullmatch(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", source):
+        raise ValueError("Unexpected original artwork source")
+    # Original image is 1344 x 756. The entire old logo/name/subtitle is at
+    # x=137..512, y=86..169; preserve all image pixels outside this rectangle.
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        'width="1344" height="756" viewBox="0 0 1344 756" role="img">'
+        '<title>Trace Method automotive diagnostic dashboard</title>'
+        '<defs><clipPath id="tm-artwork-without-legacy-header" clipPathUnits="userSpaceOnUse">'
+        '<rect x="0" y="0" width="1344" height="86"/>'
+        '<rect x="0" y="169" width="1344" height="587"/>'
+        '<rect x="0" y="86" width="137" height="83"/>'
+        '<rect x="512" y="86" width="832" height="83"/>'
+        '</clipPath><linearGradient id="tm-brand-back" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#10222e"/><stop offset="100%" stop-color="#0b1c28"/>'
+        '</linearGradient></defs>'
+        '<image width="1344" height="756" clip-path="url(#tm-artwork-without-legacy-header)" '
+        'xlink:href="' + source + '"/>'
+        '<rect x="137" y="86" width="375" height="83" fill="url(#tm-brand-back)"/>'
+        '<g font-family="Arial, Helvetica, sans-serif" font-weight="700">'
+        '<text x="151" y="115" font-size="29" fill="#f2fbff">Trace <tspan fill="#43d9ef">Method</tspan></text>'
+        '<text x="152" y="137" font-size="12.4" letter-spacing=".42" fill="#e5edf2">AUTOMOTIVE DIAGNOSTICS ACADEMY</text>'
+        '<text x="152" y="153.5" font-size="11.4" letter-spacing=".33" fill="#9ae0ed">STOP GUESSING. START DIAGNOSING.</text>'
+        '</g></svg>'
+    )
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
 def overlay(html):
     before = inspect(html)
+    original_source = before.artwork[0]
+    composite = branded_artwork(original_source)
+    if html.count(original_source) != 1:
+        raise ValueError("Expected one original dashboard image source")
+    html = html.replace(original_source, composite, 1)
     html = replace_tile(html, "Run Diagnostic Demonstrator", "Open Simulator Centre", "/simulator-centre/", "simulator",
         "left:12.300%;top:47.400%;width:22.500%;height:4.500%",
         '<span aria-hidden="true" class="tm-play-icon">▶</span><span>OPEN SIMULATORS</span>')
@@ -71,8 +111,13 @@ def overlay(html):
     mobile = '<nav class="tm-dashboard-mobile-links" aria-label="Large touch shortcuts"><a href="/simulator-centre/">Simulator Centre</a><a href="/vehicle-lookup/">Vehicle Lookup &amp; Diagnosis</a></nav>'
     html = html.replace("</main>", caption + "</main>\n" + mobile, 1)
     after = inspect(html)
-    if after.artwork != before.artwork:
-        raise ValueError("Approved embedded artwork changed")
+    if after.artwork != [composite] or original_source in html:
+        raise ValueError("Dashboard must expose only the clipped brand composite")
+    svg = base64.b64decode(composite.split(",",1)[1]).decode("utf-8")
+    if original_source not in svg or 'clip-path="url(#tm-artwork-without-legacy-header)"' not in svg:
+        raise ValueError("Original image outside brand region must be preserved")
+    if "AUTOMOTIVE DIAGNOSTICS ACADEMY" not in svg or "STOP GUESSING. START DIAGNOSING." not in svg:
+        raise ValueError("Trace Method text-only brand missing")
     changed = {"Run Diagnostic Demonstrator": ("Open Simulator Centre", "/simulator-centre/"),
                "Parts Finder": ("Vehicle Lookup & Diagnosis", "/vehicle-lookup/")}
     for old, new in zip(before.hotspots, after.hotspots):
@@ -83,7 +128,7 @@ def overlay(html):
             label, url = changed[old["aria-label"]]
             if new["aria-label"] != label or new["href"] != url or new["style"] != old["style"]:
                 raise ValueError("Updated hotspot label/link/coordinates invalid: " + label)
-    print("Verified: unchanged embedded artwork, 12 original hotspot coordinates, ten unrelated hotspots unchanged, two approved destinations.")
+    print("Verified: clipped legacy brand, original image preserved outside header, 12 original hotspot coordinates, ten unrelated hotspots unchanged, two approved destinations.")
     return html
 
 if __name__ == "__main__":
