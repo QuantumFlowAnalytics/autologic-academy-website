@@ -60,6 +60,21 @@ jobs:
           test -s advanced-virtual-cockpit/diagnose-me.js
           test -s advanced-virtual-cockpit/diagnose-me-data.js
           test -s interactive-instrument-cluster/fascia-v21.png
+      - name: Install browser test runner
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Exercise browser interaction and evidence gates
+        run: python advanced-virtual-cockpit/browser-review-test.py
+      - name: Upload review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tracemethod-advanced-browser-review
+          path: |
+            mobile.png
+            desktop.png
+          if-no-files-found: ignore
       - name: Build Cloudflare upload package
         run: |
           zip -r tracemethod-advanced-vehicle-effects.zip advanced-virtual-cockpit interactive-instrument-cluster/fascia-v21.png
