@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/vehicle-diagnosis-preview' && '7dc6fb40a9a372c2d3e0518d749f31f4eb9c2d46' || 'main' }}
+          ref: ${{ github.head_ref == 'review/vehicle-diagnosis-preview' && '1c92348f3a5e754bed1b8696f9cc285a4496c6ae' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
@@ -1357,18 +1357,24 @@ jobs:
                   if 'review/vehicle-diagnosis-preview' == '${{ github.head_ref }}':
                       # Actual assembled site; synthetic transport only, never a real vehicle finding.
                       page.goto(base+'/vehicle-lookup/',wait_until='domcontentloaded')
-                      page.locator('#al-start-diagnosis').click()
-                      page.wait_for_url(base+'/code-reader/')
+                      # The user can now analyse directly from the integrated vehicle panel.
+                      assert page.locator('.al-vehicle-context #code').count()==1
+                      assert page.locator('.al-vehicle-context .trace-submit').count()==1
+                      assert page.locator('#al-advanced-evidence').get_attribute('open') is None
                       assert page.locator('#al-reg').input_value()=='TEST123'
                       page.wait_for_function("document.querySelector('#diagnosis-context').textContent.includes('QA MAKE')")
                       page.locator('#code').fill('P0299-00')
                       page.locator('input[name="origin"][value="scanner"]').check()
+                      page.locator('#al-advanced-evidence > summary').click()
                       page.locator('#observation-module').fill('QA engine module')
                       page.locator('#observation-status').select_option('Pending')
                       page.locator('#observation-symptoms').fill('QA observation fixture')
                       page.locator('.trace-submit').click()
                       page.wait_for_url(base+'/app/')
                       page.locator('#trace-diagnostic-context').wait_for()
+                      page.wait_for_function("document.activeElement===document.querySelector('#detail h2')")
+                      assert page.locator('#al-result-vehicle-editor').get_attribute('open') is None
+                      assert page.locator('#detail h2').is_in_viewport() if hasattr(page.locator('#detail h2'),'is_in_viewport') else page.evaluate("document.querySelector('#detail h2').getBoundingClientRect().bottom>0 && document.querySelector('#detail h2').getBoundingClientRect().top<innerHeight")
                       content=page.locator('#trace-diagnostic-context').inner_text()
                       assert 'QA MAKE' in content and 'P0299-00' in content and 'Customer-reported scanner reading' in content
                       assert 'QA engine module' in content and 'Pending' in content and 'QA observation fixture' in content
@@ -1384,6 +1390,8 @@ jobs:
                       assert seen==[{'registration':'TEST123'}]
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
                       page.goto(base+'/code-reader/',wait_until='domcontentloaded')
+                      assert page.locator('.al-vehicle-context #code').count()==1 and page.locator('#code').count()==1
+                      assert page.locator('.al-vehicle-context .trace-submit').count()==1
                       page.locator('#code').fill('P0300')
                       page.locator('.trace-submit').click()
                       page.wait_for_url(base+'/app/')
@@ -1392,7 +1400,8 @@ jobs:
                       record=page.evaluate("window.AutoLogicVehicleContext.get()")
                       assert record['diagnostic_session']['fault_codes']==['P0299']
                       assert record['diagnostic_session']['search_history']==['P0300']
-                      page.goto(base+'/vehicle-lookup/',wait_until='domcontentloaded')
+                      assert page.locator('#al-result-vehicle-editor').get_attribute('open') is None
+                      page.locator('#al-result-vehicle-editor > summary').click()
                       page.locator('#al-engine-code').fill('QA variant change')
                       page.locator('#al-save').click()
                       assert page.evaluate("window.AutoLogicVehicleContext.get().diagnostic_session.fault_codes.length")==0
@@ -1406,7 +1415,7 @@ jobs:
                       assert 'No vehicle selected' in page.locator('#trace-diagnostic-context').inner_text()
                       assert 'QA MAKE' not in page.locator('#trace-diagnostic-context').inner_text()
                       assert seen==[{'registration':'TEST123'}]
-                      print('Vehicle-aware journey, suffix, scan vs reference, variant invalidation, generic fallback and no duplicate provider request passed',width)
+                      print('One-panel diagnosis, direct results and heading focus, scanner evidence, variant invalidation, generic fallback and no duplicate provider request passed',width)
 
                   page.goto(base+'/dashboard/',wait_until='domcontentloaded')
                   assert page.locator('a[aria-label="Vehicle Registration Lookup — search within Trace Method"][href="/vehicle-lookup/"]').count()==1
