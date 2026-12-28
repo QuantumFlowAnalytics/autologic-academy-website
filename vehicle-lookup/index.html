@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07131d">
-<meta name="description" content="Look up DVLA vehicle details by registration through TraceMethod – Automotive Diagnostics Academy.">
+<meta name="description" content="Look up vehicle details from a UK registration through Trace Method.">
 <link rel="canonical" href="https://tracemethod.co.uk/vehicle-lookup/">
 <meta name="robots" content="noindex,nofollow">
 <title>Vehicle Registration Lookup | TraceMethod – Automotive Diagnostics Academy</title>
@@ -51,125 +51,20 @@ dd{margin:4px 0 0;font-size:16px;font-weight:750;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--soft);font-size:12px}
 @media(max-width:560px){.header-row{min-height:64px}.search-row{flex-direction:column}button{width:100%}dl{grid-template-columns:1fr}.item:nth-child(odd){border-right:0}}
 </style>
+<script src="/assets/vehicle-context-config.js" defer></script>
+<script src="/assets/vehicle-context.js" defer></script>
 </head>
 <body>
 <header><div class="wrap header-row"><a class="brand" href="/">TRACEMETHOD<span>STOP GUESSING. START DIAGNOSING.</span></a><a class="back" href="/">← Back to TraceMethod</a></div></header>
 <main class="wrap">
-  <div class="eyebrow">Vehicle tools / DVLA VES</div>
+  <div class="eyebrow">Vehicle tools / registration lookup</div>
   <h1>Vehicle Registration Lookup</h1>
-  <p class="intro">Enter a registration to request the vehicle details held by the DVLA Vehicle Enquiry Service. The lookup is designed to work on mobile, tablet and desktop.</p>
-  <section class="panel" aria-labelledby="lookup-heading">
-    <h2 id="lookup-heading" style="font-size:19px;margin:0 0 17px">Search by registration</h2>
-    <form id="lookup-form">
-      <label for="registration">Vehicle registration number</label>
-      <div class="search-row">
-        <input id="registration" name="registration" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. AA19AAA" aria-describedby="reg-hint" required>
-        <button id="search-button" type="submit">Search vehicle</button>
-      </div>
-      <p class="hint" id="reg-hint">Enter letters and numbers only. Spaces are removed automatically.</p>
-    </form>
-    <div class="notice">Vehicle information is supplied by the DVLA Vehicle Enquiry Service. Returned details are limited to the information provided by DVLA.</div>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
-    <section id="results" class="results" aria-labelledby="results-heading">
-      <div class="source">Source: DVLA Vehicle Enquiry Service</div>
-      <h2 id="results-heading">Vehicle details</h2>
-      <dl id="vehicle-fields"></dl>
-    </section>
-  </section>
+  <p class="intro">Enter a UK registration to find available vehicle details inside Trace Method. Confirm the result or enter your own details, then use the connected diagnostic tools.</p>
+  <div data-vehicle-context-mount></div>
+  <noscript><p>Interactive lookup requires JavaScript. Use the official <a href="https://www.check-mot.service.gov.uk/">MOT check</a> or enter your vehicle details in the diagnostic tool.</p></noscript>
+  <p><a href="/code-reader/">Continue to the free OBD-II Code Reader</a> · <a href="/">Return to Trace Method</a></p>
 </main>
-<footer><div class="wrap">Vehicle details are limited to fields returned by DVLA. They do not establish exact model, engine code, ECU configuration, wiring or parts compatibility.</div></footer>
-<script>
-(() => {
-  const endpoint = "https://autologic-dvla-ves-proxy.autologic-academy.workers.dev/api/vehicle-enquiry";
-  const form = document.getElementById("lookup-form");
-  const input = document.getElementById("registration");
-  const button = document.getElementById("search-button");
-  const status = document.getElementById("status");
-  const results = document.getElementById("results");
-  const fields = document.getElementById("vehicle-fields");
-  const labels = [
-    ["registrationNumber","Registration"],
-    ["make","Make"],
-    ["colour","Colour"],
-    ["yearOfManufacture","Year of manufacture"],
-    ["monthOfFirstRegistration","Month of first registration"],
-    ["fuelType","Fuel type"],
-    ["engineCapacity","Engine capacity (cc)"],
-    ["co2Emissions","CO₂ emissions (g/km)"],
-    ["euroStatus","Euro status"]
-  ];
-  function showStatus(message, kind) {
-    status.textContent = message;
-    status.className = "status" + (kind ? " " + kind : "");
-  }
-  function clearResults() {
-    fields.replaceChildren();
-    results.style.display = "none";
-  }
-  function showVehicle(vehicle) {
-    fields.replaceChildren();
-    for (const [key,label] of labels) {
-      const value = vehicle && vehicle[key] !== undefined && vehicle[key] !== null && String(vehicle[key]).trim() !== ""
-        ? String(vehicle[key]) : "Not supplied";
-      const wrapper = document.createElement("div");
-      wrapper.className = "item";
-      const term = document.createElement("dt");
-      term.textContent = label;
-      const detail = document.createElement("dd");
-      detail.textContent = value;
-      wrapper.append(term,detail);
-      fields.append(wrapper);
-    }
-    results.style.display = "block";
-  }
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    clearResults();
-    const registrationNumber = input.value.toUpperCase().replace(/\s+/g,"");
-    if (!/^[A-Z0-9]{1,8}$/.test(registrationNumber)) {
-      showStatus("Enter a registration using letters and numbers only (maximum eight characters).","error");
-      input.focus();
-      return;
-    }
-    input.value = registrationNumber;
-    button.disabled = true;
-    button.textContent = "Searching…";
-    showStatus("Contacting the DVLA test service…","loading");
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(),12000);
-      let response;
-      try {
-        response = await fetch(endpoint,{
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({registrationNumber}),
-          signal:controller.signal
-        });
-      } finally {
-        clearTimeout(timer);
-      }
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        showStatus(data.error || "The vehicle lookup failed (HTTP " + response.status + ").","error");
-        return;
-      }
-      if (!data.vehicle || typeof data.vehicle !== "object") {
-        showStatus("The service responded, but no readable vehicle record was returned.","error");
-        return;
-      }
-      showVehicle(data.vehicle);
-      showStatus("DVLA UAT returned a vehicle record.","success");
-    } catch (error) {
-      showStatus(error && error.name === "AbortError"
-        ? "The request timed out. Please try again."
-        : "The lookup could not reach the service. Check the Worker deployment and website-origin settings.","error");
-    } finally {
-      button.disabled = false;
-      button.textContent = "Search vehicle";
-    }
-  });
-})();
-</script>
+<footer><div class="wrap">Vehicle data is supplied by <a href="https://getfreecarcheck.co.uk/" rel="noopener noreferrer">GetFreeCarCheck</a>. Confirm details against your vehicle; do not assume exact engine code, ECU configuration, wiring or parts compatibility. <a href="/privacy/">Privacy notice</a>.</div></footer>
+
 </body>
 </html>

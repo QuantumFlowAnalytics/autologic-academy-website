@@ -118,7 +118,7 @@ jobs:
           cp website/autologic-share-preview.webp /tmp/deploy/website/autologic-share-preview.webp
           echo "Added landing page, root sitemap, robots.txt, and /website/ page plus its sitemap."
 
-      - name: Publish approved Academy homepage and DVLA lookup page
+      - name: Publish approved Academy homepage and vehicle lookup page
         run: |
           # Keep the existing OBD-II application at the domain root unchanged.
           # The Academy marketing homepage is served from /website/.
@@ -136,7 +136,7 @@ jobs:
           test -s ../v4/dvla-uat-preview-test/index.html
           mkdir -p /tmp/deploy/dvla-uat-preview-test
           cp ../v4/dvla-uat-preview-test/index.html /tmp/deploy/dvla-uat-preview-test/index.html
-          echo "Published Academy homepage, DVLA lookup, and isolated UAT Preview test page."
+          echo "Published Academy homepage, vehicle lookup, and isolated DVLA UAT Preview test page."
 
       - name: Publish TraceMethod interactive instrument cluster
         run: |
@@ -508,7 +508,7 @@ jobs:
           test -s /tmp/deploy/index.html
           echo "Root homepage present; application and navigation were validated in their dedicated build checks."
 
-      - name: Publish and verify the DVLA Vehicle Registration Lookup at the final root path
+      - name: Publish and verify the Vehicle Registration Lookup at the final root path
         run: |
           # The earlier draft copy is moved into /app during final assembly; restore the lookup at its customer-facing root URL here.
           test -s ../v4/vehicle-lookup/index.html
@@ -520,14 +520,14 @@ jobs:
           html = p.read_text(encoding='utf-8')
           checks = {
               'TraceMethod canonical': '<link rel="canonical" href="https://tracemethod.co.uk/vehicle-lookup/">' in html,
-              'customer-facing lookup notice': 'Vehicle information is supplied by the DVLA Vehicle Enquiry Service.' in html,
-              'existing DVLA Worker endpoint': 'autologic-dvla-ves-proxy.autologic-academy.workers.dev/api/vehicle-enquiry' in html,
+              'customer-facing registration lookup': 'data-vehicle-context-mount' in html,
+              'shared provider configuration': '/assets/vehicle-context-config.js' in html and '/assets/vehicle-context.js' in html,
               'homepage lookup link': 'href="/vehicle-lookup/"' in Path('/tmp/deploy/index.html').read_text(encoding='utf-8'),
           }
           failed = [name for name, ok in checks.items() if not ok]
           if failed:
-              raise SystemExit('DVLA lookup publication validation failed: ' + ', '.join(failed))
-          print('DVLA lookup is present at /vehicle-lookup/; UAT boundary and existing Worker endpoint preserved.')
+              raise SystemExit('Vehicle lookup publication validation failed: ' + ', '.join(failed))
+          print('Working registration lookup is prepared at /vehicle-lookup/; independent DVLA test route remains unchanged.')
           PY
 
       - name: Publish the approved exact-artwork six-panel dashboard
@@ -565,14 +565,14 @@ jobs:
               raise SystemExit(f'Expected exactly one Parts Finder dashboard hotspot identified by aria-label; found {len(matches)}. Refusing to alter the dashboard.')
           m = matches[0]
           opening, inner, closing = m.group(1), m.group(2), m.group(3)
-          opening = re.sub(r'href="[^"]*"', 'href="https://vehicleenquiry.service.gov.uk/"', opening, count=1, flags=re.I)
-          opening = re.sub(r'aria-label="[^"]*"', 'aria-label="DVLA Vehicle Lookup — open the official vehicle registration search"', opening, count=1, flags=re.I)
+          opening = re.sub(r'href="[^"]*"', 'href="/vehicle-lookup/"', opening, count=1, flags=re.I)
+          opening = re.sub(r'aria-label="[^"]*"', 'aria-label="Vehicle Registration Lookup — search within Trace Method"', opening, count=1, flags=re.I)
           opening = re.sub(r'\s+title="[^"]*"', '', opening, count=1, flags=re.I)
           opening = re.sub(r'style="([^"]*)"', r'style="\\1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#073b50 0%,#087f91 100%);border:2px solid #54e7f3;border-radius:12px;box-shadow:0 0 14px #00d9ee66;color:#fff;text-decoration:none;font:700 clamp(10px,1.25vw,18px)/1.15 Arial,sans-serif;text-align:center;padding:4px;"', opening, count=1, flags=re.I)
-          inner = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:25px;height:25px">' + '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 14l1.5-5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 2l1.5 5v4h-2v-2H5v2H3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 13h14M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>DVLA Vehicle Lookup</span>'
+          inner = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:25px;height:25px">' + '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 14l1.5-5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 2l1.5 5v4h-2v-2H5v2H3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 13h14M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Vehicle Lookup</span>'
           html = html[:m.start()] + opening + inner + closing + html[m.end():]
           p.write_text(html, encoding='utf-8')
-          print('Parts Finder hotspot converted into a visible DVLA Vehicle Lookup button with vehicle icon and direct registration-search destination.')
+          print('Parts Finder hotspot converted into a visible Vehicle Lookup button with vehicle icon and in-site registration-search destination.')
           PY
 
           python3 - <<'PY'
@@ -668,7 +668,10 @@ jobs:
           # The source is assembled under /app/assets, so mirror it to the root URL before validation.
           test -s /tmp/deploy/app/assets/vehicle-context.js
           mkdir -p /tmp/deploy/assets
-          cp /tmp/deploy/app/assets/vehicle-context.js /tmp/deploy/assets/vehicle-context.js
+          cp website/assets/vehicle-context.js /tmp/deploy/assets/vehicle-context.js
+          cp website/assets/vehicle-context-config.js /tmp/deploy/assets/vehicle-context-config.js
+          test -s /tmp/deploy/assets/vehicle-context-config.js
+          grep -q 'tracemethod-vehicle-data-review.autologic-academy.workers.dev/api/vehicle-lookup' /tmp/deploy/assets/vehicle-context-config.js
           test -s /tmp/deploy/assets/vehicle-context.js
           echo "Shared vehicle context script is available at /assets/vehicle-context.js."
 
@@ -873,9 +876,10 @@ jobs:
           <body><main class="wrap">
           <p><a href="/">TraceMethod – Automotive Diagnostics Academy</a></p>
           <h1>Privacy notice</h1>
-          <p><small>Website: tracemethod.co.uk · Last updated: 8 December 2026</small></p>
+          <p><small>Website: tracemethod.co.uk · Last updated: 28 December 2026</small></p>
           <section><h2>Information this website handles</h2>
           <p>The public diagnostic tools do not ask you to create an account. The symptom checker's vehicle details and answers remain in your browser session and are not submitted to a TraceMethod application server. The OBD-II reference application searches its published reference data; it does not connect to your vehicle or collect live ECU data.</p>
+          <p>When you choose Find vehicle, your registration alone is sent through our Cloudflare Worker to GetFreeCarCheck so it can return available vehicle and MOT details. VIN and other manually entered diagnostic details are not sent by this lookup. Returned details may be saved in your browser session if you confirm them. The Worker is configured without request logging or tracing; Cloudflare may process technical information to deliver and protect it. GetFreeCarCheck states that it retains registrations, dates and the key identifier used for lookups for 90 days for metering and abuse prevention. See its <a href="https://getfreecarcheck.co.uk/privacy" rel="noopener">privacy notice</a>. You may enter vehicle details manually instead.</p>
           <p>If you email TraceMethod – Automotive Diagnostics Academy, the message may contain your email address, name if supplied, and the information you choose to include. Please do not email passwords, payment-card details or unnecessary sensitive information.</p>
           <p>The website is hosted using GitHub Pages. GitHub may process technical request information needed to deliver, maintain and protect the hosting service. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Pages information</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub's Privacy Statement</a>.</p>
           </section>
@@ -1316,9 +1320,41 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), module
                       page.goto(base+'/simulator-centre/')
                   assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
+                  # Synthetic browser transport fixture only. The actual provider was verified independently.
+                  endpoint='https://tracemethod-vehicle-data-review.autologic-academy.workers.dev/api/vehicle-lookup'
+                  seen=[]
+                  def mock_lookup(route):
+                      if route.request.method=='OPTIONS':
+                          route.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'})
+                          return
+                      seen.append(route.request.post_data_json)
+                      route.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*'},json={'vehicle':{'registration':'TEST123','source':'GetFreeCarCheck','make':'QA MAKE','model':'QA MODEL','year':2020,'yearBasis':'manufacture','engineCc':1234,'fuel':'Petrol','mot':{'status':'valid','expiry':'2027-06-01'},'checkedAt':'2026-12-28T21:00:00Z'}})
+                  page.route(endpoint,mock_lookup)
+                  page.goto(base+'/',wait_until='domcontentloaded')
+                  if page.locator('.menu-toggle').is_visible(): page.locator('.menu-toggle').click()
+                  page.locator('#main-nav summary').filter(has_text='Diagnostic Tools').click()
+                  page.locator('#main-nav a[href="/vehicle-lookup/"]').click()
+                  page.wait_for_url('**/vehicle-lookup/')
+                  assert page.locator('h1').inner_text()=='Vehicle Registration Lookup'
+                  page.locator('#al-reg').fill('TEST123')
+                  assert page.locator('#al-find').is_enabled()
+                  page.locator('#al-find').click()
+                  page.wait_for_function("document.querySelector('#al-make').value === 'QA MAKE'")
+                  assert seen==[{'registration':'TEST123'}]
+                  assert page.locator('#al-model').input_value()=='QA MODEL'
+                  assert page.locator('#al-engine').input_value()=='1234 cc (capacity)'
+                  assert '2027-06-01' in page.locator('#al-mot-info').inner_text()
+                  page.locator('#al-save').click()
+                  assert 'Vehicle record saved' in page.locator('#al-vstatus').inner_text()
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                  page.goto(base+'/code-reader/',wait_until='domcontentloaded')
+                  assert page.locator('#al-reg').input_value()=='TEST123'
+                  assert page.locator('#al-find').is_enabled()
+                  page.goto(base+'/dashboard/',wait_until='domcontentloaded')
+                  assert page.locator('a[aria-label="Vehicle Registration Lookup — search within Trace Method"][href="/vehicle-lookup/"]').count()==1
                   page.close()
               browser.close()
-          print('Desktop and mobile: homepage menu, Simulator Centre, both modules and free cockpit link verified.')
+          print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
           PY
 
       - name: Set up Pages for production publication
