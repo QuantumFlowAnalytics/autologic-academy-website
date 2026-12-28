@@ -1,0 +1,1786 @@
+{
+  "schema_metadata": {
+    "module_id": "ACCD-01",
+    "module_name": "TraceMethod Automotive Climate Control Diagnostics",
+    "layer": "Layer C — Canonical Technical Knowledge Base",
+    "version": "1.4.0-review",
+    "validation_status": "RECONSTRUCTED_REVIEW_CANDIDATE; SOFTWARE VALIDATION ONLY",
+    "regulatory_compliance": {
+      "standard": "UK IMI IMIMET08 / F-Gas Regulations",
+      "invasive_scope_requirement": "Certified Technician with Calibrated Recovery Equipment",
+      "customer_scope_restriction": "Non-invasive observations only; zero refrigerant venting, DIY top-up cans, or HV probing"
+    },
+    "governing_engineering_mandates": [
+      "Never confuse an observed symptom with a confirmed component failure.",
+      "Never recommend replacing a component until the 5-Point Evidence Confidence Gate is satisfied.",
+      "Universal fixed pressure tables and generic high-pressure cut-out thresholds are prohibited; evaluate against OEM ambient load curves and active ECU inhibition flags.",
+      "R134a and R1234yf share closely aligned pressure-temperature saturation curves; require electronic gas analysis rather than pressure guessing.",
+      "Specify exact OEM-approved lubricant dielectric rating and viscosity per vehicle; never assume a universal oil for HV/EV compressors."
+    ],
+    "source": "TraceMethod-ACCD01-LayerC-Rules-v1.3.json (user-provided, unchanged); v1.4 engineering change specification. Case telemetry is authored simulation data, not OEM-calibrated real vehicle evidence.",
+    "reference_units": "Pressure values are retained from the v1.3 case fixtures and not universal thresholds; do not use to service a real vehicle."
+  },
+  "system_architectures": [
+    {
+      "arch_id": "ICE_ECV",
+      "name": "Internal Combustion Engine — Clutchless Variable Displacement (PWM ECV)",
+      "compressor_drive": "Continuous belt-driven pulley with mechanical/thermal shear limiter hub",
+      "capacity_control": "Pulse-Width Modulated (PWM) Electronic Control Valve (ECV) regulating crankcase-to-suction pressure differential",
+      "diagnostic_constraints": [
+        "Pulley rotates continuously whenever engine runs; do not test for magnetic clutch click.",
+        "Verify ECV electrical command via PWM duty cycle (%) and current draw (A), plus physical shear-hub integrity."
+      ]
+    },
+    {
+      "arch_id": "ICE_CLUTCH",
+      "name": "Internal Combustion Engine — Clutch-Operated Compressor (Fixed or Internally Variable)",
+      "compressor_drive": "Electromagnetic clutch hub engaged via 12V relay/ECU driver",
+      "capacity_control": "Clutch cycling or internal mechanical wobble-plate control valve",
+      "diagnostic_constraints": [
+        "Verify 12V supply, ground integrity, and clutch coil resistance before condemning compressor.",
+        "Check Engine/HVAC ECU 'Compressor Shut-Off Reason' PID for intentional load-shedding or pressure cut-out."
+      ]
+    },
+    {
+      "arch_id": "BEV_HV",
+      "name": "Battery Electric / Plug-In Hybrid — High-Voltage Electric Scroll + Thermal Chiller",
+      "compressor_drive": "300V–800V DC Inverter-driven hermetically sealed scroll compressor",
+      "capacity_control": "Inverter RPM modulation paired with electronic Thermal Management Shut-Off Valves (SOV) / EXVs",
+      "diagnostic_constraints": [
+        "CRITICAL SAFETY: High-voltage orange cabling (300V–800V) and strict OEM dielectric lubricant requirements.",
+        "Thermal Management ECU routinely prioritizes HV battery cooling over cabin evaporator during DC fast charging or high thermal load."
+      ]
+    }
+  ],
+  "diagnostic_test_points": [
+    {
+      "tp_id": "TP-01",
+      "name": "Compressor Control & Drive Verification",
+      "access_scope": "OBD_AND_ELECTRICAL_NON_INVASIVE",
+      "parameters_measured": [
+        "ECV PWM duty cycle (%)",
+        "ECV current (A)",
+        "Clutch 12V command",
+        "HV compressor RPM",
+        "Shear hub mechanical integrity",
+        "ECU shut-off reason PID"
+      ]
+    },
+    {
+      "tp_id": "TP-02",
+      "name": "Condenser Heat Rejection & Airflow Inspection",
+      "access_scope": "VISUAL_AND_OBD_NON_INVASIVE",
+      "parameters_measured": [
+        "Condenser fan rotational speed (RPM/state)",
+        "Fan supply voltage & PWM command",
+        "Condenser-to-radiator core stack cleanliness",
+        "Active grille shutter position"
+      ]
+    },
+    {
+      "tp_id": "TP-03",
+      "name": "High-Side Discharge Pressure Evaluation",
+      "access_scope": "IMI_IMIMET08_OR_OBD_TRANSDUCER",
+      "parameters_measured": [
+        "High-side static pressure (bar)",
+        "High-side operating discharge pressure (bar)",
+        "Comparison against OEM ambient load curve"
+      ]
+    },
+    {
+      "tp_id": "TP-04",
+      "name": "Cabin Vent Thermal Split & Evaporator Sensor Plausibility",
+      "access_scope": "NON_INVASIVE_THERMAL_AND_OBD",
+      "parameters_measured": [
+        "Ambient temperature (Tamb °C)",
+        "Centre/Left/Right vent outlet temperatures (°C)",
+        "Evaporator thermal drop (Delta-T in K)",
+        "Evaporator Core Temp Sensor PID (°C)",
+        "Blend flap actuator position feedback (%)"
+      ]
+    },
+    {
+      "tp_id": "TP-05",
+      "name": "Low-Side Suction Pressure & Calibrated Refrigerant Mass",
+      "access_scope": "IMI_IMIMET08_CERTIFIED_WORKSHOP_ONLY",
+      "parameters_measured": [
+        "Low-side suction pressure (bar)",
+        "Refrigerant purity via electronic gas analyzer",
+        "Recovered refrigerant mass (g) vs OEM specification (±10g)"
+      ]
+    }
+  ],
+  "evidence_confidence_gate_rules": {
+    "gate_1_supporting_evidence": "Requires >= 1 objective quantitative measurement (bar, g, °C/K, A, %, RPM) aligning with hypothesis.",
+    "gate_2_contradicting_evidence": "E_con is an actual array; [] indicates no active contradiction. Any contradiction blocks promotion.",
+    "gate_3_competing_hypotheses": "H_alt is an actual array; alternatives remain until their discriminating measurement conditions pass.",
+    "gate_4_discriminating_test": "Recommend least-invasive uncovered measurement group able to discriminate remaining alternatives; do not expose hypothesis solution in candidate chooser.",
+    "gate_5_stage_8_outcomes": [
+      {
+        "outcome_code": "CONFIRMED_FAULT",
+        "criteria": "E_sup contains direct component/circuit proof AND E_con is empty AND H_alt is empty."
+      },
+      {
+        "outcome_code": "PROBABLE_FAULT",
+        "criteria": "E_sup strongly aligns AND E_con is empty, but invasive teardown is required to eliminate remaining H_alt."
+      },
+      {
+        "outcome_code": "UNRESOLVED",
+        "criteria": "Insufficient measurements collected OR E_con invalidates active hypothesis."
+      },
+      {
+        "outcome_code": "NO_FAULT_REPRODUCED",
+        "criteria": "System thermal Delta-T, pressures, and ECU strategy match OEM specifications under test conditions."
+      }
+    ]
+  },
+  "validated_scenarios": [
+    {
+      "scenario_id": "SCN_01_ECV_STALL",
+      "title": "Compressor ECV Stroke / Control Valve Mechanical Seizure",
+      "compatible_architectures": [
+        "ICE_ECV"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": true,
+        "context": "Warm air from all vents following auxiliary drive belt service; 0 DTCs logged."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-1234yf",
+        "oem_charge_g": 480,
+        "ambient_temp_c": 24,
+        "low_side_bar": 5.5,
+        "high_side_bar": 5.6,
+        "vent_temp_c": 23.6,
+        "thermal_drop_k": 0.4,
+        "ecv_pwm_pct": 88,
+        "ecv_current_a": 0.72,
+        "recovered_mass_g": 476
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "ECV commanded at 88% PWM with verified 0.72 A current draw at valve connector (TP-01).",
+          "Compressor pulley shear hub physically intact and rotating (TP-01).",
+          "Pressures equalized at static saturation (~5.5 / 5.6 bar at 24°C) showing zero pumping lift (TP-03, TP-05).",
+          "Recovered refrigerant mass = 476g, within ±10g of 480g OEM specification (TP-05)."
+        ],
+        "contradicting_evidence_checks": [
+          "If ECV current = 0 A -> Contradicts mechanical ECV seizure; indicates open circuit or ECU inhibition.",
+          "If recovered mass < 350g -> Contradicts ECV seizure; indicates refrigerant leak."
+        ],
+        "eliminated_hypotheses": [
+          "Low refrigerant charge",
+          "Open-circuit ECV wiring or blown fuse",
+          "Sheared compressor torque-limiter hub",
+          "Condenser cooling fan failure"
+        ],
+        "stage_8_outcome": "CONFIRMED_FAULT",
+        "engineering_verdict": "Confirmed mechanical seizure of Compressor Electronic Control Valve (ECV) / internal swashplate stroke failure.",
+        "mandatory_probes": [
+          "TP-01",
+          "TP-03",
+          "TP-05"
+        ],
+        "supplementary_probes": [
+          "TP-04",
+          "TP-02"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 01 · Warm air after belt service",
+        "defaultArch": "ICE_ECV",
+        "history": "Warm air from all vents after auxiliary drive belt service. No DTCs logged.",
+        "mandatory": [
+          "TP-01",
+          "TP-03",
+          "TP-05"
+        ],
+        "supplementary": [
+          "TP-04",
+          "TP-02"
+        ],
+        "measurements": [
+          {
+            "key": "ecv_pwm_pct",
+            "label": "ECV PWM command",
+            "unit": "%",
+            "tp": "TP-01",
+            "value": 88,
+            "min": 0,
+            "max": 100,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "ecv_current_a",
+            "label": "ECV measured current",
+            "unit": "A",
+            "tp": "TP-01",
+            "value": 0.72,
+            "min": 0,
+            "max": 5,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "hub_state",
+            "label": "Shear hub observation",
+            "unit": "",
+            "tp": "TP-01",
+            "value": "intact rotating",
+            "mode": "choice",
+            "options": [
+              "intact rotating",
+              "failed or not rotating",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "high_side_bar",
+            "label": "Discharge pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 5.6,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_bar",
+            "label": "Suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 5.5,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "recovered_mass_g",
+            "label": "Recovered mass",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 476,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "oem_charge_g",
+            "label": "Specified charge (case label)",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 480,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "vent_temp_c",
+            "label": "Vent outlet",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 23.6,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "ambient_temp_c",
+            "label": "Ambient",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 24,
+            "min": -30,
+            "max": 60,
+            "mode": "number",
+            "access": "observation"
+          }
+        ],
+        "hypotheses": [
+          "Low refrigerant charge",
+          "Open-circuit ECV wiring or blown fuse",
+          "Sheared compressor torque-limiter hub",
+          "Condenser cooling fan failure"
+        ],
+        "rules": [
+          {
+            "id": "ecv-command",
+            "label": "Verified control command and current",
+            "keys": [
+              "ecv_pwm_pct",
+              "ecv_current_a"
+            ],
+            "condition": [
+              {
+                "key": "ecv_pwm_pct",
+                "operator": "within_tolerance",
+                "value": 88,
+                "value2": 3
+              },
+              {
+                "key": "ecv_current_a",
+                "operator": "within_tolerance",
+                "value": 0.72,
+                "value2": 0.1
+              }
+            ],
+            "eliminates": [
+              "Open-circuit ECV wiring or blown fuse"
+            ],
+            "direct": false
+          },
+          {
+            "id": "hub",
+            "label": "Drive physically transmitting",
+            "keys": [
+              "hub_state"
+            ],
+            "condition": [
+              {
+                "key": "hub_state",
+                "operator": "eq",
+                "value": "intact rotating"
+              }
+            ],
+            "eliminates": [
+              "Sheared compressor torque-limiter hub"
+            ],
+            "direct": false
+          },
+          {
+            "id": "zero-lift",
+            "label": "Equalised pressures under active command, no compression lift",
+            "keys": [
+              "high_side_bar",
+              "low_side_bar"
+            ],
+            "condition": [
+              {
+                "key": "high_side_bar",
+                "operator": "difference_within",
+                "otherKey": "low_side_bar",
+                "value": 0.3
+              },
+              {
+                "key": "high_side_bar",
+                "operator": "within_tolerance",
+                "value": 5.6,
+                "value2": 0.3
+              },
+              {
+                "key": "low_side_bar",
+                "operator": "within_tolerance",
+                "value": 5.5,
+                "value2": 0.3
+              }
+            ],
+            "eliminates": [
+              "Condenser cooling fan failure"
+            ],
+            "direct": true
+          },
+          {
+            "id": "mass",
+            "label": "Recovered mass agrees with case charge label",
+            "keys": [
+              "recovered_mass_g",
+              "oem_charge_g"
+            ],
+            "condition": [
+              {
+                "key": "recovered_mass_g",
+                "operator": "difference_within",
+                "otherKey": "oem_charge_g",
+                "value": 10
+              },
+              {
+                "key": "oem_charge_g",
+                "operator": "eq",
+                "value": 480
+              }
+            ],
+            "eliminates": [
+              "Low refrigerant charge"
+            ],
+            "direct": false
+          }
+        ],
+        "verdict": "Confirmed loss of compressor displacement/pumping despite control current, intact drive and correct charge. Internal ECV/swashplate fault family; exact failed internal part still requires separate proof.",
+        "claim": "Loss of compressor pumping / internal displacement-control fault family",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    },
+    {
+      "scenario_id": "SCN_02_DELTA_OVERCHARGE",
+      "title": "Service-Induced Refrigerant Overcharge (Delta-State Intervention Audit)",
+      "compatible_architectures": [
+        "ICE_CLUTCH",
+        "ICE_ECV"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": true,
+        "pre_intervention_state": "Asymmetric cooling (Passenger cold, Driver warm) — proves prior compressor pumping capability.",
+        "intervention_event": "Refrigerant recovery, vacuum, and recharge.",
+        "post_intervention_state": "Complete loss of cooling; compressor cycles off after 3 seconds."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-134a",
+        "oem_charge_g": 520,
+        "erroneous_charge_applied_g": 780,
+        "ambient_temp_c": 26,
+        "low_side_bar": 3.9,
+        "high_side_bar": 27.4,
+        "vent_temp_c": 24.8,
+        "thermal_drop_k": 1.2,
+        "recovered_mass_g": 775
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "Recovered refrigerant mass = 775g vs 520g OEM single-evaporator specification (+255g overcharge due to dual-evaporator spec confusion) (TP-05).",
+          "High-side discharge pressure spikes rapidly from 6.1 bar static to 27.4 bar within 3 seconds, exceeding OEM ambient load curve (TP-03).",
+          "Condenser cooling fans verified running at 100% speed with clean core stack (TP-02).",
+          "Engine ECU logs active High-Pressure Cut-Out inhibition flag (TP-01)."
+        ],
+        "contradicting_evidence_checks": [
+          "If condenser fans are inoperative (0 RPM) -> Must resolve fan fault before attributing high-pressure spike solely to overcharge."
+        ],
+        "eliminated_hypotheses": [
+          "Mechanical compressor failure (ruled out by pre-service cooling + rapid 27.4 bar pressure generation)",
+          "Condenser cooling fan failure",
+          "Compressor clutch coil open circuit"
+        ],
+        "stage_8_outcome": "CONFIRMED_FAULT",
+        "engineering_verdict": "Confirmed service-induced refrigerant overcharge triggering ECU high-pressure protection cut-out. Evacuate and recharge to exact 520g OEM specification.",
+        "mandatory_probes": [
+          "TP-01",
+          "TP-02",
+          "TP-03",
+          "TP-05"
+        ],
+        "supplementary_probes": [
+          "TP-04"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 02 · Cooling stopped after recharge",
+        "defaultArch": "ICE_CLUTCH",
+        "history": "Passenger side cold, driver side warm before refrigerant recovery, vacuum and recharge. Now all vents warm; compressor switches off after three seconds.",
+        "mandatory": [
+          "TP-01",
+          "TP-02",
+          "TP-03",
+          "TP-05"
+        ],
+        "supplementary": [
+          "TP-04"
+        ],
+        "measurements": [
+          {
+            "key": "ecu_inhibit",
+            "label": "Compressor shut-off reason PID",
+            "unit": "",
+            "tp": "TP-01",
+            "value": "high pressure cut-out",
+            "mode": "choice",
+            "options": [
+              "high pressure cut-out",
+              "engine load shed",
+              "none",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "fan_speed_pct",
+            "label": "Fan speed state",
+            "unit": "%",
+            "tp": "TP-02",
+            "value": 100,
+            "min": 0,
+            "max": 100,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "core_state",
+            "label": "Condenser core inspection",
+            "unit": "",
+            "tp": "TP-02",
+            "value": "clear",
+            "mode": "choice",
+            "options": [
+              "clear",
+              "obstructed",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "static_high_bar",
+            "label": "Static high-side pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 6.1,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "high_side_bar",
+            "label": "Pressure after 3 seconds",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 27.4,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_bar",
+            "label": "Suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 3.9,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "recovered_mass_g",
+            "label": "Recovered mass",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 775,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "oem_charge_g",
+            "label": "Specified charge (case label)",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 520,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "vent_temp_c",
+            "label": "Vent outlet",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 24.8,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "ambient_temp_c",
+            "label": "Ambient",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 26,
+            "min": -30,
+            "max": 60,
+            "mode": "number",
+            "access": "observation"
+          }
+        ],
+        "hypotheses": [
+          "Mechanically failed compressor",
+          "Condenser cooling fan failure",
+          "Compressor command failure"
+        ],
+        "rules": [
+          {
+            "id": "mass",
+            "label": "Measured excess refrigerant mass compared with case label",
+            "keys": [
+              "recovered_mass_g",
+              "oem_charge_g"
+            ],
+            "condition": [
+              {
+                "key": "oem_charge_g",
+                "operator": "eq",
+                "value": 520
+              },
+              {
+                "key": "recovered_mass_g",
+                "operator": "difference_gt",
+                "otherKey": "oem_charge_g",
+                "value": 10
+              }
+            ],
+            "eliminates": [],
+            "direct": true
+          },
+          {
+            "id": "pressure",
+            "label": "Pressure rises sharply under demand; fixture-specific comparison",
+            "keys": [
+              "static_high_bar",
+              "high_side_bar"
+            ],
+            "condition": [
+              {
+                "key": "static_high_bar",
+                "operator": "within_tolerance",
+                "value": 6.1,
+                "value2": 0.4
+              },
+              {
+                "key": "high_side_bar",
+                "operator": "within_tolerance",
+                "value": 27.4,
+                "value2": 1
+              },
+              {
+                "key": "high_side_bar",
+                "operator": "difference_gt",
+                "otherKey": "static_high_bar",
+                "value": 15
+              }
+            ],
+            "eliminates": [
+              "Mechanically failed compressor"
+            ],
+            "direct": false
+          },
+          {
+            "id": "airflow",
+            "label": "Fans running and condenser clear",
+            "keys": [
+              "fan_speed_pct",
+              "core_state"
+            ],
+            "condition": [
+              {
+                "key": "fan_speed_pct",
+                "operator": "within_tolerance",
+                "value": 100,
+                "value2": 5
+              },
+              {
+                "key": "core_state",
+                "operator": "eq",
+                "value": "clear"
+              }
+            ],
+            "eliminates": [
+              "Condenser cooling fan failure"
+            ],
+            "direct": false
+          },
+          {
+            "id": "inhibit",
+            "label": "ECU confirms deliberate high-pressure inhibit",
+            "keys": [
+              "ecu_inhibit"
+            ],
+            "condition": [
+              {
+                "key": "ecu_inhibit",
+                "operator": "eq",
+                "value": "high pressure cut-out"
+              }
+            ],
+            "eliminates": [
+              "Compressor command failure"
+            ],
+            "direct": false
+          }
+        ],
+        "verdict": "Confirmed excess refrigerant mass and case pressure/protection behaviour. Service-induced overcharge is demonstrated; qualified workshop to resolve against exact vehicle label, then verify.",
+        "claim": "Service-induced overcharge",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    },
+    {
+      "scenario_id": "SCN_03_CONDENSER_FAN",
+      "title": "Insufficient Condenser Heat Rejection (Cooling Fan Assembly Failure)",
+      "compatible_architectures": [
+        "ICE_ECV",
+        "ICE_CLUTCH"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": false,
+        "context": "Ice cold at 60 mph motorway speed; blows warm after 2 minutes stationary in traffic."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-1234yf",
+        "oem_charge_g": 500,
+        "ambient_temp_c": 28,
+        "low_side_idle_bar": 3.4,
+        "high_side_idle_bar": 24.8,
+        "high_side_airflow_bar": 13.5,
+        "vent_temp_road_c": 6.2,
+        "vent_temp_idle_c": 25.8,
+        "thermal_drop_road_k": 21.8,
+        "thermal_drop_idle_k": 2.2
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "Condenser cooling fan stationary (0 RPM) at idle despite verified 12.4V power supply and PWM control signal at fan module (TP-02).",
+          "Condenser-to-radiator core stack gap inspected and clear of debris (TP-02).",
+          "High-side pressure climbs steadily to 24.8 bar stationary and drops to 13.5 bar under road airflow (TP-03)."
+        ],
+        "contradicting_evidence_checks": [
+          "If fan power/PWM signal is absent at connector -> Fault lies in relay, fuse, or ECU command circuit rather than fan motor."
+        ],
+        "eliminated_hypotheses": [
+          "Refrigerant undercharge",
+          "Compressor mechanical failure (proven by 21.8 K drop at road speed)",
+          "Cabin blend door fault"
+        ],
+        "stage_8_outcome": "CONFIRMED_FAULT",
+        "engineering_verdict": "Confirmed condenser cooling fan motor/module failure under load causing insufficient heat rejection at stationary/low-speed operation.",
+        "mandatory_probes": [
+          "TP-02",
+          "TP-03",
+          "TP-04"
+        ],
+        "supplementary_probes": [
+          "TP-05"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 03 · Warm in traffic",
+        "defaultArch": "ICE_ECV",
+        "history": "Cold at 60 mph, becomes warm after two minutes stationary in traffic.",
+        "mandatory": [
+          "TP-02",
+          "TP-03",
+          "TP-04"
+        ],
+        "supplementary": [
+          "TP-05"
+        ],
+        "measurements": [
+          {
+            "key": "fan_rpm",
+            "label": "Fan rotational speed at idle",
+            "unit": "RPM",
+            "tp": "TP-02",
+            "value": 0,
+            "min": 0,
+            "max": 10000,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "fan_supply_v",
+            "label": "Supply at module under demand",
+            "unit": "V",
+            "tp": "TP-02",
+            "value": 12.4,
+            "min": 0,
+            "max": 30,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "fan_pwm",
+            "label": "Fan PWM command observed",
+            "unit": "",
+            "tp": "TP-02",
+            "value": "present",
+            "mode": "choice",
+            "options": [
+              "present",
+              "absent",
+              "unknown"
+            ],
+            "access": "technician"
+          },
+          {
+            "key": "core_state",
+            "label": "Condenser core inspection",
+            "unit": "",
+            "tp": "TP-02",
+            "value": "clear",
+            "mode": "choice",
+            "options": [
+              "clear",
+              "obstructed",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "high_side_idle_bar",
+            "label": "Stationary discharge pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 24.8,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "high_side_airflow_bar",
+            "label": "Discharge pressure with road airflow",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 13.5,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_idle_bar",
+            "label": "Stationary suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 3.4,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "vent_temp_road_c",
+            "label": "Vent outlet with airflow",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 6.2,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "vent_temp_idle_c",
+            "label": "Vent outlet stationary",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 25.8,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "ambient_temp_c",
+            "label": "Ambient",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 28,
+            "min": -30,
+            "max": 60,
+            "mode": "number",
+            "access": "observation"
+          }
+        ],
+        "hypotheses": [
+          "Missing fan supply / PWM command",
+          "Obstructed condenser stack",
+          "Compressor not pumping",
+          "Cabin blend or refrigeration-side primary cause"
+        ],
+        "rules": [
+          {
+            "id": "fan-fail",
+            "label": "Fan stationary despite power and command",
+            "keys": [
+              "fan_rpm",
+              "fan_supply_v",
+              "fan_pwm"
+            ],
+            "condition": [
+              {
+                "key": "fan_rpm",
+                "operator": "eq",
+                "value": 0
+              },
+              {
+                "key": "fan_supply_v",
+                "operator": "within_tolerance",
+                "value": 12.4,
+                "value2": 0.4
+              },
+              {
+                "key": "fan_pwm",
+                "operator": "eq",
+                "value": "present"
+              }
+            ],
+            "eliminates": [
+              "Missing fan supply / PWM command"
+            ],
+            "direct": true
+          },
+          {
+            "id": "core",
+            "label": "Core stack clear",
+            "keys": [
+              "core_state"
+            ],
+            "condition": [
+              {
+                "key": "core_state",
+                "operator": "eq",
+                "value": "clear"
+              }
+            ],
+            "eliminates": [
+              "Obstructed condenser stack"
+            ],
+            "direct": false
+          },
+          {
+            "id": "airflow-pressure",
+            "label": "Pressure falls when road airflow returns",
+            "keys": [
+              "high_side_idle_bar",
+              "high_side_airflow_bar"
+            ],
+            "condition": [
+              {
+                "key": "high_side_idle_bar",
+                "operator": "within_tolerance",
+                "value": 24.8,
+                "value2": 0.8
+              },
+              {
+                "key": "high_side_airflow_bar",
+                "operator": "within_tolerance",
+                "value": 13.5,
+                "value2": 0.8
+              },
+              {
+                "key": "high_side_idle_bar",
+                "operator": "difference_gt",
+                "otherKey": "high_side_airflow_bar",
+                "value": 8
+              }
+            ],
+            "eliminates": [
+              "Compressor not pumping"
+            ],
+            "direct": false
+          },
+          {
+            "id": "thermal",
+            "label": "Road cooling returns under airflow",
+            "keys": [
+              "ambient_temp_c",
+              "vent_temp_road_c",
+              "vent_temp_idle_c"
+            ],
+            "condition": [
+              {
+                "key": "ambient_temp_c",
+                "operator": "difference_gt",
+                "otherKey": "vent_temp_road_c",
+                "value": 18
+              },
+              {
+                "key": "vent_temp_idle_c",
+                "operator": "difference_gt",
+                "otherKey": "vent_temp_road_c",
+                "value": 15
+              }
+            ],
+            "eliminates": [
+              "Cabin blend or refrigeration-side primary cause"
+            ],
+            "direct": false
+          }
+        ],
+        "verdict": "Confirmed insufficient stationary condenser airflow; fan motor/module fails to rotate under the recorded supply and demand. Verify ground integrity and module specification before exact part replacement.",
+        "claim": "Condenser fan motor/module fault family",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    },
+    {
+      "scenario_id": "SCN_04_EVAP_ICING",
+      "title": "Evaporator Core Freezing Caused by Temperature Sensor Drift",
+      "compatible_architectures": [
+        "ICE_ECV",
+        "ICE_CLUTCH"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": false,
+        "context": "Freezing cold for first 15 minutes of driving, then vent airflow drops to near-zero accompanied by visible mist."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-134a",
+        "oem_charge_g": 550,
+        "ambient_temp_c": 25,
+        "relative_humidity_pct": 78,
+        "low_side_bar": 1.1,
+        "high_side_bar": 11.2,
+        "evap_sensor_pid_c": 7.5,
+        "actual_core_temp_c": -3.2,
+        "ecv_pwm_pct": 92
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "Evaporator Core Temperature Sensor PID remains stuck at +7.5°C while physical core temperature drops to -3.2°C, freezing condensate across fins (TP-04).",
+          "Compressor remains commanded at 92% PWM continuously without de-stroking due to false warm sensor reading (TP-01).",
+          "Low-side suction pressure drops to 1.1 bar (sub-zero saturation) as ice restricts evaporator airflow (TP-05)."
+        ],
+        "contradicting_evidence_checks": [
+          "If airflow is weak immediately from cold start -> Eliminates evaporator icing; points to cabin filter or blower motor."
+        ],
+        "eliminated_hypotheses": [
+          "Cabin pollen filter blockage",
+          "Blower motor failure",
+          "Air distribution mode flap failure"
+        ],
+        "stage_8_outcome": "CONFIRMED_FAULT",
+        "engineering_verdict": "Confirmed Evaporator Core Temperature Sensor drift (+7.5°C implausible signal) preventing compressor de-stroke and causing core icing.",
+        "mandatory_probes": [
+          "TP-01",
+          "TP-04"
+        ],
+        "supplementary_probes": [
+          "TP-03",
+          "TP-05"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 04 · Cooling declines after 15 minutes",
+        "defaultArch": "ICE_ECV",
+        "history": "Starts ice cold, then airflow drops almost to zero after 15 minutes and visible mist develops.",
+        "mandatory": [
+          "TP-01",
+          "TP-04"
+        ],
+        "supplementary": [
+          "TP-03",
+          "TP-05"
+        ],
+        "measurements": [
+          {
+            "key": "ecv_pwm_pct",
+            "label": "Compressor control demand",
+            "unit": "%",
+            "tp": "TP-01",
+            "value": 92,
+            "min": 0,
+            "max": 100,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "compressor_demand",
+            "label": "Demand remains active",
+            "unit": "",
+            "tp": "TP-01",
+            "value": "continuous",
+            "mode": "choice",
+            "options": [
+              "continuous",
+              "reduced or stopped",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "start_airflow",
+            "label": "Initial airflow observation",
+            "unit": "",
+            "tp": "TP-04",
+            "value": "normal",
+            "mode": "choice",
+            "options": [
+              "normal",
+              "weak",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "late_airflow",
+            "label": "After 15 minutes",
+            "unit": "",
+            "tp": "TP-04",
+            "value": "near zero with mist",
+            "mode": "choice",
+            "options": [
+              "near zero with mist",
+              "normal",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "evap_sensor_pid_c",
+            "label": "Evaporator sensor PID",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 7.5,
+            "min": -30,
+            "max": 70,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "actual_core_temp_c",
+            "label": "Measured core temperature",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": -3.2,
+            "min": -30,
+            "max": 70,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "high_side_bar",
+            "label": "Discharge pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 11.2,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_bar",
+            "label": "Suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 1.1,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          }
+        ],
+        "hypotheses": [
+          "Pollen filter blockage",
+          "Blower motor failure",
+          "Air distribution flap failure",
+          "Normal sensor measurement"
+        ],
+        "rules": [
+          {
+            "id": "drift",
+            "label": "Measured core below freezing while sensor reports warm",
+            "keys": [
+              "actual_core_temp_c",
+              "evap_sensor_pid_c"
+            ],
+            "condition": [
+              {
+                "key": "actual_core_temp_c",
+                "operator": "lt",
+                "value": 0
+              },
+              {
+                "key": "evap_sensor_pid_c",
+                "operator": "within_tolerance",
+                "value": 7.5,
+                "value2": 1
+              },
+              {
+                "key": "evap_sensor_pid_c",
+                "operator": "difference_gt",
+                "otherKey": "actual_core_temp_c",
+                "value": 8
+              }
+            ],
+            "eliminates": [
+              "Normal sensor measurement"
+            ],
+            "direct": true
+          },
+          {
+            "id": "continued",
+            "label": "Compressor demand continues",
+            "keys": [
+              "compressor_demand"
+            ],
+            "condition": [
+              {
+                "key": "compressor_demand",
+                "operator": "eq",
+                "value": "continuous"
+              }
+            ],
+            "eliminates": [],
+            "direct": false
+          },
+          {
+            "id": "air-history",
+            "label": "Normal initial airflow then icing symptom",
+            "keys": [
+              "start_airflow",
+              "late_airflow"
+            ],
+            "condition": [
+              {
+                "key": "start_airflow",
+                "operator": "eq",
+                "value": "normal"
+              },
+              {
+                "key": "late_airflow",
+                "operator": "eq",
+                "value": "near zero with mist"
+              }
+            ],
+            "eliminates": [
+              "Pollen filter blockage",
+              "Blower motor failure",
+              "Air distribution flap failure"
+            ],
+            "direct": false
+          }
+        ],
+        "verdict": "Confirmed sensor/PID plausibility fault associated with core icing and sustained compressor demand in this case. Wiring, sensor and control pathway must be separated before selecting a part.",
+        "claim": "Evaporator temperature signal drift / icing",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    },
+    {
+      "scenario_id": "SCN_05_BEV_CHILLER_DIVERSION",
+      "title": "BEV High-Voltage Battery Chiller Priority Diversion (Normal Operating Strategy)",
+      "compatible_architectures": [
+        "BEV_HV"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": false,
+        "context": "Cabin vents blow warm during DC rapid charging in hot weather; normal cabin cooling resumes 10 minutes after unplugging."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-1234yf",
+        "oem_charge_g": 620,
+        "lubricant_spec": "OEM-Approved Non-Conductive Dielectric Oil (Vehicle Specific)",
+        "ambient_temp_c": 30,
+        "hv_battery_temp_c": 44,
+        "low_side_bar": 2.6,
+        "high_side_bar": 16.5,
+        "hv_compressor_rpm": 4200,
+        "recovered_mass_g": 618
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "HV Electric Scroll compressor active at 4,200 RPM with Thermal Management ECU flag indicating HV Battery Cooling Priority (TP-01).",
+          "Cabin Evaporator Shut-Off Valve (SOV) commanded closed by Thermal Management ECU to direct 100% refrigerant mass flow to battery chiller (TP-04).",
+          "Refrigerant mass verified at 618g (exact 620g OEM specification) (TP-05)."
+        ],
+        "contradicting_evidence_checks": [
+          "If Cabin SOV remains closed when HV battery temperature < 28°C and charger disconnected -> Indicates mechanical SOV failure."
+        ],
+        "eliminated_hypotheses": [
+          "HV electric compressor failure",
+          "Refrigerant leak / undercharge",
+          "Cabin blend actuator fault"
+        ],
+        "stage_8_outcome": "NO_FAULT_REPRODUCED",
+        "engineering_verdict": "No fault reproduced. System is executing normal OEM thermal protection strategy by prioritizing HV battery cooling during DC rapid charging.",
+        "mandatory_probes": [
+          "TP-01",
+          "TP-04"
+        ],
+        "supplementary_probes": [
+          "TP-03",
+          "TP-05"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 05 · Warm during DC rapid charge",
+        "defaultArch": "BEV_HV",
+        "history": "Cabin warms during DC rapid charging in hot weather; normal cooling returns ten minutes after unplugging.",
+        "mandatory": [
+          "TP-01",
+          "TP-04"
+        ],
+        "supplementary": [
+          "TP-03",
+          "TP-05"
+        ],
+        "measurements": [
+          {
+            "key": "hv_compressor_rpm",
+            "label": "HV compressor speed PID",
+            "unit": "RPM",
+            "tp": "TP-01",
+            "value": 4200,
+            "min": 0,
+            "max": 15000,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "ecu_priority",
+            "label": "Thermal management priority PID",
+            "unit": "",
+            "tp": "TP-01",
+            "value": "battery cooling",
+            "mode": "choice",
+            "options": [
+              "battery cooling",
+              "cabin cooling",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "hv_battery_temp_c",
+            "label": "Battery temperature PID",
+            "unit": "°C",
+            "tp": "TP-01",
+            "value": 44,
+            "min": -30,
+            "max": 100,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "charging_state",
+            "label": "Charging context",
+            "unit": "",
+            "tp": "TP-04",
+            "value": "DC rapid charging",
+            "mode": "choice",
+            "options": [
+              "DC rapid charging",
+              "disconnected",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "sov_command",
+            "label": "Cabin shut-off valve command",
+            "unit": "",
+            "tp": "TP-04",
+            "value": "closed",
+            "mode": "choice",
+            "options": [
+              "closed",
+              "open",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "recovery",
+            "label": "Ten minutes after unplugging",
+            "unit": "",
+            "tp": "TP-04",
+            "value": "normal cabin cooling returns",
+            "mode": "choice",
+            "options": [
+              "normal cabin cooling returns",
+              "cabin still warm",
+              "unknown"
+            ],
+            "access": "observation"
+          },
+          {
+            "key": "high_side_bar",
+            "label": "Discharge pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 16.5,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_bar",
+            "label": "Suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 2.6,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "recovered_mass_g",
+            "label": "Recovered mass",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 618,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "oem_charge_g",
+            "label": "Specified charge (case label)",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 620,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          }
+        ],
+        "hypotheses": [
+          "HV compressor not operating",
+          "Cabin valve stuck closed",
+          "Cabin cooling permanently impaired"
+        ],
+        "rules": [
+          {
+            "id": "priority",
+            "label": "Thermal-management priority and compressor operation observed",
+            "keys": [
+              "hv_compressor_rpm",
+              "ecu_priority",
+              "hv_battery_temp_c"
+            ],
+            "condition": [
+              {
+                "key": "hv_compressor_rpm",
+                "operator": "within_tolerance",
+                "value": 4200,
+                "value2": 250
+              },
+              {
+                "key": "ecu_priority",
+                "operator": "eq",
+                "value": "battery cooling"
+              },
+              {
+                "key": "hv_battery_temp_c",
+                "operator": "within_tolerance",
+                "value": 44,
+                "value2": 2
+              }
+            ],
+            "eliminates": [
+              "HV compressor not operating"
+            ],
+            "direct": true
+          },
+          {
+            "id": "sov",
+            "label": "Cabin branch commanded closed during rapid charging",
+            "keys": [
+              "charging_state",
+              "sov_command"
+            ],
+            "condition": [
+              {
+                "key": "charging_state",
+                "operator": "eq",
+                "value": "DC rapid charging"
+              },
+              {
+                "key": "sov_command",
+                "operator": "eq",
+                "value": "closed"
+              }
+            ],
+            "eliminates": [],
+            "direct": false
+          },
+          {
+            "id": "recovery",
+            "label": "Cabin cooling returns after charging ends",
+            "keys": [
+              "recovery"
+            ],
+            "condition": [
+              {
+                "key": "recovery",
+                "operator": "eq",
+                "value": "normal cabin cooling returns"
+              }
+            ],
+            "eliminates": [
+              "Cabin valve stuck closed",
+              "Cabin cooling permanently impaired"
+            ],
+            "direct": false
+          }
+        ],
+        "extraRules": [
+          {
+            "id": "mass",
+            "label": "Supplementary recovered mass matches case label",
+            "keys": [
+              "recovered_mass_g",
+              "oem_charge_g"
+            ],
+            "condition": [
+              {
+                "key": "recovered_mass_g",
+                "operator": "difference_within",
+                "otherKey": "oem_charge_g",
+                "value": 10
+              },
+              {
+                "key": "oem_charge_g",
+                "operator": "eq",
+                "value": 620
+              }
+            ],
+            "eliminates": [],
+            "direct": false
+          }
+        ],
+        "verdict": "No fault reproduced under the supplied case conditions: the ECU deliberately prioritises traction-battery cooling and normal cabin output returns after unplugging. Not proof that all BEV systems behave this way.",
+        "claim": "Normal thermal-management priority",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    },
+    {
+      "scenario_id": "SCN_06_DUAL_ZONE_BLEND",
+      "title": "Dual-Zone Temperature Blend Actuator / Internal Flap Failure",
+      "compatible_architectures": [
+        "ICE_ECV",
+        "ICE_CLUTCH",
+        "BEV_HV"
+      ],
+      "delta_state_trigger": {
+        "intervention_reported": false,
+        "context": "Passenger vents blow ice cold (5.8°C) while Driver vents blow warm (22.4°C) on Dual-Zone Climate Control."
+      },
+      "telemetry_baseline": {
+        "refrigerant": "R-1234yf",
+        "oem_charge_g": 490,
+        "ambient_temp_c": 24,
+        "low_side_bar": 2.1,
+        "high_side_bar": 12.4,
+        "passenger_vent_c": 5.8,
+        "driver_vent_c": 22.4,
+        "driver_blend_feedback_pct": 82,
+        "recovered_mass_g": 488
+      },
+      "evidence_gate": {
+        "supporting_evidence": [
+          "Refrigerant mass verified at 488g (within ±10g of 490g OEM spec), eliminating partial evaporator starvation (TP-05).",
+          "Passenger vent outlet achieves 5.8°C (18.2 K drop), confirming normal refrigeration circuit performance (TP-04).",
+          "Driver blend actuator position feedback remains stuck at 82% (reheat position) despite full-cold (LO) command (TP-04)."
+        ],
+        "contradicting_evidence_checks": [
+          "If recovered refrigerant mass < 380g -> Must recharge to OEM spec and re-test lateral split before condemning blend actuator."
+        ],
+        "eliminated_hypotheses": [
+          "Low refrigerant charge (partial evaporator starvation)",
+          "Compressor or condenser fault"
+        ],
+        "remaining_invasive_hypotheses": [
+          "Driver blend actuator motor/potentiometer failure",
+          "Stripped internal HVAC air-box blend flap shaft"
+        ],
+        "stage_8_outcome": "PROBABLE_FAULT",
+        "engineering_verdict": "Probable driver-side temperature blend actuator or internal flap linkage failure. Invasive access required to test actuator motor off-shaft prior to parts replacement.",
+        "mandatory_probes": [
+          "TP-04",
+          "TP-05"
+        ],
+        "supplementary_probes": [
+          "TP-03"
+        ]
+      },
+      "review_fixture": {
+        "brief": "Case 06 · Dual-zone temperature split",
+        "defaultArch": "ICE_ECV",
+        "history": "Passenger outlet ice cold; driver outlet warm with both zones set to LO.",
+        "mandatory": [
+          "TP-04",
+          "TP-05"
+        ],
+        "supplementary": [
+          "TP-03"
+        ],
+        "measurements": [
+          {
+            "key": "ambient_temp_c",
+            "label": "Ambient",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 24,
+            "min": -30,
+            "max": 60,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "passenger_vent_c",
+            "label": "Passenger outlet",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 5.8,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "driver_vent_c",
+            "label": "Driver outlet",
+            "unit": "°C",
+            "tp": "TP-04",
+            "value": 22.4,
+            "min": -20,
+            "max": 80,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "driver_blend_feedback_pct",
+            "label": "Driver blend feedback despite LO command",
+            "unit": "%",
+            "tp": "TP-04",
+            "value": 82,
+            "min": 0,
+            "max": 100,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "high_side_bar",
+            "label": "Discharge pressure",
+            "unit": "bar",
+            "tp": "TP-03",
+            "value": 12.4,
+            "min": 0,
+            "max": 50,
+            "mode": "number",
+            "access": "observation"
+          },
+          {
+            "key": "low_side_bar",
+            "label": "Suction pressure",
+            "unit": "bar",
+            "tp": "TP-05",
+            "value": 2.1,
+            "min": 0,
+            "max": 20,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "recovered_mass_g",
+            "label": "Recovered mass",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 488,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          },
+          {
+            "key": "oem_charge_g",
+            "label": "Specified charge (case label)",
+            "unit": "g",
+            "tp": "TP-05",
+            "value": 490,
+            "min": 0,
+            "max": 2000,
+            "mode": "number",
+            "access": "technician"
+          }
+        ],
+        "hypotheses": [
+          "Low refrigerant charge",
+          "Primary refrigeration circuit fault",
+          "Blend actuator motor/potentiometer",
+          "Internal blend flap shaft/linkage"
+        ],
+        "remaining": [
+          "Blend actuator motor/potentiometer",
+          "Internal blend flap shaft/linkage"
+        ],
+        "rules": [
+          {
+            "id": "mass",
+            "label": "Recovered mass agrees with exact case label",
+            "keys": [
+              "recovered_mass_g",
+              "oem_charge_g"
+            ],
+            "condition": [
+              {
+                "key": "recovered_mass_g",
+                "operator": "difference_within",
+                "otherKey": "oem_charge_g",
+                "value": 10
+              },
+              {
+                "key": "oem_charge_g",
+                "operator": "eq",
+                "value": 490
+              }
+            ],
+            "eliminates": [
+              "Low refrigerant charge"
+            ],
+            "direct": false
+          },
+          {
+            "id": "split",
+            "label": "Passenger side cools, driver side remains warm",
+            "keys": [
+              "ambient_temp_c",
+              "passenger_vent_c",
+              "driver_vent_c"
+            ],
+            "condition": [
+              {
+                "key": "ambient_temp_c",
+                "operator": "difference_gt",
+                "otherKey": "passenger_vent_c",
+                "value": 15
+              },
+              {
+                "key": "driver_vent_c",
+                "operator": "difference_gt",
+                "otherKey": "passenger_vent_c",
+                "value": 12
+              }
+            ],
+            "eliminates": [
+              "Primary refrigeration circuit fault"
+            ],
+            "direct": false
+          },
+          {
+            "id": "blend",
+            "label": "Feedback stuck near reheat despite LO command",
+            "keys": [
+              "driver_blend_feedback_pct"
+            ],
+            "condition": [
+              {
+                "key": "driver_blend_feedback_pct",
+                "operator": "within_tolerance",
+                "value": 82,
+                "value2": 5
+              }
+            ],
+            "eliminates": [],
+            "direct": true
+          }
+        ],
+        "verdict": "Probable driver-side blend control or internal air-box linkage fault. The actuator and flap shaft remain competing possibilities; invasive access and off-shaft verification are needed before replacement.",
+        "claim": "Probable blend actuator / flap linkage fault family",
+        "measurement_origin": "Existing v1.3 numerical telemetry and explicit evidence observations; derived training tolerances only, not real OEM specifications."
+      }
+    }
+  ]
+}

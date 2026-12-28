@@ -1,0 +1,38 @@
+name: ACCD-01 v1.4 isolated review verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'air-conditioning-simulator/**'
+      - '.github/workflows/accd-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate canonical JSON and standalone source parity
+        run: python3 air-conditioning-simulator/source/build.py --check
+      - name: Validate engine syntax and measurement regressions
+        run: |
+          node --check air-conditioning-simulator/source/engine.js
+          node --check air-conditioning-simulator/source/ui.js
+          node air-conditioning-simulator/source/test.cjs
+      - name: Install isolated browser runner
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Run actual browser acceptance checks
+        run: python3 air-conditioning-simulator/source/browser-test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accd01-review-evidence
+          path: |
+            accd-review-*.png
+            air-conditioning-simulator/index.html
+          retention-days: 14
