@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceMethod SCS-01 | Free Training Workbench V12</title>
+<style>
+:root{--bg-app:#070B12;--bg-panel:#0D1420;--bg-sub:#111A29;--bg-input:#090F18;--border:#1C2B42;--cyan:#00E5FF;--amber:#FFB300;--red:#FF3B30;--green:#10B981;--white:#F8FAFC;--muted:#94A3B8;--dim:#64748B;--mono:"JetBrains Mono",Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg-app);color:var(--white);font:13px/1.4 var(--sans);min-height:100vh}
+button,select{font:inherit}button{cursor:pointer;color:var(--white);background:#142235;border:1px solid #2b405a;border-radius:5px;padding:7px 10px;font-weight:650}button:hover:not(:disabled){border-color:var(--cyan);background:#193047}button:disabled{opacity:.4;cursor:not-allowed}button.primary{color:var(--cyan);border-color:var(--cyan);background:#06303c}button.good{color:#34d399;border-color:var(--green);background:#092b27}button.warn{color:var(--amber);border-color:var(--amber);background:#30240c}select{width:100%;background:var(--bg-input);color:var(--white);border:1px solid #30445d;border-radius:5px;padding:7px 8px;min-width:0}select:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;background:linear-gradient(180deg,#101a2a,#090e17);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;min-width:205px}.logo{width:42px;height:42px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:16px;box-shadow:0 0 13px #00e5ff33}.brandname{font-size:20px;font-weight:850;font-style:italic;letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px;font-weight:700}.title{text-align:center;flex:1;min-width:260px}.title h1{font-size:17px;margin:0;font-weight:750}.tagline{font-size:10px;color:var(--muted);letter-spacing:.5px}.tagline b{color:var(--amber);letter-spacing:1px}.head-actions{display:flex;align-items:center;gap:7px}.stagebadge{border:1px solid #08778a;color:var(--cyan);padding:6px 8px;border-radius:5px;font:10px var(--mono);white-space:nowrap}
+.workstation{max-width:1900px;margin:auto;padding:9px;display:grid;grid-template-columns:minmax(260px,.92fr) minmax(430px,1.45fr) minmax(340px,1.25fr);gap:9px;align-items:stretch}
+.panel{background:var(--bg-panel);border:1px solid var(--border);border-radius:7px;overflow:hidden;min-width:0;box-shadow:0 3px 12px #0003}.panelhead{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#111b2b;border-bottom:1px solid var(--border);font-size:11px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}.panelhead .ico{color:var(--cyan);font-size:15px;margin-right:5px}.body{padding:9px 10px}.leftcol,.midcol,.rightcol{display:grid;gap:9px;align-content:start}.label{display:block;color:var(--muted);font-size:10px;font-weight:700;margin:5px 0 4px}.jobrow{display:flex;gap:6px;align-items:center}.jobrow select{flex:1;color:var(--cyan);font-family:var(--mono);font-weight:800}.navbtn{padding:5px 9px}.complaint{margin:9px 0 7px;padding:8px;background:var(--bg-sub);border-left:3px solid var(--amber);border-radius:4px;font-style:italic;font-size:12px}.symptoms{padding-left:17px;color:#cbd5e1;font-size:11px;margin:5px 0}.symptoms li{margin:3px 0}.meta{display:flex;justify-content:space-between;border-top:1px solid var(--border);margin-top:8px;padding-top:7px;color:var(--muted);font:10px var(--mono)}
+.stategrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.statebtn{padding:8px 3px;min-height:62px;background:#111b2a;color:var(--muted);border-color:#2b405a}.statebtn strong{display:block;font-size:10px}.statebtn small{font-size:9px;color:var(--dim)}.statebtn.active{color:var(--white);border-color:var(--cyan);background:#07303b;box-shadow:inset 0 0 12px #00e5ff20}.statebtn.active.crank{border-color:var(--amber);background:#30240d}.telemetry{display:grid;grid-template-columns:100px 1fr 92px;gap:8px;align-items:center;margin-top:8px;padding:7px;background:var(--bg-sub);border:1px solid var(--border);border-radius:6px}.gauge{width:92px;height:75px}.telemetrydata{display:grid;grid-template-columns:1fr auto;gap:3px 7px;font:10px var(--mono)}.telemetrydata span:nth-child(odd){color:var(--muted)}.telemetrydata strong{text-align:right}.lamps{display:grid;grid-template-columns:1fr 1fr;gap:5px}.lamp{background:#070d15;border:1px solid #26364b;border-radius:4px;text-align:center;padding:5px 2px;font-size:9px;color:#526174}.lamp.onred{color:var(--red);border-color:var(--red);background:#351311}.lamp.onamber{color:var(--amber);border-color:var(--amber);background:#33280e}.lamp.ongreen{color:var(--green);border-color:var(--green)}
+.schematicbox{padding:7px;background:#080f19}.schematic{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 48% 45%,#13243a,#080f19 76%);border-radius:4px}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.positive{stroke:var(--red)}.earth{stroke:#d7e0e9}.linwire{stroke:var(--cyan);stroke-width:3;stroke-dasharray:7 5}.component{fill:#111e2e;stroke:#8da8c0;stroke-width:1.6}.component2{fill:#0b1624;stroke:#56728d;stroke-width:1.4}.ctext{fill:#e7f0fa;font:11px var(--sans)}.ctextsmall{fill:#9fb2c7;font:9px var(--sans)}.node{fill:#0b1522;stroke:var(--amber);stroke-width:2.7;cursor:pointer}.node:hover{stroke:var(--cyan);stroke-width:4}.node.redprobe{stroke:var(--red);stroke-width:5;filter:drop-shadow(0 0 4px #ff3b30)}.node.blackprobe{stroke:#fff;stroke-width:5;filter:drop-shadow(0 0 4px #fff)}.nlabel{fill:#fff;font:10px var(--mono);pointer-events:none}.nsub{fill:#aabbd0;font:9px var(--sans);pointer-events:none}.nodehit{cursor:pointer}.flow{stroke:var(--amber);stroke-width:2.4;fill:none;stroke-dasharray:5 7;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}.schemlegend{display:flex;gap:12px;flex-wrap:wrap;padding:7px 10px;color:var(--muted);font-size:9px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.instrumenttabs{display:flex;gap:4px;flex-wrap:wrap;padding:7px 8px;border-bottom:1px solid var(--border)}.instrumenttabs button{font-size:10px;padding:6px 8px;flex:1;white-space:nowrap}.instrumenttabs button.active{border-color:var(--cyan);background:#07303b;color:var(--cyan)}.instrumentbody{padding:9px}.insttitle{font-size:11px;font-weight:800;color:var(--cyan);letter-spacing:.5px;margin-bottom:8px;text-transform:uppercase}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.control label{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}.readout{background:#050a11;border:1px solid #24536b;border-radius:6px;padding:10px 12px;margin-top:8px;text-align:right;color:#ffe19a;font:26px var(--mono);text-shadow:0 0 9px #ffb30033}.readout small{display:block;text-align:left;color:var(--muted);font:9px var(--sans);text-shadow:none;margin-bottom:3px}.readmeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:9px;margin:5px 1px}.full{width:100%;margin-top:7px}.scopearea{padding:8px;border-top:1px solid var(--border)}.scopehead{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:5px}.scopecanvas{width:100%;height:105px;display:block;background:#050a11;border:1px solid #253c53;border-radius:5px}.statusbox{background:#09121e;border:1px solid #263c53;border-radius:5px;padding:8px;color:#d5e2ee;font-size:10px}.statusbox strong{color:var(--cyan)}.linstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:7px}.linstats div{background:#09121e;border:1px solid #24374d;border-radius:4px;padding:6px}.linstats small{display:block;color:var(--muted);font-size:8px}.linstats b{font:11px var(--mono)}
+.workflowsteps{display:flex;gap:4px;flex-wrap:wrap;padding:8px}.step{border:1px solid #34465a;border-radius:20px;padding:5px 8px;font-size:9px;color:var(--muted)}.step.current{background:#06313d;border-color:var(--cyan);color:var(--cyan)}.guidance{margin:0 8px 8px;padding:7px;background:#091724;border:1px solid #1c4051;border-radius:5px;font-size:10px;color:#cbd5e1}.guidance b{color:var(--cyan)}
+.bottomgrid{grid-column:1/3;display:grid;grid-template-columns:1fr;gap:9px}.repairpanel{grid-column:3}.tablewrap{overflow:auto}.evidencetable{width:100%;border-collapse:collapse;min-width:720px;font-size:10px}.evidencetable th,.evidencetable td{padding:6px 7px;border-bottom:1px solid #26364a;text-align:left;white-space:nowrap}.evidencetable th{color:var(--muted);font-size:9px;background:#0b1420}.evidencetable td{font-family:var(--mono);font-size:9px}.evidencetable select{font-size:9px;padding:3px;min-width:125px}.count{font:9px var(--mono);color:var(--cyan)}.repairgrid{display:grid;gap:7px}.check{display:flex;align-items:flex-start;gap:7px;margin:5px 0;font-size:9px;color:#d5e0eb}.check i{font-style:normal;color:var(--green);font-size:13px}.check.pending i{color:var(--amber)}.footer{text-align:center;color:var(--dim);font-size:9px;padding:8px 12px}
+@media(max-width:1180px){.workstation{grid-template-columns:minmax(250px,.9fr) minmax(380px,1.3fr)}.rightcol{grid-column:1/3;grid-template-columns:1fr 1fr}.repairpanel{grid-column:1/3}.bottomgrid{grid-column:1/3}}
+@media(max-width:720px){.topbar{padding:8px}.title{text-align:left;order:3;flex-basis:100%}.title h1{font-size:14px}.head-actions{margin-left:auto}.stagebadge{display:none}.workstation{display:flex;flex-direction:column;padding:6px}.rightcol{display:grid;grid-template-columns:1fr}.stategrid{grid-template-columns:repeat(2,1fr)}.telemetry{grid-template-columns:82px 1fr 75px}.gauge{width:78px}.panelhead{font-size:10px}.schematic{min-height:225px}.repairpanel{order:5}.bottomgrid{order:6}.readout{font-size:24px}}
+
+/* V4 refinement layer: clearer hierarchy, stronger mobile ergonomics and live-state feedback */
+:root{--bg-app:#e9eef3;--bg-panel:#ffffff;--bg-sub:#f1f5f8;--bg-input:#f8fafc;--border:#cbd5df;--white:#172536;--muted:#536579;--dim:#718096}
+body{background:linear-gradient(145deg,#edf2f6,#dfe7ee);color:#172536}
+.topbar{background:linear-gradient(110deg,#071321,#12283c);color:#f8fafc;box-shadow:0 3px 14px #12283c25}
+.brand small,.tagline{color:#b7c8d8}.workstation{gap:12px;padding:12px}
+.panel{background:#fff;border-color:#cbd5df;box-shadow:0 4px 16px #24384b12;border-radius:9px}
+.panelhead{background:linear-gradient(90deg,#f4f7fa,#eaf0f5);color:#172536;border-bottom-color:#d5dee7}
+.body{color:#24364a}.complaint{background:#fff8e8;color:#27384b;border-left-color:#d58b00}
+.symptoms{color:#34475b}.meta{border-color:#dce4eb;color:#617386}
+.statebtn{background:#f5f8fb;color:#526579;border-color:#c8d4df}.statebtn small{color:#718096}.statebtn.active{background:#e4f8fb;color:#07566a;border-color:#009db5;box-shadow:inset 0 0 0 1px #009db522}.statebtn.active.crank{background:#fff3dc;color:#805100;border-color:#d58b00}
+.telemetry{background:#f5f8fb;border-color:#d5dee7}.telemetrydata{color:#24364a}.telemetrydata span:nth-child(odd){color:#65788c}
+.schematicbox{background:#07111d}.schematic{min-height:320px}.schemlegend{color:#586b7f;background:#f7f9fb;border-top:1px solid #dce4eb}
+.instrumenttabs{background:#f7f9fb;border-color:#dce4eb}.instrumenttabs button{background:#edf2f6;color:#354a60;border-color:#cbd6e0}.instrumenttabs button.active{background:#dff7fb;color:#006477;border-color:#009db5}
+.instrumentbody{color:#26394d}.control label{color:#5c7085}.statusbox{background:#f3f7fa;color:#30455a;border-color:#d4dee7}.linstats div{background:#fff;border-color:#d8e1e9}.linstats small{color:#61758a}.workflowsteps{background:#fff}.step{border-color:#cbd6e0;color:#617386}.step.current{background:#e2f8fb;border-color:#009db5;color:#006477}.guidance{background:#eff8fb;border-color:#c5e5ec;color:#334b5d}.guidance b{color:#006f83}
+.evidencetable th{background:#edf2f6;color:#526579}.evidencetable td{color:#26394d}.evidencetable th,.evidencetable td{border-color:#dce4eb}.repairgrid{color:#26394d}.footer{color:#617386}
+.probe-readout{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:#eaf5f8;border:1px solid #c3e2e9;border-radius:6px;color:#29475a;font-size:10px;margin:0 0 7px}.probe-readout strong{font-family:var(--mono);color:#006c80}.probe-readout .probe-pair{display:flex;gap:10px;flex-wrap:wrap}
+.state-ribbon{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 12px;background:#fff;border-bottom:1px solid #d4dee7;color:#50657a;font:10px var(--mono)}.state-ribbon strong{color:#08788b}.state-ribbon .live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px #10b98122}
+.node.redprobe{stroke:#ff3b30;stroke-width:5.5}.node.blackprobe{stroke:#fff;stroke-width:5.5}.node{stroke-width:3}.flow{opacity:.22}.flow.activeflow{opacity:1;stroke-width:3.2}
+button{transition:background .15s,border-color .15s,transform .15s}button:active:not(:disabled){transform:translateY(1px)}
+@media(max-width:1180px){.workstation{grid-template-columns:minmax(250px,.9fr) minmax(380px,1.3fr)}.rightcol{grid-column:1/3;grid-template-columns:1fr 1fr}.repairpanel{grid-column:1/3}.bottomgrid{grid-column:1/3}}
+@media(max-width:720px){.state-ribbon{font-size:9px}.workstation{padding:7px;gap:8px}.panelhead{padding:9px 10px}.schematic{min-height:245px}.schematicbox{overflow-x:auto}.schematic{min-width:600px}.probe-readout{align-items:flex-start;flex-direction:column}.stategrid{gap:7px}.statebtn{min-height:56px}.instrumenttabs button{flex:1 1 30%;min-height:36px}.readout{font-size:23px}.evidencetable{min-width:680px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+
+<style id="scs01-v2-visual-overrides">
+/* V2: visual direction taken from the supplied mobile screen recording. */
+:root{--bg-app:#eef2f6;--bg-panel:#ffffff;--bg-sub:#f4f7fa;--bg-input:#ffffff;--border:#d7e0e9;--white:#172334;--muted:#607184;--dim:#8190a0;--cyan:#1769d2;--amber:#c27a08;--red:#d52e36;--green:#16845b}
+body{background:#edf1f5;color:#172334;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.topbar{background:#fff;border-bottom:1px solid #d8e1e9;color:#172334;box-shadow:0 2px 8px #24384d0b}
+.logo{border-color:#1769d2;color:#1769d2;box-shadow:none}.brand small,.tagline{color:#68798a}.tagline b{color:#b97708}.stagebadge{border-color:#b8cce2;color:#1769d2}
+.panel{background:#fff;border-color:#d8e1e9;box-shadow:0 2px 8px #24384d0b}.panelhead{background:#f5f8fb;border-color:#d8e1e9;color:#25364a}
+.complaint,.guidance,.statusbox{background:#f7f9fc;color:#34465a;border-color:#dbe4ed}.symptoms{color:#43566a}.meta{border-color:#e1e7ed;color:#607184}
+button{color:#24364a;background:#f7f9fc;border-color:#ccd7e2}button:hover:not(:disabled){background:#eaf2fb;border-color:#1769d2}button.primary{color:#145bb4;border-color:#1769d2;background:#edf5ff}button.good{color:#13724f;border-color:#16845b;background:#eef9f4}button.warn{color:#9b6108;border-color:#c27a08;background:#fff7e8}select{background:#fff;color:#24364a;border-color:#cbd6e1}
+.statebtn{background:#f5f7fa;color:#526477;border-color:#d2dce6}.statebtn small{color:#7d8c9b}.statebtn.active{background:#eaf2ff;border-color:#2768d0;color:#174f9c;box-shadow:inset 0 0 0 1px #2768d020}.statebtn.active.crank{background:#fff5df;border-color:#c27a08;color:#915b06}
+.telemetry{background:#f7f9fc;border-color:#dce4ec}.telemetrydata span:nth-child(odd){color:#617286}.lamp{background:#f7f9fc;border-color:#d7e0e9;color:#8a98a6}.lamp.onred{background:#fff0ef}.lamp.onamber{background:#fff7e8}.lamp.ongreen{background:#edf9f3}
+/* Keep the circuit itself dark, as in the reference recording, for contrast and electrical colour coding. */
+.schematicbox{background:#fff;padding:9px}.schematic{background:#080f19;border:1px solid #1b2a3b;box-shadow:inset 0 0 25px #0004}.schemlegend{color:#607184}.workflowsteps{background:#fff}.step{border-color:#d1dbe5;color:#607184}.step.current{background:#eaf4ff;border-color:#1769d2;color:#145bb4}
+.instrumenttabs{background:#fff;border-color:#e0e6ed}.instrumenttabs button{background:#f5f8fb;color:#536579;border-color:#d5dfe8}.instrumenttabs button.active{background:#eaf4ff;color:#145bb4;border-color:#1769d2}.instrumentbody{background:#fff}.insttitle{color:#145bb4}.readout{background:#07111d;border-color:#31506c;color:#ffe19a}.readmeta{color:#617286}.scopearea{border-color:#e0e6ed}.linstats div{background:#f6f9fc;border-color:#dbe4ed}.linstats small{color:#64768a}.linstats b{color:#1d344a}
+.evidencetable th{background:#f3f6f9;color:#526579}.evidencetable th,.evidencetable td{border-color:#e0e6ed}.evidencetable td{color:#304257}.check{color:#34465a}.footer{color:#738295}
+@media(max-width:720px){
+ body{background:#f0f3f6}.topbar{padding:9px 12px}.brand{min-width:0}.brandname{font-size:18px}.workstation{gap:9px;padding:8px}.leftcol,.midcol,.rightcol{gap:9px}.stategrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.statebtn{min-height:48px;padding:7px 5px}.statebtn strong{font-size:11px}.statebtn small{font-size:9px}.telemetry{grid-template-columns:76px 1fr 72px;gap:6px}.gauge{width:74px;height:68px}.schematicbox{padding:7px}.schematic{width:100%;min-height:0;height:auto;touch-action:manipulation}.schemlegend{font-size:10px;padding:8px 4px}.panelhead{font-size:11px;padding:9px 11px}.body{padding:10px}.instrumenttabs button{font-size:10px;padding:8px 5px}.instrumentbody{padding:11px}.readout{font-size:28px}.controls{gap:9px}.control label{font-size:11px}.workflowsteps{gap:5px}.step{font-size:10px;padding:6px 9px}.repairpanel{order:6}.bottomgrid{order:5}.evidencetable{min-width:690px}
+}
+@media(min-width:721px){.workstation{grid-template-columns:minmax(270px,.88fr) minmax(460px,1.45fr) minmax(350px,1.12fr);gap:12px;padding:14px}.panel{border-radius:9px}.schematic{max-height:560px}}
+</style>
+
+<style id="tracemethod-v4-dark-identity">
+:root{--bg-app:#050a12;--bg-panel:#0b1421;--bg-sub:#101c2b;--bg-input:#07101b;--border:#20334a;--white:#edf6ff;--muted:#9aadc1;--dim:#687f98;--cyan:#00d9f5;--amber:#ffb52e;--red:#ff4545;--green:#24d18a}
+body{background:radial-gradient(ellipse at 50% -20%,#14253a 0,#050a12 58%);color:var(--white)}
+.topbar{background:linear-gradient(105deg,#07111e,#0c1b2d 55%,#07111e);border-bottom:1px solid #203c56;color:#f4f9ff}.logo{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px #00d9f533}.brandname{color:#f5faff}.brand small,.tagline{color:#9db2c8}.tagline b{color:var(--amber)}.stagebadge{border-color:#126b7c;color:var(--cyan)}
+.state-ribbon{background:#08111d;border-color:#1b3047;color:#9eb2c7}.state-ribbon strong{color:var(--cyan)}
+.panel{background:linear-gradient(180deg,#0d1826,#0a1320);border-color:#1d3047;box-shadow:0 5px 18px #0005}.panelhead{background:linear-gradient(90deg,#132238,#0d1928);border-color:#20334a;color:#e9f4ff}.body,.instrumentbody,.repairgrid,.check{color:#dce8f4}.complaint,.guidance,.statusbox{background:#0b1b2a;color:#d4e4f2;border-color:#1d4055}.symptoms{color:#c4d3e2}.meta{border-color:#20334a;color:#91a7bc}
+button{color:#dceafa;background:#132338;border-color:#2a4560}button:hover:not(:disabled){background:#19334c;border-color:var(--cyan)}button.primary{color:var(--cyan);border-color:#087b90;background:#082a37}button.good{color:#42dca0;border-color:#16845b;background:#092b27}button.warn{color:var(--amber);border-color:#946817;background:#30240d}select{background:#07111d;color:#eaf4ff;border-color:#304a64}
+.statebtn{background:#101d2d;color:#9eb1c5;border-color:#2a4058}.statebtn small{color:#8297ad}.statebtn.active{background:#07303b;color:#eafaff;border-color:var(--cyan);box-shadow:inset 0 0 14px #00d9f51a}.statebtn.active.crank{background:#34270e;color:#fff0c8;border-color:var(--amber)}.telemetry{background:#0a1725;border-color:#20364d}.telemetrydata span:nth-child(odd){color:#9aadc1}.lamp{background:#07111d;border-color:#263b52;color:#71859a}.lamp.onred{background:#351311}.lamp.onamber{background:#33280e}.lamp.ongreen{background:#092b27}
+.schematicbox{background:#050b14;padding:9px}.schematic{background:radial-gradient(ellipse at 48% 45%,#142942,#060d17 78%);border:1px solid #20364d;box-shadow:inset 0 0 28px #0007}.schemlegend{background:#091421;color:#9aadc1;border-color:#1d3047}.instrumenttabs{background:#0a1421;border-color:#20334a}.instrumenttabs button{background:#101d2d;color:#aabdd0;border-color:#2a4058}.instrumenttabs button.active{background:#07303b;color:var(--cyan);border-color:var(--cyan)}.instrumentbody{background:#0b1421}.control label,.readmeta{color:#9aadc1}.readout{background:#030810;border-color:#24536b;color:#ffe19a}.scopearea{border-color:#20334a}.linstats div{background:#081421;border-color:#20364d}.linstats small{color:#91a7bc}.linstats b{color:#e3effa}.workflowsteps{background:#0b1421}.step{border-color:#2b4058;color:#91a7bc}.step.current{background:#07303b;border-color:var(--cyan);color:var(--cyan)}.evidencetable th{background:#101c2a;color:#a4b8cc}.evidencetable td{color:#d4e1ee}.evidencetable th,.evidencetable td{border-color:#20334a}.footer{color:#72879d}
+.probe-readout{background:#081b29;border-color:#1b5265;color:#b9d1df}.probe-readout strong{color:var(--cyan)}
+.module-inspector{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 11px;background:linear-gradient(100deg,#0b1b2a,#102238);border:1px solid #21445b;border-top:0;color:#e5f2fc}.module-inspector>div:first-child{display:grid;gap:2px;min-width:0}.inspector-kicker{font:9px var(--mono);letter-spacing:1px;color:var(--cyan)}#moduleName{font-size:12px}#moduleDescription{font-size:10px;color:#9eb4c9}.module-live{text-align:right;min-width:115px;border-left:1px solid #29435a;padding-left:10px}.module-live small{display:block;color:#829bb2;font-size:8px}.module-live b{font:10px var(--mono);color:var(--amber)}
+.module-hit{fill:#00d9f5;fill-opacity:.001;stroke:#00d9f5;stroke-opacity:0;stroke-width:2;stroke-dasharray:5 4;cursor:pointer;transition:fill-opacity .15s,stroke-opacity .15s}.module-hit:hover{fill-opacity:.08;stroke-opacity:.7}.module-hit.selected{fill-opacity:.09;stroke-opacity:1;stroke:var(--cyan);filter:drop-shadow(0 0 4px #00d9f5)}
+.flow{opacity:0;stroke-dasharray:7 9;stroke-width:3;animation:flow 1s linear infinite}.flow.activeflow{opacity:.95}.flow-crank{stroke:var(--amber)}.flow-charge{stroke:var(--green)}.flow-lin{stroke:var(--cyan)}.flow-earth{stroke:#d7e4f0}.footer{padding:10px}
+@media(max-width:720px){.module-inspector{align-items:flex-start;flex-direction:column}.module-live{border-left:0;border-top:1px solid #29435a;padding:6px 0 0;text-align:left;width:100%}.schematic{min-width:600px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+
+
+<style id="tracemethod-v5-dark-workstation">
+:root{
+ --bg-app:#050a12;--bg-panel:#0b1421;--bg-sub:#101c2b;--bg-input:#07101b;
+ --border:#20334a;--white:#edf6ff;--muted:#9aadc1;--dim:#687f98;
+ --cyan:#00d9f5;--amber:#ffb52e;--red:#ff4545;--green:#24d18a;
+}
+html,body{background:#050a12!important;color:#edf6ff!important}
+body{background:radial-gradient(ellipse at 50% -20%,#14253a 0,#050a12 58%)!important}
+.topbar{background:linear-gradient(105deg,#07111e,#0c1b2d 55%,#07111e)!important;color:#f4f9ff!important;border-color:#203c56!important}
+.panel{background:linear-gradient(180deg,#0d1826,#0a1320)!important;border-color:#1d3047!important;box-shadow:0 5px 18px #0005!important}
+.panelhead{background:linear-gradient(90deg,#132238,#0d1928)!important;color:#e9f4ff!important;border-color:#20334a!important}
+.body,.instrumentbody,.repairgrid,.check{color:#dce8f4!important}
+.complaint,.guidance,.statusbox{background:#0b1b2a!important;color:#d4e4f2!important;border-color:#1d4055!important}
+.symptoms{color:#c4d3e2!important}
+.state-ribbon,.workflowsteps,.instrumenttabs{background:#081421!important;color:#9eb2c7!important;border-color:#20334a!important}
+.statebtn{background:#101d2d!important;color:#9eb1c5!important;border-color:#2a4058!important}
+.statebtn small{color:#8297ad!important}
+.statebtn.active{background:#07303b!important;color:#eafaff!important;border-color:var(--cyan)!important}
+.statebtn.active.crank{background:#34270e!important;color:#fff0c8!important;border-color:var(--amber)!important}
+.telemetry{background:#0a1725!important;border-color:#20364d!important}
+.telemetrydata{color:#e3effa!important}.telemetrydata span:nth-child(odd){color:#9aadc1!important}
+.lamp{background:#07111d!important;border-color:#263b52!important;color:#71859a!important}
+.lamp.onred{background:#351311!important;color:#ff7770!important;border-color:#ff4545!important}
+.lamp.onamber{background:#33280e!important;color:#ffcf70!important;border-color:#ffb52e!important}
+.lamp.ongreen{background:#092b27!important;color:#56e6ae!important;border-color:#24d18a!important}
+.schematicbox{background:#050b14!important;border:1px solid #1d3047!important}
+.schematic{background:radial-gradient(ellipse at 48% 45%,#142942,#060d17 78%)!important;border:1px solid #20364d!important;min-width:0!important}
+.schemlegend{background:#091421!important;color:#9aadc1!important;border-color:#1d3047!important}
+.instrumenttabs button{background:#101d2d!important;color:#aabdd0!important;border-color:#2a4058!important}
+.instrumenttabs button.active{background:#07303b!important;color:var(--cyan)!important;border-color:var(--cyan)!important}
+.instrumentbody{background:#0b1421!important}.control label,.readmeta{color:#9aadc1!important}
+.readout{background:#030810!important;border-color:#24536b!important;color:#ffe19a!important}
+.scopearea{background:#091421!important;border-color:#20334a!important}
+.linstats div{background:#081421!important;border-color:#20364d!important}
+.linstats small{color:#91a7bc!important}.linstats b{color:#e3effa!important}
+.step{background:#0b1421!important;border-color:#2b4058!important;color:#91a7bc!important}
+.step.current{background:#07303b!important;border-color:var(--cyan)!important;color:var(--cyan)!important}
+.evidencetable th{background:#101c2a!important;color:#a4b8cc!important}
+.evidencetable td{color:#d4e1ee!important}
+.evidencetable th,.evidencetable td{border-color:#20334a!important}
+button{color:#dceafa!important;background:#132338!important;border-color:#2a4560!important}
+button:hover:not(:disabled){background:#19334c!important;border-color:var(--cyan)!important}
+button.primary{color:var(--cyan)!important;border-color:#087b90!important;background:#082a37!important}
+button.good{color:#42dca0!important;border-color:#16845b!important;background:#092b27!important}
+select{background:#07111d!important;color:#eaf4ff!important;border-color:#304a64!important}
+.probe-readout{background:#0b1b2a!important;border-color:#1d4055!important;color:#cde0ef!important}
+.probe-readout strong{color:var(--cyan)!important}
+.module-inspector{background:linear-gradient(100deg,#0b1b2a,#102238)!important;border-color:#21445b!important;color:#e5f2fc!important}
+.module-description,.module-live small{color:#9eb4c9!important}
+.module-hit{fill:#00d9f5;fill-opacity:.025;stroke:#00d9f5;stroke-opacity:.12;stroke-width:1.5;cursor:pointer;pointer-events:all}
+.module-hit:hover,.module-hit:focus{fill-opacity:.11;stroke-opacity:.8;stroke:var(--cyan)}
+.module-hit.selected{fill-opacity:.13;stroke-opacity:1;stroke:var(--cyan);stroke-width:2.5;filter:drop-shadow(0 0 5px #00d9f5)}
+.flow{opacity:0;stroke-dasharray:7 9;stroke-width:3;animation:tmFlow 1.05s linear infinite;pointer-events:none}
+.flow.activeflow{opacity:.95}
+.flow-crank{stroke:var(--amber)}.flow-charge{stroke:var(--green)}.flow-lin{stroke:var(--cyan)}.flow-earth{stroke:#d7e4f0}
+@keyframes tmFlow{to{stroke-dashoffset:-32}}
+.module-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px;background:#081421;border-top:1px solid #1d3047}
+.module-picker button{min-height:38px;padding:6px 7px;font-size:10px;text-align:left;border-radius:5px;background:#0e1c2c;border-color:#29445f;color:#c7d8e8}
+.module-picker button:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-right:6px;box-shadow:0 0 0 2px #ffffff0c}
+.module-picker button.active{border-color:var(--cyan);background:#07303b;color:#eafaff;box-shadow:inset 0 0 0 1px #00d9f522}
+.module-picker button.active:before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.tm-gauge{width:110px;height:85px;display:block;overflow:visible}
+.tm-gauge text{font-family:var(--mono)}
+.gauge-face{fill:#07111d;stroke:#2c4863;stroke-width:1.5}
+.gauge-tick{stroke:#9ab0c6;stroke-width:1.4}
+.gauge-number{fill:#91a7bc;font-size:7px}
+.gauge-title{fill:#00d9f5;font-size:7px;letter-spacing:1px}
+.gauge-needle{stroke:#ffb52e;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 3px #ffb52e88)}
+.gauge-hub{fill:#eaf6ff;stroke:#00d9f5;stroke-width:1.5}
+.gauge-digital{fill:#eaf6ff;font-size:8px;font-weight:bold}
+@media(max-width:720px){
+ .workstation{padding:6px!important;gap:8px!important}
+ .schematicbox{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+ .schematic{width:100%!important;min-width:560px!important;min-height:0!important;height:auto!important}
+ .module-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .module-picker button{min-height:42px;font-size:11px}
+ .module-inspector{align-items:flex-start;flex-direction:column}
+ .module-live{border-left:0;border-top:1px solid #29435a;padding:6px 0 0;text-align:left;width:100%}
+ .instrumenttabs button{flex:1 1 30%;min-height:40px}
+ .stategrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .telemetry{grid-template-columns:110px minmax(110px,1fr);gap:7px}
+ .telemetry .lamps{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .telemetry .lamps .lamp{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.flow{animation:none!important}}
+</style>
+
+
+<style id="tracemethod-v6-central-speedometer">
+.telemetry{grid-template-columns:minmax(150px,220px) minmax(150px,1fr) minmax(170px,1.1fr)!important;align-items:center!important;gap:14px!important}
+.tm-speedometer{display:flex;align-items:center;justify-content:center;min-width:0;padding:5px 0}
+.tm-speed-svg{display:block;width:min(100%,220px);height:auto;overflow:visible}
+.telemetrydata{display:grid;grid-template-columns:1fr auto;align-content:center;gap:8px 10px}
+.telemetrydata span{font-size:11px;letter-spacing:.2px}
+.telemetrydata strong{font-size:13px;text-align:right;white-space:nowrap}
+.lamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lamp{min-height:34px;display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){
+ .telemetry{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ .tm-speed-svg{width:min(100%,250px)}
+ .telemetrydata{grid-template-columns:1fr auto;width:100%;padding:5px 7px}
+ .lamps{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+ .lamp{font-size:9px;min-height:38px;padding:4px 2px}
+}
+</style>
+
+
+<style id="tracemethod-v7-dial-finish">
+.tm-speedometer{padding:2px 0 7px}
+.tm-speed-svg{width:min(100%,285px);filter:drop-shadow(0 8px 18px #0008)}
+.telemetry{grid-template-columns:minmax(0,1.15fr) minmax(145px,1fr) minmax(145px,1fr)!important}
+@media(max-width:760px){
+ .tm-speed-svg{width:min(100%,300px)}
+ .tm-speedometer{padding:4px 0 8px}
+}
+</style>
+
+
+<style id="tracemethod-v8-live-speed-instrument">
+.tm-speedometer{width:100%;display:flex;justify-content:center;align-items:center}
+.tm-speed-svg{width:min(100%,320px)!important;max-width:320px}
+.tm-speed-control{width:min(100%,390px);margin:0 auto 12px;padding:10px 12px 8px;background:#071421;border:1px solid #203b52;border-radius:8px}
+.tm-speed-control label{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#9eb5c9;font-size:10px;font-weight:800;letter-spacing:1px}
+.tm-speed-control label strong{color:#e9faff;font-family:var(--mono);font-size:12px;letter-spacing:0}
+.tm-speed-control input{display:block;width:100%;height:24px;margin:8px 0 3px;accent-color:#00d9f5;cursor:pointer;touch-action:pan-y}
+.tm-speed-hints{display:flex;justify-content:space-between;color:#68849a;font-size:8px;font-weight:700;letter-spacing:.6px}
+.tm-speedometer .tm-speed-svg{overflow:visible}
+@media(max-width:760px){.tm-speed-control{width:100%;}.tm-speed-control input{height:30px}}
+</style>
+
+
+<style id="tracemethod-v10-odometer">
+.tm-odometer{width:min(100%,430px);margin:0 auto 12px;padding:10px 12px 9px;border:1px solid #24445c;border-radius:8px;background:linear-gradient(180deg,#071421,#030a12);box-shadow:inset 0 1px 0 #ffffff0a,0 4px 12px #0005}
+.tm-odo-title{display:flex;justify-content:space-between;gap:8px;color:#6fdff2;font-size:9px;font-weight:800;letter-spacing:1.1px}
+.tm-odo-title span{color:#71899e;font-size:8px}
+.tm-odo-readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tm-odo-readings>div{min-width:0;padding:7px 8px;border:1px solid #1d3548;border-radius:5px;background:#020810}
+.tm-odo-readings small{display:block;color:#8199ad;font-size:8px;font-weight:700;letter-spacing:.7px;margin-bottom:4px}
+.tm-odo-readings strong{display:block;color:#e9faff;font-family:var(--mono);font-size:clamp(14px,3.3vw,19px);letter-spacing:1px;text-shadow:0 0 8px #00d9f533;white-space:nowrap}
+.tm-odo-readings em{font-style:normal;color:#00d9f5;font-size:10px;letter-spacing:0}
+.tm-odo-controls{display:flex;gap:7px;margin-top:8px}
+.tm-odo-controls button{min-height:37px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.5px}
+.tm-odo-controls #tmDriveToggle{flex:1}
+.tm-odo-message{margin-top:7px;color:#8299ad;font-size:9px;line-height:1.4}
+@media(max-width:760px){.tm-odometer{width:100%}.tm-odo-controls button{min-height:42px}.tm-odo-title{font-size:8px}}
+</style>
+
+
+<style id="tracemethod-v11-integrated-cluster">
+.tm-cluster{display:block!important;width:100%;min-width:0;margin-top:9px;padding:14px;border:1px solid #24445d;border-radius:9px;background:linear-gradient(145deg,#0b1b2a 0%,#07121e 62%,#050d17 100%);box-shadow:inset 0 1px 0 #ffffff0b,0 7px 20px #0005}
+.tm-cluster-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(240px,.95fr);gap:15px;align-items:stretch}
+.tm-cluster-dial{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 10px 10px;border:1px solid #203c53;border-radius:8px;background:radial-gradient(ellipse at 50% 35%,#10283b,#06111c 76%)}
+.tm-speedometer{width:100%;display:flex;justify-content:center;align-items:center;padding:0!important}
+.tm-speed-svg{display:block;width:min(100%,330px)!important;max-width:330px;height:auto;filter:drop-shadow(0 8px 18px #0008)}
+.tm-speed-control{width:min(100%,390px);margin:3px auto 0!important;padding:10px 12px 8px;background:#071421;border:1px solid #203b52;border-radius:8px}
+.tm-speed-control label{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#9eb5c9;font-size:10px;font-weight:800;letter-spacing:1px}
+.tm-speed-control label strong{color:#e9faff;font-family:var(--mono);font-size:12px;letter-spacing:0}
+.tm-speed-control input{display:block;width:100%;height:28px;margin:8px 0 3px;accent-color:#00d9f5;cursor:pointer;touch-action:pan-y}
+.tm-speed-hints{display:flex;justify-content:space-between;gap:4px;color:#68849a;font-size:8px;font-weight:700;letter-spacing:.5px}
+.tm-cluster-side{min-width:0;display:flex;flex-direction:column;gap:10px}
+.tm-cluster-brand{display:flex;flex-direction:column;gap:3px;padding:5px 2px 9px;border-bottom:1px solid #24445d;color:#00d9f5;font-size:13px;font-weight:900;letter-spacing:2px}
+.tm-cluster-brand span{color:#8ba4b9;font-size:8px;letter-spacing:1.3px}
+.tm-odo{width:100%;margin:0;padding:11px;border:1px solid #24445c;border-radius:8px;background:linear-gradient(180deg,#071421,#030a12);box-shadow:inset 0 1px 0 #ffffff0a}
+.tm-odo-heading{display:flex;justify-content:space-between;gap:8px;color:#6fdff2;font-size:10px;font-weight:800;letter-spacing:1.1px}
+.tm-odo-heading span{color:#71899e;font-size:8px}
+.tm-odo-readings{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.tm-odo-readings>div{min-width:0;padding:9px 7px;border:1px solid #1d3548;border-radius:5px;background:#020810}
+.tm-odo-readings small{display:block;color:#8199ad;font-size:8px;font-weight:700;letter-spacing:.55px;margin-bottom:5px}
+.tm-odo-readings strong{display:block;color:#e9faff;font-family:var(--mono);font-size:clamp(13px,2vw,18px);letter-spacing:.5px;white-space:nowrap}
+.tm-odo-readings em{font-style:normal;color:#00d9f5;font-size:10px;letter-spacing:0}
+.tm-odo-controls{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:9px}
+.tm-odo-controls button{min-height:39px;padding:7px 11px;font-size:9px;font-weight:800;letter-spacing:.5px}
+.tm-odo-message{margin-top:8px;color:#8299ad;font-size:9px;line-height:1.45}
+.tm-live-values{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tm-live-values>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px;border:1px solid #20394f;border-radius:6px;background:#081522}
+.tm-live-values span{color:#829bb0;font-size:8px;font-weight:800;letter-spacing:.65px}
+.tm-live-values strong{color:#e8f5ff;font:700 13px var(--mono);white-space:nowrap}
+.tm-warning-lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tm-warning-lamps .lamp{min-height:39px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}
+#stateMessage{padding:8px 10px;border:1px solid #20394f;border-radius:6px;background:#081522;color:#b7cada!important;font-size:10px}
+@media(max-width:760px){
+ .tm-cluster{padding:9px}
+ .tm-cluster-top{grid-template-columns:minmax(0,1fr);gap:10px}
+ .tm-cluster-dial{padding:8px 8px 10px}
+ .tm-speed-svg{width:min(100%,330px)!important}
+ .tm-cluster-side{gap:8px}
+ .tm-cluster-brand{font-size:12px}
+ .tm-odo-readings strong{font-size:clamp(13px,4vw,18px)}
+ .tm-odo-controls{grid-template-columns:1fr 1fr}
+ .tm-odo-controls button{min-height:43px}
+ .tm-live-values{grid-template-columns:1fr 1fr}
+ .tm-warning-lamps{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tm-warning-lamps .lamp{font-size:8px;min-height:42px;padding:4px 1px}
+}
+@media(max-width:360px){
+ .tm-odo-readings{grid-template-columns:1fr}
+ .tm-warning-lamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tm-speed-hints{font-size:7px}
+}
+</style>
+
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">TM</div><div><div class="brandname">TraceMethod</div><small>AUTOMOTIVE DIAGNOSTICS ACADEMY</small></div></div>
+ <div class="title"><h1>SCS-01 | 12V Starting &amp; Charging System Simulator — V4</h1><div class="tagline"><b>STOP GUESSING. START DIAGNOSING.</b> &nbsp; Trace the method. Prove the fault. Verify the repair.</div></div>
+ <div class="head-actions"><span class="stagebadge">FREE EDITION — INTERACTIVE CIRCUIT</span><button id="resetTop">↻ Reset Scenario</button></div>
+</header>
+<div class="state-ribbon"><span class="live-dot"></span><span>SIMULATION STATUS: <strong id="ribbonState">KEY OFF</strong></span><span>·</span><span>SELECTED JOB: <strong id="ribbonJob">JOB-101</strong></span><span>·</span><span>PROBES: <strong id="ribbonProbes">TP1 → TP2</strong></span><span>·</span><span>FREE TRAINING EDITION</span></div>
+<main class="workstation">
+ <div class="leftcol">
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">⌂</span>Vehicle / Job Information</span><span class="count">SCS-01</span></div>
+   <div class="body">
+    <div class="jobrow"><label for="jobSelect">Job card</label><select id="jobSelect"></select><button class="navbtn" id="prevJob" aria-label="Previous job">◀</button><button class="navbtn" id="nextJob" aria-label="Next job">▶</button></div>
+    <div class="label">CUSTOMER COMPLAINT</div><div class="complaint" id="complaint"></div>
+    <div class="label">INITIAL SYMPTOMS (OBSERVED)</div><ul class="symptoms" id="symptoms"></ul>
+    <div class="meta"><span>VEHICLE: REF-VEH-12V</span><span>4-CYL / 12V</span></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">◉</span>Operating State (Ignition / Load)</span></div>
+   <div class="body">
+    <div class="stategrid">
+     <button class="statebtn active" data-state="off"><strong>◯ KEY OFF</strong><small>Parasitic</small></button>
+     <button class="statebtn" data-state="koeo"><strong>◉ KEY ON</strong><small>KOEO</small></button>
+     <button class="statebtn crank" data-state="crank"><strong>ϟ CRANKING</strong><small>Starter active</small></button>
+     <button class="statebtn" data-state="run"><strong>⚙ ENGINE RUNNING</strong><small>Idle / charging</small></button>
+    </div>
+    <section class="tm-cluster" aria-label="TraceMethod integrated vehicle instrument cluster">
+     <div class="tm-cluster-top">
+      <div class="tm-cluster-dial">
+       <div class="tm-speedometer" aria-label="TraceMethod central road-speed instrument">
+        <svg class="tm-speed-svg" viewBox="0 0 220 190" role="img" aria-labelledby="tmSpeedTitle tmSpeedDesc">
+         <title id="tmSpeedTitle">TraceMethod road speed</title>
+         <desc id="tmSpeedDesc">Working digital and analogue speedometer, zero to one hundred and sixty miles per hour.</desc>
+         <defs>
+          <radialGradient id="tmSpeedFace" cx="48%" cy="42%" r="70%">
+           <stop offset="0" stop-color="#17364d"/><stop offset=".58" stop-color="#091a2a"/><stop offset="1" stop-color="#02070d"/>
+          </radialGradient>
+          <linearGradient id="tmSpeedMetal" x1="0" y1="0" x2="1" y2="1">
+           <stop offset="0" stop-color="#e9fcff"/><stop offset=".18" stop-color="#3a6d89"/><stop offset=".42" stop-color="#00d9f5"/><stop offset=".7" stop-color="#183c55"/><stop offset=".9" stop-color="#8defff"/><stop offset="1" stop-color="#19364b"/>
+          </linearGradient>
+          <filter id="tmDialGlow" x="-80%" y="-80%" width="260%" height="260%">
+           <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+         </defs>
+         <circle cx="110" cy="96" r="91" fill="#02060c" stroke="#1b3549" stroke-width="7"/>
+         <circle cx="110" cy="96" r="86" fill="url(#tmSpeedFace)" stroke="url(#tmSpeedMetal)" stroke-width="3.2"/>
+         <circle cx="110" cy="96" r="79" fill="none" stroke="#31536b" stroke-width="1.2"/>
+         <path d="M34 134 A84 84 0 1 1 186 134" fill="none" stroke="#29475e" stroke-width="5" stroke-linecap="round"/>
+         <path d="M34 134 A84 84 0 0 1 110 12" fill="none" stroke="#00d9f5" stroke-width="2.5" filter="url(#tmDialGlow)"/>
+         <g stroke-linecap="round">
+          <path d="M53.7 128.5L44.2 134" stroke="#e8f7ff" stroke-width="2.1"/>
+          <path d="M42.4 114.1L36.6 115.7M38.6 105.4L34.7 105.9M38.6 86.6L34.7 86.1M42.4 77.9L36.6 76.3" stroke="#7191a8" stroke-width="1.1"/>
+          <path d="M45 96H34M53.7 63.5L44.2 58M77.5 39.7L72 30.2M110 31V20M142.5 39.7L148 30.2M166.3 63.5L175.8 58M175 96H186M166.3 128.5L175.8 134" stroke="#e8f7ff" stroke-width="2.1"/>
+          <path d="M52.9 52.2L49.7 49.7M60.5 46.5L56.3 42.3M66.2 38.9L63.7 35.7M82.4 29.5L80.9 25.8M91.9 28.4L90.3 22.6M100.6 24.6L100.1 20.7M119.4 24.6L119.9 20.7M128.1 28.4L129.7 22.6M137.6 29.5L139.1 25.8M153.8 38.9L156.3 35.7M159.5 46.5L163.7 42.3M167.1 52.2L170.3 49.7M176.5 68.4L180.2 66.9M177.6 77.9L183.4 76.3M181.4 86.6L185.3 86.1M181.4 105.4L185.3 105.9M177.6 114.1L183.4 115.7M176.5 123.6L180.2 125.1" stroke="#7191a8" stroke-width=".8"/>
+         </g>
+         <g fill="#d8edf8" font-size="9.2" font-weight="700">
+          <text x="33.8" y="143" text-anchor="middle">0</text><text x="22" y="99" text-anchor="middle">20</text>
+          <text x="33.8" y="55" text-anchor="middle">40</text><text x="66" y="22.8" text-anchor="middle">60</text>
+          <text x="110" y="11" text-anchor="middle">80</text><text x="154" y="22.8" text-anchor="middle">100</text>
+          <text x="186.2" y="55" text-anchor="middle">120</text><text x="198" y="99" text-anchor="middle">140</text>
+          <text x="186.2" y="143" text-anchor="middle">160</text>
+         </g>
+         <circle cx="110" cy="96" r="58" fill="#061421" fill-opacity=".45" stroke="#24465e" stroke-width="1"/>
+         <circle cx="110" cy="96" r="53" fill="none" stroke="#0e2b40" stroke-width="1"/>
+         <text x="110" y="64" text-anchor="middle" fill="#00d9f5" font-size="8.5" font-weight="800" letter-spacing="2">TRACEMETHOD</text>
+         <text id="tmSpeedValue" x="110" y="111" text-anchor="middle" fill="#f5fbff" font-size="39" font-weight="800">0</text>
+         <text x="110" y="128" text-anchor="middle" fill="#b7d1e2" font-size="9.5" font-weight="700" letter-spacing="1.3">MPH (UK)</text>
+         <path id="tmSpeedNeedle" d="M110 96 L62.4 123.5" stroke="#ff4d58" stroke-width="2.5" stroke-linecap="round" filter="url(#tmDialGlow)"/>
+         <circle cx="110" cy="96" r="7.5" fill="#e8faff" stroke="#00d9f5" stroke-width="2.5" filter="url(#tmDialGlow)"/>
+         <circle cx="110" cy="96" r="2.3" fill="#17384d"/>
+         <rect x="70" y="139" width="80" height="17" rx="8.5" fill="#062b39" stroke="#00a9c7" stroke-width="1"/>
+         <text id="tmSpeedStatus" x="110" y="150.5" text-anchor="middle" fill="#70edff" font-size="7.2" font-weight="800" letter-spacing=".7">STATIONARY</text>
+        </svg>
+       </div>
+       <div class="tm-speed-control">
+        <label for="tmSpeedInput">VEHICLE SPEED SIMULATION <strong><output id="tmSpeedOutput">0 mph</output></strong></label>
+        <input id="tmSpeedInput" type="range" min="0" max="160" step="1" value="0" aria-label="Set simulated vehicle road speed in miles per hour"/>
+        <div class="tm-speed-hints"><span>STATIONARY</span><span>ROAD SPEED</span><span>160 MPH</span></div>
+       </div>
+      </div>
+      <div class="tm-cluster-side">
+       <div class="tm-cluster-brand">TRACEMETHOD <span>VEHICLE INSTRUMENTATION</span></div>
+       <div class="tm-odo" aria-label="Simulated odometer and trip meter">
+        <div class="tm-odo-heading">DIGITAL ODOMETER <span>SIMULATION</span></div>
+        <div class="tm-odo-readings">
+         <div><small>ODO · TOTAL DISTANCE</small><strong id="tmOdoTotal">000000.0 <em>mi</em></strong></div>
+         <div><small>TRIP · JOURNEY DISTANCE</small><strong id="tmOdoTrip">00000.0 <em>mi</em></strong></div>
+        </div>
+        <div class="tm-odo-controls">
+         <button type="button" id="tmDriveToggle" class="primary">▶ START DRIVE</button>
+         <button type="button" id="tmTripReset">RESET TRIP</button>
+        </div>
+        <div id="tmOdoMessage" class="tm-odo-message" role="status">Select ENGINE RUNNING, set a road speed and start the drive simulation.</div>
+       </div>
+       <div class="tm-live-values" aria-label="Live vehicle electrical telemetry">
+        <div><span>ENGINE RPM</span><strong id="rpm">0 rpm</strong></div>
+        <div><span>SYSTEM LOAD</span><strong id="load">0.8 A</strong></div>
+        <div><span>STARTER CURRENT</span><strong id="starterCurrent">0.0 A</strong></div>
+        <div><span>ALTERNATOR OUTPUT</span><strong id="altCurrent">0.0 A</strong></div>
+       </div>
+       <div class="tm-warning-lamps" aria-label="Vehicle warning indicators">
+        <div class="lamp onred" id="batteryLamp">▣ BAT</div><div class="lamp" id="oilLamp">◉ OIL</div>
+        <div class="lamp" id="absLamp">ABS</div><div class="lamp" id="engineLamp">⚙ ECU</div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <div class="label" id="stateMessage" style="margin-top:7px">Vehicle asleep. Key-off current monitoring is available.</div>
+   </div>
+  </section>
+ </div>
+
+ <div class="midcol">
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">ϟ</span>Electrical System Schematic — Interactive Test Points</span><span class="count">12V · 4-CYL · LIN</span></div>
+   <div class="schematicbox">
+    <svg class="schematic" viewBox="0 0 760 410" role="img" aria-label="Starting and charging circuit with selectable electrical test points">
+     <g>
+      <path class="wire positive" d="M118 104 H250 H390 H520 H670"/>
+      <path class="wire positive" d="M250 104 V160 H335 V224"/>
+      <path class="wire positive" d="M520 104 V158 H570 V225"/>
+      <path class="wire earth" d="M118 303 H250 H390 H520 H670"/>
+      <path class="wire earth" d="M335 268 V403 M570 268 V403"/>
+      <path class="linwire" d="M585 184 H670"/>
+      <path class="flow" d="M125 104 H660" id="flowPositive"/>
+      <rect class="component" x="65" y="140" width="105" height="130" rx="8"/>
+      <text class="ctext" x="117" y="176" text-anchor="middle" font-weight="bold">12V BATTERY</text><text x="117" y="205" fill="#ff3b30" font-size="22" text-anchor="middle">+</text><text x="117" y="241" fill="#f8fafc" font-size="22" text-anchor="middle">−</text><text class="ctextsmall" x="117" y="258" text-anchor="middle">60 Ah · lead acid</text>
+      <rect class="component" x="285" y="170" width="105" height="100" rx="7"/><text class="ctext" x="337" y="188" text-anchor="middle" font-weight="bold">STARTER</text><text class="ctextsmall" x="337" y="202" text-anchor="middle">SOLENOID</text><path d="M306 221h18l7-10 10 20 10-20 8 10h17" fill="none" stroke="#ffb300" stroke-width="2"/><circle cx="337" cy="247" r="15" fill="#091522" stroke="#00e5ff" stroke-width="2"/><text x="337" y="252" fill="#00e5ff" text-anchor="middle" font-size="15">M</text>
+      <rect class="component" x="520" y="174" width="100" height="96" rx="7"/><text class="ctext" x="570" y="190" text-anchor="middle" font-weight="bold">ALTERNATOR</text><text class="ctextsmall" x="570" y="204" text-anchor="middle">3-PHASE STATOR</text><g stroke="#e2edf7" stroke-width="2" fill="none"><path d="M545 224l8-13 8 13-8 13z M565 224l8-13 8 13-8 13z M585 224l8-13 8 13-8 13z"/></g><text class="ctextsmall" x="570" y="258" text-anchor="middle">6-diode bridge</text>
+      <rect class="component" x="650" y="142" width="95" height="77" rx="7"/><text class="ctext" x="697" y="171" text-anchor="middle" font-weight="bold">ECU</text><text class="ctextsmall" x="697" y="188" text-anchor="middle">Engine control</text><text class="ctextsmall" x="697" y="202" text-anchor="middle">LIN master</text>
+      <rect class="component2" x="445" y="72" width="78" height="25" rx="4"/><text class="ctextsmall" x="484" y="88" text-anchor="middle">MEGAFUSE</text>
+      <path d="M390 104 V72 H445" class="wire positive" stroke-width="3"/>
+      <text class="ctextsmall" x="193" y="88" text-anchor="middle">MAIN POSITIVE CABLE</text><text class="ctextsmall" x="190" y="325" text-anchor="middle">BODY / CHASSIS EARTH</text><text class="ctextsmall" x="390" y="325" text-anchor="middle">ENGINE EARTH STRAP</text><text class="ctextsmall" x="622" y="177" text-anchor="end" fill="#00e5ff">LIN BUS</text>
+      <path d="M570 270v33h-180" class="wire earth" stroke-width="3"/><path d="M390 303v12m-10 0h20m-17 5h14m-11 5h8" stroke="#cbd5e1" fill="none"/>
+      <path d="M250 303v12m-10 0h20m-17 5h14m-11 5h8" stroke="#cbd5e1" fill="none"/>
+      <path d="M118 270v33" class="wire earth" stroke-width="3"/>
+      <!-- Directional simulation overlays: paths illuminate according to operating state. -->
+      <path class="flow flow-crank" id="flowStarter" d="M125 104 H250 V160 H335 V224"/>
+      <path class="flow flow-charge" id="flowCharge" d="M570 174 V104 H520 H390 H250 H125"/>
+      <path class="flow flow-lin" id="flowLin" d="M585 184 H670"/>
+      <path class="flow flow-earth" id="flowEarth" d="M335 268 V403 H250 H118"/>
+      <g id="moduleLayer">
+       <rect class="module-hit" data-module="battery" x="61" y="136" width="113" height="138" rx="8"/><rect class="module-hit" data-module="starter" x="280" y="165" width="115" height="110" rx="8"/>
+       <rect class="module-hit" data-module="alternator" x="515" y="169" width="110" height="106" rx="8"/><rect class="module-hit" data-module="ecu" x="645" y="137" width="105" height="87" rx="8"/>
+       <rect class="module-hit" data-module="megafuse" x="440" y="67" width="88" height="35" rx="5"/><rect class="module-hit" data-module="earth" x="330" y="286" width="110" height="40" rx="5"/>
+       <rect class="module-hit" data-module="lin" x="575" y="165" width="105" height="30" rx="5"/><rect class="module-hit" data-module="positive" x="175" y="83" width="265" height="32" rx="5"/>
+      </g>
+      <g id="nodeLayer"></g>
+     </g>
+    </svg>
+   </div>
+   <div class="module-picker" id="modulePicker" aria-label="Select circuit module">
+    <button type="button" data-pick-module="battery" class="active">Battery & terminals</button>
+    <button type="button" data-pick-module="positive">Main B+ cable</button>
+    <button type="button" data-pick-module="megafuse">Megafuse</button>
+    <button type="button" data-pick-module="starter">Starter / solenoid</button>
+    <button type="button" data-pick-module="alternator">Alternator</button>
+    <button type="button" data-pick-module="earth">Engine earth</button>
+    <button type="button" data-pick-module="ecu">ECU</button>
+    <button type="button" data-pick-module="lin">LIN link</button>
+   </div>
+   <div class="module-inspector" id="moduleInspector"><div><span class="inspector-kicker">SELECTED CIRCUIT MODULE</span><strong id="moduleName">Select a component on the schematic</strong><span id="moduleDescription">Tap the battery, starter, alternator, megafuse, ECU, earth path or LIN link to inspect its role and simulated response.</span></div><div class="module-live"><small>SIMULATION RESPONSE</small><b id="moduleResponse">AWAITING SELECTION</b></div></div>
+   <div class="probe-readout"><span>LIVE PROBE CONFIGURATION</span><span class="probe-pair"><span>RED (+): <strong id="probeRed">TP1</strong></span><span>BLACK (−): <strong id="probeBlack">TP2</strong></span><span>ΔV: <strong id="probeDelta">0.000 V</strong></span></span></div>
+   <div class="schemlegend"><span><i class="dot" style="background:#ff3b30"></i>B+ positive rail</span><span><i class="dot" style="background:#d7e0e9"></i>Earth / return</span><span><i class="dot" style="background:#00e5ff"></i>LIN communication</span><span><i class="dot" style="background:#ffb300"></i>Animated current / communication path</span><span><i class="dot" style="background:#fff"></i>Probe marker</span></div>
+  </section>
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">⇢</span>Diagnostic Workflow — Trace the Method</span><span class="count" id="stageLabel">STAGE 1 / 8</span></div>
+   <div class="workflowsteps" id="workflow"></div>
+   <div class="guidance"><b>ⓘ GUIDANCE</b> &nbsp;<span id="guidance">Confirm the customer complaint and establish the operating condition. Select suitable test points and collect evidence before reaching a conclusion.</span></div>
+  </section>
+ </div>
+
+ <div class="rightcol">
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">▣</span>Diagnostic Instruments</span></div>
+   <div class="instrumenttabs" id="instrumentTabs"><button class="active" data-tool="dmm">▰ DMM</button><button data-tool="clamp">Current Clamp</button><button data-tool="inline">Inline Ammeter</button><button data-tool="scope">Oscilloscope</button><button data-tool="lin">LIN Monitor</button></div>
+   <div class="instrumentbody" id="instrumentBody"></div>
+   <div class="scopearea"><div class="scopehead"><span id="scopeTitle">2-CHANNEL OSCILLOSCOPE</span><span class="count" id="scopeReadout">CH A / CH B</span></div><canvas id="scopeCanvas" class="scopecanvas" width="640" height="150"></canvas></div>
+  </section>
+  <section class="panel">
+   <div class="panelhead"><span><span class="ico">⌁</span>LIN Bus Monitor (LIN 2.1)</span><span class="count">2400 / 9600 / 19200 bps</span></div>
+   <div class="body">
+    <div class="statusbox"><b id="linStatus" style="color:var(--green)">ACTIVE / OK</b><div class="linstats"><div><small>ECU COMMAND</small><b id="linCommand">14.20 V</b></div><div><small>ALTERNATOR RESPONSE</small><b id="linResponse">14.20 V</b></div><div><small>FRAME STATUS</small><b id="linFrame">VALID</b></div></div></div>
+   </div>
+  </section>
+ </div>
+
+ <section class="panel bottomgrid">
+  <div class="panelhead"><span><span class="ico">▤</span>Diagnostic Evidence Log</span><span class="row"><span class="count" id="entryCount">0 ENTRIES</span><button id="clearLog">Clear log</button></span></div>
+  <div class="tablewrap"><table class="evidencetable"><thead><tr><th>#</th><th>Time</th><th>Operating State</th><th>Instrument</th><th>Test Points / Target</th><th>Reading</th><th>Observation Tag</th></tr></thead><tbody id="evidenceRows"><tr><td colspan="7" style="color:var(--muted)">No measurements recorded. Select an instrument and log a test result.</td></tr></tbody></table></div>
+ </section>
+
+ <section class="panel repairpanel">
+  <div class="panelhead"><span><span class="ico">◉</span>Diagnosis, Repair &amp; Verification</span></div>
+  <div class="body repairgrid">
+   <div><label class="label" for="diagnosis">SUBMIT DIAGNOSIS</label><select id="diagnosis"></select><button class="primary full" id="submitDiagnosis" disabled>Submit diagnosis</button><div class="statusbox" id="diagnosisStatus" style="margin-top:6px">At least two logged measurements are required before diagnosis submission.</div></div>
+   <div><label class="label" for="repairSelect">WORKSHOP REPAIR ACTION</label><select id="repairSelect"></select><button class="good full" id="applyRepair" disabled>✓ Apply repair action</button><div class="statusbox" id="repairStatus" style="margin-top:6px">A repair action becomes available after diagnosis submission.</div></div>
+   <div><div class="label">REPAIR VERIFICATION CHECKLIST</div><div class="statusbox" id="gateStatus"><div class="check pending"><i>○</i> 1. Pre-repair abnormal evidence recorded</div><div class="check pending"><i>○</i> 2. Diagnosis and repair action accepted</div><div class="check pending"><i>○</i> 3. Matching post-repair test recorded</div><div class="check pending"><i>○</i> 4. Restored result within acceptance window</div></div><button class="primary full" id="verifyBtn" disabled>Verify repair</button><div class="statusbox" id="verifyStatus" style="margin-top:6px">Repeat the same measurement under the same operating state and probe configuration after repair.</div></div>
+   <button id="resetBottom">↻ Reset current job</button>
+  </div>
+ </section>
+</main>
+<footer class="footer">TraceMethod SCS-01 · FREE TRAINING EDITION V12 · Trace the method. Prove the fault. Verify the repair. Educational simulation only; not an OEM specification or substitute for live vehicle testing.</footer>
+
+<script>
+"use strict";
+(function(){
+const jobs=[
+ {id:"JOB-101",complaint:"“Slow cranking and intermittent click when starting. I already fitted a new battery.”",sym:["Engine cranks slowly","Dashboard dims heavily during starting","Resting battery voltage appears normal (approximately 12.6 V)","No warning lights at key-on"],fault:"Corroded positive battery post-to-clamp connection",repair:"Clean, inspect and secure battery post / clamp connection",kind:"positive"},
+ {id:"JOB-102",complaint:"“The starter sounds sluggish, even though the battery seems healthy.”",sym:["Slow cranking speed","Resting battery voltage appears normal","Possible electrical disturbance during cranking","No obvious external battery damage"],fault:"High-resistance engine earth strap",repair:"Clean or replace engine-to-chassis earth strap",kind:"earth"},
+ {id:"JOB-103",complaint:"“I hear one click when I turn the key, but the engine does not turn.”",sym:["Single click during crank request","Engine does not rotate","Battery voltage appears normal before starting","No sustained starter motor operation"],fault:"Burnt / high-resistance starter solenoid main contacts",repair:"Replace or repair starter solenoid main contacts",kind:"solenoid"},
+ {id:"JOB-104",complaint:"“The battery warning light stays on and the battery is losing charge while driving.”",sym:["Battery warning lamp illuminated","Battery voltage remains low with engine running","Charging performance appears inconsistent","Vehicle may start normally after external charging"],fault:"High-resistance alternator B+ cable / megafuse path",repair:"Repair alternator B+ cable or megafuse connection",kind:"altcable"},
+ {id:"JOB-105",complaint:"“The lights flicker, there is an electrical whine and the battery is not charging reliably.”",sym:["Flickering electrical loads","Charging voltage may fluctuate","Possible AC component on DC supply","Battery may become discharged"],fault:"Alternator rectifier diode fault",repair:"Repair or replace alternator rectifier assembly",kind:"diode"},
+ {id:"JOB-106",complaint:"“A charging system fault message appears and smart charging does not respond as expected.”",sym:["Charging system message displayed","Alternator may operate at fallback voltage","Commanded and actual charging behaviour differ","Communication integrity requires investigation"],fault:"Open LIN communication wire",repair:"Repair open circuit in LIN communication wiring",kind:"lin"}
+];
+const nodes=[
+ {id:"TP1",name:"Battery + Post",x:118,y:104},{id:"TP2",name:"Battery + Clamp",x:180,y:104},{id:"TP3",name:"Starter B+ Stud",x:250,y:104},{id:"TP4",name:"Starter Motor Terminal",x:337,y:224},{id:"TP5",name:"Alternator B+ Stud",x:670,y:104},{id:"TP6",name:"Megafuse In",x:390,y:104},{id:"TP7",name:"Megafuse Out",x:520,y:104},{id:"TP8",name:"Battery − Post",x:118,y:303},{id:"TP9",name:"Chassis Ground",x:250,y:303},{id:"TP10",name:"Engine Block Ground",x:390,y:303},{id:"TP11",name:"ECU LIN Pin",x:670,y:184},{id:"TP12",name:"Alternator LIN Pin",x:585,y:184}
+];
+const states={off:"KEY OFF",koeo:"KEY ON / ENGINE OFF",crank:"CRANKING",run:"ENGINE RUNNING"};
+const workflow=["Receive Job","Investigate","Test","Collect Evidence","Interpret","Diagnose","Repair","Verify"];
+const causes=[jobs[0].fault,jobs[1].fault,jobs[2].fault,jobs[3].fault,jobs[4].fault,jobs[5].fault,"Battery internal failure","Starter motor internal fault","ECU power supply fault","Loose auxiliary drive belt"];
+const repairs=jobs.map(j=>j.repair).concat(["Replace battery","Replace starter motor","Repair ECU power supply","Replace auxiliary drive belt"]);
+let jobIndex=0,state="off",tool="dmm",red="TP1",black="TP2",mode="dc",batteryIsolated=false,clampTarget="Starter Feed",scopeTarget="alternator",entries=[],diagnosisSubmitted=false,diagnosisCorrect=false,repairApplied=false,repairCorrect=false,repairTimestamp=0,preSnapshot=null,gatePassed=false,stage=1;
+const $=id=>document.getElementById(id), fault=()=>jobs[jobIndex].kind, fixed=()=>repairApplied&&repairCorrect;
+function currentValues(){
+ const k=fault(),active=!fixed(),v={TP1:12.6,TP2:12.6,TP3:12.6,TP4:12.5,TP5:14.2,TP6:14.2,TP7:14.2,TP8:0,TP9:0,TP10:0,TP11:12,TP12:12};
+ if(state==="off"){Object.assign(v,{TP1:12.6,TP2:12.6,TP3:12.6,TP4:12.5,TP5:12.6,TP6:12.6,TP7:12.6,TP11:0,TP12:0});}
+ if(state==="koeo"){Object.assign(v,{TP1:12.45,TP2:12.45,TP3:12.45,TP4:12.4,TP5:12.45,TP6:12.45,TP7:12.45});}
+ if(state==="crank"){Object.assign(v,{TP1:10.2,TP2:10.1,TP3:10.0,TP4:9.6,TP5:10.0,TP6:10.0,TP7:10.0});}
+ if(state==="run"){Object.assign(v,{TP1:14.2,TP2:14.2,TP3:14.2,TP4:14.1,TP5:14.25,TP6:14.25,TP7:14.2});}
+ if(active&&state==="crank"&&k==="positive")Object.assign(v,{TP1:12.4,TP2:6.1,TP3:6.0,TP4:5.8});
+ if(active&&state==="crank"&&k==="earth")Object.assign(v,{TP1:10.2,TP2:10.1,TP3:10.0,TP4:7.8,TP10:4.5});
+ if(active&&state==="crank"&&k==="solenoid")Object.assign(v,{TP1:12.4,TP2:12.4,TP3:12.4,TP4:.2});
+ if(active&&state==="run"&&k==="altcable")Object.assign(v,{TP1:12.25,TP2:12.25,TP3:12.3,TP5:15.0,TP6:14.95,TP7:12.3});
+ if(active&&state==="run"&&k==="diode")Object.assign(v,{TP1:14.0,TP2:14.0,TP3:14.0,TP5:14.1,TP6:14.1,TP7:14.0});
+ if(active&&k==="lin"&&state!=="off")v.TP12=0;
+ return v;
+}
+function nodeVoltage(a){return currentValues()[a]??0}
+function dmmReading(){
+ const vals=currentValues(),delta=(vals[red]??0)-(vals[black]??0);
+ if(mode==="dc")return {value:delta,unit:"V DC",text:(delta>=0?"+":"")+delta.toFixed(3)+" V DC",hint:"TP "+red+" ("+nodes.find(n=>n.id===red).name+") relative to TP "+black+" ("+nodes.find(n=>n.id===black).name+"). This is a node-to-node potential difference, not automatically a component voltage drop."};
+ if(mode==="ac"){let x=fault()==="diode"&&!fixed()&&state==="run"?1.08:state==="run"?.025:.006;return {value:x,unit:"VAC",text:x.toFixed(3)+" VAC",hint:"Illustrative AC ripple across selected pair."};}
+ if(state!=="off"||!batteryIsolated)return {value:null,unit:"Ω",text:"TEST INHIBITED",hint:state!=="off"?"Select KEY OFF before resistance testing.":"Confirm battery isolation before taking an ohms measurement."};
+ let r=red===black?0:(fault()==="positive"&&!fixed()&&((red==="TP1"&&black==="TP2")||(red==="TP2"&&black==="TP1"))?.45:fault()==="earth"&&!fixed()&&((red==="TP10"&&black==="TP9")||(red==="TP9"&&black==="TP10"))?.35:fault()==="altcable"&&!fixed()&&((red==="TP5"&&black==="TP7")||(red==="TP7"&&black==="TP5"))?.25:.04);
+ if(red!==black&&red>black)r=-r;
+ return {value:r,unit:"Ω",text:r.toFixed(3)+" Ω",hint:"Illustrative low-current resistance test. Isolate battery and follow safe test procedure."};
+}
+function instrumentReading(){
+ if(tool==="dmm")return dmmReading();
+ if(tool==="clamp"){let a=state==="crank"?(fault()==="solenoid"&&!fixed()?5:181.9):state==="run"?(clampTarget==="Alternator B+ Output"?45:clampTarget==="Engine Earth Strap"?45:state==="run"?0:0):0;return {value:a,unit:"A",text:a.toFixed(1)+" A",hint:"Clamp location: "+clampTarget};}
+ if(tool==="inline"){let a=state==="off"?.028:0;return {value:a,unit:"A",text:state==="off"?(a*1000).toFixed(1)+" mA":"0.0 mA",hint:"Series measurement in the battery negative feed. Key-off only."};}
+ if(tool==="scope")return {value:null,unit:"",text:"WAVEFORM",hint:"Capture the selected electrical signal for evidence."};
+ return {value:null,unit:"",text:fault()==="lin"&&!fixed()&&state!=="off"?"NO RESPONSE":"ACTIVE / OK",hint:"LIN frame and alternator response status."};
+}
+const moduleInfo={
+ battery:{name:"12V battery and terminals",desc:"Energy store and reference source. Inspect post-to-clamp interfaces and observe terminal voltage under load.",response:"SUPPLY / CRANKING LOAD"},
+ positive:{name:"Main positive distribution",desc:"Battery positive cable feeding the starter and fused distribution. Voltage drop must be measured across the relevant cable section under load.",response:"B+ DISTRIBUTION PATH"},
+ megafuse:{name:"Megafuse and connections",desc:"High-current protection link between the battery distribution and charging / vehicle supply path. Compare fuse input and output under load.",response:"FUSED B+ LINK"},
+ starter:{name:"Starter solenoid and motor",desc:"Solenoid control and main contacts connect battery B+ to the starter motor during a crank request. Observe contact drop and starter current.",response:"STARTER: "+(state==="crank"?"CRANK REQUEST ACTIVE":"NOT CRANKING")},
+ alternator:{name:"Alternator — stator and rectifier",desc:"Three-phase generation and six-diode rectification provide DC charging output. Running-state ripple and B+ delivery are relevant tests.",response:"ALTERNATOR: "+(state==="run"?"GENERATING":"NOT GENERATING")},
+ ecu:{name:"Engine control module (ECU)",desc:"Vehicle control module and LIN master in this training topology. Check supply, earth and communication reference before condemning the ECU.",response:"ECU: "+(state==="off"?"SLEEP / OFF":"AWAKE")},
+ earth:{name:"Engine-to-chassis earth path",desc:"High-current return path during cranking. Measure voltage drop between engine block and battery negative while the starter is loaded.",response:"RETURN PATH / EARTH"},
+ lin:{name:"LIN communication link",desc:"Single-wire serial communication link between ECU master and alternator regulator. This is not a CAN twisted pair.",response:"LIN: "+(fault()==="lin"&&!fixed()&&state!=="off"?"NO RESPONSE":"SIGNAL PATH")}
+};
+let selectedModule="battery";
+function selectModule(key){
+ selectedModule=key;const m=moduleInfo[key];if(!m)return;
+ $("moduleName").textContent=m.name;$("moduleDescription").textContent=m.desc;
+ document.querySelectorAll(".module-hit").forEach(el=>el.classList.toggle("selected",el.dataset.module===key));
+ document.querySelectorAll("[data-pick-module]").forEach(el=>el.classList.toggle("active",el.dataset.pickModule===key));
+ updateModuleResponse();
+}
+function updateModuleResponse(){const m=moduleInfo[selectedModule];if(!m)return;let response=m.response;if(selectedModule==="starter")response="STARTER: "+(state==="crank"?"CRANK REQUEST ACTIVE":"NOT CRANKING");if(selectedModule==="alternator")response="ALTERNATOR: "+(state==="run"?"GENERATING":"NOT GENERATING");if(selectedModule==="ecu")response="ECU: "+(state==="off"?"SLEEP / OFF":"AWAKE");if(selectedModule==="lin")response="LIN: "+(fault()==="lin"&&!fixed()&&state!=="off"?"NO RESPONSE":"SIGNAL PATH");
+ if(selectedModule==="battery")response="BATTERY: "+(state==="crank"?"SUPPLY UNDER LOAD":state==="run"?"CHARGING SYSTEM ACTIVE":"REST / KEY STATE");
+ if(selectedModule==="megafuse")response="MEGAFUSE: "+(fault()==="altcable"&&!fixed()&&state==="run"?"CHECK B+ DROP":"FUSED SUPPLY PATH");
+ if(selectedModule==="earth")response="EARTH: "+(state==="crank"?"HIGH-CURRENT RETURN ACTIVE":"RETURN PATH / STANDBY");
+ $("moduleResponse").textContent=response;}
+function renderNodes(){
+ $("nodeLayer").innerHTML=nodes.map(n=>'<g class="nodehit" data-node="'+n.id+'"><circle class="node" cx="'+n.x+'" cy="'+n.y+'" r="7"></circle><text class="nlabel" x="'+n.x+'" y="'+(n.y-12)+'" text-anchor="middle">'+n.id+'</text></g>').join("");
+ $("nodeLayer").addEventListener("click",e=>{let g=e.target.closest("[data-node]");if(!g)return;let id=g.dataset.node;if(red===id)black=id;else if(e.shiftKey)black=id;else red=id;syncProbeSelects();update();});
+}
+function renderJob(){let j=jobs[jobIndex];$("jobSelect").value=j.id;$("complaint").textContent=j.complaint;$("symptoms").innerHTML=j.sym.map(x=>"<li>"+x+"</li>").join("");}
+function renderWorkflow(){ $("workflow").innerHTML=workflow.map((x,i)=>'<span class="step '+(i+1===stage?"current":"")+'">'+(i+1)+". "+x+"</span>").join("");$("stageLabel").textContent="STAGE "+stage+" / 8"; }
+function renderEvidence(){
+ $("entryCount").textContent=entries.length+" ENTRIES";
+ if(!entries.length){$("evidenceRows").innerHTML='<tr><td colspan="7" style="color:var(--muted)">No measurements recorded. Select an instrument and log a test result.</td></tr>';return;}
+ $("evidenceRows").innerHTML=entries.map((e,i)=>'<tr><td>'+(i+1)+'</td><td>'+new Date(e.time).toLocaleTimeString("en-GB")+'</td><td>'+e.state+'</td><td>'+e.instrument+'</td><td>'+e.target+'</td><td>'+e.reading+'</td><td><select data-observation="'+i+'"><option>Unclassified</option><option>Normal</option><option>Excessive Voltage Drop</option><option>High Resistance</option><option>Excessive AC Ripple</option><option>No LIN Signal</option><option>Abnormal Current</option></select></td></tr>').join("");
+ document.querySelectorAll("[data-observation]").forEach(s=>{s.value=entries[+s.dataset.observation].tag;s.addEventListener("change",()=>entries[+s.dataset.observation].tag=s.value);});
+}
+function renderGate(){
+ const pre=!!preSnapshot,post=entries.some(e=>e.time>repairTimestamp&&e.stateKey===preSnapshot?.stateKey&&e.instrument===preSnapshot?.instrument&&e.target===preSnapshot?.target),correct=repairApplied&&repairCorrect;
+ $("gateStatus").innerHTML='<div class="check '+(pre?"":"pending")+'"><i>'+(pre?"✓":"○")+'</i> 1. Pre-repair evidence recorded</div><div class="check '+(correct?"":"pending")+'"><i>'+(correct?"✓":"○")+'</i> 2. Correct repair action applied</div><div class="check '+(post?"":"pending")+'"><i>'+(post?"✓":"○")+'</i> 3. Matching post-repair test recorded</div><div class="check '+(gatePassed?"":"pending")+'"><i>'+(gatePassed?"✓":"○")+'</i> 4. Post-repair result accepted</div>';
+ $("verifyBtn").disabled=!(correct&&post&&!gatePassed);
+}
+function setStage(n){stage=Math.max(stage,n);renderWorkflow();}
+function setState(s){
+ state=s;
+ document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state===s));
+ if(s!=="run"&&typeof tmDriveTimer!=="undefined"&&tmDriveTimer!==null){
+  clearInterval(tmDriveTimer);tmDriveTimer=null;tmOdoLastTick=0;
+  const driveButton=$("tmDriveToggle");if(driveButton){driveButton.textContent="▶ START DRIVE";driveButton.classList.add("primary");}
+  const message=$("tmOdoMessage");if(message)message.textContent="Distance accumulation paused: select ENGINE RUNNING to resume.";
+ }
+ update();
+}
+function setTool(t){tool=t;document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===t));renderInstrument();update();}
+function nodeOptions(selected){return nodes.map(n=>'<option value="'+n.id+'" '+(n.id===selected?"selected":"")+'>'+n.id+" — "+n.name+"</option>").join("");}
+function renderInstrument(){
+ const b=$("instrumentBody");
+ if(tool==="dmm"){b.innerHTML='<div class="insttitle">Digital Multimeter (DMM)</div><div class="controls"><div class="control"><label>Measurement mode</label><select id="modeSelect"><option value="dc">DC Volts</option><option value="ac">AC Ripple Volts</option><option value="ohms">Resistance Ω</option></select></div><div class="control"><label>Red probe (+)</label><select id="redSelect">'+nodeOptions(red)+'</select></div><div class="control"><label>Black probe (−)</label><select id="blackSelect">'+nodeOptions(black)+'</select></div><div class="control"><label>Lead configuration</label><button id="swapLeads" style="width:100%">⇄ Swap Leads</button></div></div><div class="readout"><small id="readTitle">LIVE MEASUREMENT · DC VOLTAGE</small><span id="mainRead">—</span></div><div class="readmeta"><span id="readHint"></span><span id="polarity"></span></div><button class="primary full" id="logMeasurement">＋ Log Measurement to Evidence</button>';
+ $("modeSelect").value=mode;
+ $("modeSelect").onchange=e=>{mode=e.target.value;batteryIsolated=false;renderInstrument();update();};
+ if(mode==="ohms"){
+  const isolation=document.createElement("div");
+  isolation.className="statusbox";
+  isolation.innerHTML='<label style="display:flex;align-items:center;gap:8px"><input id="batteryIsolationConfirm" type="checkbox"> Battery physically disconnected and circuit proven de-energised</label>';
+  b.insertBefore(isolation,b.querySelector(".readout"));
+  $("batteryIsolationConfirm").checked=batteryIsolated;
+  $("batteryIsolationConfirm").onchange=e=>{batteryIsolated=e.target.checked;update();};
+ }
+ $("redSelect").onchange=e=>{red=e.target.value;update();};$("blackSelect").onchange=e=>{black=e.target.value;update();};$("swapLeads").onclick=()=>{[red,black]=[black,red];update();};$("logMeasurement").onclick=logMeasurement;
+ }else if(tool==="clamp"){b.innerHTML='<div class="insttitle">DC Current Clamp</div><div class="control"><label>Clamp position</label><select id="clampSelect"><option>Battery Main +</option><option>Starter Feed</option><option>Alternator B+ Output</option><option>Engine Earth Strap</option></select></div><div class="readout"><small>LIVE CURRENT</small><span id="mainRead">—</span></div><div class="readmeta"><span id="readHint">Clamp around one conductor only.</span></div><button class="primary full" id="logMeasurement">＋ Log Current Measurement</button>';$("clampSelect").value=clampTarget;$("clampSelect").onchange=e=>{clampTarget=e.target.value;update();};$("logMeasurement").onclick=logMeasurement;
+ }else if(tool==="inline"){b.innerHTML='<div class="insttitle">Inline Ammeter — Series Connection</div><div class="statusbox">Connect the meter in series with the battery negative feed. The simulated meter is available in KEY OFF only. Never connect a current-mode multimeter directly across a battery.</div><div class="readout"><small>KEY-OFF PARASITIC CURRENT</small><span id="mainRead">—</span></div><div class="readmeta"><span id="readHint"></span></div><button class="primary full" id="logMeasurement">＋ Log Current Measurement</button>';$("logMeasurement").onclick=logMeasurement;
+ }else if(tool==="scope"){b.innerHTML='<div class="insttitle">Oscilloscope · Two Channel</div><div class="controls"><div class="control"><label>Channel A signal</label><select id="scopeSelect"><option value="alternator">Alternator ripple</option><option value="lin">LIN bus signal</option></select></div><div class="control"><label>Timebase</label><select><option>5 ms/div</option><option>10 ms/div</option><option>20 ms/div</option></select></div></div><div class="statusbox" style="margin-top:8px">Waveform is a scenario-driven visual signal model. It is not yet a circuit-solver-derived oscilloscope trace.</div><button class="primary full" id="logMeasurement">＋ Log Waveform Observation</button>';$("scopeSelect").value=scopeTarget;$("scopeSelect").onchange=e=>{scopeTarget=e.target.value;drawScope();};$("logMeasurement").onclick=logMeasurement;
+ }else{b.innerHTML='<div class="insttitle">LIN Bus Monitor · LIN 2.1</div><div class="statusbox" id="linToolStatus">Communication state and commanded / actual charging behaviour.</div><div class="linstats"><div><small>ECU COMMAND</small><b>14.20 V</b></div><div><small>ALT RESPONSE</small><b id="linToolResponse">—</b></div><div><small>FRAME</small><b id="linToolFrame">—</b></div></div><button class="primary full" id="logMeasurement">＋ Log LIN Observation</button>';$("logMeasurement").onclick=logMeasurement;}
+}
+function syncProbeSelects(){if($("redSelect"))$("redSelect").value=red;if($("blackSelect"))$("blackSelect").value=black;}
+function drawScope(){
+ const c=$("scopeCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#1d344a";ctx.lineWidth=1;
+ for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<h;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ const lin=tool==="lin"||tool==="scope"&&scopeTarget==="lin";const diode=fault()==="diode"&&!fixed()&&state==="run";ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=lin?"#00e5ff":"#00d9ef";
+ for(let x=0;x<w;x++){let y;if(lin){let bit=Math.floor(x/24)%10;y=(bit===0||bit===9)?h*.78:((Math.floor(x/12)%2)?h*.2:h*.78);if(fault()==="lin"&&!fixed()&&x>w*.5)y=h*.78;}else{let t=x/w*10*Math.PI;y=h*.5+Math.sin(t)*h*(diode?.22:.025)+Math.sin(t*6)*h*(diode?.08:.008);}if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+ $("scopeReadout").textContent=lin?"LIN DIGITAL · 19.2 KBPS":diode?"RIPPLE · 1.08 VPP":"RIPPLE · LOW";
+}
+
+function setRoadSpeed(value){
+ const speed=Math.max(0,Math.min(160,Number(value)||0));
+ const rounded=Math.round(speed);
+ const needle=$("tmSpeedNeedle");
+ const digital=$("tmSpeedValue");
+ const status=$("tmSpeedStatus");
+ const output=$("tmSpeedOutput");
+ const input=$("tmSpeedInput");
+ if(digital)digital.textContent=String(rounded);
+ if(output)output.textContent=rounded+" mph";
+ if(input&&Number(input.value)!==rounded)input.value=String(rounded);
+ // 0 mph is the left-hand end of the scale; 160 mph is the right-hand end.
+ const angle=150+(speed/160)*240;
+ if(needle)needle.setAttribute("transform","rotate("+angle.toFixed(2)+" 110 96)");
+ if(status)status.textContent=speed<0.5?"STATIONARY":"RUNNING / MOVING";
+}
+
+function update(){
+ if($("tmSpeedInput"))setRoadSpeed($("tmSpeedInput").value);
+ const m=instrumentReading(),k=fault(),bad=!fixed(),rpm=state==="crank"?250:state==="run"?780:0;
+ $("rpm").textContent=rpm+" rpm";$("load").textContent=state==="off"?"0.8 A":state==="koeo"?"8.5 A":state==="crank"?"8.5 A":"18.0 A";
+ $("starterCurrent").textContent=state==="crank"?(k==="solenoid"&&bad?"5.0 A":"181.9 A"):"0.0 A";
+ $("altCurrent").textContent=state==="run"?(k==="altcable"&&bad?"45.0 A":k==="diode"&&bad?"32.0 A":"45.0 A"):"0.0 A";
+ $("stateMessage").textContent=state==="off"?"Vehicle asleep. Key-off current monitoring is available.":state==="koeo"?"Ignition on, engine stopped. Establish baseline supply and communication readings.":state==="crank"?"Starter request active. Observe cranking voltage, current and circuit behaviour.":"Engine running. Charging and communication tests are available.";
+ 
+ 
+ 
+ $("batteryLamp").className="lamp "+(state==="run"&&!(k==="altcable"&&bad)?"ongreen":state==="off"?"onred":"onamber");$("oilLamp").className="lamp "+(state==="run"?"":"onamber");$("engineLamp").className="lamp "+(k==="lin"&&bad&&state!=="off"?"onamber":"");
+ document.querySelectorAll(".node").forEach(c=>{let id=c.parentElement.dataset.node;c.classList.toggle("redprobe",id===red);c.classList.toggle("blackprobe",id===black);});
+ if($("ribbonState"))$("ribbonState").textContent=states[state];
+ if($("ribbonJob"))$("ribbonJob").textContent=jobs[jobIndex].id;
+ if($("ribbonProbes"))$("ribbonProbes").textContent=tool==="dmm"?red+" → "+black:tool.toUpperCase()+" ACTIVE";
+ if($("probeRed"))$("probeRed").textContent=red;
+ if($("probeBlack"))$("probeBlack").textContent=black;
+ if($("probeDelta"))$("probeDelta").textContent=((currentValues()[red]??0)-(currentValues()[black]??0)).toFixed(3)+" V";
+ const fp=$("flowPositive");if(fp)fp.classList.toggle("activeflow",state==="crank"||state==="run");
+ const fs=$("flowStarter"),fc=$("flowCharge"),fl=$("flowLin"),fe=$("flowEarth");
+ if(fs)fs.classList.toggle("activeflow",state==="crank");if(fc)fc.classList.toggle("activeflow",state==="run");
+ if(fl)fl.classList.toggle("activeflow",state!=="off"&&!(k==="lin"&&bad));if(fe)fe.classList.toggle("activeflow",state==="crank");updateModuleResponse();
+ if($("mainRead"))$("mainRead").textContent=m.text;
+ if($("readTitle"))$("readTitle").textContent="LIVE MEASUREMENT · "+(mode==="dc"?"DC VOLTAGE":mode==="ac"?"AC RIPPLE VOLTAGE":"RESISTANCE");
+ if($("readHint"))$("readHint").textContent=m.hint;
+ if($("polarity"))$("polarity").textContent=m.value===null?"TEST / STATUS":m.value<0?"POLARITY −":"POLARITY +";
+ if($("linStatus")){$("linStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":"ACTIVE / OK";$("linStatus").style.color=k==="lin"&&bad&&state!=="off"?"var(--red)":"var(--green)";}
+ $("linResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V (fallback)":"14.20 V";$("linFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":"VALID";
+ if($("linToolStatus"))$("linToolStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":"ACTIVE / OK";
+ if($("linToolResponse"))$("linToolResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V":"14.2 V";if($("linToolFrame"))$("linToolFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":"VALID";
+ $("submitDiagnosis").disabled=entries.length<2||diagnosisSubmitted;
+ $("applyRepair").disabled=!diagnosisSubmitted||repairApplied||!$("repairSelect").value;
+ renderGate();drawScope();
+}
+function logMeasurement(){
+ const m=instrumentReading();if(tool==="dmm"&&mode==="ohms"&&m.value===null){alert("Resistance testing is inhibited while the simulated vehicle is cranking or running. Select KEY OFF or KOEO and confirm battery isolation.");return;}
+ const target=tool==="dmm"?red+" → "+black:tool==="clamp"?clampTarget:tool==="inline"?"Battery negative feed (series)":tool==="scope"?(scopeTarget==="lin"?"LIN waveform":"Alternator ripple"):"LIN communication frame";
+ let reading=m.text;
+ const e={time:Date.now(),state:states[state],stateKey:state,tool,instrument:tool==="dmm"?"DMM ("+mode.toUpperCase()+")":tool==="clamp"?"Current Clamp":tool==="inline"?"Inline Ammeter":tool==="scope"?"Oscilloscope":"LIN Monitor",target,reading,tag:"Unclassified",value:m.value,unit:m.unit};
+ entries.push(e);if(!preSnapshot&&entries.length>=1)preSnapshot={stateKey:state,instrument:e.instrument,target};renderEvidence();setStage(Math.max(stage,4));update();
+}
+function submitDiagnosis(){
+ if(entries.length<2)return;diagnosisSubmitted=true;diagnosisCorrect=$("diagnosis").value===jobs[jobIndex].fault;
+ $("diagnosisStatus").textContent=diagnosisCorrect?"Diagnosis agrees with the scenario's simulated fault. Select the corresponding repair action.":"Diagnosis submitted but does not match this scenario. Re-examine the evidence before selecting a repair.";
+ $("diagnosisStatus").style.color=diagnosisCorrect?"var(--green)":"var(--amber)";setStage(6);update();
+}
+function applyRepair(){
+ if(!diagnosisSubmitted||!$("repairSelect").value)return;repairApplied=true;repairCorrect=diagnosisCorrect&&$("repairSelect").value===jobs[jobIndex].repair;repairTimestamp=Date.now();
+ $("repairStatus").textContent=repairCorrect?"Correct repair action applied. The simulated fault effect has been removed. Repeat the same test under the same operating condition and probe configuration.":"Repair action applied, but the abnormal behaviour remains. Reassess the diagnosis and repair choice.";
+ $("repairStatus").style.color=repairCorrect?"var(--green)":"var(--amber)";setStage(7);update();
+}
+function verifyRepair(){
+ const match=entries.find(e=>e.time>repairTimestamp&&e.stateKey===preSnapshot?.stateKey&&e.instrument===preSnapshot?.instrument&&e.target===preSnapshot?.target);
+ if(!match){$("verifyStatus").textContent="No matching post-repair measurement found. Repeat the original test using the same operating state, instrument and test points.";return;}
+ gatePassed=true;$("verifyStatus").textContent="Repeat measurement recorded under matching conditions. Prototype Gate 10 sequence completed. Full numerical baseline/tolerance validation remains part of the engineering validation stage.";$("verifyStatus").style.color="var(--green)";setStage(8);update();
+}
+function resetJob(){
+ tmStopDrive();
+ batteryIsolated=false;
+ if($("tmSpeedInput"))$("tmSpeedInput").value="0";
+ setRoadSpeed(0);
+ entries=[];diagnosisSubmitted=false;diagnosisCorrect=false;repairApplied=false;repairCorrect=false;repairTimestamp=0;preSnapshot=null;gatePassed=false;stage=1;state="off";red="TP1";black="TP2";mode="dc";$("diagnosis").value="";$("repairSelect").value="";$("diagnosisStatus").textContent="At least two logged measurements are required before diagnosis submission.";$("diagnosisStatus").style.color="";$("repairStatus").textContent="A repair action becomes available after diagnosis submission.";$("repairStatus").style.color="";$("verifyStatus").textContent="Repeat the same measurement under the same operating state and probe configuration after repair.";$("verifyStatus").style.color="";document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state==="off"));renderEvidence();renderWorkflow();renderInstrument();update();
+}
+function loadJob(i){jobIndex=(i+jobs.length)%jobs.length;$("jobSelect").value=jobs[jobIndex].id;resetJob();renderJob();}
+
+let tmDriveTimer=null;
+let tmOdoTotalMiles=0;
+let tmOdoTripMiles=0;
+let tmOdoLastTick=0;
+function tmFormatMiles(value,width){
+ const fixed=Math.max(0,value).toFixed(1);
+ return fixed.padStart(width,"0");
+}
+function tmRenderOdometer(){
+ const total=$("tmOdoTotal"),trip=$("tmOdoTrip");
+ if(total)total.innerHTML=tmFormatMiles(tmOdoTotalMiles,8)+' <em>mi</em>';
+ if(trip)trip.innerHTML=tmFormatMiles(tmOdoTripMiles,7)+' <em>mi</em>';
+}
+function tmStopDrive(){
+ if(tmDriveTimer!==null){clearInterval(tmDriveTimer);tmDriveTimer=null;}
+ tmOdoLastTick=0;
+ const button=$("tmDriveToggle");
+ if(button){button.textContent="▶ START DRIVE SIMULATION";button.classList.add("primary");}
+}
+function tmDriveTick(){
+ const now=Date.now();
+ if(!tmOdoLastTick){tmOdoLastTick=now;return;}
+ const elapsed=Math.min((now-tmOdoLastTick)/1000,1);
+ tmOdoLastTick=now;
+ const speed=Math.max(0,Math.min(160,Number($("tmSpeedInput")?.value)||0));
+ // miles = mph × elapsed seconds / 3600
+ if(state==="run"&&speed>0){
+  const travelled=speed*elapsed/3600;
+  tmOdoTotalMiles+=travelled;
+  tmOdoTripMiles+=travelled;
+  tmRenderOdometer();
+ }
+ const message=$("tmOdoMessage");
+ if(message)message.textContent=state!=="run"?"Paused distance accumulation: select ENGINE RUNNING to move the simulated vehicle.":speed<=0?"Drive simulation active; increase road speed to accumulate distance.":"Vehicle moving at "+Math.round(speed)+" mph. Odometer and trip meter are accumulating distance.";
+}
+function tmStartDrive(){
+ if(tmDriveTimer!==null){tmStopDrive();const msg=$("tmOdoMessage");if(msg)msg.textContent="Drive simulation paused. Recorded distance has been retained.";return;}
+ if(state!=="run"){
+  const msg=$("tmOdoMessage");if(msg)msg.textContent="Select ENGINE RUNNING before starting the road-speed simulation.";
+  return;
+ }
+ tmOdoLastTick=Date.now();
+ tmDriveTimer=setInterval(tmDriveTick,250);
+ const button=$("tmDriveToggle");
+ if(button){button.textContent="Ⅱ PAUSE DRIVE SIMULATION";button.classList.remove("primary");}
+ const msg=$("tmOdoMessage");
+ if(msg)msg.textContent="Drive simulation active. Distance accumulates from simulated MPH and elapsed time.";
+}
+function tmResetTrip(){
+ tmOdoTripMiles=0;
+ tmRenderOdometer();
+ const msg=$("tmOdoMessage");
+ if(msg)msg.textContent="Trip meter reset to zero. Total odometer reading is unchanged.";
+}
+
+function init(){
+ $("jobSelect").innerHTML=jobs.map(j=>'<option value="'+j.id+'">'+j.id+'</option>').join("");
+ $("diagnosis").innerHTML='<option value="">Select suspected root cause…</option>'+causes.map(c=>'<option>'+c+'</option>').join("");
+ $("repairSelect").innerHTML='<option value="">Select workshop repair action…</option>'+repairs.map(r=>'<option>'+r+'</option>').join("");
+ renderNodes();renderJob();renderWorkflow();renderInstrument();document.querySelectorAll(".module-hit").forEach(el=>{
+  el.setAttribute("tabindex","0");el.setAttribute("role","button");
+  el.addEventListener("click",()=>selectModule(el.dataset.module));
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectModule(el.dataset.module);}});
+ });
+ document.querySelectorAll("[data-pick-module]").forEach(el=>el.addEventListener("click",()=>selectModule(el.dataset.pickModule)));
+ 
+ if($("tmSpeedInput"))$("tmSpeedInput").addEventListener("input",e=>setRoadSpeed(e.target.value));
+ setRoadSpeed($("tmSpeedInput")?$("tmSpeedInput").value:0);
+
+ 
+ if($("tmDriveToggle"))$("tmDriveToggle").addEventListener("click",tmStartDrive);
+ if($("tmTripReset"))$("tmTripReset").addEventListener("click",tmResetTrip);
+ tmRenderOdometer();
+
+ selectModule("battery");
+ document.querySelectorAll("[data-state]").forEach(b=>b.addEventListener("click",()=>{setState(b.dataset.state);if($("tmOdoMessage")&&tmDriveTimer!==null&&state!=="run")$("tmOdoMessage").textContent="Distance accumulation paused: ENGINE RUNNING is required."; }));
+ document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>setTool(b.dataset.tool)));
+ $("jobSelect").addEventListener("change",e=>loadJob(jobs.findIndex(j=>j.id===e.target.value)));
+ $("prevJob").onclick=()=>loadJob(jobIndex-1);$("nextJob").onclick=()=>loadJob(jobIndex+1);
+ $("submitDiagnosis").onclick=submitDiagnosis;$("applyRepair").onclick=applyRepair;$("verifyBtn").onclick=verifyRepair;
+ $("repairSelect").onchange=update;$("clearLog").onclick=()=>{entries=[];preSnapshot=null;gatePassed=false;$("verifyStatus").textContent="Evidence cleared. Record a new pre-repair measurement before continuing.";renderEvidence();update();};
+ $("resetTop").onclick=resetJob;$("resetBottom").onclick=resetJob;
+ update();
+}
+init();
+})();
+</script>
+</body>
+</html>
