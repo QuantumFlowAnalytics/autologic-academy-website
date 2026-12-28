@@ -1234,6 +1234,20 @@ jobs:
           grep -q 'requestAnimationFrame(frame)' /tmp/deploy/interactive-instrument-cluster/index.html
           echo "Verified V21 simulator and fascia at the final public /interactive-instrument-cluster/ route."
 
+      - name: Publish TraceMethod SCS-01 free starting and charging simulator
+        run: |
+          # Publish the standalone customer training simulator on its own dedicated route.
+          test -s ../v4/starting-charging-simulator/index.html
+          mkdir -p /tmp/deploy/starting-charging-simulator
+          cp ../v4/starting-charging-simulator/index.html /tmp/deploy/starting-charging-simulator/index.html
+          test -s /tmp/deploy/starting-charging-simulator/index.html
+          grep -q 'TraceMethod SCS-01' /tmp/deploy/starting-charging-simulator/index.html
+          grep -q 'tmSpeedNeedle' /tmp/deploy/starting-charging-simulator/index.html
+          grep -q 'tmOdoTotal' /tmp/deploy/starting-charging-simulator/index.html
+          grep -q 'data-state="crank"' /tmp/deploy/starting-charging-simulator/index.html
+          grep -q 'data-tool="dmm"' /tmp/deploy/starting-charging-simulator/index.html
+          echo "Published and checked the standalone SCS-01 simulator at /starting-charging-simulator/."
+
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
         uses: actions/configure-pages@v5
