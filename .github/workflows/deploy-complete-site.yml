@@ -555,26 +555,7 @@ jobs:
               raise SystemExit('Dashboard public rebrand check failed.')
           print('Dashboard public text and internal destinations rebranded; embedded artwork preserved byte-for-byte.')
           PY
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          p = Path('/tmp/deploy/dashboard/index.html')
-          html = p.read_text(encoding='utf-8')
-          pattern = re.compile(r'(<a\b(?=[^>]*aria-label="Parts Finder[^"]*")[^>]*>)(.*?)(</a>)', re.I | re.S)
-          matches = list(pattern.finditer(html))
-          if len(matches) != 1:
-              raise SystemExit(f'Expected exactly one Parts Finder dashboard hotspot identified by aria-label; found {len(matches)}. Refusing to alter the dashboard.')
-          m = matches[0]
-          opening, inner, closing = m.group(1), m.group(2), m.group(3)
-          opening = re.sub(r'href="[^"]*"', 'href="/vehicle-lookup/"', opening, count=1, flags=re.I)
-          opening = re.sub(r'aria-label="[^"]*"', 'aria-label="Vehicle Registration Lookup — search within Trace Method"', opening, count=1, flags=re.I)
-          opening = re.sub(r'\s+title="[^"]*"', '', opening, count=1, flags=re.I)
-          opening = re.sub(r'style="([^"]*)"', r'style="\\1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#073b50 0%,#087f91 100%);border:2px solid #54e7f3;border-radius:12px;box-shadow:0 0 14px #00d9ee66;color:#fff;text-decoration:none;font:700 clamp(10px,1.25vw,18px)/1.15 Arial,sans-serif;text-align:center;padding:4px;"', opening, count=1, flags=re.I)
-          inner = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:25px;height:25px">' + '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 14l1.5-5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 2l1.5 5v4h-2v-2H5v2H3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 13h14M7 16h.01M17 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span>Vehicle Lookup</span>'
-          html = html[:m.start()] + opening + inner + closing + html[m.end():]
-          p.write_text(html, encoding='utf-8')
-          print('Parts Finder hotspot converted into a visible Vehicle Lookup button with vehicle icon and in-site registration-search destination.')
-          PY
+          python3 ../v4/scripts/overlay_dashboard_tiles.py /tmp/deploy/dashboard/index.html
 
           python3 - <<'PY'
           from pathlib import Path
@@ -590,6 +571,10 @@ jobs:
               'https://tracemethod.co.uk/technical-procedures/',
               'https://tracemethod.co.uk/learning-centre/',
               'https://payhip.com/u17946713629011872610340',
+              'href="/simulator-centre/"',
+              'href="/vehicle-lookup/"',
+              'aria-label="Open Simulator Centre"',
+              'aria-label="Vehicle Lookup &amp; Diagnosis"',
           )
           missing = [item for item in required if item not in html]
           hotspots = len(re.findall(r'class="hotspot"', html))
@@ -1418,7 +1403,32 @@ jobs:
                       print('One-panel diagnosis, direct results and heading focus, scanner evidence, variant invalidation, generic fallback and no duplicate provider request passed',width)
 
                   page.goto(base+'/dashboard/',wait_until='domcontentloaded')
-                  assert page.locator('a[aria-label="Vehicle Registration Lookup — search within Trace Method"][href="/vehicle-lookup/"]').count()==1
+                  assert page.locator('.hotspot').count()==12
+                  assert page.locator('.tm-sim-caption').inner_text().startswith('Simulator Centre')
+                  for tile,route,label in [('simulator','/simulator-centre/','Open Simulator Centre'),('vehicle','/vehicle-lookup/','Vehicle Lookup & Diagnosis')]:
+                      tile_link=page.locator(f'.hotspot[data-tm-tile="{tile}"]')
+                      assert tile_link.get_attribute('href')==route and tile_link.get_attribute('aria-label')==label
+                      assert tile_link.is_visible()
+                      pos=tile_link.bounding_box()
+                      assert pos and pos['width']>0 and pos['height']>0
+                      assert page.evaluate("([x,y,t])=>document.elementFromPoint(x,y).closest('a')?.dataset.tmTile===t",[pos['x']+pos['width']/2,pos['y']+pos['height']/2,tile])
+                      # Actual coordinate click, rather than clicking hidden markup.
+                      page.mouse.click(pos['x']+pos['width']/2,pos['y']+pos['height']/2)
+                      page.wait_for_url(base+route)
+                      page.goto(base+'/dashboard/',wait_until='domcontentloaded')
+                  assert page.locator('a.hotspot[aria-label="EV and Hybrid Diagnostics"]').get_attribute('href')=='https://tracemethod.co.uk/electric-vehicle-diagnostics/'
+                  assert page.locator('a.hotspot[aria-label="Open Inspection and Testing"]').get_attribute('href')=='https://tracemethod.co.uk/technical-procedures/'
+                  if width==390:
+                      for route in ['/simulator-centre/','/vehicle-lookup/']:
+                          shortcut=page.locator(f'.tm-dashboard-mobile-links a[href="{route}"]')
+                          assert shortcut.is_visible() and shortcut.bounding_box()['height']>=44
+                          shortcut.click()
+                          page.wait_for_url(base+route)
+                          page.goto(base+'/dashboard/',wait_until='domcontentloaded')
+                  else:
+                      assert not page.locator('.tm-dashboard-mobile-links').is_visible()
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  print('Existing dashboard: 12 original hotspots, physical clicks on two new tile targets, responsive touch shortcuts and unchanged EV/Inspection links passed',width)
                   page.close()
               browser.close()
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
