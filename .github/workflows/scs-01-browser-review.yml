@@ -1,0 +1,31 @@
+name: SCS-01 simulator browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'starting-charging-simulator/**'
+      - '.github/workflows/scs-01-browser-review.yml'
+permissions:
+  contents: read
+jobs:
+  browser-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python starting-charging-simulator/browser-review-test.py
+      - name: Upload screenshots and standalone simulator
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scs-01-v13-review
+          path: |
+            starting-charging-simulator/index.html
+            scs-desktop.png
+            scs-mobile.png

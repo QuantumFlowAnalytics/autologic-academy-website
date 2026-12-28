@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceMethod SCS-01 | Free Training Workbench V12</title>
+<title>TraceMethod SCS-01 | Free Training Workbench V13</title>
 <style>
 :root{--bg-app:#070B12;--bg-panel:#0D1420;--bg-sub:#111A29;--bg-input:#090F18;--border:#1C2B42;--cyan:#00E5FF;--amber:#FFB300;--red:#FF3B30;--green:#10B981;--white:#F8FAFC;--muted:#94A3B8;--dim:#64748B;--mono:"JetBrains Mono",Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg-app);color:var(--white);font:13px/1.4 var(--sans);min-height:100vh}
@@ -285,12 +285,12 @@ select{background:#07111d!important;color:#eaf4ff!important;border-color:#304a64
 }
 </style>
 
-</head>
+<style id="v13-accessibility">.head-actions a{min-height:36px;display:inline-flex!important;align-items:center;border-radius:6px}.head-actions{flex-wrap:wrap;min-width:0}.head-actions .stagebadge:first-child{display:none}@media(min-width:900px){.head-actions .stagebadge:first-child{display:inline-flex}} @media(max-width:720px){.topbar .title{min-width:0;width:100%}.head-actions{margin-left:0}.telemetry{grid-template-columns:minmax(0,1fr)!important}.workstation{min-width:0}.panel,.body,.rightcol,.leftcol,.midcol{min-width:0;max-width:100%} .state-ribbon{overflow-wrap:anywhere} .schematicbox,.tablewrap{max-width:100%} }</style></head>
 <body>
 <header class="topbar">
  <div class="brand"><div class="logo">TM</div><div><div class="brandname">TraceMethod</div><small>AUTOMOTIVE DIAGNOSTICS ACADEMY</small></div></div>
- <div class="title"><h1>SCS-01 | 12V Starting &amp; Charging System Simulator — V4</h1><div class="tagline"><b>STOP GUESSING. START DIAGNOSING.</b> &nbsp; Trace the method. Prove the fault. Verify the repair.</div></div>
- <div class="head-actions"><span class="stagebadge">FREE EDITION — INTERACTIVE CIRCUIT</span><button id="resetTop">↻ Reset Scenario</button></div>
+ <div class="title"><h1>SCS-01 | 12V Starting &amp; Charging System Simulator — V13</h1><div class="tagline"><b>STOP GUESSING. START DIAGNOSING.</b> &nbsp; Trace the method. Prove the fault. Verify the repair.</div></div>
+ <div class="head-actions"><span class="stagebadge">FREE EDITION — INTERACTIVE CIRCUIT</span><a class="stagebadge" href="https://tracemethod.co.uk/" style="display:inline-block;text-decoration:none">← Website</a><button id="resetTop">↻ Reset Scenario</button></div>
 </header>
 <div class="state-ribbon"><span class="live-dot"></span><span>SIMULATION STATUS: <strong id="ribbonState">KEY OFF</strong></span><span>·</span><span>SELECTED JOB: <strong id="ribbonJob">JOB-101</strong></span><span>·</span><span>PROBES: <strong id="ribbonProbes">TP1 → TP2</strong></span><span>·</span><span>FREE TRAINING EDITION</span></div>
 <main class="workstation">
@@ -464,7 +464,7 @@ select{background:#07111d!important;color:#eaf4ff!important;border-color:#304a64
    <div class="panelhead"><span><span class="ico">▣</span>Diagnostic Instruments</span></div>
    <div class="instrumenttabs" id="instrumentTabs"><button class="active" data-tool="dmm">▰ DMM</button><button data-tool="clamp">Current Clamp</button><button data-tool="inline">Inline Ammeter</button><button data-tool="scope">Oscilloscope</button><button data-tool="lin">LIN Monitor</button></div>
    <div class="instrumentbody" id="instrumentBody"></div>
-   <div class="scopearea"><div class="scopehead"><span id="scopeTitle">2-CHANNEL OSCILLOSCOPE</span><span class="count" id="scopeReadout">CH A / CH B</span></div><canvas id="scopeCanvas" class="scopecanvas" width="640" height="150"></canvas></div>
+   <div class="scopearea"><div class="scopehead"><span id="scopeTitle">OSCILLOSCOPE · 1 CHANNEL</span><span class="count" id="scopeReadout">CH A / CH B</span></div><canvas id="scopeCanvas" class="scopecanvas" width="640" height="150"></canvas></div>
   </section>
   <section class="panel">
    <div class="panelhead"><span><span class="ico">⌁</span>LIN Bus Monitor (LIN 2.1)</span><span class="count">2400 / 9600 / 19200 bps</span></div>
@@ -475,21 +475,21 @@ select{background:#07111d!important;color:#eaf4ff!important;border-color:#304a64
  </div>
 
  <section class="panel bottomgrid">
-  <div class="panelhead"><span><span class="ico">▤</span>Diagnostic Evidence Log</span><span class="row"><span class="count" id="entryCount">0 ENTRIES</span><button id="clearLog">Clear log</button></span></div>
+  <div class="panelhead"><span><span class="ico">▤</span>Diagnostic Evidence Log</span><span class="row"><span class="count" id="entryCount">0 ENTRIES</span><button id="clearLog" title="Reset job and clear all evidence">Clear log</button></span></div>
   <div class="tablewrap"><table class="evidencetable"><thead><tr><th>#</th><th>Time</th><th>Operating State</th><th>Instrument</th><th>Test Points / Target</th><th>Reading</th><th>Observation Tag</th></tr></thead><tbody id="evidenceRows"><tr><td colspan="7" style="color:var(--muted)">No measurements recorded. Select an instrument and log a test result.</td></tr></tbody></table></div>
  </section>
 
  <section class="panel repairpanel">
   <div class="panelhead"><span><span class="ico">◉</span>Diagnosis, Repair &amp; Verification</span></div>
   <div class="body repairgrid">
-   <div><label class="label" for="diagnosis">SUBMIT DIAGNOSIS</label><select id="diagnosis"></select><button class="primary full" id="submitDiagnosis" disabled>Submit diagnosis</button><div class="statusbox" id="diagnosisStatus" style="margin-top:6px">At least two logged measurements are required before diagnosis submission.</div></div>
+   <div><label class="label" for="diagnosis">SUBMIT DIAGNOSIS</label><select id="diagnosis"></select><button class="primary full" id="submitDiagnosis" disabled>Submit diagnosis</button><div class="statusbox" id="diagnosisStatus" style="margin-top:6px">Record a discriminating reading and a distinct corroborating measurement before submitting a diagnosis.</div></div>
    <div><label class="label" for="repairSelect">WORKSHOP REPAIR ACTION</label><select id="repairSelect"></select><button class="good full" id="applyRepair" disabled>✓ Apply repair action</button><div class="statusbox" id="repairStatus" style="margin-top:6px">A repair action becomes available after diagnosis submission.</div></div>
    <div><div class="label">REPAIR VERIFICATION CHECKLIST</div><div class="statusbox" id="gateStatus"><div class="check pending"><i>○</i> 1. Pre-repair abnormal evidence recorded</div><div class="check pending"><i>○</i> 2. Diagnosis and repair action accepted</div><div class="check pending"><i>○</i> 3. Matching post-repair test recorded</div><div class="check pending"><i>○</i> 4. Restored result within acceptance window</div></div><button class="primary full" id="verifyBtn" disabled>Verify repair</button><div class="statusbox" id="verifyStatus" style="margin-top:6px">Repeat the same measurement under the same operating state and probe configuration after repair.</div></div>
    <button id="resetBottom">↻ Reset current job</button>
   </div>
  </section>
 </main>
-<footer class="footer">TraceMethod SCS-01 · FREE TRAINING EDITION V12 · Trace the method. Prove the fault. Verify the repair. Educational simulation only; not an OEM specification or substitute for live vehicle testing.</footer>
+<footer class="footer">TraceMethod SCS-01 · FREE TRAINING EDITION V13 · Trace the method. Prove the fault. Verify the repair. Scenario-based illustrative model only; not a circuit solver, OEM specification or substitute for live vehicle testing.</footer>
 
 <script>
 "use strict";
@@ -509,38 +509,74 @@ const states={off:"KEY OFF",koeo:"KEY ON / ENGINE OFF",crank:"CRANKING",run:"ENG
 const workflow=["Receive Job","Investigate","Test","Collect Evidence","Interpret","Diagnose","Repair","Verify"];
 const causes=[jobs[0].fault,jobs[1].fault,jobs[2].fault,jobs[3].fault,jobs[4].fault,jobs[5].fault,"Battery internal failure","Starter motor internal fault","ECU power supply fault","Loose auxiliary drive belt"];
 const repairs=jobs.map(j=>j.repair).concat(["Replace battery","Replace starter motor","Repair ECU power supply","Replace auxiliary drive belt"]);
-let jobIndex=0,state="off",tool="dmm",red="TP1",black="TP2",mode="dc",batteryIsolated=false,clampTarget="Starter Feed",scopeTarget="alternator",entries=[],diagnosisSubmitted=false,diagnosisCorrect=false,repairApplied=false,repairCorrect=false,repairTimestamp=0,preSnapshot=null,gatePassed=false,stage=1;
+let jobIndex=0,state="off",tool="dmm",red="TP1",black="TP2",mode="dc",batteryIsolated=false,clampTarget="Starter Feed",scopeTarget="alternator",scopeTimebase=5,entries=[],diagnosisSubmitted=false,diagnosisCorrect=false,repairApplied=false,repairCorrect=false,repairTimestamp=0,preSnapshot=null,gatePassed=false,entrySequence=0,stage=1;
 const $=id=>document.getElementById(id), fault=()=>jobs[jobIndex].kind, fixed=()=>repairApplied&&repairCorrect;
 function currentValues(){
- const k=fault(),active=!fixed(),v={TP1:12.6,TP2:12.6,TP3:12.6,TP4:12.5,TP5:14.2,TP6:14.2,TP7:14.2,TP8:0,TP9:0,TP10:0,TP11:12,TP12:12};
- if(state==="off"){Object.assign(v,{TP1:12.6,TP2:12.6,TP3:12.6,TP4:12.5,TP5:12.6,TP6:12.6,TP7:12.6,TP11:0,TP12:0});}
- if(state==="koeo"){Object.assign(v,{TP1:12.45,TP2:12.45,TP3:12.45,TP4:12.4,TP5:12.45,TP6:12.45,TP7:12.45});}
+ const k=fault(),active=!fixed(),v={TP1:12.6,TP2:12.6,TP3:12.6,TP4:0,TP5:14.2,TP6:14.2,TP7:14.2,TP8:0,TP9:0,TP10:0,TP11:12,TP12:12};
+ if(state==="off"){Object.assign(v,{TP1:12.6,TP2:12.6,TP3:12.6,TP4:0,TP5:12.6,TP6:12.6,TP7:12.6,TP11:0,TP12:0});}
+ if(state==="koeo"){Object.assign(v,{TP1:12.45,TP2:12.45,TP3:12.45,TP4:0,TP5:12.45,TP6:12.45,TP7:12.45});}
  if(state==="crank"){Object.assign(v,{TP1:10.2,TP2:10.1,TP3:10.0,TP4:9.6,TP5:10.0,TP6:10.0,TP7:10.0});}
- if(state==="run"){Object.assign(v,{TP1:14.2,TP2:14.2,TP3:14.2,TP4:14.1,TP5:14.25,TP6:14.25,TP7:14.2});}
+ if(state==="run"){Object.assign(v,{TP1:14.2,TP2:14.2,TP3:14.2,TP4:0,TP5:14.25,TP6:14.25,TP7:14.2});}
  if(active&&state==="crank"&&k==="positive")Object.assign(v,{TP1:12.4,TP2:6.1,TP3:6.0,TP4:5.8});
- if(active&&state==="crank"&&k==="earth")Object.assign(v,{TP1:10.2,TP2:10.1,TP3:10.0,TP4:7.8,TP10:4.5});
+ if(active&&state==="crank"&&k==="earth")Object.assign(v,{TP1:10.2,TP2:10.1,TP3:10.0,TP4:9.6,TP10:4.5});
  if(active&&state==="crank"&&k==="solenoid")Object.assign(v,{TP1:12.4,TP2:12.4,TP3:12.4,TP4:.2});
  if(active&&state==="run"&&k==="altcable")Object.assign(v,{TP1:12.25,TP2:12.25,TP3:12.3,TP5:15.0,TP6:14.95,TP7:12.3});
  if(active&&state==="run"&&k==="diode")Object.assign(v,{TP1:14.0,TP2:14.0,TP3:14.0,TP5:14.1,TP6:14.1,TP7:14.0});
- if(active&&k==="lin"&&state!=="off")v.TP12=0;
+ if(state==="koeo"||state==="run")Object.assign(v,{TP11:10.5,TP12:10.5});if(state==="crank")Object.assign(v,{TP11:9,TP12:9});if(active&&k==="lin"&&state!=="off")v.TP12=0;if(active&&k==="lin"&&state==="run")Object.assign(v,{TP1:13.65,TP2:13.65,TP3:13.65,TP5:13.7,TP6:13.7,TP7:13.65});
  return v;
 }
 function nodeVoltage(a){return currentValues()[a]??0}
+const pair=(a,b)=>[red,black].includes(a)&&[red,black].includes(b);
+function currentAmps(){
+ const k=fault(),bad=!fixed(),starter=state==="crank"?(bad&&k==="solenoid"?5:bad&&k==="positive"?90:bad&&k==="earth"?110:181.9):0;
+ const load=state==="off"?.028:state==="koeo"?8.5:state==="crank"?8.5:18;
+ const alt=state==="run"?(bad&&k==="altcable"?5:bad&&k==="diode"?32:45):0;
+ return {starter,load,alt,battery:state==="run"?alt-load:-(starter+load)};
+}
 function dmmReading(){
  const vals=currentValues(),delta=(vals[red]??0)-(vals[black]??0);
- if(mode==="dc")return {value:delta,unit:"V DC",text:(delta>=0?"+":"")+delta.toFixed(3)+" V DC",hint:"TP "+red+" ("+nodes.find(n=>n.id===red).name+") relative to TP "+black+" ("+nodes.find(n=>n.id===black).name+"). This is a node-to-node potential difference, not automatically a component voltage drop."};
- if(mode==="ac"){let x=fault()==="diode"&&!fixed()&&state==="run"?1.08:state==="run"?.025:.006;return {value:x,unit:"VAC",text:x.toFixed(3)+" VAC",hint:"Illustrative AC ripple across selected pair."};}
+ if(mode==="dc")return {value:delta,unit:"V DC",text:(delta>=0?"+":"")+delta.toFixed(3)+" V DC",hint:"Measured potential difference between "+red+" and "+black+". For a voltage-drop test, operate the relevant circuit under load."};
+ if(mode==="ac"){
+  if(red===black)return {value:0,unit:"VAC",text:"0.000 VAC",hint:"Same node."};
+  if(!(pair("TP1","TP8")||pair("TP5","TP10")))return {value:null,unit:"VAC",text:"TEST NOT MODELLED",hint:"Ripple model available across battery posts or alternator B+ to engine ground only."};
+  if(state!=="run")return {value:null,unit:"VAC",text:"TEST INHIBITED",hint:"Engine running required to measure alternator ripple."};
+  const x=fault()==="diode"&&!fixed()?.38:.025;
+  return {value:x,unit:"VAC",text:x.toFixed(3)+" VAC",hint:"Illustrative AC RMS ripple. Actual meter bandwidth and waveform shape affect readings."};
+ }
  if(state!=="off"||!batteryIsolated)return {value:null,unit:"Ω",text:"TEST INHIBITED",hint:state!=="off"?"Select KEY OFF before resistance testing.":"Confirm battery isolation before taking an ohms measurement."};
- let r=red===black?0:(fault()==="positive"&&!fixed()&&((red==="TP1"&&black==="TP2")||(red==="TP2"&&black==="TP1"))?.45:fault()==="earth"&&!fixed()&&((red==="TP10"&&black==="TP9")||(red==="TP9"&&black==="TP10"))?.35:fault()==="altcable"&&!fixed()&&((red==="TP5"&&black==="TP7")||(red==="TP7"&&black==="TP5"))?.25:.04);
- if(red!==black&&red>black)r=-r;
- return {value:r,unit:"Ω",text:r.toFixed(3)+" Ω",hint:"Illustrative low-current resistance test. Isolate battery and follow safe test procedure."};
+ if(red===black)return {value:0,unit:"Ω",text:"0.000 Ω",hint:"Zeroed lead model."};
+ let r=null;
+ if(pair("TP1","TP2"))r=fault()==="positive"&&!fixed()?.07:.001;
+ if(pair("TP10","TP9"))r=fault()==="earth"&&!fixed()?.041:.001;
+ if(pair("TP5","TP7"))r=fault()==="altcable"&&!fixed()?.54:.001;
+ if(pair("TP11","TP12"))r=fault()==="lin"&&!fixed()?Infinity:.04;
+ if(r===null)return {value:null,unit:"Ω",text:"TEST NOT MODELLED",hint:"Only isolated path measurements are represented. Disconnect and isolate components per applicable service procedure."};
+ if(!Number.isFinite(r))return {value:null,validOpen:true,unit:"Ω",text:"OL · OPEN",hint:"Illustrative open circuit. OFF and isolated."};
+ return {value:r,unit:"Ω",text:r.toFixed(3)+" Ω",hint:"Non-negative illustrative resistance. Loaded voltage-drop testing is more informative for high-current circuits."};
 }
 function instrumentReading(){
  if(tool==="dmm")return dmmReading();
- if(tool==="clamp"){let a=state==="crank"?(fault()==="solenoid"&&!fixed()?5:181.9):state==="run"?(clampTarget==="Alternator B+ Output"?45:clampTarget==="Engine Earth Strap"?45:state==="run"?0:0):0;return {value:a,unit:"A",text:a.toFixed(1)+" A",hint:"Clamp location: "+clampTarget};}
- if(tool==="inline"){let a=state==="off"?.028:0;return {value:a,unit:"A",text:state==="off"?(a*1000).toFixed(1)+" mA":"0.0 mA",hint:"Series measurement in the battery negative feed. Key-off only."};}
- if(tool==="scope")return {value:null,unit:"",text:"WAVEFORM",hint:"Capture the selected electrical signal for evidence."};
- return {value:null,unit:"",text:fault()==="lin"&&!fixed()&&state!=="off"?"NO RESPONSE":"ACTIVE / OK",hint:"LIN frame and alternator response status."};
+ const a=currentAmps();
+ if(tool==="clamp"){
+  let value=clampTarget==="Battery Main +"?a.battery:clampTarget==="Starter Feed"?a.starter:clampTarget==="Alternator B+ Output"?a.alt:state==="crank"?a.starter:state==="run"?a.alt:0;
+  return {value,unit:"A",text:value.toFixed(1)+" A",hint:clampTarget==="Battery Main +"?"Positive into battery; negative = discharge.":"Illustrative current magnitude at selected conductor."};
+ }
+ if(tool==="inline"){
+  if(state!=="off")return {value:null,unit:"A",text:"TEST INHIBITED",hint:"Key-off series current only; never crank with an inline multimeter."};
+  return {value:.028,unit:"A",text:"28.0 mA",hint:"Simulated sleep current. Never connect a current-mode meter across a battery."};
+ }
+ if(tool==="scope"){
+  if(scopeTarget==="lin"){
+   if(state==="off")return {value:null,unit:"",text:"LIN INACTIVE",hint:"Key off — no LIN traffic in this model."};
+   const ok=!(fault()==="lin"&&!fixed());
+   return {value:ok?1:0,unit:"LIN activity",text:ok?"LIN FRAME ACTIVITY":"NO RESPONSE ON ALTERNATOR SIDE",hint:"Illustrative alternator-side signal. Scope alone does not establish root cause."};
+  }
+  if(state!=="run")return {value:null,unit:"Vpp",text:"TEST INHIBITED",hint:"Engine running required for ripple observation."};
+  const x=fault()==="diode"&&!fixed()?1.08:.07;
+  return {value:x,unit:"Vpp",text:x.toFixed(2)+" Vpp",hint:"Illustrative alternator ripple peak-to-peak."};
+ }
+ if(state==="off")return {value:null,unit:"LIN activity",text:"LIN INACTIVE",hint:"Ignition on required."};
+ const ok=!(fault()==="lin"&&!fixed());return {value:ok?1:0,unit:"LIN activity",text:ok?"RESPONSE PRESENT":"NO RESPONSE",hint:"Illustrative commanded / actual communication status."};
 }
 const moduleInfo={
  battery:{name:"12V battery and terminals",desc:"Energy store and reference source. Inspect post-to-clamp interfaces and observe terminal voltage under load.",response:"SUPPLY / CRANKING LOAD"},
@@ -577,14 +613,45 @@ function renderEvidence(){
  $("evidenceRows").innerHTML=entries.map((e,i)=>'<tr><td>'+(i+1)+'</td><td>'+new Date(e.time).toLocaleTimeString("en-GB")+'</td><td>'+e.state+'</td><td>'+e.instrument+'</td><td>'+e.target+'</td><td>'+e.reading+'</td><td><select data-observation="'+i+'"><option>Unclassified</option><option>Normal</option><option>Excessive Voltage Drop</option><option>High Resistance</option><option>Excessive AC Ripple</option><option>No LIN Signal</option><option>Abnormal Current</option></select></td></tr>').join("");
  document.querySelectorAll("[data-observation]").forEach(s=>{s.value=entries[+s.dataset.observation].tag;s.addEventListener("change",()=>entries[+s.dataset.observation].tag=s.value);});
 }
+// Scenario-specific acceptance windows: educational model only; not OEM specifications.
+function unordered(e,a,b){return e.target===a+" → "+b||e.target===b+" → "+a}
+function sceneRule(e){
+ const k=fault(),v=Math.abs(e.value);
+ if(e.stateKey==="crank"&&e.instrument==="DMM (DC)"){
+  if(k==="positive"&&unordered(e,"TP1","TP2"))return {pre:v>=1,post:v<=.20,label:"Post/clamp drop ≤ 0.20 V"};
+  if(k==="earth"&&(unordered(e,"TP10","TP8")||unordered(e,"TP10","TP9")))return {pre:v>=1,post:v<=.20,label:"Earth drop ≤ 0.20 V"};
+  if(k==="solenoid"&&unordered(e,"TP3","TP4"))return {pre:v>=2,post:v<=.50,label:"Solenoid contact drop ≤ 0.50 V"};
+ }
+ if(e.stateKey==="run"){
+  if(k==="altcable"&&e.instrument==="DMM (DC)"&&(unordered(e,"TP5","TP7")||unordered(e,"TP5","TP1")||unordered(e,"TP5","TP2")||unordered(e,"TP6","TP7")))return {pre:v>=1,post:v<=.20,label:"Charging path drop ≤ 0.20 V"};
+  if(k==="diode"&&e.instrument==="DMM (AC)"&&(unordered(e,"TP1","TP8")||unordered(e,"TP5","TP10")))return {pre:v>=.25,post:v<=.08,label:"Model ripple ≤ 0.08 V RMS"};
+  if(k==="diode"&&e.instrument==="Oscilloscope"&&e.target==="Alternator ripple")return {pre:v>=.60,post:v<=.15,label:"Model ripple ≤ 0.15 Vpp"};
+ }
+ if(k==="lin"&&e.stateKey==="off"&&e.instrument==="DMM (OHMS)"&&unordered(e,"TP11","TP12"))return {pre:e.validOpen===true,post:Number.isFinite(e.value)&&v<=.10,label:"Isolated LIN path continuity restored ≤ 0.10 Ω"};
+ return null;
+}
+function primaryEvidence(){return entries.find(e=>!e.afterRepair&&(Number.isFinite(e.value)||e.validOpen)&&sceneRule(e)?.pre)}
+function supportingEvidence(pre){
+ if(!pre)return null;
+ if(fault()==="lin")return entries.find(e=>!e.afterRepair&&e.stateKey!=="off"&&e.value===0&&(e.instrument==="LIN Monitor"||e.instrument==="Oscilloscope"&&e.target==="LIN waveform"));
+ return entries.find(e=>!e.afterRepair&&e!==pre&&Number.isFinite(e.value)&&e.stateKey===pre.stateKey&&(
+  e.instrument==="DMM (DC)"&&unordered(e,"TP1","TP8")&&Math.abs(e.value)>=8
+  ||fault()==="solenoid"&&e.instrument==="Current Clamp"&&e.target==="Starter Feed"&&Math.abs(e.value)<10
+ ));
+}
+function matchingPost(){
+ if(!preSnapshot)return null;
+ return entries.find(e=>e.afterRepair&&e.seq>repairTimestamp&&e.stateKey===preSnapshot.stateKey&&e.instrument===preSnapshot.instrument&&e.target===preSnapshot.target&&Number.isFinite(e.value)&&sceneRule(e)?.post);
+}
 function renderGate(){
- const pre=!!preSnapshot,post=entries.some(e=>e.time>repairTimestamp&&e.stateKey===preSnapshot?.stateKey&&e.instrument===preSnapshot?.instrument&&e.target===preSnapshot?.target),correct=repairApplied&&repairCorrect;
- $("gateStatus").innerHTML='<div class="check '+(pre?"":"pending")+'"><i>'+(pre?"✓":"○")+'</i> 1. Pre-repair evidence recorded</div><div class="check '+(correct?"":"pending")+'"><i>'+(correct?"✓":"○")+'</i> 2. Correct repair action applied</div><div class="check '+(post?"":"pending")+'"><i>'+(post?"✓":"○")+'</i> 3. Matching post-repair test recorded</div><div class="check '+(gatePassed?"":"pending")+'"><i>'+(gatePassed?"✓":"○")+'</i> 4. Post-repair result accepted</div>';
+ const pre=!!(primaryEvidence()&&supportingEvidence(primaryEvidence())),post=!!matchingPost(),correct=repairApplied&&repairCorrect;
+ $("gateStatus").innerHTML=[[pre,"Pre-repair abnormal evidence + corroborating measurement"],[correct,"Diagnosis and repair action accepted"],[post,"Matching post-repair result restored to model window"],[gatePassed,"Post-repair verification accepted"]].map(([ok,t])=>'<div class="check '+(ok?"":"pending")+'"><i>'+(ok?"✓":"○")+'</i> '+t+'</div>').join("");
  $("verifyBtn").disabled=!(correct&&post&&!gatePassed);
 }
 function setStage(n){stage=Math.max(stage,n);renderWorkflow();}
 function setState(s){
- state=s;
+ if(s!=="off")batteryIsolated=false;
+ state=s;if(s!=="run"&&$("tmSpeedInput")){ $("tmSpeedInput").value="0";setRoadSpeed(0); }
  document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state===s));
  if(s!=="run"&&typeof tmDriveTimer!=="undefined"&&tmDriveTimer!==null){
   clearInterval(tmDriveTimer);tmDriveTimer=null;tmOdoLastTick=0;
@@ -611,20 +678,22 @@ function renderInstrument(){
  $("redSelect").onchange=e=>{red=e.target.value;update();};$("blackSelect").onchange=e=>{black=e.target.value;update();};$("swapLeads").onclick=()=>{[red,black]=[black,red];update();};$("logMeasurement").onclick=logMeasurement;
  }else if(tool==="clamp"){b.innerHTML='<div class="insttitle">DC Current Clamp</div><div class="control"><label>Clamp position</label><select id="clampSelect"><option>Battery Main +</option><option>Starter Feed</option><option>Alternator B+ Output</option><option>Engine Earth Strap</option></select></div><div class="readout"><small>LIVE CURRENT</small><span id="mainRead">—</span></div><div class="readmeta"><span id="readHint">Clamp around one conductor only.</span></div><button class="primary full" id="logMeasurement">＋ Log Current Measurement</button>';$("clampSelect").value=clampTarget;$("clampSelect").onchange=e=>{clampTarget=e.target.value;update();};$("logMeasurement").onclick=logMeasurement;
  }else if(tool==="inline"){b.innerHTML='<div class="insttitle">Inline Ammeter — Series Connection</div><div class="statusbox">Connect the meter in series with the battery negative feed. The simulated meter is available in KEY OFF only. Never connect a current-mode multimeter directly across a battery.</div><div class="readout"><small>KEY-OFF PARASITIC CURRENT</small><span id="mainRead">—</span></div><div class="readmeta"><span id="readHint"></span></div><button class="primary full" id="logMeasurement">＋ Log Current Measurement</button>';$("logMeasurement").onclick=logMeasurement;
- }else if(tool==="scope"){b.innerHTML='<div class="insttitle">Oscilloscope · Two Channel</div><div class="controls"><div class="control"><label>Channel A signal</label><select id="scopeSelect"><option value="alternator">Alternator ripple</option><option value="lin">LIN bus signal</option></select></div><div class="control"><label>Timebase</label><select><option>5 ms/div</option><option>10 ms/div</option><option>20 ms/div</option></select></div></div><div class="statusbox" style="margin-top:8px">Waveform is a scenario-driven visual signal model. It is not yet a circuit-solver-derived oscilloscope trace.</div><button class="primary full" id="logMeasurement">＋ Log Waveform Observation</button>';$("scopeSelect").value=scopeTarget;$("scopeSelect").onchange=e=>{scopeTarget=e.target.value;drawScope();};$("logMeasurement").onclick=logMeasurement;
+ }else if(tool==="scope"){b.innerHTML='<div class="insttitle">Oscilloscope · Single Channel</div><div class="controls"><div class="control"><label>Channel A signal</label><select id="scopeSelect"><option value="alternator">Alternator ripple</option><option value="lin">LIN bus signal</option></select></div><div class="control"><label>Timebase</label><select id="scopeTimebase"><option value="5">5 ms/div</option><option value="10">10 ms/div</option><option value="20">20 ms/div</option></select></div></div><div class="statusbox" style="margin-top:8px">Waveform is a scenario-driven visual signal model. It is not yet a circuit-solver-derived oscilloscope trace.</div><button class="primary full" id="logMeasurement">＋ Log Waveform Observation</button>';$("scopeSelect").value=scopeTarget;$("scopeTimebase").value=String(scopeTimebase);$("scopeTimebase").onchange=e=>{scopeTimebase=Number(e.target.value);drawScope();};$("scopeSelect").onchange=e=>{scopeTarget=e.target.value;drawScope();};$("logMeasurement").onclick=logMeasurement;
  }else{b.innerHTML='<div class="insttitle">LIN Bus Monitor · LIN 2.1</div><div class="statusbox" id="linToolStatus">Communication state and commanded / actual charging behaviour.</div><div class="linstats"><div><small>ECU COMMAND</small><b>14.20 V</b></div><div><small>ALT RESPONSE</small><b id="linToolResponse">—</b></div><div><small>FRAME</small><b id="linToolFrame">—</b></div></div><button class="primary full" id="logMeasurement">＋ Log LIN Observation</button>';$("logMeasurement").onclick=logMeasurement;}
 }
 function syncProbeSelects(){if($("redSelect"))$("redSelect").value=red;if($("blackSelect"))$("blackSelect").value=black;}
 function drawScope(){
  const c=$("scopeCanvas"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#1d344a";ctx.lineWidth=1;
  for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<h;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
- const lin=tool==="lin"||tool==="scope"&&scopeTarget==="lin";const diode=fault()==="diode"&&!fixed()&&state==="run";ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=lin?"#00e5ff":"#00d9ef";
- for(let x=0;x<w;x++){let y;if(lin){let bit=Math.floor(x/24)%10;y=(bit===0||bit===9)?h*.78:((Math.floor(x/12)%2)?h*.2:h*.78);if(fault()==="lin"&&!fixed()&&x>w*.5)y=h*.78;}else{let t=x/w*10*Math.PI;y=h*.5+Math.sin(t)*h*(diode?.22:.025)+Math.sin(t*6)*h*(diode?.08:.008);}if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
- $("scopeReadout").textContent=lin?"LIN DIGITAL · 19.2 KBPS":diode?"RIPPLE · 1.08 VPP":"RIPPLE · LOW";
+ const lin=tool==="lin"||tool==="scope"&&scopeTarget==="lin",diode=fault()==="diode"&&!fixed()&&state==="run";ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle="#00e5ff";
+ const enabled=lin?state!=="off":state==="run";
+ const noResponse=lin&&fault()==="lin"&&!fixed();
+ for(let x=0;x<w;x++){let y;if(!enabled)y=h*.5;else if(lin){if(noResponse)y=h*.78;else{const t=x/w*(scopeTimebase/5)*40; y=(Math.floor(t)%10===0||Math.floor(t)%10===9||Math.floor(t*2)%2===0)?h*.78:h*.2;}}else {let t=x/w*10*Math.PI*(scopeTimebase/5);y=h*.5+Math.sin(t)*h*(diode?.22:.025)+Math.sin(t*6)*h*(diode?.08:.008);}if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+ $("scopeReadout").textContent=!enabled?"NO ACTIVE SIGNAL":lin?(noResponse?"LIN · NO RESPONSE":"LIN · SIGNAL ACTIVITY"):diode?"RIPPLE · 1.08 VPP":"RIPPLE · 0.07 VPP";
 }
 
 function setRoadSpeed(value){
- const speed=Math.max(0,Math.min(160,Number(value)||0));
+ const speed=state==="run"?Math.max(0,Math.min(160,Number(value)||0)):0;
  const rounded=Math.round(speed);
  const needle=$("tmSpeedNeedle");
  const digital=$("tmSpeedValue");
@@ -635,22 +704,23 @@ function setRoadSpeed(value){
  if(output)output.textContent=rounded+" mph";
  if(input&&Number(input.value)!==rounded)input.value=String(rounded);
  // 0 mph is the left-hand end of the scale; 160 mph is the right-hand end.
- const angle=150+(speed/160)*240;
+ const angle=(speed/160)*240;
  if(needle)needle.setAttribute("transform","rotate("+angle.toFixed(2)+" 110 96)");
  if(status)status.textContent=speed<0.5?"STATIONARY":"RUNNING / MOVING";
 }
 
 function update(){
- if($("tmSpeedInput"))setRoadSpeed($("tmSpeedInput").value);
- const m=instrumentReading(),k=fault(),bad=!fixed(),rpm=state==="crank"?250:state==="run"?780:0;
- $("rpm").textContent=rpm+" rpm";$("load").textContent=state==="off"?"0.8 A":state==="koeo"?"8.5 A":state==="crank"?"8.5 A":"18.0 A";
- $("starterCurrent").textContent=state==="crank"?(k==="solenoid"&&bad?"5.0 A":"181.9 A"):"0.0 A";
- $("altCurrent").textContent=state==="run"?(k==="altcable"&&bad?"45.0 A":k==="diode"&&bad?"32.0 A":"45.0 A"):"0.0 A";
- $("stateMessage").textContent=state==="off"?"Vehicle asleep. Key-off current monitoring is available.":state==="koeo"?"Ignition on, engine stopped. Establish baseline supply and communication readings.":state==="crank"?"Starter request active. Observe cranking voltage, current and circuit behaviour.":"Engine running. Charging and communication tests are available.";
+ if($("tmSpeedInput")){$("tmSpeedInput").disabled=state!=="run";setRoadSpeed(state==="run"?$("tmSpeedInput").value:0);}if($("batteryIsolationConfirm"))$("batteryIsolationConfirm").checked=batteryIsolated;
+ const m=instrumentReading(),k=fault(),bad=!fixed(),a=currentAmps();
+ const rpm=state==="crank"?(bad&&k==="solenoid"?0:bad&&(k==="positive"||k==="earth")?105:250):state==="run"?780:0;
+ $("rpm").textContent=rpm+" rpm";$("load").textContent=a.load.toFixed(state==="off"?3:1)+" A";
+ $("starterCurrent").textContent=a.starter.toFixed(1)+" A";
+ $("altCurrent").textContent=a.alt.toFixed(1)+" A";
+ $("stateMessage").textContent=state==="off"?"Vehicle asleep. Key-off current monitoring is available.":state==="koeo"?"Ignition on, engine stopped. Establish baseline supply and communication readings.":state==="crank"?"Starter request active. Observe cranking voltage, current and circuit behaviour.":"Engine running selected (assisted start assumed if a starting fault is present). Charging and communication tests available.";
  
  
  
- $("batteryLamp").className="lamp "+(state==="run"&&!(k==="altcable"&&bad)?"ongreen":state==="off"?"onred":"onamber");$("oilLamp").className="lamp "+(state==="run"?"":"onamber");$("engineLamp").className="lamp "+(k==="lin"&&bad&&state!=="off"?"onamber":"");
+ $("batteryLamp").className="lamp "+(state==="off"?"":state==="run"&&!(bad&&["altcable","diode","lin"].includes(k))?"":"onred");$("oilLamp").className="lamp "+(state==="run"||state==="off"?"":"onamber");$("engineLamp").className="lamp "+(k==="lin"&&bad&&state!=="off"?"onamber":"");
  document.querySelectorAll(".node").forEach(c=>{let id=c.parentElement.dataset.node;c.classList.toggle("redprobe",id===red);c.classList.toggle("blackprobe",id===black);});
  if($("ribbonState"))$("ribbonState").textContent=states[state];
  if($("ribbonJob"))$("ribbonJob").textContent=jobs[jobIndex].id;
@@ -666,42 +736,47 @@ function update(){
  if($("readTitle"))$("readTitle").textContent="LIVE MEASUREMENT · "+(mode==="dc"?"DC VOLTAGE":mode==="ac"?"AC RIPPLE VOLTAGE":"RESISTANCE");
  if($("readHint"))$("readHint").textContent=m.hint;
  if($("polarity"))$("polarity").textContent=m.value===null?"TEST / STATUS":m.value<0?"POLARITY −":"POLARITY +";
- if($("linStatus")){$("linStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":"ACTIVE / OK";$("linStatus").style.color=k==="lin"&&bad&&state!=="off"?"var(--red)":"var(--green)";}
- $("linResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V (fallback)":"14.20 V";$("linFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":"VALID";
- if($("linToolStatus"))$("linToolStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":"ACTIVE / OK";
- if($("linToolResponse"))$("linToolResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V":"14.2 V";if($("linToolFrame"))$("linToolFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":"VALID";
- $("submitDiagnosis").disabled=entries.length<2||diagnosisSubmitted;
- $("applyRepair").disabled=!diagnosisSubmitted||repairApplied||!$("repairSelect").value;
+ if($("linStatus")){$("linStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":state==="off"?"INACTIVE":"ACTIVE / OK";$("linStatus").style.color=k==="lin"&&bad&&state!=="off"?"var(--red)":"var(--green)";}
+ $("linResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V (fallback)":state==="off"?"—":"14.20 V";$("linFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":state==="off"?"—":"VALID";
+ if($("linToolStatus"))$("linToolStatus").textContent=k==="lin"&&bad&&state!=="off"?"BUS FAULT / NO ALTERNATOR RESPONSE":state==="off"?"INACTIVE":"ACTIVE / OK";
+ if($("linToolResponse"))$("linToolResponse").textContent=k==="lin"&&bad&&state!=="off"?"13.7 V":state==="off"?"—":"14.2 V";if($("linToolFrame"))$("linToolFrame").textContent=k==="lin"&&bad&&state!=="off"?"NO RESPONSE":state==="off"?"—":"VALID";
+  $("submitDiagnosis").disabled=entries.filter(e=>!e.afterRepair).length<2||diagnosisSubmitted||!$("diagnosis").value;
+  $("applyRepair").disabled=!diagnosisSubmitted||!diagnosisCorrect||repairApplied||!$("repairSelect").value;
  renderGate();drawScope();
 }
 function logMeasurement(){
- const m=instrumentReading();if(tool==="dmm"&&mode==="ohms"&&m.value===null){alert("Resistance testing is inhibited while the simulated vehicle is cranking or running. Select KEY OFF or KOEO and confirm battery isolation.");return;}
+ const m=instrumentReading();
+ if(!Number.isFinite(m.value)&&!m.validOpen){ $("diagnosisStatus").textContent="Measurement not logged: "+m.hint;return; }
  const target=tool==="dmm"?red+" → "+black:tool==="clamp"?clampTarget:tool==="inline"?"Battery negative feed (series)":tool==="scope"?(scopeTarget==="lin"?"LIN waveform":"Alternator ripple"):"LIN communication frame";
- let reading=m.text;
- const e={time:Date.now(),state:states[state],stateKey:state,tool,instrument:tool==="dmm"?"DMM ("+mode.toUpperCase()+")":tool==="clamp"?"Current Clamp":tool==="inline"?"Inline Ammeter":tool==="scope"?"Oscilloscope":"LIN Monitor",target,reading,tag:"Unclassified",value:m.value,unit:m.unit};
- entries.push(e);if(!preSnapshot&&entries.length>=1)preSnapshot={stateKey:state,instrument:e.instrument,target};renderEvidence();setStage(Math.max(stage,4));update();
+ const e={time:Date.now(),seq:++entrySequence,afterRepair:repairApplied,state:states[state],stateKey:state,tool,instrument:tool==="dmm"?"DMM ("+mode.toUpperCase()+")":tool==="clamp"?"Current Clamp":tool==="inline"?"Inline Ammeter":tool==="scope"?"Oscilloscope":"LIN Monitor",target,reading:m.text,tag:"Unclassified",value:m.value,validOpen:!!m.validOpen,unit:m.unit};
+ entries.push(e);renderEvidence();setStage(Math.max(stage,4));update();
 }
 function submitDiagnosis(){
- if(entries.length<2)return;diagnosisSubmitted=true;diagnosisCorrect=$("diagnosis").value===jobs[jobIndex].fault;
- $("diagnosisStatus").textContent=diagnosisCorrect?"Diagnosis agrees with the scenario's simulated fault. Select the corresponding repair action.":"Diagnosis submitted but does not match this scenario. Re-examine the evidence before selecting a repair.";
- $("diagnosisStatus").style.color=diagnosisCorrect?"var(--green)":"var(--amber)";setStage(6);update();
+ if(diagnosisSubmitted)return;
+ if($("diagnosis").value!==jobs[jobIndex].fault){$("diagnosisStatus").textContent="That hypothesis is not supported by the full scenario evidence. Continue investigating.";return;}
+ const pre=primaryEvidence(),support=supportingEvidence(pre);
+ if(!pre||!support){$("diagnosisStatus").textContent="Insufficient diagnostic evidence. Record a discriminating abnormal measurement and a distinct corroborating measurement under the appropriate operating condition. Duplicate or unrelated readings do not establish the cause.";return;}
+ preSnapshot=pre;diagnosisSubmitted=true;diagnosisCorrect=true;
+ $("diagnosisStatus").textContent="Evidence and diagnosis accepted. Choose the repair supported by the observed evidence.";setStage(6);update();
 }
 function applyRepair(){
- if(!diagnosisSubmitted||!$("repairSelect").value)return;repairApplied=true;repairCorrect=diagnosisCorrect&&$("repairSelect").value===jobs[jobIndex].repair;repairTimestamp=Date.now();
- $("repairStatus").textContent=repairCorrect?"Correct repair action applied. The simulated fault effect has been removed. Repeat the same test under the same operating condition and probe configuration.":"Repair action applied, but the abnormal behaviour remains. Reassess the diagnosis and repair choice.";
- $("repairStatus").style.color=repairCorrect?"var(--green)":"var(--amber)";setStage(7);update();
+ if(!diagnosisSubmitted||!diagnosisCorrect||repairApplied)return;
+ if($("repairSelect").value!==jobs[jobIndex].repair){$("repairStatus").textContent="That repair is not supported by the evidence. Choose another repair action; the fault remains active.";return;}
+ repairApplied=true;repairCorrect=true;repairTimestamp=entrySequence;
+ $("repairStatus").textContent="Repair simulated. Retest the original abnormal measurement using the identical instrument, state and test points.";setStage(7);update();
 }
 function verifyRepair(){
- const match=entries.find(e=>e.time>repairTimestamp&&e.stateKey===preSnapshot?.stateKey&&e.instrument===preSnapshot?.instrument&&e.target===preSnapshot?.target);
- if(!match){$("verifyStatus").textContent="No matching post-repair measurement found. Repeat the original test using the same operating state, instrument and test points.";return;}
- gatePassed=true;$("verifyStatus").textContent="Repeat measurement recorded under matching conditions. Prototype Gate 10 sequence completed. Full numerical baseline/tolerance validation remains part of the engineering validation stage.";$("verifyStatus").style.color="var(--green)";setStage(8);update();
+ const match=matchingPost();
+ if(!repairCorrect||!match){$("verifyStatus").textContent="No accepted matching post-repair measurement. Record a restored result under the original conditions.";return;}
+ gatePassed=true;$("verifyStatus").textContent="Verified in this scenario: "+preSnapshot.reading+" → "+match.reading+". "+sceneRule(match).label+". Training-model acceptance only; consult the applicable vehicle service specification.";setStage(8);update();
 }
 function resetJob(){
  tmStopDrive();
+ entrySequence=0;
  batteryIsolated=false;
  if($("tmSpeedInput"))$("tmSpeedInput").value="0";
  setRoadSpeed(0);
- entries=[];diagnosisSubmitted=false;diagnosisCorrect=false;repairApplied=false;repairCorrect=false;repairTimestamp=0;preSnapshot=null;gatePassed=false;stage=1;state="off";red="TP1";black="TP2";mode="dc";$("diagnosis").value="";$("repairSelect").value="";$("diagnosisStatus").textContent="At least two logged measurements are required before diagnosis submission.";$("diagnosisStatus").style.color="";$("repairStatus").textContent="A repair action becomes available after diagnosis submission.";$("repairStatus").style.color="";$("verifyStatus").textContent="Repeat the same measurement under the same operating state and probe configuration after repair.";$("verifyStatus").style.color="";document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state==="off"));renderEvidence();renderWorkflow();renderInstrument();update();
+ entries=[];diagnosisSubmitted=false;diagnosisCorrect=false;repairApplied=false;repairCorrect=false;repairTimestamp=0;preSnapshot=null;gatePassed=false;stage=1;state="off";red="TP1";black="TP2";mode="dc";$("diagnosis").value="";$("repairSelect").value="";$("diagnosisStatus").textContent="Record a discriminating reading and a distinct corroborating measurement before submitting a diagnosis.";$("diagnosisStatus").style.color="";$("repairStatus").textContent="A repair action becomes available after diagnosis submission.";$("repairStatus").style.color="";$("verifyStatus").textContent="Repeat the same measurement under the same operating state and probe configuration after repair.";$("verifyStatus").style.color="";document.querySelectorAll("[data-state]").forEach(b=>b.classList.toggle("active",b.dataset.state==="off"));renderEvidence();renderWorkflow();renderInstrument();update();
 }
 function loadJob(i){jobIndex=(i+jobs.length)%jobs.length;$("jobSelect").value=jobs[jobIndex].id;resetJob();renderJob();}
 
@@ -785,7 +860,7 @@ function init(){
  $("jobSelect").addEventListener("change",e=>loadJob(jobs.findIndex(j=>j.id===e.target.value)));
  $("prevJob").onclick=()=>loadJob(jobIndex-1);$("nextJob").onclick=()=>loadJob(jobIndex+1);
  $("submitDiagnosis").onclick=submitDiagnosis;$("applyRepair").onclick=applyRepair;$("verifyBtn").onclick=verifyRepair;
- $("repairSelect").onchange=update;$("clearLog").onclick=()=>{entries=[];preSnapshot=null;gatePassed=false;$("verifyStatus").textContent="Evidence cleared. Record a new pre-repair measurement before continuing.";renderEvidence();update();};
+ $("repairSelect").onchange=update;$("diagnosis").onchange=update;$("clearLog").onclick=()=>{resetJob();};
  $("resetTop").onclick=resetJob;$("resetBottom").onclick=resetJob;
  update();
 }
