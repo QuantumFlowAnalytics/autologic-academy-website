@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/vehicle-diagnosis-preview' && '94c58a7dea34b5ad3a7360d49af9c8a4adb9cbea' || 'main' }}
+          ref: ${{ github.head_ref == 'review/vehicle-diagnosis-preview' && 'fb66a5e2bb58ac70f97532451d4591f99aae3a87' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
@@ -1371,6 +1371,9 @@ jobs:
                       assert 'QA engine module' in content and 'Pending' in content and 'QA observation fixture' in content
                       assert 'general reference only' in content and 'No exact manufacturer procedure' in content
                       assert 'What to collect next' in content and 'TEST123' not in page.url
+                      assert page.locator('#detail details').count()==1
+                      assert page.locator('#detail details').get_attribute('open') is None
+                      assert 'not verified specifications' in page.locator('#detail details summary').inner_text()
                       record=page.evaluate("window.AutoLogicVehicleContext.get()")
                       assert len(record['diagnostic_session']['scan_observations'])==1
                       assert record['diagnostic_session']['scan_observations'][0]['raw']=='P0299-00'
