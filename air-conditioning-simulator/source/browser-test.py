@@ -8,6 +8,7 @@ with sync_playwright() as p:
     page.on("pageerror",lambda error:errors.append(str(error)))
     page.goto(file.as_uri())
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    assert page.get_by_role("link",name="Return to Trace Method homepage").get_attribute("href")=="https://tracemethod.co.uk/"
     cases=page.evaluate("JSON.parse(document.getElementById('kb').textContent).validated_scenarios")
     page.locator('[data-test="TP-05"]').click()
     assert page.locator("#capture").is_disabled()
