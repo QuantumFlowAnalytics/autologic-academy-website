@@ -45,7 +45,10 @@ with sync_playwright() as p:
   if st=="off":dmm("dc","TP11","TP12")
   else:dmm("dc","TP1","TP8")
   log();disabled("#verifyBtn")
-  state(st);dmm(mode,a,n);log();enabled("#verifyBtn");click("#verifyBtn")
+  state(st);dmm(mode,a,n);log()
+  if job=="JOB-106":
+   disabled("#verifyBtn");state("koeo");click('[data-tool="lin"]');log()
+  enabled("#verifyBtn");click("#verifyBtn")
   assert "Verified in this scenario" in page.locator("#verifyStatus").inner_text(),job
   print(job,"PASS: duplicate, diagnosis, repair, unmatched and matched numerical verification gates")
   click("#resetTop");assert "0 ENTRIES" in page.locator("#entryCount").inner_text()
@@ -62,9 +65,11 @@ with sync_playwright() as p:
  state("run");click('[data-tool="scope"]');sel("#scopeSelect","alternator")
  assert "VPP" in page.locator("#scopeReadout").inner_text()
  sel("#scopeTimebase","20")
+ assert page.locator("#tmSpeedInput").is_visible()
  page.locator("#tmSpeedInput").fill("100")
- assert page.locator("#tmSpeedValue").inner_text()=="100"
- state("off");assert page.locator("#tmSpeedValue").inner_text()=="0"
+ assert page.locator("#tmSpeedValue").text_content()=="100"
+ click("#tmDriveToggle");page.wait_for_timeout(4200);assert "00000.0" not in page.locator("#tmOdoTrip").inner_text();click("#tmDriveToggle")
+ state("off");assert page.locator("#tmSpeedValue").text_content()=="0"
  assert page.locator("#tmSpeedInput").is_disabled()
  page.screenshot(path="scs-desktop.png",full_page=True)
  page.set_viewport_size({"width":390,"height":844})
