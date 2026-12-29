@@ -11,6 +11,7 @@ const assert = require('node:assert/strict');
   const sample = 'https://payhip.com/b/49JSb';
   const ownerPaid = 'https://payhip.com/b/ETX1t';
   const noStartPaid = 'https://payhip.com/b/up7dT';
+  const towbarPaid = ['Rf2wF','FIn0l','WCqKm'].map(id => 'https://payhip.com/b/'+id);
 
   async function freshContext() {
     const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -49,12 +50,14 @@ const assert = require('node:assert/strict');
       await inspectClick(page.locator('a[href="' + paid + '"]').first());
       await inspectClick(page.locator('a[href="' + ownerPaid + '"]').first());
       await inspectClick(page.locator('a[href="' + noStartPaid + '"]').first());
+      for (const url of towbarPaid) await inspectClick(page.locator('a[href="'+url+'"]').first());
       assert.equal(count(), 0, 'No choice must not request Google tag');
       assert.deepEqual(await entries(page), [], 'No choice must not emit events');
       await page.locator('#al-consent-reject').click();
       await inspectClick(page.locator('a[href="' + paid + '"]').first());
       await inspectClick(page.locator('a[href="' + ownerPaid + '"]').first());
       await inspectClick(page.locator('a[href="' + noStartPaid + '"]').first());
+      for (const url of towbarPaid) await inspectClick(page.locator('a[href="'+url+'"]').first());
       assert.equal(count(), 0, 'Rejected consent must not request tag');
       assert.deepEqual(await entries(page), [], 'Rejected consent must not emit events');
       const state = await page.evaluate(key => ({
@@ -89,11 +92,11 @@ const assert = require('node:assert/strict');
       await inspectClick(reader());
       assert.equal((await entries(page)).filter(e => e[1] === 'website_cta_click').length, 1, 'Saved acceptance click missing');
       await page.goto(origin + '/shop/?test=not-collected', { waitUntil: 'networkidle' });
-      for (const url of [paid, ownerPaid, noStartPaid, sample]) await inspectClick(page.locator('a[href="' + url + '"]').first());
+      for (const url of [paid, ownerPaid, noStartPaid, ...towbarPaid, sample]) await inspectClick(page.locator('a[href="' + url + '"]').first());
       const e = await entries(page);
       const paidEvents = e.filter(x => x[1] === 'payhip_purchase_click');
       const freeEvents = e.filter(x => x[1] === 'payhip_free_sample_click');
-      assert.equal(paidEvents.length, 3, 'Each paid CTA should create exactly one paid outbound event');
+      assert.equal(paidEvents.length, 6, 'Each paid CTA should create exactly one paid outbound event');
       assert.equal(freeEvents.length, 1, 'Free sample CTA should create exactly one free outbound event');
       assert.equal(paidEvents[0][2].product_id, 'VGenN');
       assert.equal(paidEvents[1][2].product_id, 'ETX1t');
@@ -102,10 +105,17 @@ const assert = require('node:assert/strict');
       assert.equal(paidEvents[2][2].link_url, noStartPaid);
       assert.ok(e.some(x=>x[1]==='website_cta_click' && x[2].cta_action==='shop-product-no-start-investigation'), 'No-start workbook named CTA missing');
       assert.ok(e.some(x=>x[1]==='website_cta_click' && x[2].cta_action==='shop-product-car-owner-toolkit'), 'Owner toolkit named CTA missing');
+      for (let i=0;i<towbarPaid.length;i++) {
+        assert.equal(paidEvents[i+3][2].product_id, towbarPaid[i].split('/').pop());
+        assert.equal(paidEvents[i+3][2].link_url, towbarPaid[i]);
+      }
+      for (const action of ['shop-product-towbar-7-pin','shop-product-towbar-13-pin','shop-product-towbar-collection']) {
+        assert.ok(e.some(x=>x[1]==='website_cta_click' && x[2].cta_action===action));
+      }
       assert.equal(freeEvents[0][2].product_id, '49JSb');
       assert.equal(paidEvents[0][2].link_url, paid);
-      assert.equal(e.filter(x => x[1] === 'toolkit_checkout_click').length, 4, 'Historical series compatibility');
-      assert.equal(e.filter(x => x[1] === 'website_cta_click').length, 4, 'Saved acceptance CTA coverage after navigation');
+      assert.equal(e.filter(x => x[1] === 'toolkit_checkout_click').length, 7, 'Historical series compatibility');
+      assert.equal(e.filter(x => x[1] === 'website_cta_click').length, 7, 'Saved acceptance CTA coverage after navigation');
       assert.equal(e.find(x=>x[1]==='website_cta_click')[2].page_location, origin+'/shop/', 'Avoid recording URL query');
       for (const route of ['/simulator-centre/','/starting-charging-simulator/','/air-conditioning-simulator/','/engine-running-fault-simulator/','/battery-discharge-simulator/','/interactive-instrument-cluster/']) {
         const before = count();
