@@ -110,6 +110,14 @@ def overlay(html):
     caption = '<div class="tm-sim-caption" aria-hidden="true"><strong>Simulator Centre</strong><small>Interactive diagnostic training simulators</small></div>'
     mobile = '<nav class="tm-dashboard-mobile-links" aria-label="Large touch shortcuts"><a href="/simulator-centre/">Simulator Centre</a><a href="/vehicle-lookup/">Vehicle Lookup &amp; Diagnosis</a></nav>'
     html = html.replace("</main>", caption + "</main>\n" + mobile, 1)
+    # Refresh only the two archived commercial targets, never alter their geometry.
+    product_destinations = {"Open Professional Resources": "/shop/", "Toolkit Downloads": "/shop/#complete-workshop"}
+    for label, url in product_destinations.items():
+        pattern = re.compile(r'<a\b(?=[^>]*aria-label="' + re.escape(label) + r'")[^>]*>')
+        matches = list(pattern.finditer(html))
+        if len(matches) != 1 or 'href="https://payhip.com/b/tiKwM"' not in matches[0].group(0):
+            raise ValueError("Archived product hotspot differs: " + label)
+        html = pattern.sub(lambda match: match.group(0).replace('href="https://payhip.com/b/tiKwM"', 'href="' + url + '"'), html, count=1)
     after = inspect(html)
     if after.artwork != [composite] or original_source in html:
         raise ValueError("Dashboard must expose only the clipped brand composite")
@@ -121,14 +129,18 @@ def overlay(html):
     changed = {"Run Diagnostic Demonstrator": ("Open Simulator Centre", "/simulator-centre/"),
                "Parts Finder": ("Vehicle Lookup & Diagnosis", "/vehicle-lookup/")}
     for old, new in zip(before.hotspots, after.hotspots):
-        if old["aria-label"] not in changed:
+        if old["aria-label"] in product_destinations:
+            expected = dict(old, href=product_destinations[old["aria-label"]])
+            if new != expected:
+                raise ValueError("Archived commercial hotspot changed beyond approved route: " + old["aria-label"])
+        elif old["aria-label"] not in changed:
             if old != new:
                 raise ValueError("Unrelated original hotspot changed: " + old["aria-label"])
         else:
             label, url = changed[old["aria-label"]]
             if new["aria-label"] != label or new["href"] != url or new["style"] != old["style"]:
                 raise ValueError("Updated hotspot label/link/coordinates invalid: " + label)
-    print("Verified: clipped legacy brand, original image preserved outside header, 12 original hotspot coordinates, ten unrelated hotspots unchanged, two approved destinations.")
+    print("Verified: clipped legacy brand, original image preserved outside header, 12 original hotspot coordinates, eight unrelated hotspots unchanged, two diagnostic tile destinations and two refreshed shop routes.")
     return html
 
 if __name__ == "__main__":
