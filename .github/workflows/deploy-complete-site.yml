@@ -1254,7 +1254,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1262,11 +1262,13 @@ jobs:
             cp "$source/index.html" "$target/index.html"
             test -s "$target/index.html"
           done
+          cp ../v4/engine-running-fault-simulator/p0300.webp /tmp/deploy/engine-running-fault-simulator/
+          test -s /tmp/deploy/engine-running-fault-simulator/p0300.webp
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1282,6 +1284,8 @@ jobs:
                           self.links.append(href)
           p = Links()
           p.feed((root / 'simulator-centre/index.html').read_text(encoding='utf-8'))
+          assert 'href="/engine-running-fault-simulator/"' in home
+          assert p.links.count('/engine-running-fault-simulator/') == 1
           for href in p.links:
               target = root / href.lstrip('/')
               if href.endswith('/'): target /= 'index.html'
@@ -1355,17 +1359,51 @@ jobs:
                   if page.locator('.menu-toggle').is_visible():
                       page.locator('.menu-toggle').click()
                   page.locator('#main-nav summary').filter(has_text='Diagnostic Tools').click()
-                  page.locator('#main-nav a[href="/simulator-centre/"]').click()
+                  page.locator('#main-nav details[open] a[href="/simulator-centre/"]').click()
                   page.wait_for_url('**/simulator-centre/')
                   assert page.locator('h1').inner_text() == 'Simulator Centre'
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                  for module in ('starting-charging-simulator','air-conditioning-simulator'):
+                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator'):
                       page.locator('main a[href="/'+module+'/"]').click()
                       page.wait_for_url('**/'+module+'/')
                       assert page.locator('body').inner_text().strip()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), module
                       page.goto(base+'/simulator-centre/')
                   assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
+                  page.goto(base+'/',wait_until='domcontentloaded')
+                  if page.locator('.menu-toggle').is_visible(): page.locator('.menu-toggle').click()
+                  page.get_by_text('Simulators',exact=True).click()
+                  engine_link = page.locator('#simulator-menu a[href="/engine-running-fault-simulator/"]')
+                  assert engine_link.is_visible() and engine_link.bounding_box()['height'] >= 44
+                  engine_link.click()
+                  page.wait_for_url(base+'/engine-running-fault-simulator/')
+                  assert page.locator('h1').inner_text() == 'Engine running fault simulator'
+                  assert page.locator('#cases button').count() == 3
+                  assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://tracemethod.co.uk/engine-running-fault-simulator/'
+                  page.get_by_role('button',name='P0300 guide').click()
+                  page.wait_for_function("document.querySelector('dialog img')?.naturalWidth > 0")
+                  page.get_by_role('button',name='Close',exact=True).click()
+                  def press(label):
+                      page.get_by_role('button', name=label, exact=True).click(timeout=5000)
+                  for case, baseline, tests, diagnosis, repair in [
+                      (0, 'Record 2,500 rpm', ['Smoke-test intake', 'Temporarily seal visible split'], 'Split intake hose after the airflow meter', 'Replace the split intake hose'),
+                      (1, 'Record under load', ['Exchange coils 2 and 3', 'Record exchanged coils under load'], 'Faulty ignition coil originally on cylinder 2', 'Replace the proven faulty coil'),
+                      (2, 'Record under load', ['Measure across fuel filter'], 'Restricted fuel filter', 'Replace the restricted filter')
+                  ]:
+                      page.locator('#cases button').nth(case).click()
+                      for label in ['Read fault memory','Record warm idle',baseline,'3 Prove',diagnosis,'Check diagnosis']:
+                          press(label)
+                      assert 'does not yet isolate' in page.locator('#feedback').inner_text()
+                      for label in ['2 Test', *tests, 'Assess evidence', diagnosis, 'Check diagnosis', repair, 'Retest warm idle', 'Retest under load']:
+                          press(label)
+                      assert 'Verified.' in page.locator('#feedback').inner_text()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+                      press('View report')
+                      assert 'Verified in simulation' in page.locator('dialog pre').inner_text()
+                      press('Close')
+                  page.get_by_role('link',name='Simulator Centre',exact=True).click()
+                  page.wait_for_url(base+'/simulator-centre/')
+                  print('Simulators dropdown, Engine Running Fault Simulator, P0300 guide, three diagnoses, repairs, reports and return route passed',width)
                   # Synthetic browser transport fixture only. The actual provider was verified independently.
                   endpoint='https://tracemethod-vehicle-data-review.autologic-academy.workers.dev/api/vehicle-lookup'
                   seen=[]

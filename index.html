@@ -258,7 +258,20 @@ nav a{font-size:12px}
 #main-nav .nav-submenu a{display:block;padding:10px 11px;margin:3px 0;border-radius:7px;font-size:13px;line-height:1.35;color:#dce9ee}
 #main-nav .nav-submenu a:hover,#main-nav .nav-submenu a:focus-visible{background:#123244;color:#48d9f0;outline:2px solid #35c7ed;outline-offset:1px}
 #main-nav .nav-submenu .submenu-label{display:block;padding:8px 10px 4px;color:var(--cyan);font:800 10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:850px){
+#main-nav #simulator-menu a{display:flex;align-items:center;min-height:44px}
+@media(min-width:1200px){
+ .header-row{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:7px 0 4px}
+ .nav-controls{display:contents}
+ .header-btn{grid-column:2;grid-row:1}
+ #main-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:2px}
+ #main-nav .nav-group>summary{padding:10px 6px}
+ #main-nav .nav-group:nth-last-child(-n+3) .nav-submenu{left:auto;right:0}
+ #main-nav .nav-submenu{max-height:calc(100dvh - 138px)}
+}
+@media(min-width:851px) and (max-width:1199px){
+ .menu-toggle{display:block}
+}
+@media(max-width:1199px){
  #main-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 150px);overflow:auto;padding:14px 22px 22px;background:#07131d;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-items:stretch;gap:7px}
  #main-nav.open{display:flex;flex-direction:column}
  #main-nav .nav-group{width:100%;border:1px solid #204252;border-radius:9px;background:#0a1d29}
@@ -301,6 +314,15 @@ nav a{font-size:12px}
      <a href="/guides/p0300-random-misfire-diagnostic-guide/">P0300 — Random Misfire</a>
      <a href="/guides/car-wont-start-cold-weather/">Starting System Diagnosis</a>
      <a href="/guides/why-is-my-engine-management-light-on/">Why Is My Engine Management Light On?</a>
+    </div></details>
+    <details class="nav-group" id="simulator-menu"><summary>Simulators</summary><div class="nav-submenu">
+     <a href="/simulator-centre/">Simulator Centre</a>
+     <a href="/engine-running-fault-simulator/">Engine Running Fault Simulator</a>
+     <a href="/air-conditioning-simulator/">Air Conditioning Simulator (ACCD-01)</a>
+     <a href="/starting-charging-simulator/">Starting &amp; Charging Simulator</a>
+     <a href="/interactive-instrument-cluster/">Virtual Cockpit — Instrument Cluster Simulator</a>
+     <a href="/virtual-workshop/">Virtual Electrical Workshop</a>
+     <a href="/winter-diagnostic-challenge/">Winter Diagnostic Challenge</a>
     </div></details>
     <details class="nav-group"><summary>Diagnostic Tools</summary><div class="nav-submenu">
      <a href="/car-help/">Car Help / Symptom Help</a>
@@ -466,6 +488,16 @@ nav a{font-size:12px}
  const button=document.querySelector('.menu-toggle');
  const nav=document.querySelector('#main-nav');
  if(!button||!nav)return;
+ const groups=[...nav.querySelectorAll('details.nav-group')];
+ groups.forEach(group=>group.addEventListener('toggle',()=>{
+  if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});
+ }));
+ nav.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  const current=nav.querySelector('details[open]');
+  if(current){current.open=false;current.querySelector('summary').focus();}
+  else if(nav.classList.contains('open')){button.click();button.focus();}
+ });
  button.addEventListener('click',()=>{
   const open=nav.classList.toggle('open');
   button.setAttribute('aria-expanded',String(open));

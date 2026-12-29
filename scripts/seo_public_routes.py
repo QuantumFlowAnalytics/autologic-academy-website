@@ -13,7 +13,9 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 # Bounded, manually audited additions: all are public HTTP 200 pages.
 PUBLIC = {
     "/simulator-centre/": ("Automotive Diagnostic Simulators | Trace Method",
-        "Explore interactive automotive diagnostic training simulators: instrument cluster, 12 V starting and charging, and air conditioning. Training only."),
+        "Practise diagnosing engine running faults, starting and charging problems and air conditioning issues in interactive automotive training simulators."),
+    "/engine-running-fault-simulator/": ("Engine Running Fault Simulator | Trace Method",
+        "Investigate rough idle, misfires and loss of power in three interactive petrol engine training cases. Compare fuel trims, check pressures and verify a repair."),
     "/starting-charging-simulator/": ("12 V Starting and Charging Simulator | Trace Method",
         "Practise evidence-led 12 V starting, charging and battery circuit fault investigation with an interactive automotive training simulator."),
     "/air-conditioning-simulator/": ("Automotive Air Conditioning Diagnostic Simulator | Trace Method",
