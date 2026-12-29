@@ -1299,6 +1299,9 @@ jobs:
           print('Home navigation and all Simulator Centre destinations resolved.')
           PY
 
+      - name: Attach optional verified learning resource pathways
+        run: python3 ../v4/scripts/commercial_learning_links.py /tmp/deploy
+
       - name: Verify and refresh public search metadata and sitemap
         run: python3 ../v4/scripts/seo_public_routes.py /tmp/deploy
 
@@ -1427,6 +1430,32 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), module
                       page.goto(base+'/simulator-centre/')
                   assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
+                  # Verify the optional recommendations without altering free simulation entry points.
+                  for route,pid,price in [
+                      ('/starting-charging-simulator/','VGenN','£9.99'),
+                      ('/guides/no-start-diagnostic-lab/','VGenN','£9.99'),
+                      ('/engine-running-fault-simulator/','DJ5pZ','£14.99'),
+                      ('/virtual-workshop/','RPpLl','£9.99'),
+                      ('/code-reader/','ntz83','£9.99'),
+                      ('/simulator-centre/','sOu0A','£29.99'),
+                  ]:
+                      page.goto(base+route,wait_until='domcontentloaded')
+                      offer=page.locator('#tm-learning-resource')
+                      assert offer.count()==1, route
+                      assert offer.locator('.tm-price').inner_text()==price, route
+                      assert offer.locator('.tm-buy').get_attribute('href')=='https://payhip.com/b/'+pid, route
+                      assert offer.locator('.tm-buy').get_attribute('data-analytics')=='learning-workbook-'+pid, route
+                      assert offer.locator('a[href="/shop/#free-sample"]').count()==1, route
+                      offer.scroll_into_view_if_needed()
+                      page.wait_for_function("document.querySelector('#tm-learning-resource img').complete && document.querySelector('#tm-learning-resource img').naturalWidth > 0")
+                      assert offer.locator('.tm-buy').is_visible() and offer.locator('.tm-buy').bounding_box()['height']>=44, route
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), route
+                  for route in ('/air-conditioning-simulator/','/interactive-instrument-cluster/'):
+                      page.goto(base+route,wait_until='domcontentloaded')
+                      assert page.locator('#tm-learning-resource').count()==0, route
+                  page.goto(base+'/battery-discharge-simulator/',wait_until='domcontentloaded')
+                  assert page.locator('a[href="https://payhip.com/b/VGenN"]').count()==1
+                  print('Six optional verified product journeys, covers, no duplicate battery CTA and no unrelated paid promises passed',width)
                   page.goto(base+'/',wait_until='domcontentloaded')
                   if page.locator('.menu-toggle').is_visible(): page.locator('.menu-toggle').click()
                   page.get_by_text('Simulators',exact=True).click()
