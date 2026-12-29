@@ -1252,7 +1252,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator bcm-diagnostic-lab; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1262,11 +1262,18 @@ jobs:
           done
           cp ../v4/engine-running-fault-simulator/p0300.webp /tmp/deploy/engine-running-fault-simulator/
           test -s /tmp/deploy/engine-running-fault-simulator/p0300.webp
+          cp ../v4/bcm-diagnostic-lab/engine.js ../v4/bcm-diagnostic-lab/ui.js /tmp/deploy/bcm-diagnostic-lab/
+          mkdir -p /tmp/deploy/bcm-diagnostic-lab/assets
+          for asset in logo.webp angle-closed.webp sport-off.webp sport-on.webp; do
+            cp "../v4/bcm-diagnostic-lab/assets/$asset" "/tmp/deploy/bcm-diagnostic-lab/assets/$asset"
+            test -s "/tmp/deploy/bcm-diagnostic-lab/assets/$asset"
+          done
+          node ../v4/bcm-diagnostic-lab/test.cjs
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1443,12 +1450,30 @@ jobs:
                   page.wait_for_url('**/simulator-centre/')
                   assert page.locator('h1').inner_text() == 'Simulator Centre'
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator'):
+                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab'):
                       page.locator('main a[href="/'+module+'/"]').click()
                       page.wait_for_url('**/'+module+'/')
                       assert page.locator('body').inner_text().strip()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), module
                       page.goto(base+'/simulator-centre/')
+                  page.locator('main a[href="/bcm-diagnostic-lab/"]').click()
+                  page.wait_for_url('**/bcm-diagnostic-lab/')
+                  assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://tracemethod.co.uk/bcm-diagnostic-lab/'
+                  assert page.locator('.diagram .component').count()==9
+                  assert page.locator('.diagram .point').count()==9
+                  page.get_by_role('button', name='Job D').click()
+                  page.locator('#traceIgn').click()
+                  page.locator('#traceLights').click()
+                  page.locator('.component[data-probe="lampDrop"]').click()
+                  assert '5.58 V DC' in page.locator('#traceReading').inner_text()
+                  assert 'active' in page.locator('#flowLightFeed').get_attribute('class')
+                  page.get_by_role('button',name='Job C').click()
+                  page.locator('#traceIgn').click()
+                  page.locator('#traceLights').click()
+                  assert 'active' in page.locator('#flowNetworkUp').get_attribute('class')
+                  assert 'active' not in page.locator('#flowNetworkDown').get_attribute('class')
+                  assert 'OPEN' in page.locator('#traceRelay').inner_text()
+                  page.goto(base+'/simulator-centre/')
                   assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
                   # Verify the optional recommendations without altering free simulation entry points.
                   for route,pid,price in [
