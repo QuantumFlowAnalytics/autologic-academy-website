@@ -1583,6 +1583,8 @@ jobs:
                   route='/guides/no-start-diagnostic-lab/'
                   for hub in ('/guides/car-wont-start-battery-fine/','/guides/','/virtual-workshop/','/learning-centre/'):
                       page.goto(base+hub,wait_until='domcontentloaded')
+                      if page.locator('#al-consent-reject').is_visible():
+                          page.locator('#al-consent-reject').click()
                       page.locator('a[href="'+route+'"]').first.click()
                       page.wait_for_url(base+route)
                   assert page.locator('h1').inner_text() == 'No-Start Diagnostic Lab'
