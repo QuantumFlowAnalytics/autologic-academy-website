@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/current-pdf-shop' && 'fb602733aba9752b3b7c67ae1cd22e1984464784' || 'main' }}
+          ref: ${{ github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
