@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/vehicle-diagnosis-preview' && '1c92348f3a5e754bed1b8696f9cc285a4496c6ae' || 'main' }}
+          ref: ${{ github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
@@ -354,9 +354,9 @@ jobs:
               '<title>TraceMethod – Automotive Diagnostics Academy',
               'STOP GUESSING.',
               'START DIAGNOSING.',
-              'AUTOFIRST3',
-              '£16.99',
-              '18 January 2027',
+              'href="/shop/"',
+              '£29.99',
+              'Complete Workshop',
               '34 years of hands-on experience',
               'id="main-nav"',
               'aria-controls="main-nav"',
@@ -737,6 +737,29 @@ jobs:
           print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
           PY
 
+      - name: Publish the current eight-listing PDF shop and retire duplicate old marketing landing pages
+        run: |
+          mkdir -p /tmp/deploy/shop
+          cp ../v4/shop/index.html /tmp/deploy/shop/index.html
+          for route in website/index.html app/website/index.html homepage-preview/index.html homepage-preview.html app/homepage-preview/index.html app/homepage-preview.html; do
+            if [ -f "/tmp/deploy/$route" ]; then
+              cp ../v4/shop/legacy-home-redirect.html "/tmp/deploy/$route"
+            fi
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          path = Path('/tmp/deploy/sitemap.xml')
+          tree = ET.parse(path)
+          root = tree.getroot()
+          ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+          ET.register_namespace('', ns)
+          if 'https://tracemethod.co.uk/shop/' not in {e.text for e in root.findall('.//{%s}loc' % ns)}:
+              url = ET.SubElement(root,'{%s}url' % ns)
+              ET.SubElement(url,'{%s}loc' % ns).text = 'https://tracemethod.co.uk/shop/'
+          tree.write(path, encoding='utf-8', xml_declaration=True)
+          PY
+
       - name: Install consent-based Google Analytics 4
         run: |
           mkdir -p /tmp/deploy/privacy
@@ -832,12 +855,12 @@ jobs:
               if (!target || typeof window.gtag !== "function") return;
               const isLink = target.tagName === "A";
               const destination = isLink ? new URL(target.href, window.location.href) : null;
-              const isToolkit = !!(destination && destination.href.indexOf("payhip.com/b/tiKwM") !== -1);
+              const isToolkit = !!(destination && destination.hostname === "payhip.com" && ["/b/RPpLl","/b/TtOYs","/b/VGenN","/b/PHrEQ","/b/DJ5pZ","/b/ntz83","/b/sOu0A","/b/49JSb"].includes(destination.pathname));
               const isCta = target.matches(".btn, .button, .navbuy, .start-card, [data-analytics], button[data-analytics], [role='button'][data-analytics]");
               if (!isToolkit && !isCta) return;
               const label = (target.textContent || target.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 100);
               const events = [];
-              if (isToolkit) events.push({name:"toolkit_checkout_click",params:{link_url:destination.href,link_text:label,content_group:"Complete Automotive Diagnostic Toolkit"}});
+              if (isToolkit) events.push({name:"toolkit_checkout_click",params:{link_url:destination.href,link_text:label,content_group:"Trace Method PDF resources"}});
               if (isCta) events.push({name:"website_cta_click",params:{link_url:destination ? destination.href : "",link_text:label,link_classes:(target.className || "").toString().slice(0,100),link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal",cta_element:isLink ? "link" : "button",cta_action:(target.getAttribute("data-analytics") || "").slice(0,80),page_location:window.location.href,page_path:window.location.pathname}});
               const defer = isLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && target.target !== "_blank" && !target.hasAttribute("download");
               if (defer) { event.preventDefault(); sendTrackedEvents(events,function(){window.location.assign(destination.href);}); }
@@ -954,7 +977,7 @@ jobs:
               'rejection gate': 'choice === "rejected"',
               'toolkit click event': 'toolkit_checkout_click',
               'website CTA event': 'website_cta_click',
-              'Payhip toolkit destination': 'payhip.com/b/tiKwM',
+              'Payhip workshop destination': '/b/sOu0A',
               'CTA selector': '.btn, .button, .navbuy, .start-card, [data-analytics]',
               'link classification': 'link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal"',
               'GA4 navigation callback': 'params.event_callback',
@@ -1090,7 +1113,7 @@ jobs:
               'canonical URL': '<link rel="canonical" href="https://tracemethod.co.uk/diagnostic-assistant/">' in html,
               'full Academy brand in social metadata': '<meta property="og:site_name" content="TraceMethod – Automotive Diagnostics Academy">' in html,
               'updated search description': "Use TraceMethod – Automotive Diagnostics Academy's free guided car symptom checker" in html,
-              'current toolkit promotion': '£16.99' in html and '18 January 2027' in html,
+              'current PDF resource': 'Diagnostic Essentials' in html and '£19.99' in html and 'payhip.com/b/TtOYs' in html,
               'page title': '<title>Free Car Symptom Checker | TraceMethod – Automotive Diagnostics Academy</title>' in html,
               'analytics consent script': '<script src="/analytics-consent.js" defer></script>' in html,
               'existing diagnostic context API': 'window.AutoLogicVehicleContext?.updateDiagnostic' in html and 'TraceMethodVehicleContext' not in html,
@@ -1272,6 +1295,36 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Verify current public sales destinations and retired offers
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('/tmp/deploy')
+          banned = ('payhip.com/b/tiKwM','payhip.com/b/eMhnc','payhip.com/b/84oj6','payhip.com/b/0ySFf','payhip.com/b/PanS9','payhip.com/b/E6kv5','payhip.com/b/ZeoEu','AUTOFIRST3','£16.99')
+          stale = []
+          for path in root.rglob('*.html'):
+              hits = [token for token in banned if token in path.read_text(encoding='utf-8')]
+              if hits:
+                  stale.append((str(path.relative_to(root)),hits))
+          if stale:
+              raise SystemExit('Retired commercial copy remains: ' + repr(stale))
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.links = []
+              def handle_starttag(self, tag, attrs):
+                  if tag=='a': self.links.append(dict(attrs).get('href',''))
+          parser=Links(); shop=(root/'shop/index.html').read_text(encoding='utf-8'); parser.feed(shop)
+          expected={'RPpLl','TtOYs','VGenN','PHrEQ','DJ5pZ','ntz83','sOu0A','49JSb'}
+          actual=[url.rsplit('/',1)[-1] for url in parser.links if url.startswith('https://payhip.com/b/')]
+          assert len(actual)==8 and set(actual)==expected, actual
+          for name,price in [('Wiring Fault-Finding','£9.99'),('Diagnostic Essentials','£19.99'),('Starting, Charging &amp; Battery Drain','£9.99'),('Workshop Reports &amp; Customer Handover','£9.99'),('Advanced Diagnostic Investigations','£14.99'),('OBD-II Fault Investigation','£9.99'),('Complete Workshop','£29.99'),('The Dim Headlamp','Free')]:
+              assert name in shop and price in shop, name
+          assert '123-page PDF' in shop and '78-page PDF' in shop and 'Avoid duplicate purchases' in shop
+          assert 'https://tracemethod.co.uk/shop/' in (root/'sitemap.xml').read_text(encoding='utf-8')
+          print('All 8 Payhip destinations present; no retired sales links or promotion text in published HTML.')
+          PY
+
       - name: Browser-check Simulator Centre navigation (review build only)
         if: github.ref != 'refs/heads/main'
         run: |
@@ -1403,8 +1456,23 @@ jobs:
                       assert seen==[{'registration':'TEST123'}]
                       print('One-panel diagnosis, direct results and heading focus, scanner evidence, variant invalidation, generic fallback and no duplicate provider request passed',width)
 
+                  page.goto(base+'/',wait_until='domcontentloaded')
+                  page.locator('a.hero-toolkit[href="/shop/"]').click()
+                  page.wait_for_url(base+'/shop/')
+                  assert page.locator('.product').count()==8
+                  assert page.locator('.product a[href^="https://payhip.com/b/"]').count()==8
+                  assert page.locator('#complete-workshop .price').inner_text()=='£29.99'
+                  assert page.locator('#diagnostic-essentials .price').inner_text()=='£19.99'
+                  assert page.locator('#free-sample .price').inner_text()=='Free'
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                   page.goto(base+'/dashboard/',wait_until='domcontentloaded')
                   assert page.locator('.hotspot').count()==12
+                  assert page.locator('.hotspot[aria-label="Open Professional Resources"]').get_attribute('href')=='/shop/'
+                  assert page.locator('.hotspot[aria-label="Toolkit Downloads"]').get_attribute('href')=='/shop/#complete-workshop'
+                  page.locator('.hotspot[aria-label="Open Professional Resources"]').click()
+                  page.wait_for_url(base+'/shop/')
+                  page.goto(base+'/dashboard/',wait_until='domcontentloaded')
+
                   page.wait_for_function("document.querySelector('.artwork').complete && document.querySelector('.artwork').naturalWidth===1344")
                   assert page.locator('.artwork').get_attribute('src').startswith('data:image/svg+xml;base64,')
                   assert page.evaluate("()=>{const svg=atob(document.querySelector('.artwork').src.split(',')[1]);return svg.includes('tm-artwork-without-legacy-header') && svg.includes('Trace ') && svg.includes('Method</tspan>') && svg.includes('AUTOMOTIVE DIAGNOSTICS ACADEMY') && svg.includes('STOP GUESSING. START DIAGNOSING.');}")
