@@ -1406,51 +1406,6 @@ jobs:
                   page.get_by_role('link',name='Simulator Centre',exact=True).click()
                   page.wait_for_url(base+'/simulator-centre/')
                   print('Simulators dropdown, Engine Running Fault Simulator, P0300 guide, three diagnoses, repairs, reports and return route passed',width)
-                  page.goto(base+'/',wait_until='domcontentloaded')
-                  if page.locator('.menu-toggle').is_visible():
-                      page.locator('.menu-toggle').click()
-                  page.locator('#simulator-menu > summary').click()
-                  battery_link=page.locator('#simulator-menu a[href="/battery-discharge-simulator/"]')
-                  assert battery_link.is_visible() and battery_link.bounding_box()['height'] >= 44
-                  battery_link.click()
-                  page.wait_for_url('**/battery-discharge-simulator/')
-                  assert page.locator('h1').inner_text()=='Battery discharge investigation'
-                  assert page.locator('.case-button').count()==3
-                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                  for idx,cause in enumerate(['tailgate','camera','battery']):
-                      page.locator('.case-button').nth(idx).click()
-                      for name in ['Assess battery condition after correct charge','Check charging behaviour against this case pack']:
-                          page.locator('#stageContent').get_by_role('button',name=name).click()
-                      page.locator('#stageContent').get_by_role('button',name='Continue to sleep-current measurement').click()
-                      page.locator('#stageContent').get_by_role('button',name='Run the post-sleep current check').click()
-                      page.locator('#stageContent').get_by_role('button',name='Trace the current path').click()
-                      branchname=['Trace branch current and inspect relevant state data','Log a 60 minute trace and isolate accessory','Log 12 hours and compare battery evidence'][idx]
-                      page.locator('#stageContent').get_by_role('button',name=branchname).click()
-                      if idx==2:
-                          page.locator('#stageContent').get_by_role('button',name='Review battery condition test result').click()
-                      page.locator('#flow button').nth(3).click()
-                      wrong_cause=['battery','normal','lamp'][idx]
-                      page.locator('input[name="cause"][value="'+wrong_cause+'"]').check()
-                      page.locator('#stageContent').get_by_role('button',name='Check the diagnosis').click()
-                      assert 'conflicts with the recorded evidence' in page.locator('#status').inner_text()
-                      page.locator('input[name="cause"][value="'+cause+'"]').check()
-                      page.locator('#stageContent').get_by_role('button',name='Check the diagnosis').click()
-                      assert 'Diagnosis supported by the recorded measurements' in page.locator('#status').inner_text()
-                      page.locator('#stageContent').get_by_role('button',name='Choose a repair action').click()
-                      wrong_repair=['battery','battery','lamp'][idx]
-                      page.locator('input[name="repairAction"][value="'+wrong_repair+'"]').check()
-                      page.locator('#stageContent').get_by_role('button',name='Confirm repair choice').click()
-                      assert 'does not address the proven cause' in page.locator('#status').inner_text()
-                      page.locator('input[name="repairAction"][value="'+cause+'"]').check()
-                      page.locator('#stageContent').get_by_role('button',name='Confirm repair choice').click()
-                      page.locator('#stageContent').get_by_role('button',name='Repeat post-repair verification').click()
-                      assert 'Apply the selected repair' in page.locator('#status').inner_text()
-                      page.locator('#stageContent').get_by_role('button',name='Apply the recorded repair').click()
-                      page.locator('#stageContent').get_by_role('button',name='Repeat post-repair verification').click()
-                      assert 'Repair verified in this case' in page.locator('#stageContent').inner_text()
-                      assert 'Post-repair verification' in page.locator('#log').inner_text()
-                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
-                  print('Battery Discharge Simulator: menu placement and all three battery, charge, sleep, isolation, diagnosis, repair and verification flows passed',width)
                   # Synthetic browser transport fixture only. The actual provider was verified independently.
                   endpoint='https://tracemethod-vehicle-data-review.autologic-academy.workers.dev/api/vehicle-lookup'
                   seen=[]
@@ -1605,6 +1560,7 @@ jobs:
               browser.close()
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
           PY
+          python3 ../v4/scripts/test_battery_discharge_simulator.py http://127.0.0.1:8765
 
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
