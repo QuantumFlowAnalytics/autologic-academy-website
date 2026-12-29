@@ -11,7 +11,8 @@ products={item['item']['offers']['url'].rsplit('/',1)[-1]:item['item'] for item 
 # Every recommendation is specific to existing verified PDF content.
 mappings = {
  'starting-charging-simulator/index.html': ('VGenN','Continue learning: 12 V starting and charging','Starting, Charging & Battery Drain','9.99','Three investigations, cranking-chart exercise and parked-current test record. Extend your free simulator practice with the fillable 29-page PDF.','Included in Diagnostic Essentials and Complete Workshop. No need to buy it again if you own either bundle.','diagnostic-essentials'),
- 'guides/no-start-diagnostic-lab/index.html': ('VGenN','Related electrical fault-finding workbook','Starting, Charging & Battery Drain','9.99','Practise battery, cranking and charging investigation with the existing 29-page PDF. This covers related electrical evidence; it is not a complete guide to every no-start cause.','Included in Diagnostic Essentials and Complete Workshop. No need to buy it again if you own either bundle.','diagnostic-essentials'),
+ 'guides/no-start-diagnostic-lab/index.html': ('up7dT','Continue learning: evidence-led no-start investigation','Why Won’t My Car Start? – No-Start Investigation','9.99','34-page fillable PDF v1.0, 68 fields and four original investigations: silent no-crank/range permission, petrol cranking/mechanical timing, diesel rail pressure/excess return, and starts/stalls authorisation. Educational practice, not a vehicle-specific repair procedure.','Standalone workbook; not included in Diagnostic Essentials or Complete Workshop. The free guide and simulator remain available without purchase.',''),
+ 'guides/car-wont-start-battery-fine/index.html': ('up7dT','Continue learning: evidence-led no-start investigation','Why Won’t My Car Start? – No-Start Investigation','9.99','34-page fillable PDF v1.0, 68 fields and four original investigations: silent no-crank/range permission, petrol cranking/mechanical timing, diesel rail pressure/excess return, and starts/stalls authorisation. Educational practice, not a vehicle-specific repair procedure.','Standalone workbook; not included in Diagnostic Essentials or Complete Workshop. The free guide and simulator remain available without purchase.',''),
  'engine-running-fault-simulator/index.html': ('DJ5pZ','Continue learning: advanced fault investigation','Advanced Diagnostic Investigations','14.99','Four complex investigations, including an uphill P0300 example. The 34-page PDF provides selectable test records, comparison exercises and self-assessment; it is not a vehicle-specific repair manual.','Included in Complete Workshop. No need to buy it again if you own that collection.','complete-workshop'),
  'virtual-workshop/index.html': ('RPpLl','Continue learning: electrical evidence','Wiring Fault-Finding','9.99','Three investigations, a labelled circuit, voltage comparison, reusable test record and self-assessment in a 29-page interactive PDF.','Included in Diagnostic Essentials and Complete Workshop. No need to buy it again if you own either bundle.','diagnostic-essentials'),
  'code-reader/index.html': ('ntz83','Continue learning: interpreting diagnostic codes','OBD-II Fault Investigation','9.99','Three case studies (P0171, P0302 and P0420), fuel correction comparison, evidence record and self-assessment in a 28-page interactive PDF. Codes alone are not a diagnosis.','Included in Diagnostic Essentials and Complete Workshop. No need to buy it again if you own either bundle.','diagnostic-essentials'),
@@ -30,16 +31,28 @@ for path,(pid,heading,short,price,summary,overlap,bundle) in mappings.items():
     assert url=='https://payhip.com/b/'+pid and detail.startswith('/shop/#')
     links=f'<a href="{esc(detail)}">Workbook details</a> <a href="/shop/#free-sample">Try the free Dim Headlamp sample (wiring)</a>'
     if bundle: links+=f' <a href="/shop/#{esc(bundle)}">Compare bundle</a>'
+    if pid=='up7dT': links+=' <a href="/shop/#starting-charging">Related Starting, Charging &amp; Battery Drain workbook (£9.99 separately; included in current bundles)</a>'
     content=f'<aside class="tm-learning-resource" id="tm-learning-resource" aria-label="Optional paid learning resources"><p class="tm-kicker">Optional next step · free learning remains available</p><h2>{esc(heading)}</h2><div class="tm-learning-grid"><img src="{cover}" alt="{esc(short)} workbook cover" width="156" height="156" loading="lazy"><div><p><strong>{esc(short)}</strong></p><p>{esc(summary)}</p><div class="tm-actions"><span class="tm-price">£{price}</span><a class="tm-buy" data-analytics="learning-workbook-{pid}" href="{url}" target="_blank" rel="noopener">View paid workbook on Payhip ↗</a></div><p class="tm-note">{esc(overlap)}</p><div class="tm-extra">{links}</div></div></div></aside>'
     source=p.read_text(encoding='utf-8')
     assert 'id="tm-learning-resource"' not in source, path
-    # Place below the free tool's content, immediately before its footer (or close of main).
-    if '<footer' in source: idx=source.rfind('<footer')
-    else: idx=source.lower().rfind('</main>')
-    assert idx>=0, path
+    if path=='guides/car-wont-start-battery-fine/index.html':
+        # Replace the existing optional workbook panel in place. Never duplicate
+        # the offer or touch the free article, FAQs or free diagnostic controls.
+        panels=list(re.finditer(r'<section class="panel"><p class="eyebrow">Optional deeper learning</p>.*?</section>',source,re.S))
+        assert len(panels)==1, ('Expected exactly one old optional guide panel',path)
+        panel=panels[0]; old=panel.group()
+        assert 'Starting, Charging &amp; Battery Drain workbook' in old and 'https://tracemethod.co.uk/shop/#starting-charging' in old,path
+        idx=panel.start()
+        source=source[:idx]+content+source[panel.end():]
+        assert 'Optional deeper learning</p><h2 style="margin-top:0">Starting, Charging' not in source,path
+    else:
+        # Place below the free tool's content, immediately before its footer (or close of main).
+        if '<footer' in source: idx=source.rfind('<footer')
+        else: idx=source.lower().rfind('</main>')
+        assert idx>=0, path
+        source=source[:idx]+content+'\n'+source[idx:]
     end=source.lower().find('</head>')
     assert 0<=end<idx, path
-    source=source[:idx]+content+'\n'+source[idx:]
     source=source[:end]+css+'\n'+source[end:]
     p.write_text(source,encoding='utf-8')
     print(path,short,price,url)
@@ -48,4 +61,4 @@ battery=(root/'battery-discharge-simulator/index.html').read_text(encoding='utf-
 assert battery.count('https://payhip.com/b/VGenN')==1,'Battery existing recommendation unexpectedly changed'
 ac=(root/'air-conditioning-simulator/index.html').read_text(encoding='utf-8')
 assert 'id="tm-learning-resource"' not in ac,'Do not promise an unfinished A/C workbook'
-print('Six accurate optional pathways verified against current shop; A/C and original cockpit unchanged.')
+print('Seven accurate optional pathways verified against current shop; A/C and original cockpit unchanged.')
