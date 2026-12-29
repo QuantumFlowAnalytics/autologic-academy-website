@@ -1288,6 +1288,12 @@ jobs:
           assert 'href="/battery-discharge-simulator/"' in home
           assert p.links.count('/engine-running-fault-simulator/') == 1
           assert p.links.count('/battery-discharge-simulator/') == 1
+          menu = Links()
+          menu.feed(home.split('id="simulator-menu"', 1)[1].split('</details>', 1)[0])
+          cards = [link for link in p.links if link != '/']
+          assert '/guides/no-start-diagnostic-lab/' in cards
+          assert len(cards) == len(set(cards)), 'Duplicate Simulator Centre link'
+          assert sorted(menu.links) == sorted(['/simulator-centre/'] + cards), (menu.links, cards)
           for href in p.links:
               target = root / href.lstrip('/')
               if href.endswith('/'): target /= 'index.html'
