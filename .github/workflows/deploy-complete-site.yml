@@ -1254,7 +1254,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1268,7 +1268,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1285,7 +1285,9 @@ jobs:
           p = Links()
           p.feed((root / 'simulator-centre/index.html').read_text(encoding='utf-8'))
           assert 'href="/engine-running-fault-simulator/"' in home
+          assert 'href="/battery-discharge-simulator/"' in home
           assert p.links.count('/engine-running-fault-simulator/') == 1
+          assert p.links.count('/battery-discharge-simulator/') == 1
           for href in p.links:
               target = root / href.lstrip('/')
               if href.endswith('/'): target /= 'index.html'
@@ -1363,7 +1365,7 @@ jobs:
                   page.wait_for_url('**/simulator-centre/')
                   assert page.locator('h1').inner_text() == 'Simulator Centre'
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator'):
+                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator'):
                       page.locator('main a[href="/'+module+'/"]').click()
                       page.wait_for_url('**/'+module+'/')
                       assert page.locator('body').inner_text().strip()
@@ -1404,6 +1406,41 @@ jobs:
                   page.get_by_role('link',name='Simulator Centre',exact=True).click()
                   page.wait_for_url(base+'/simulator-centre/')
                   print('Simulators dropdown, Engine Running Fault Simulator, P0300 guide, three diagnoses, repairs, reports and return route passed',width)
+                  page.goto(base+'/',wait_until='domcontentloaded')
+                  if page.locator('.menu-toggle').is_visible():
+                      page.locator('.menu-toggle').click()
+                  page.locator('#simulator-menu > summary').click()
+                  battery_link=page.locator('#simulator-menu a[href="/battery-discharge-simulator/"]')
+                  assert battery_link.is_visible() and battery_link.bounding_box()['height'] >= 44
+                  battery_link.click()
+                  page.wait_for_url('**/battery-discharge-simulator/')
+                  assert page.locator('h1').inner_text()=='Battery discharge investigation'
+                  assert page.locator('.case-button').count()==3
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  for idx,cause in enumerate(['tailgate','camera','battery']):
+                      page.locator('.case-button').nth(idx).click()
+                      for name in ['Assess battery condition after correct charge','Check charging behaviour against this case pack']:
+                          page.locator('#stageContent').get_by_role('button',name=name).click()
+                      page.locator('#stageContent').get_by_role('button',name='Continue to sleep-current measurement').click()
+                      page.locator('#stageContent').get_by_role('button',name='Run the post-sleep current check').click()
+                      page.locator('#stageContent').get_by_role('button',name='Trace the current path').click()
+                      branchname=['Trace branch current and inspect relevant state data','Log a 60 minute trace and isolate accessory','Log 12 hours and compare battery evidence'][idx]
+                      page.locator('#stageContent').get_by_role('button',name=branchname).click()
+                      if idx==2:
+                          page.locator('#stageContent').get_by_role('button',name='Review battery condition test result').click()
+                      page.locator('#flow button').nth(3).click()
+                      page.locator('input[name="cause"][value="'+cause+'"]').check()
+                      page.locator('#stageContent').get_by_role('button',name='Check the diagnosis').click()
+                      assert 'Diagnosis supported by the recorded measurements' in page.locator('#status').inner_text()
+                      page.locator('#stageContent').get_by_role('button',name='Choose a repair action').click()
+                      page.locator('input[name="repairAction"][value="'+cause+'"]').check()
+                      page.locator('#stageContent').get_by_role('button',name='Confirm repair choice').click()
+                      page.locator('#stageContent').get_by_role('button',name='Apply the recorded repair').click()
+                      page.locator('#stageContent').get_by_role('button',name='Repeat post-repair verification').click()
+                      assert 'Repair verified in this case' in page.locator('#stageContent').inner_text()
+                      assert 'Post-repair verification' in page.locator('#log').inner_text()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  print('Battery Discharge Simulator: menu placement and all three battery, charge, sleep, isolation, diagnosis, repair and verification flows passed',width)
                   # Synthetic browser transport fixture only. The actual provider was verified independently.
                   endpoint='https://tracemethod-vehicle-data-review.autologic-academy.workers.dev/api/vehicle-lookup'
                   seen=[]
