@@ -1,72 +1,132 @@
 const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const failures = [];
-  const base = 'http://127.0.0.1:4173';
+  const fixture = 'http://127.0.0.1:4173';
+  const origin = 'https://tracemethod.co.uk';
+  const privateOrigin = 'https://private-trace-preview.invalid';
+  const key = 'autologic_analytics_consent_v1';
+  const paid = 'https://payhip.com/b/VGenN';
+  const sample = 'https://payhip.com/b/49JSb';
 
   async function freshContext() {
-    const context = await browser.newContext();
-    await context.route('https://www.googletagmanager.com/gtag/js**', route =>
-      route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* GA4 network stub */' })
-    );
-    return context;
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    let tagRequests = 0;
+    // Run the final staged site at the production origin with local-only responses.
+    // Every network request is intercepted; no live analytics or Payhip requests leave CI.
+    await context.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin || url.origin === privateOrigin) {
+        const response = await context.request.get(fixture + url.pathname + url.search);
+        return route.fulfill({ response });
+      }
+      if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtag/js') {
+        tagRequests++;
+        return route.fulfill({ status: 200, contentType: 'application/javascript', body: '/* GA4 network stub */' });
+      }
+      return route.abort();
+    });
+    return { context, count: () => tagRequests };
+  }
+
+  const entries = page => page.evaluate(() => (window.dataLayer || []).map(args => Array.from(args)).filter(args => args[0] === 'event'));
+  // Prevent native navigation during event inspection, while the click still bubbles.
+  async function inspectClick(locator) {
+    await locator.evaluate(el => {
+      el.addEventListener('click', event => event.preventDefault(), { once: true });
+      el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true }));
+    });
   }
 
   try {
     {
-      const context = await freshContext();
+      const { context, count } = await freshContext();
       const page = await context.newPage();
-      let requests = 0;
-      page.on('request', request => { if (request.url().includes('googletagmanager.com/gtag/js')) requests++; });
-      await page.goto(base + '/', { waitUntil: 'networkidle' });
+      await page.goto(origin + '/shop/', { waitUntil: 'networkidle' });
+      await inspectClick(page.locator('a[href="' + paid + '"]').first());
+      assert.equal(count(), 0, 'No choice must not request Google tag');
+      assert.deepEqual(await entries(page), [], 'No choice must not emit events');
       await page.locator('#al-consent-reject').click();
-      const state = await page.evaluate(() => ({
-        choice: localStorage.getItem('autologic_analytics_consent_v1'),
+      await inspectClick(page.locator('a[href="' + paid + '"]').first());
+      assert.equal(count(), 0, 'Rejected consent must not request tag');
+      assert.deepEqual(await entries(page), [], 'Rejected consent must not emit events');
+      const state = await page.evaluate(key => ({
+        choice: localStorage.getItem(key),
         started: !!window.__autoLogicAnalyticsStarted,
         tag: !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')
-      }));
-      if (state.choice !== 'rejected' || state.started || state.tag || requests !== 0) failures.push('Reject consent test failed.');
+      }), key);
+      assert.deepEqual(state, { choice: 'rejected', started: false, tag: false });
       await page.reload({ waitUntil: 'networkidle' });
-      if (await page.locator('#autologic-analytics-consent').count()) failures.push('Rejected consent banner reappeared.');
+      assert.equal(await page.locator('#autologic-analytics-consent').count(), 0, 'Rejected banner reappeared');
+      await page.goto(origin + '/battery-discharge-simulator/', { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('#autologic-analytics-consent').count(), 0, 'Simulator disregarded saved rejection');
+      assert.equal(count(), 0);
+      assert.deepEqual(await entries(page), []);
       await context.close();
     }
 
     {
-      const context = await freshContext();
+      const { context, count } = await freshContext();
       const page = await context.newPage();
-      let requests = 0;
-      page.on('request', request => { if (request.url().includes('googletagmanager.com/gtag/js')) requests++; });
-      await page.goto(base + '/', { waitUntil: 'networkidle' });
+      await page.goto(origin + '/', { waitUntil: 'networkidle' });
       await page.locator('#al-consent-accept').click();
       await page.waitForFunction(() => !!window.__autoLogicAnalyticsStarted && !!window.gtag);
-      if (requests !== 1) failures.push('Accept consent did not request GA tag exactly once.');
-      const codeReader = page.locator('a.btn[href*="/code-reader/"], a.start-card[href*="/code-reader/"]').first();
-      if (await codeReader.count() !== 1) failures.push('V4 Code Reader CTA missing.');
-      else {
-        await codeReader.evaluate(el => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true })));
-        const events = await page.evaluate(() => (window.dataLayer || []).map(args => Array.from(args)).filter(args => args[0] === 'event').map(args => args[1]));
-        if (!events.includes('website_cta_click')) failures.push('V4 website CTA event missing.');
-      }
+      await page.waitForLoadState('networkidle');
+      assert.equal(count(), 1);
+      const reader = () => page.locator('a.btn[href*="/code-reader/"], a.start-card[href*="/code-reader/"]').first();
+      await inspectClick(reader());
+      assert.equal((await entries(page)).filter(e => e[1] === 'website_cta_click').length, 1, 'First acceptance click missing');
       await page.reload({ waitUntil: 'networkidle' });
-      if (await page.locator('#autologic-analytics-consent').count()) failures.push('Accepted consent banner reappeared.');
-      if (!(await page.evaluate(() => !!window.__autoLogicAnalyticsStarted))) failures.push('Saved acceptance did not restart analytics.');
-      await page.goto(base + '/privacy/', { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('#autologic-analytics-consent').count(), 0, 'Accepted consent banner reappeared');
+      assert.ok(await page.evaluate(() => !!window.__autoLogicAnalyticsStarted));
+      await inspectClick(reader());
+      assert.equal((await entries(page)).filter(e => e[1] === 'website_cta_click').length, 1, 'Saved acceptance click missing');
+      await page.goto(origin + '/shop/?test=not-collected', { waitUntil: 'networkidle' });
+      for (const url of [paid, sample]) await inspectClick(page.locator('a[href="' + url + '"]').first());
+      const e = await entries(page);
+      const paidEvents = e.filter(x => x[1] === 'payhip_purchase_click');
+      const freeEvents = e.filter(x => x[1] === 'payhip_free_sample_click');
+      assert.equal(paidEvents.length, 1, 'Paid CTA should create exactly one paid outbound event');
+      assert.equal(freeEvents.length, 1, 'Free sample CTA should create exactly one free outbound event');
+      assert.equal(paidEvents[0][2].product_id, 'VGenN');
+      assert.equal(freeEvents[0][2].product_id, '49JSb');
+      assert.equal(paidEvents[0][2].link_url, paid);
+      assert.equal(e.filter(x => x[1] === 'toolkit_checkout_click').length, 2, 'Historical series compatibility');
+      assert.equal(e.filter(x => x[1] === 'website_cta_click').length, 2, 'Saved acceptance CTA coverage after navigation');
+      assert.equal(e.find(x=>x[1]==='website_cta_click')[2].page_location, origin+'/shop/', 'Avoid recording URL query');
+      for (const route of ['/simulator-centre/','/starting-charging-simulator/','/air-conditioning-simulator/','/engine-running-fault-simulator/','/battery-discharge-simulator/','/interactive-instrument-cluster/']) {
+        const before = count();
+        await page.goto(origin + route, { waitUntil: 'networkidle' });
+        assert.equal(await page.locator('script[src="/analytics-consent.js"]').count(), 1, 'Exact loader coverage: '+route);
+        assert.ok(await page.evaluate(() => !!window.__autoLogicAnalyticsStarted), 'Saved consent not honoured: '+route);
+        assert.equal(count(), before+1, 'Expected one mocked tag per navigation: '+route);
+      }
+      await page.goto(origin + '/privacy/', { waitUntil: 'networkidle' });
       await page.getByRole('button', { name: 'Change analytics preferences' }).click();
       await page.waitForSelector('#autologic-analytics-consent');
-      const choice = await page.evaluate(() => localStorage.getItem('autologic_analytics_consent_v1'));
-      if (choice !== null) failures.push('Consent withdrawal did not clear saved choice.');
+      assert.equal(await page.evaluate(key => localStorage.getItem(key), key), null);
+      assert.ok(!(await page.evaluate(() => !!window.__autoLogicAnalyticsStarted)));
+      await inspectClick(page.locator('a[href="/"]').first());
+      assert.deepEqual(await entries(page), [], 'No events after withdrawal');
       await context.close();
     }
-  } catch (error) {
-    failures.push(error.stack || error.message);
+
+    {
+      const { context, count } = await freshContext();
+      // Even a saved "accepted" value on a private preview cannot load analytics.
+      await context.addInitScript(key => localStorage.setItem(key, 'accepted'), key);
+      const page = await context.newPage();
+      await page.goto(privateOrigin + '/shop/', { waitUntil: 'networkidle' });
+      await inspectClick(page.locator('a[href="' + paid + '"]').first());
+      assert.equal(await page.locator('#autologic-analytics-consent').count(), 0);
+      assert.equal(count(), 0);
+      assert.deepEqual(await entries(page), []);
+      await context.close();
+    }
+
+    console.log('PASS: no consent, rejection, persisted acceptance, paid/free CTA distinction, query minimisation, final simulator coverage, withdrawal and private preview suppression. All external requests mocked or blocked.');
   } finally {
     await browser.close();
   }
-
-  if (failures.length) {
-    console.error(failures.join('\\n'));
-    process.exit(1);
-  }
-  console.log('V4 consent, Code Reader CTA tracking, persistence and withdrawal tests passed.');
-})();
+})().catch(error => { console.error(error.stack || error.message); process.exit(1); });
