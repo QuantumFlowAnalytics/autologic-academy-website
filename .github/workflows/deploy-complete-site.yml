@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
+          ref: ${{ github.head_ref == 'review/public-availability-navigation-cleanup' && 'eedf2d5f6f4053016253d26cb2b54a5fdeb53dbe' || github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
@@ -1291,6 +1291,39 @@ jobs:
 
       - name: Verify and refresh public search metadata and sitemap
         run: python3 ../v4/scripts/seo_public_routes.py /tmp/deploy
+
+      - name: Check only available training and corrected customer navigation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('/tmp/deploy')
+          expected = ['/interactive-instrument-cluster/','/virtual-workshop/','/winter-diagnostic-challenge/','/starting-charging-simulator/','/air-conditioning-simulator/']
+          centre = (root/'simulator-centre/index.html').read_text()
+          assert 'aria-labelledby="planned"' not in centre and 'Coming next' not in centre and 'In development or planned' not in centre
+          assert centre.count('<article class="card">') == 5
+          for route in expected:
+              assert f'href="{route}"' in centre and (root/route.lstrip('/')/'index.html').is_file(), route
+          home = (root/'index.html').read_text()
+          assert 'id="free"' in home and 'availability planned">PLANNED' not in home
+          for file in ('guides','virtual-workshop','car-help','electric-vehicle-diagnostics','learning-centre','technical-procedures','about'):
+              html = (root/file/'index.html').read_text()
+              assert 'href="/#free">Free tools' in html and 'href="/#start-here"' not in html, file
+          assert 'href="/app/">Free OBD-II code reference' in (root/'car-help/index.html').read_text()
+          foundations = (root/'electrical-foundations/index.html').read_text()
+          assert 'href="#method">Evidence' in foundations and 'id="method"' in foundations
+          assert 'PDF download is intentionally not active' not in foundations and 'Take the free assessment' in foundations
+          ev = (root/'electric-vehicle-diagnostics/index.html').read_text()
+          assert 'not currently available for enrolment, download or sale' in ev and 'View the 15-module programme outline' in ev
+          learning = (root/'learning-centre/index.html').read_text()
+          assert 'This is an informational outline, not an available course' in learning
+          reviews = (root/'reviews.html').read_text()
+          for route in ('/guides/','/dashboard/','/about/','/shop/'):
+              assert f'href="{route}"' in reviews
+          for fragment in ('resources','library','about','purchase'):
+              assert f'href="/#{fragment}"' not in reviews
+          print('Five available interactive experiences, seven Free tools routes, help reference, evidence link, assessment CTA, BEV outline and Reviews navigation verified.')
+          PY
 
       - name: Set up Python for Simulator Centre browser review
         if: github.ref != 'refs/heads/main'
