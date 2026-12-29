@@ -1453,18 +1453,6 @@ jobs:
                       assert offer.locator('.tm-buy').get_attribute('href')=='https://payhip.com/b/'+pid, route
                       assert offer.locator('.tm-buy').get_attribute('data-analytics')=='learning-workbook-'+pid, route
                       assert offer.locator('a[href="/shop/#free-sample"]').count()==1, route
-                      if pid=='up7dT':
-                          assert offer.locator('a[href="/shop/#starting-charging"]').count()==1, route
-                          assert 'not included in Diagnostic Essentials or Complete Workshop' in offer.inner_text(), route
-                          assert page.locator('a[href="https://payhip.com/b/up7dT"]').count()==1, route
-                          if route=='/guides/car-wont-start-battery-fine/':
-                              assert page.locator('h1').inner_text()=="Car won't start but the battery is fine?"
-                              assert page.locator('a[href="/guides/no-start-diagnostic-lab/"]').count()>=1
-                              assert page.locator('details').count()>0
-                              assert page.get_by_role('heading',name='Starting, Charging & Battery Drain workbook').count()==0
-                          else:
-                              assert page.locator('h1').inner_text()=='No-Start Diagnostic Lab'
-                              assert page.locator('#training').count()==1 and page.locator('#consumer').count()==1 and page.locator('#submit').count()==1 and page.locator('#reset').count()==1
                       offer.scroll_into_view_if_needed()
                       page.wait_for_function("document.querySelector('#tm-learning-resource img').complete && document.querySelector('#tm-learning-resource img').naturalWidth > 0")
                       assert offer.locator('.tm-buy').is_visible() and offer.locator('.tm-buy').bounding_box()['height']>=44, route
@@ -1612,14 +1600,6 @@ jobs:
                   page.wait_for_url(base+'/shop/')
                   assert page.locator('.product').count()==10
                   assert page.locator('.product a[href^="https://payhip.com/b/"]').count()==10
-                  nostart=page.locator('#no-start-investigation')
-                  assert nostart.locator('h3').inner_text()=='Why Won’t My Car Start? – No-Start Investigation'
-                  assert nostart.locator('.price').inner_text()=='£9.99'
-                  assert nostart.locator('a.btn').get_attribute('href')=='https://payhip.com/b/up7dT'
-                  assert '34-page fillable PDF v1.0 with 68 fields and four original cases' in nostart.inner_text()
-                  assert 'not included in Diagnostic Essentials or Complete Workshop' in nostart.inner_text()
-                  nostart.scroll_into_view_if_needed()
-                  page.wait_for_function("document.querySelector('#no-start-investigation img').complete && document.querySelector('#no-start-investigation img').naturalWidth===880 && document.querySelector('#no-start-investigation img').naturalHeight===880")
                   owner=page.locator('#car-owner-toolkit')
                   assert owner.locator('h3').inner_text()=='The Car Owner’s Money-Saving Toolkit'
                   assert owner.locator('.price').inner_text()=='£9.99'
@@ -1680,6 +1660,7 @@ jobs:
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
           PY
           python3 ../v4/scripts/test_battery_discharge_simulator.py http://127.0.0.1:8765
+          python3 ../v4/scripts/test_no_start_commerce.py http://127.0.0.1:8765
 
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
