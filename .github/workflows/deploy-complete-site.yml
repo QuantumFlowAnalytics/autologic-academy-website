@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: ${{ github.ref == 'refs/heads/main' && 'trace-pages-production' || format('trace-pages-review-{0}', github.ref) }}
   cancel-in-progress: false
 
 defaults:
@@ -1683,6 +1683,44 @@ jobs:
       name: github-pages
       url: "${{ steps.deployment.outputs.page_url }}"
     steps:
+      - name: Wait for any competing branch Pages publication
+        working-directory: /tmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+          RELEASE_REPOSITORY: ${{ github.repository }}
+          GH_API_URL: ${{ github.api_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.parse, urllib.request
+          # Until the repository Pages source is switched to Actions, a legacy
+          # dynamic branch build can overwrite the assembled deployment.
+          # Keep this read-only and wait for its same-commit terminal state.
+          url = f"{os.environ['GH_API_URL']}/repos/{os.environ['RELEASE_REPOSITORY']}/actions/runs?" + urllib.parse.urlencode({'head_sha': os.environ['RELEASE_SHA'], 'per_page': 100})
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
+          start = time.monotonic()
+          last_observed_active = False
+          while True:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
+                      runs = json.load(response)['workflow_runs']
+                  competing = [r for r in runs if r.get('event') == 'dynamic' and r.get('name') == 'pages build and deployment' and r.get('head_sha') == os.environ['RELEASE_SHA']]
+                  last_observed_active = any(r.get('status') != 'completed' for r in competing)
+                  if competing and not last_observed_active:
+                      print('Legacy branch publisher finished; full artifact will deploy after it.')
+                      break
+                  if not competing and time.monotonic() - start >= 45:
+                      print('No same-commit branch publisher observed; proceeding.')
+                      break
+              except (OSError, ValueError, KeyError):
+                  print('Read-only workflow status temporarily unavailable; will retry.')
+                  if not last_observed_active and time.monotonic() - start >= 90:
+                      print('Status unavailable after a bounded wait; deploy full artifact and verify live routes.')
+                      break
+              if time.monotonic() - start >= 480:
+                  raise SystemExit('Competing publication status could not be safely resolved; stop and retry the full production build.')
+              time.sleep(12)
+          PY
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
