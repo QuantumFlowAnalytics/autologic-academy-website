@@ -1289,6 +1289,9 @@ jobs:
           print('Home navigation and all Simulator Centre destinations resolved.')
           PY
 
+      - name: Verify and refresh public search metadata and sitemap
+        run: python3 ../v4/scripts/seo_public_routes.py /tmp/deploy
+
       - name: Set up Python for Simulator Centre browser review
         if: github.ref != 'refs/heads/main'
         uses: actions/setup-python@v5
@@ -1385,6 +1388,11 @@ jobs:
                   page.wait_for_function("document.querySelector('#al-make').value === 'QA MAKE'")
                   assert seen==[{'registration':'TEST123'}]
                   assert page.locator('#al-model').input_value()=='QA MODEL'
+                  assert page.url == base+'/vehicle-lookup/'
+                  assert 'TEST123' not in page.url
+                  assert page.evaluate("()=>[...document.links].every(link=>!link.href.includes('TEST123'))")
+                  assert page.locator('meta[name="robots"]').get_attribute('content')=='index,follow'
+                  assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://tracemethod.co.uk/vehicle-lookup/'
                   assert page.locator('#al-engine').input_value()=='1234 cc (capacity)'
                   assert '2027-06-01' in page.locator('#al-mot-info').inner_text()
                   page.locator('#al-save').click()
@@ -1467,6 +1475,8 @@ jobs:
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
                   page.goto(base+'/dashboard/',wait_until='domcontentloaded')
                   assert page.locator('.hotspot').count()==12
+                  assert page.locator('h1.tm-accessible-heading').inner_text()=='Interactive automotive diagnostic dashboard'
+                  assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://tracemethod.co.uk/dashboard/'
                   assert page.locator('.hotspot[aria-label="Open Professional Resources"]').get_attribute('href')=='/shop/'
                   assert page.locator('.hotspot[aria-label="Toolkit Downloads"]').get_attribute('href')=='/shop/#complete-workshop'
                   page.locator('.hotspot[aria-label="Open Professional Resources"]').click()
