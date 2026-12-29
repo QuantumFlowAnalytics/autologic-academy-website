@@ -26,7 +26,7 @@ with sync_playwright() as p:
             for name in ['Assess battery condition after correct charge', 'Check charging behaviour against this case pack']:
                 page.locator('#stageContent').get_by_role('button', name=name).click()
             page.locator('#stageContent').get_by_role('button', name='Continue to sleep-current measurement').click()
-            page.locator('#stageContent').get_by_role('button', name='Run the post-sleep current check').click()
+            page.locator('#stageContent').get_by_role('button', name='Measure current after the case interval').click()
             expected = ['118 mA', '24 mA', '19 mA'][index]
             assert expected in page.locator('#currentValue').inner_text()
             page.locator('#stageContent').get_by_role('button', name='Trace the current path').click()
