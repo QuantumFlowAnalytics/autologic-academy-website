@@ -9,7 +9,7 @@ with sync_playwright() as p:
     for width, height in [(390, 844), (1440, 900)]:
         page = browser.new_page(viewport={'width': width, 'height': height})
         page.goto(base+'/shop/', wait_until='domcontentloaded')
-        assert page.locator('.product').count()==10
+        assert page.locator('.product').count()==13
         nostart=page.locator('#no-start-investigation')
         assert nostart.locator('h3').inner_text()==title
         assert nostart.locator('.price').inner_text()=='£9.99'
