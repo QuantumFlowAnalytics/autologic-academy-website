@@ -16,6 +16,8 @@ PUBLIC = {
         "Practise diagnosing engine running faults, starting and charging problems and air conditioning issues in interactive automotive training simulators."),
     "/engine-running-fault-simulator/": ("Engine Running Fault Simulator | Trace Method",
         "Investigate rough idle, misfires and loss of power in three interactive petrol engine training cases. Compare fuel trims, check pressures and verify a repair."),
+    "/battery-discharge-simulator/": ("12 V Battery Discharge Simulator | Trace Method",
+        "Investigate repeated battery discharge in three interactive 12 V training cases. Check battery condition, charging, sleep current and circuit evidence, then verify a repair."),
     "/starting-charging-simulator/": ("12 V Starting and Charging Simulator | Trace Method",
         "Practise evidence-led 12 V starting, charging and battery circuit fault investigation with an interactive automotive training simulator."),
     "/air-conditioning-simulator/": ("Automotive Air Conditioning Diagnostic Simulator | Trace Method",

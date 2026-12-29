@@ -1254,7 +1254,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1268,7 +1268,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1285,7 +1285,9 @@ jobs:
           p = Links()
           p.feed((root / 'simulator-centre/index.html').read_text(encoding='utf-8'))
           assert 'href="/engine-running-fault-simulator/"' in home
+          assert 'href="/battery-discharge-simulator/"' in home
           assert p.links.count('/engine-running-fault-simulator/') == 1
+          assert p.links.count('/battery-discharge-simulator/') == 1
           for href in p.links:
               target = root / href.lstrip('/')
               if href.endswith('/'): target /= 'index.html'
@@ -1363,7 +1365,7 @@ jobs:
                   page.wait_for_url('**/simulator-centre/')
                   assert page.locator('h1').inner_text() == 'Simulator Centre'
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator'):
+                  for module in ('starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator'):
                       page.locator('main a[href="/'+module+'/"]').click()
                       page.wait_for_url('**/'+module+'/')
                       assert page.locator('body').inner_text().strip()
@@ -1558,6 +1560,7 @@ jobs:
               browser.close()
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
           PY
+          python3 ../v4/scripts/test_battery_discharge_simulator.py http://127.0.0.1:8765
 
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
