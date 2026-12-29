@@ -199,6 +199,7 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
 
 
 </style>
+<link rel="stylesheet" href="diagnose-me.css">
 </head>
 <body>
 <main class="shell">
@@ -215,6 +216,8 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
  </div>
 </header>
 
+<div class="diagnose-layout" id="diagnoseExperience">
+<div class="diagnose-cockpit-column">
 <section class="fascia-stage" aria-label="Illustrated live instrument fascia">
   
 <div class="fascia-image">
@@ -340,6 +343,23 @@ header{padding:17px 19px;background:linear-gradient(135deg,#111e32,#0b1220);bord
   <div class="meterbox">12V system <b id="voltRead">14.2 V</b><div class="track"><i id="voltBar"></i></div></div>
  </div>
 </section>
+<section class="dm-live-telemetry" aria-label="Selected scenario simulated telemetry">
+  <div class="dm-live-head"><strong><span aria-hidden="true">●</span> Live Telemetry</strong><span>SIMULATION · NOT CONNECTED TO A VEHICLE</span></div>
+  <div id="dm-live-telemetry-grid" class="dm-live-grid"><p class="dm-live-empty">Choose a diagnostic scenario to load its simulated measurements.</p></div>
+</section>
+</div>
+<aside id="diagnoseMe" aria-label="Diagnose Me interactive diagnostic challenge"></aside>
+</div>
+<nav class="dm-journey-strip" id="dm-journey-strip" aria-label="Four-stage diagnostic learning journey">
+  <div class="dm-journey-step" data-journey-stage="0"><span>1</span><strong>Choose a warning</strong><small>Select a dashboard indicator</small></div>
+  <div class="dm-journey-step" data-journey-stage="1"><span>2</span><strong>Review evidence</strong><small>Analyse the fault data</small></div>
+  <div class="dm-journey-step" data-journey-stage="2"><span>3</span><strong>Select a test</strong><small>Choose the next diagnostic test</small></div>
+  <div class="dm-journey-step" data-journey-stage="3"><span>4</span><strong>See explanation</strong><small>Review the result and conclusion</small></div>
+</nav>
+<div class="dm-cta-row">
+  <a class="dm-cta-card" href="/learning-centre/"><span class="dm-cta-icon" aria-hidden="true">◇</span><span><strong>Learn the Method</strong><small>Build diagnostic skills with TraceMethod learning resources.</small></span><span class="dm-cta-arrow" aria-hidden="true">→</span></a>
+  <button class="dm-cta-card" id="dm-try-another" type="button"><span class="dm-cta-icon dm-play" aria-hidden="true">▶</span><span><strong>Try Another Scenario</strong><small>Take on another diagnostic challenge and test your skills.</small></span><span class="dm-cta-arrow" aria-hidden="true">→</span></button>
+</div>
 <section class="controls">
  <div class="controls-head"><h2>Driver input & simulation controls</h2><span class="mode" id="modeLabel">AUTO DRIVE SIMULATION</span></div>
  <div class="sliders">
@@ -466,4 +486,6 @@ renderDetail();update();requestAnimationFrame(frame);
 })();
 
 </script>
+<script src="diagnose-me-data.js"></script>
+<script src="diagnose-me.js"></script>
 </body></html>

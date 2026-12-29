@@ -143,9 +143,15 @@ jobs:
         run: |
           test -s ../v4/interactive-instrument-cluster/index.html
           test -s ../v4/interactive-instrument-cluster/fascia-v21.png
+          test -s ../v4/interactive-instrument-cluster/diagnose-me.css
+          test -s ../v4/interactive-instrument-cluster/diagnose-me-data.js
+          test -s ../v4/interactive-instrument-cluster/diagnose-me.js
           mkdir -p /tmp/deploy/interactive-instrument-cluster
           cp ../v4/interactive-instrument-cluster/index.html /tmp/deploy/interactive-instrument-cluster/index.html
           cp ../v4/interactive-instrument-cluster/fascia-v21.png /tmp/deploy/interactive-instrument-cluster/fascia-v21.png
+          cp ../v4/interactive-instrument-cluster/diagnose-me.css /tmp/deploy/interactive-instrument-cluster/diagnose-me.css
+          cp ../v4/interactive-instrument-cluster/diagnose-me-data.js /tmp/deploy/interactive-instrument-cluster/diagnose-me-data.js
+          cp ../v4/interactive-instrument-cluster/diagnose-me.js /tmp/deploy/interactive-instrument-cluster/diagnose-me.js
           # Validate the responsive simulator, animated gauges, road-speed arc and warning-light dataset.
           grep -q 'Interactive Instrument Cluster' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'roadSpeedSegments' /tmp/deploy/interactive-instrument-cluster/index.html
@@ -1239,11 +1245,24 @@ jobs:
           # Restore the independently hosted simulator at its intended domain-root route afterwards.
           test -s ../v4/interactive-instrument-cluster/index.html
           test -s ../v4/interactive-instrument-cluster/fascia-v21.png
+          test -s ../v4/interactive-instrument-cluster/diagnose-me.css
+          test -s ../v4/interactive-instrument-cluster/diagnose-me-data.js
+          test -s ../v4/interactive-instrument-cluster/diagnose-me.js
           mkdir -p /tmp/deploy/interactive-instrument-cluster
           cp ../v4/interactive-instrument-cluster/index.html /tmp/deploy/interactive-instrument-cluster/index.html
           cp ../v4/interactive-instrument-cluster/fascia-v21.png /tmp/deploy/interactive-instrument-cluster/fascia-v21.png
+          cp ../v4/interactive-instrument-cluster/diagnose-me.css /tmp/deploy/interactive-instrument-cluster/diagnose-me.css
+          cp ../v4/interactive-instrument-cluster/diagnose-me-data.js /tmp/deploy/interactive-instrument-cluster/diagnose-me-data.js
+          cp ../v4/interactive-instrument-cluster/diagnose-me.js /tmp/deploy/interactive-instrument-cluster/diagnose-me.js
           test -s /tmp/deploy/interactive-instrument-cluster/index.html
           test -s /tmp/deploy/interactive-instrument-cluster/fascia-v21.png
+          test -s /tmp/deploy/interactive-instrument-cluster/diagnose-me.css
+          test -s /tmp/deploy/interactive-instrument-cluster/diagnose-me-data.js
+          test -s /tmp/deploy/interactive-instrument-cluster/diagnose-me.js
+          grep -q 'diagnose-me.css' /tmp/deploy/interactive-instrument-cluster/index.html
+          grep -q 'diagnose-me-data.js' /tmp/deploy/interactive-instrument-cluster/index.html
+          grep -q 'diagnose-me.js' /tmp/deploy/interactive-instrument-cluster/index.html
+          grep -q 'id="diagnoseMe"' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'TraceMethod Virtual Cockpit' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'roadSpeedArc' /tmp/deploy/interactive-instrument-cluster/index.html
           grep -q 'requestAnimationFrame(frame)' /tmp/deploy/interactive-instrument-cluster/index.html
