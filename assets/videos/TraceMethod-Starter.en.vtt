@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.411
+Your starter clicks, but the engine won't turn.
+Don't condemn the starter yet!
+
+00:00:05.740 --> 00:00:11.477
+The solenoid closes. Current flows, but a corroded
+earth connection steals voltage from the motor.
+
+00:00:12.240 --> 00:00:18.177
+Measure across the earth path during the start attempt.
+Six volts lost! Now localise the resistance.
+
+00:00:18.940 --> 00:00:25.771
+Repair the connection. Retest under load. Voltage loss drops,
+and the engine cranks. Trace the evidence, prove the fault.

@@ -1302,6 +1302,9 @@ jobs:
       - name: Attach optional verified learning resource pathways
         run: python3 ../v4/scripts/commercial_learning_links.py /tmp/deploy
 
+      - name: Attach approved native starter video to the existing free guide
+        run: python3 ../v4/scripts/starter_video.py /tmp/deploy
+
       - name: Verify and refresh public search metadata and sitemap
         run: python3 ../v4/scripts/seo_public_routes.py /tmp/deploy
 
@@ -1661,6 +1664,7 @@ jobs:
           PY
           python3 ../v4/scripts/test_battery_discharge_simulator.py http://127.0.0.1:8765
           python3 ../v4/scripts/test_no_start_commerce.py http://127.0.0.1:8765
+          python3 ../v4/scripts/test_starter_video.py http://127.0.0.1:8765
 
       - name: Set up Pages for production publication
         if: github.ref == 'refs/heads/main'
