@@ -766,6 +766,8 @@ jobs:
           cat > /tmp/deploy/analytics-consent.js <<'JS'
           (function () {
             "use strict";
+            // Never load GA4 on private reviews, local previews, or other domains.
+            if (window.location.origin !== "https://tracemethod.co.uk") return;
             const measurementId = "G-608R7QDFSR";
             const storageKey = "autologic_analytics_consent_v1";
             function startAnalytics() {
@@ -785,9 +787,11 @@ jobs:
               tag.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
               document.head.appendChild(tag);
               gtag("js", new Date());
-              gtag("config", measurementId);
+              // Keep query strings and diagnostic fragments out of analytics page locations.
+              gtag("config", measurementId, {page_location:window.location.origin + window.location.pathname, allow_google_signals:false, allow_ad_personalization_signals:false});
             }
-            function saveChoice(choice) {
+            function saveChoice(nextChoice) {
+              choice = nextChoice;
               try { localStorage.setItem(storageKey, choice); } catch (_) {}
               const banner = document.getElementById("autologic-analytics-consent");
               if (banner) banner.remove();
@@ -795,10 +799,7 @@ jobs:
             }
             let choice = null;
             try { choice = localStorage.getItem(storageKey); } catch (_) {}
-            if (choice === "accepted") {
-              startAnalytics();
-              return;
-            }
+            if (choice === "accepted") startAnalytics();
             if (choice === "rejected") return;
             function showBanner() {
               if (!document.body || document.getElementById("autologic-analytics-consent")) return;
@@ -852,22 +853,32 @@ jobs:
             }
             document.addEventListener("click", function (event) {
               const target = event.target && event.target.closest ? event.target.closest("a, button, [role='button']") : null;
-              if (!target || typeof window.gtag !== "function") return;
+              if (!target || choice !== "accepted" || !window.__autoLogicAnalyticsStarted || typeof window.gtag !== "function") return;
               const isLink = target.tagName === "A";
               const destination = isLink ? new URL(target.href, window.location.href) : null;
-              const isToolkit = !!(destination && destination.hostname === "payhip.com" && ["/b/RPpLl","/b/TtOYs","/b/VGenN","/b/PHrEQ","/b/DJ5pZ","/b/ntz83","/b/sOu0A","/b/49JSb"].includes(destination.pathname));
+              const isToolkit = !!(destination && destination.origin === "https://payhip.com" && ["/b/RPpLl","/b/TtOYs","/b/VGenN","/b/PHrEQ","/b/DJ5pZ","/b/ntz83","/b/sOu0A","/b/49JSb"].includes(destination.pathname));
               const isCta = target.matches(".btn, .button, .navbuy, .start-card, [data-analytics], button[data-analytics], [role='button'][data-analytics]");
               if (!isToolkit && !isCta) return;
               const label = (target.textContent || target.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 100);
               const events = [];
-              if (isToolkit) events.push({name:"toolkit_checkout_click",params:{link_url:destination.href,link_text:label,content_group:"Trace Method PDF resources"}});
-              if (isCta) events.push({name:"website_cta_click",params:{link_url:destination ? destination.href : "",link_text:label,link_classes:(target.className || "").toString().slice(0,100),link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal",cta_element:isLink ? "link" : "button",cta_action:(target.getAttribute("data-analytics") || "").slice(0,80),page_location:window.location.href,page_path:window.location.pathname}});
+              const cleanLink = destination && /^https?:$/.test(destination.protocol) ? destination.origin + destination.pathname : "";
+              if (isToolkit) {
+                const isFree = destination.pathname === "/b/49JSb";
+                const product = {link_url:cleanLink,link_text:label,content_group:"Trace Method PDF resources",product_id:destination.pathname.split("/").pop(),resource_type:isFree ? "free_sample" : "paid_workbook"};
+                // Keep the historical outbound-click series; never interpret it as completed sales.
+                events.push({name:"toolkit_checkout_click",params:product});
+                events.push({name:isFree ? "payhip_free_sample_click" : "payhip_purchase_click",params:product});
+              }
+              if (isCta) events.push({name:"website_cta_click",params:{link_url:cleanLink,link_text:label,link_classes:(target.className || "").toString().slice(0,100),link_type:destination && destination.hostname !== window.location.hostname ? "external" : "internal",cta_element:isLink ? "link" : "button",cta_action:(target.getAttribute("data-analytics") || "").slice(0,80),page_location:window.location.origin + window.location.pathname,page_path:window.location.pathname}});
               const defer = isLink && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && target.target !== "_blank" && !target.hasAttribute("download");
               if (defer) { event.preventDefault(); sendTrackedEvents(events,function(){window.location.assign(destination.href);}); }
               else sendTrackedEvents(events);
             });
-                        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
-            else showBanner();
+            // Persisted acceptance still needs the click handler above, never another banner.
+            if (choice !== "accepted") {
+              if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner, {once:true});
+              else showBanner();
+            }
           })();
           JS
           cat > /tmp/deploy/privacy/index.html <<'HTML'
@@ -996,19 +1007,6 @@ jobs:
               raise SystemExit('GA4 tracking validation failed: analytics must start only after acceptance.')
           print('GA4 consent and CTA tracking checks passed: syntax, consent gates, toolkit event, CTA event and link metadata.')
           PY
-
-      - name: Run real-browser GA4 consent and CTA tests
-        run: |
-          npm install --no-save playwright
-          npx playwright install chromium
-          python3 -m http.server 4173 --directory /tmp/deploy >/tmp/autologic-deploy-test.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for attempt in {1..20}; do
-            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
-            sleep 1
-          done
-          NODE_PATH="$PWD/node_modules" node ../v4/analytics-consent-smoke-v4.cjs
 
       - name: Block publication until privacy details are verified
         run: |
@@ -1303,6 +1301,46 @@ jobs:
 
       - name: Verify and refresh public search metadata and sitemap
         run: python3 ../v4/scripts/seo_public_routes.py /tmp/deploy
+
+      - name: Finalise consent coverage after all simulator pages are staged
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path('/tmp/deploy')
+          class ConsentLoader(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.count = 0
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'script' and dict(attrs).get('src') == '/analytics-consent.js':
+                      self.count += 1
+          for page in root.rglob('*.html'):
+              source = page.read_text(encoding='utf-8')
+              parser = ConsentLoader(); parser.feed(source)
+              if parser.count == 0:
+                  end = source.lower().find('</head>')
+                  if end < 0:
+                      raise SystemExit(f'Cannot inject consent loader: {page}')
+                  source = source[:end] + '<script src="/analytics-consent.js" defer></script>\n' + source[end:]
+                  page.write_text(source, encoding='utf-8')
+                  parser = ConsentLoader(); parser.feed(source)
+              if parser.count != 1:
+                  raise SystemExit(f'Expected exactly one consent loader: {page}; found {parser.count}')
+          print('All final staged HTML pages have exactly one consent-based GA4 loader.')
+          PY
+
+      - name: Run real-browser GA4 consent and CTA tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          python3 -m http.server 4173 --directory /tmp/deploy >/tmp/autologic-deploy-test.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$PWD/node_modules" node ../v4/analytics-consent-smoke-v4.cjs
 
       - name: Set up Python for Simulator Centre browser review
         if: github.ref != 'refs/heads/main'
