@@ -1601,7 +1601,7 @@ jobs:
                       assert page.locator('#meter').inner_text().strip()!='—'
                       page.locator('#capture').click()
                   def tach(rpm):
-                      assert page.locator('#tmSpeedValue').inner_text()==str(rpm)
+                      assert page.locator('#tmSpeedValue').text_content()==str(rpm)
                       assert abs(page.locator('#tmSpeedNeedle').evaluate('(el)=>parseFloat(el.style.transform.match(/rotate\\(([-.0-9]+)deg\\)/)[1])')-rpm/2000*240)<.01
                   for case,rpm,tests in [('clamp',105,['battery','clamp']),('contacts',0,['battery','contacts','earth']),('signal',250,['battery'])]:
                       page.locator('[data-case="'+case+'"]').click()
