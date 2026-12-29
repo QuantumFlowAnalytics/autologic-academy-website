@@ -26,13 +26,13 @@ with sync_playwright() as p:
   assert 'Apply the selected repair' in page.locator('#status').inner_text()
   click_text('Apply the recorded repair')
   assert page.locator('#currentValue').inner_text()=='Retest required'
-  assert 'repeat the matching checks' in page.locator('#pathLabel').inner_text()
+  assert 'repeat the matching checks' in page.locator('#pathLabel').text_content()
   if idx==2: assert 'retest required' in page.locator('#batteryValue').inner_text()
   click_text('Repeat post-repair verification')
   assert page.locator('#currentValue').inner_text()==ma
   outcome=page.locator('#stageContent .metrics .metric').first.inner_text()
   assert outcome.splitlines()[-1]==ma,(case,outcome)
-  assert path in page.locator('#pathLabel').inner_text()
+  assert path in page.locator('#pathLabel').text_content()
   assert bat in page.locator('#batteryValue').inner_text()
   assert 'branch-active' not in page.locator('#path'+str(idx+1)).get_attribute('class')
   assert 'VERIFIED' in page.locator('#caseState').inner_text()
@@ -43,7 +43,7 @@ with sync_playwright() as p:
  # revisit completed case and check no stale active path
  page.locator('#cases button').nth(0).click()
  assert page.locator('#currentValue').inner_text()=='24 mA'
- assert 'Verified:' in page.locator('#pathLabel').inner_text()
+ assert 'Verified:' in page.locator('#pathLabel').text_content()
  page.set_viewport_size({'width':390,'height':844})
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
  assert not errors,errors
