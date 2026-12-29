@@ -737,7 +737,7 @@ jobs:
           print('FINAL /app BUILD VERIFIED: exact search, dataset URL, cache rotation and immediate worker activation.')
           PY
 
-      - name: Publish the current eight-listing PDF shop and retire duplicate old marketing landing pages
+      - name: Publish the current nine-listing resource shop and retire duplicate old marketing landing pages
         run: |
           mkdir -p /tmp/deploy/shop
           cp ../v4/shop/index.html /tmp/deploy/shop/index.html
@@ -856,7 +856,7 @@ jobs:
               if (!target || choice !== "accepted" || !window.__autoLogicAnalyticsStarted || typeof window.gtag !== "function") return;
               const isLink = target.tagName === "A";
               const destination = isLink ? new URL(target.href, window.location.href) : null;
-              const isToolkit = !!(destination && destination.origin === "https://payhip.com" && ["/b/RPpLl","/b/TtOYs","/b/VGenN","/b/PHrEQ","/b/DJ5pZ","/b/ntz83","/b/sOu0A","/b/49JSb"].includes(destination.pathname));
+              const isToolkit = !!(destination && destination.origin === "https://payhip.com" && ["/b/RPpLl","/b/TtOYs","/b/VGenN","/b/PHrEQ","/b/DJ5pZ","/b/ntz83","/b/sOu0A","/b/49JSb","/b/ETX1t"].includes(destination.pathname));
               const isCta = target.matches(".btn, .button, .navbuy, .start-card, [data-analytics], button[data-analytics], [role='button'][data-analytics]");
               if (!isToolkit && !isCta) return;
               const label = (target.textContent || target.getAttribute("aria-label") || "").trim().replace(/\s+/g, " ").slice(0, 100);
@@ -1368,14 +1368,25 @@ jobs:
               def handle_starttag(self, tag, attrs):
                   if tag=='a': self.links.append(dict(attrs).get('href',''))
           parser=Links(); shop=(root/'shop/index.html').read_text(encoding='utf-8'); parser.feed(shop)
-          expected={'RPpLl','TtOYs','VGenN','PHrEQ','DJ5pZ','ntz83','sOu0A','49JSb'}
+          expected={'RPpLl','TtOYs','VGenN','PHrEQ','DJ5pZ','ntz83','sOu0A','49JSb','ETX1t'}
           actual=[url.rsplit('/',1)[-1] for url in parser.links if url.startswith('https://payhip.com/b/')]
-          assert len(actual)==8 and set(actual)==expected, actual
-          for name,price in [('Wiring Fault-Finding','£9.99'),('Diagnostic Essentials','£19.99'),('Starting, Charging &amp; Battery Drain','£9.99'),('Workshop Reports &amp; Customer Handover','£9.99'),('Advanced Diagnostic Investigations','£14.99'),('OBD-II Fault Investigation','£9.99'),('Complete Workshop','£29.99'),('The Dim Headlamp','Free')]:
+          assert len(actual)==9 and set(actual)==expected, actual
+          import json, re
+          schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',shop,re.S).group(1))
+          items=schema['itemListElement']
+          assert len(items)==9 and {i['item']['offers']['url'].rsplit('/',1)[-1] for i in items}==expected
+          new=next(i['item'] for i in items if i['item']['offers']['url']=='https://payhip.com/b/ETX1t')
+          assert new['name']=='Trace Method Academy | The Car Owner’s Money-Saving Toolkit'
+          assert new['offers']['priceCurrency']=='GBP' and new['offers']['price']=='9.99'
+          assert new['image']=='https://tracemethod.co.uk/assets/product-covers/ETX1t.webp'
+          cover=(root/'assets/product-covers/ETX1t.webp').read_bytes()
+          assert cover[:4]==b'RIFF' and cover[8:12]==b'WEBP'
+          assert not any(href.lower().endswith(('.pdf','.zip')) for href in parser.links), 'Payhip downloads must not be exposed on the public shop'
+          for name,price in [('Wiring Fault-Finding','£9.99'),('Diagnostic Essentials','£19.99'),('Starting, Charging &amp; Battery Drain','£9.99'),('Workshop Reports &amp; Customer Handover','£9.99'),('Advanced Diagnostic Investigations','£14.99'),('OBD-II Fault Investigation','£9.99'),('Complete Workshop','£29.99'),('The Dim Headlamp','Free'),('The Car Owner’s Money-Saving Toolkit','£9.99')]:
               assert name in shop and price in shop, name
           assert '123-page PDF' in shop and '78-page PDF' in shop and 'Avoid duplicate purchases' in shop
           assert 'https://tracemethod.co.uk/shop/' in (root/'sitemap.xml').read_text(encoding='utf-8')
-          print('All 8 Payhip destinations present; no retired sales links or promotion text in published HTML.')
+          print('All 9 Payhip destinations, owner toolkit metadata and cover verified; no retired sales links or promotion text in published HTML.')
           PY
 
       - name: Browser-check Simulator Centre navigation (review build only)
@@ -1551,8 +1562,16 @@ jobs:
                   page.goto(base+'/',wait_until='domcontentloaded')
                   page.locator('a.hero-toolkit[href="/shop/"]').click()
                   page.wait_for_url(base+'/shop/')
-                  assert page.locator('.product').count()==8
-                  assert page.locator('.product a[href^="https://payhip.com/b/"]').count()==8
+                  assert page.locator('.product').count()==9
+                  assert page.locator('.product a[href^="https://payhip.com/b/"]').count()==9
+                  owner=page.locator('#car-owner-toolkit')
+                  assert owner.locator('h3').inner_text()=='The Car Owner’s Money-Saving Toolkit'
+                  assert owner.locator('.price').inner_text()=='£9.99'
+                  assert owner.locator('a').get_attribute('href')=='https://payhip.com/b/ETX1t'
+                  assert '12-page fillable PDF with 92 fields' in owner.inner_text()
+                  assert 'offline interactive HTML toolkit' in owner.inner_text()
+                  owner.scroll_into_view_if_needed()
+                  page.wait_for_function("document.querySelector('#car-owner-toolkit img').complete && document.querySelector('#car-owner-toolkit img').naturalWidth===622 && document.querySelector('#car-owner-toolkit img').naturalHeight===880")
                   assert page.locator('#complete-workshop .price').inner_text()=='£29.99'
                   assert page.locator('#diagnostic-essentials .price').inner_text()=='£19.99'
                   assert page.locator('#free-sample .price').inner_text()=='Free'

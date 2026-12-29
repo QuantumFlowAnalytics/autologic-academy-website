@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
   const key = 'autologic_analytics_consent_v1';
   const paid = 'https://payhip.com/b/VGenN';
   const sample = 'https://payhip.com/b/49JSb';
+  const ownerPaid = 'https://payhip.com/b/ETX1t';
 
   async function freshContext() {
     const context = await browser.newContext({ serviceWorkers: 'block' });
@@ -45,10 +46,12 @@ const assert = require('node:assert/strict');
       const page = await context.newPage();
       await page.goto(origin + '/shop/', { waitUntil: 'networkidle' });
       await inspectClick(page.locator('a[href="' + paid + '"]').first());
+      await inspectClick(page.locator('a[href="' + ownerPaid + '"]').first());
       assert.equal(count(), 0, 'No choice must not request Google tag');
       assert.deepEqual(await entries(page), [], 'No choice must not emit events');
       await page.locator('#al-consent-reject').click();
       await inspectClick(page.locator('a[href="' + paid + '"]').first());
+      await inspectClick(page.locator('a[href="' + ownerPaid + '"]').first());
       assert.equal(count(), 0, 'Rejected consent must not request tag');
       assert.deepEqual(await entries(page), [], 'Rejected consent must not emit events');
       const state = await page.evaluate(key => ({
@@ -83,17 +86,20 @@ const assert = require('node:assert/strict');
       await inspectClick(reader());
       assert.equal((await entries(page)).filter(e => e[1] === 'website_cta_click').length, 1, 'Saved acceptance click missing');
       await page.goto(origin + '/shop/?test=not-collected', { waitUntil: 'networkidle' });
-      for (const url of [paid, sample]) await inspectClick(page.locator('a[href="' + url + '"]').first());
+      for (const url of [paid, ownerPaid, sample]) await inspectClick(page.locator('a[href="' + url + '"]').first());
       const e = await entries(page);
       const paidEvents = e.filter(x => x[1] === 'payhip_purchase_click');
       const freeEvents = e.filter(x => x[1] === 'payhip_free_sample_click');
-      assert.equal(paidEvents.length, 1, 'Paid CTA should create exactly one paid outbound event');
+      assert.equal(paidEvents.length, 2, 'Each paid CTA should create exactly one paid outbound event');
       assert.equal(freeEvents.length, 1, 'Free sample CTA should create exactly one free outbound event');
       assert.equal(paidEvents[0][2].product_id, 'VGenN');
+      assert.equal(paidEvents[1][2].product_id, 'ETX1t');
+      assert.equal(paidEvents[1][2].link_url, ownerPaid);
+      assert.ok(e.some(x=>x[1]==='website_cta_click' && x[2].cta_action==='shop-product-car-owner-toolkit'), 'Owner toolkit named CTA missing');
       assert.equal(freeEvents[0][2].product_id, '49JSb');
       assert.equal(paidEvents[0][2].link_url, paid);
-      assert.equal(e.filter(x => x[1] === 'toolkit_checkout_click').length, 2, 'Historical series compatibility');
-      assert.equal(e.filter(x => x[1] === 'website_cta_click').length, 2, 'Saved acceptance CTA coverage after navigation');
+      assert.equal(e.filter(x => x[1] === 'toolkit_checkout_click').length, 3, 'Historical series compatibility');
+      assert.equal(e.filter(x => x[1] === 'website_cta_click').length, 3, 'Saved acceptance CTA coverage after navigation');
       assert.equal(e.find(x=>x[1]==='website_cta_click')[2].page_location, origin+'/shop/', 'Avoid recording URL query');
       for (const route of ['/simulator-centre/','/starting-charging-simulator/','/air-conditioning-simulator/','/engine-running-fault-simulator/','/battery-discharge-simulator/','/interactive-instrument-cluster/']) {
         const before = count();
