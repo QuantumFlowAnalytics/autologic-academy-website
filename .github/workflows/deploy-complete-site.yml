@@ -30,7 +30,7 @@ jobs:
         with:
           repository: QuantumFlowAnalytics/autologic-diagnostic-library
           # Only this private review PR pins the unmerged diagnostic library. Production continues to use main.
-          ref: ${{ github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
+          ref: ${{ github.head_ref == 'review/no-start-lab-v05-current' && 'b1eb16f3ba0a1e1f98dcffe8e138616bbfdd2039' || github.head_ref == 'review/current-pdf-shop' && 'a92c47c3283af75ee4d4f5b52cf88ca96c54c19f' || 'main' }}
           path: diagnostics
 
       - name: Checkout approved V4 Academy website
@@ -1557,6 +1557,91 @@ jobs:
                   page.close()
               browser.close()
           print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
+          PY
+
+      - name: Browser-check No-Start Lab v0.5 (review only)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python3 -m http.server 8765 --directory /tmp/deploy --bind 127.0.0.1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import urllib.request,time
+          base = 'http://127.0.0.1:8765'
+          for _ in range(20):
+              try:
+                  urllib.request.urlopen(base,timeout=1).close()
+                  break
+              except Exception:
+                  time.sleep(.5)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(390,844),(1440,900)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  # Owner-approved No-Start Lab v0.5, actual browser controls on phone/desktop.
+                  route='/guides/no-start-diagnostic-lab/'
+                  for hub in ('/guides/car-wont-start-battery-fine/','/guides/','/virtual-workshop/','/learning-centre/'):
+                      page.goto(base+hub,wait_until='domcontentloaded')
+                      if page.locator('#al-consent-reject').is_visible():
+                          page.locator('#al-consent-reject').click()
+                      page.locator('a[href="'+route+'"]').first.click()
+                      page.wait_for_url(base+route)
+                  assert page.locator('h1').inner_text() == 'No-Start Diagnostic Lab'
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  assert page.locator('meta[name="robots"]').get_attribute('content')=='index,follow'
+                  assert page.locator('link[rel="canonical"]').get_attribute('href')=='https://tracemethod.co.uk'+route
+                  assert page.locator('header img').get_attribute('alt')=='Trace Method approved emblem'
+                  def state(value):
+                      page.locator('[data-state="'+value+'"]').click()
+                  def record(tool, point=None):
+                      if point:
+                          page.locator('#bay [data-point="'+point+'"]').click()
+                      else:
+                          page.locator('[data-tool="'+tool+'"]').click()
+                      assert page.locator('#capture').is_enabled()
+                      assert page.locator('#meter').inner_text().strip()!='—'
+                      page.locator('#capture').click()
+                  def tach(rpm):
+                      assert page.locator('#tmSpeedValue').text_content()==str(rpm)
+                      assert abs(page.locator('#tmSpeedNeedle').evaluate('(el)=>parseFloat(el.style.transform.match(/rotate\\(([-.0-9]+)deg\\)/)[1])')-rpm/2000*240)<.01
+                  for case,rpm,tests in [('clamp',105,['battery','clamp']),('contacts',0,['battery','contacts','earth']),('signal',250,['battery'])]:
+                      page.locator('[data-case="'+case+'"]').click()
+                      tach(0); state('crank'); tach(rpm)
+                      assert not page.locator('#conclusionPanel').is_visible()
+                      for point in tests: record('dmm',point)
+                      if case=='signal':
+                          record('scan'); state('off'); record('dmm','signal'); state('crank')
+                      record('observe')
+                      assert page.locator('#conclusionPanel').is_visible()
+                      page.locator('#hypothesis').select_option('battery'); page.locator('#submit').click()
+                      assert 'Not supported' in page.locator('#verdict').inner_text()
+                      page.locator('#hypothesis').select_option(case); page.locator('#submit').click()
+                      assert page.locator('#repairPanel').is_visible()
+                      page.locator('#repair').select_option(case); page.locator('#apply').click()
+                      assert not page.locator('#verify').is_enabled()
+                      state('crank'); tach(780)
+                      if case=='signal':
+                          state('off'); record('dmm','signal'); state('crank'); record('scan')
+                      else: record('dmm',case)
+                      record('observe')
+                      assert page.locator('#verify').is_enabled()
+                      page.locator('#verify').click()
+                      assert 'Verified:' in page.locator('#repairMsg').inner_text()
+                      assert page.locator('#running').inner_text()=='RUNNING'
+                      tach(780)
+                      print('Lab v0.5 case passed with direct SVG test points, measured evidence, repair gate and 780 RPM tachometer:',case,width)
+                  page.locator('#consumer').click()
+                  for i in (0,1): page.locator('#obs'+str(i)).select_option('yes')
+                  page.locator('#guideSubmit').click()
+                  assert 'guidance, not a diagnosis' in page.locator('#driverResult').inner_text()
+                  assert not page.locator('#lab').is_visible()
+                  import xml.etree.ElementTree as ET
+                  entries=ET.parse('/tmp/deploy/sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
+                  assert len(entries)==36 and any(x.text=='https://tracemethod.co.uk'+route for x in entries)
+                  print('Lab direct discovery (four hubs), driver mode, exact canonical and 36 sitemap URLs passed',width)
+                  page.close()
+              browser.close()
           PY
 
       - name: Set up Pages for production publication
