@@ -1571,7 +1571,7 @@ jobs:
                   assert '12-page fillable PDF with 92 fields' in owner.inner_text()
                   assert 'offline interactive HTML toolkit' in owner.inner_text()
                   owner.scroll_into_view_if_needed()
-                  page.wait_for_function("document.querySelector('#car-owner-toolkit img').complete && document.querySelector('#car-owner-toolkit img').naturalWidth===622 && document.querySelector('#car-owner-toolkit img').naturalHeight===880")
+                  page.wait_for_function("document.querySelector('#car-owner-toolkit img').complete && document.querySelector('#car-owner-toolkit img').naturalWidth===880 && document.querySelector('#car-owner-toolkit img').naturalHeight===880")
                   assert page.locator('#complete-workshop .price').inner_text()=='£29.99'
                   assert page.locator('#diagnostic-essentials .price').inner_text()=='£19.99'
                   assert page.locator('#free-sample .price').inner_text()=='Free'
