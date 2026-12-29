@@ -1554,6 +1554,31 @@ jobs:
                   page.wait_for_url(base+'/dashboard/')
                   assert page.locator('.artwork').get_attribute('src').startswith('data:image/svg+xml;base64,')
                   print('Existing dashboard: clipped Trace Method brand, legacy redirect, 12 original hotspots, physical clicks on two new tile targets, responsive touch shortcuts and unchanged EV/Inspection links passed',width)
+                  page.close()
+              browser.close()
+          print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
+          PY
+
+      - name: Browser-check No-Start Lab v0.5 (review only)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          python3 -m http.server 8765 --directory /tmp/deploy --bind 127.0.0.1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import urllib.request,time
+          base = 'http://127.0.0.1:8765'
+          for _ in range(20):
+              try:
+                  urllib.request.urlopen(base,timeout=1).close()
+                  break
+              except Exception:
+                  time.sleep(.5)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(390,844),(1440,900)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
                   # Owner-approved No-Start Lab v0.5, actual browser controls on phone/desktop.
                   route='/guides/no-start-diagnostic-lab/'
                   for hub in ('/guides/car-wont-start-battery-fine/','/guides/','/virtual-workshop/','/learning-centre/'):
@@ -1615,7 +1640,6 @@ jobs:
                   print('Lab direct discovery (four hubs), driver mode, exact canonical and 36 sitemap URLs passed',width)
                   page.close()
               browser.close()
-          print('Desktop and mobile: Simulator Centre, registration lookup mock transport, session transfer, dashboard link verified. Live provider authentication and data retrieval were separately tested.')
           PY
 
       - name: Set up Pages for production publication
