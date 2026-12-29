@@ -1308,7 +1308,7 @@ jobs:
           assert 'id="free"' in home and 'availability planned">PLANNED' not in home
           for file in ('guides','virtual-workshop','car-help','electric-vehicle-diagnostics','learning-centre','technical-procedures','about'):
               html = (root/file/'index.html').read_text()
-              assert 'href="/#free">Free tools' in html and 'href="/#start-here"' not in html, file
+              assert 'href="/#free"' in html and 'href="/#start-here"' not in html and 'Free tools</a>' in html, file
           assert 'href="/app/">Free OBD-II code reference' in (root/'car-help/index.html').read_text()
           foundations = (root/'electrical-foundations/index.html').read_text()
           assert 'href="#method">Evidence' in foundations and 'id="method"' in foundations
