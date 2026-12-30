@@ -41,6 +41,11 @@ with sync_playwright() as p:
         assert page.locator('main .card .sim-preview:not(.sim-planned) img').count() == 12
         assert page.locator('main .card .sim-planned img').count() == 4
         assert page.locator('main .card .sim-banner h3').count() == 16
+        assert page.locator('main .summary .stat strong').all_text_contents() == ['3','9','4']
+        assert page.locator('section[aria-labelledby="development"] .card').count() == 9
+        planned_columns=page.locator('section[aria-labelledby="planned"] .grid').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
+        assert planned_columns == (1 if width <= 560 else 2), planned_columns
+
         assert page.evaluate('''() => [...document.querySelectorAll('main .card')].every(c => {
             const banner=c.querySelector('.sim-banner'), image=c.querySelector('.sim-preview');
             return banner && image && Math.abs(banner.getBoundingClientRect().width-image.getBoundingClientRect().width)<2;
