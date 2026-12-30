@@ -1252,7 +1252,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator bcm-diagnostic-lab can-network-diagnostic-lab bay-17; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator bcm-diagnostic-lab can-network-diagnostic-lab bay-17 living-vehicle; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1283,7 +1283,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab','can-network-diagnostic-lab','bay-17']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab','can-network-diagnostic-lab','bay-17','living-vehicle']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1305,6 +1305,8 @@ jobs:
           assert p.links.count('/battery-discharge-simulator/') == 1
           assert p.links.count('/bay-17/') == 1
           assert 'href="/bay-17/"' in home
+          assert p.links.count('/living-vehicle/') == 1
+          assert 'href="/living-vehicle/"' in home
           menu = Links()
           menu.feed(home.split('id="simulator-menu"', 1)[1].split('</details>', 1)[0])
           cards = [link for link in p.links if link != '/']
