@@ -51,6 +51,8 @@ with sync_playwright() as p:
         check_bcm(page, base)
         from test_can_browser import check_can
         check_can(page, base)
+        from test_bay17_browser import check_bay17
+        check_bay17(page, base)
         assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
         # Verify the optional recommendations without altering free simulation entry points.
         for route,pid,price in [
