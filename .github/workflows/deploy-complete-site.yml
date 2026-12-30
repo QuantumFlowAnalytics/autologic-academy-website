@@ -1252,7 +1252,7 @@ jobs:
       - name: Stage Simulator Centre and reviewed specialist modules
         run: |
           # Add only independently reviewed pages after the final root rebuild.
-          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator bcm-diagnostic-lab can-network-diagnostic-lab bay-17 living-vehicle; do
+          for page in simulator-centre starting-charging-simulator air-conditioning-simulator engine-running-fault-simulator battery-discharge-simulator bcm-diagnostic-lab can-network-diagnostic-lab bay-17 bay-17-front-rear living-vehicle; do
             source="../v4/$page"
             target="/tmp/deploy/$page"
             test -s "$source/index.html"
@@ -1277,13 +1277,15 @@ jobs:
             cp "../v4/bay-17/$asset" "/tmp/deploy/bay-17/$asset"
             test -s "/tmp/deploy/bay-17/$asset"
           done
+          cat ../v4/bay-17-front-rear/front-*.b64 | base64 -d > /tmp/deploy/bay-17-front-rear/front.webp
+          echo "7d13ba8081a234850b91ef744f9e08455db12c678b1eca890c4554f66939b724  /tmp/deploy/bay-17-front-rear/front.webp" | sha256sum -c -
           node ../v4/bay-17/tests/job-card.mjs
           node ../v4/bay-17/tests/verify.mjs
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path('/tmp/deploy')
-          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab','can-network-diagnostic-lab','bay-17','living-vehicle']
+          routes = ['simulator-centre','starting-charging-simulator','air-conditioning-simulator','engine-running-fault-simulator','battery-discharge-simulator','bcm-diagnostic-lab','can-network-diagnostic-lab','bay-17','bay-17-front-rear','living-vehicle']
           for route in routes:
               assert (root / route / 'index.html').is_file(), route
           home = (root / 'index.html').read_text(encoding='utf-8')
@@ -1303,6 +1305,7 @@ jobs:
           assert 'href="/battery-discharge-simulator/"' in home
           assert p.links.count('/engine-running-fault-simulator/') == 1
           assert p.links.count('/battery-discharge-simulator/') == 1
+          assert p.links.count('/bay-17-front-rear/') == 1
           assert p.links.count('/bay-17/') == 1
           assert 'href="/bay-17/"' in home
           assert p.links.count('/living-vehicle/') == 1

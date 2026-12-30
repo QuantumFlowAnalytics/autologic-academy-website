@@ -45,6 +45,11 @@
     "title": "Bay 17 \u2013 After Dark"
   },
   {
+    "route": "/bay-17-front-rear/",
+    "slug": "bay-17-front-rear",
+    "title": "Bay 17 \u2013 Front & Rear"
+  },
+  {
     "route": "/living-vehicle/",
     "slug": "living-vehicle",
     "title": "The Living Vehicle \u2013 v0.3",

@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08101b"><meta name="robots" content="index,follow">
+<title>Bay 17 – Front &amp; Rear | Trace Method</title>
+<link rel="canonical" href="https://tracemethod.co.uk/bay-17-front-rear/">
+<meta name="description" content="Explore front and rear vehicle electrics, headlamps, wipers, windows, mirrors and two diagnostic work orders in an interactive simulated training workshop.">
+<link rel="icon" type="image/webp" href="/bay-17/trace.webp">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#070e17;--panel:#101c2a;--panel2:#152436;--line:#2a4053;--text:#edf6fc;--muted:#a8bccb;--aqua:#58e2ec;--light:#bafaff;--signal:#ffbf72;--on:#133c46;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none}
+body{margin:0;background:radial-gradient(ellipse 80% 34rem at 20% 0%,#102234,transparent);min-height:100vh;font-size:1rem;line-height:1.46}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-weight:600;line-height:1.28;font-size:.9375rem;padding:10px 15px;min-height:44px;background:#172738;border:1px solid #365067;border-radius:10px;transition:background .16s,border-color .16s,transform .14s}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.57}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+@media(hover:hover){button:hover:not(:disabled){background:#21384d;border-color:#6389a0}button.primary:hover:not(:disabled){background:#9bf5fc;color:#051820}.link:hover:not(:disabled){color:white;border-color:transparent}}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,li,blockquote{margin:0}
+h1,h2,h3{font-weight:650;line-height:1.18;letter-spacing:-.035em;text-wrap:pretty}
+h1{font-size:clamp(1.7rem,3vw,2.15rem)}
+h2{font-size:1.36rem}
+h3{font-size:1.07rem;letter-spacing:-.012em}
+p{color:var(--muted);text-wrap:pretty}
+strong,b{font-weight:650;color:var(--text)}
+a{color:var(--aqua)}
+ul,ol{padding-left:22px}
+li+li{margin-top:7px}
+small,.small{font-size:.875rem;line-height:1.45;color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+.icon{width:20px;height:20px;flex:none;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(calc(100% - 60px),1220px);margin-inline:auto}
+.cap{background:#080f19;border-bottom:1px solid var(--line)}
+.caprow,.bar,.row,.labelrow,.actions,.tiles{display:flex;align-items:center;gap:12px}
+.caprow{min-height:82px;gap:12px}
+.logo{display:block;width:59px;height:59px}
+.brand{display:grid;grid-template-columns:auto auto;font-size:1.34rem;font-weight:750;line-height:1;letter-spacing:-.05em}
+.brand span{color:var(--aqua)}
+.brand small{grid-column:1/-1;line-height:1.15;color:#adbdcf;font-size:.81rem;font-weight:500;margin-top:5px;letter-spacing:.02em}
+.jobid{border-left:1px solid #435264;margin-left:9px;padding:4px 0 4px 21px;display:flex;align-items:center;gap:12px;letter-spacing:.065em;font-size:.83rem;text-transform:uppercase;font-family:var(--mono);color:var(--muted)}
+.jobid i{height:3px;width:3px;background:#81bdcd}
+.sim,.tag{margin-left:auto;color:var(--signal);background:#2e261d;border:1px solid #634825;font:600 .76rem var(--mono);letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.tag{color:#b9d1e3;background:#1b3043;border-color:#37536a;font-size:.75rem;margin:0;display:inline-flex;align-items:center;gap:7px}
+.square{background:transparent;border-color:transparent;padding:9px;min-width:44px;color:#bccfdd}
+.square+.square{margin-left:-9px}
+.deck{position:sticky;top:0;z-index:6;background:rgba(10,19,31,.98);border-bottom:1px solid var(--line);box-shadow:0 11px 26px #03091232}
+.bar{justify-content:space-between;flex-wrap:wrap;gap:0}
+nav{display:flex;gap:16px}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;min-height:72px;padding:4px 6px 1px;background:transparent;color:var(--muted);font-size:.96rem}
+nav button[aria-current=page]{color:var(--aqua);border-color:var(--aqua)}
+nav button b{color:#041820;min-width:20px;font:650 .82rem var(--mono);background:var(--aqua);border-radius:5px;padding:2px 4px}
+.controls{display:flex;gap:7px;padding:10px 0}
+.controls button{background:#101d2c;border-color:#324457;font-weight:550;font-size:.91rem;gap:9px;min-height:48px;justify-content:flex-start;text-align:left;padding:7px 14px}
+.controls button .icon{width:23px;height:23px;color:#a1b5c8}
+.controls button strong,.controls button small{display:block}
+.controls button strong{line-height:1.1}
+.controls button small{font-size:.8rem;font-weight:500;margin-top:3px;line-height:1.1}
+.controls button[aria-pressed=true]{border-color:#318fa1;background:#0d343f}
+.controls button[aria-pressed=true] :is(small,.icon){color:var(--aqua)}
+.controls button.isolated{border-color:#a47643;background:#382b20}
+.controls button.isolated :is(small,.icon){color:var(--signal)}
+main{padding-top:24px}
+#notice:not(:empty){margin-bottom:16px}
+.badgebar{border:1px solid #785732;background:#2c251e;color:#ffcf9b;display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:6px 14px;border-radius:10px;font-size:.915rem}
+.badgebar .link{color:#ffda9f;margin-left:auto}
+#page{display:grid;gap:18px;min-width:0}
+.cols{display:grid;gap:20px;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start}
+.cols>*{min-width:0}
+.stack,.panel,.list,.between{display:grid;gap:16px;align-content:start;min-width:0}
+.tight{gap:9px}
+.panel{padding:22px;border-radius:16px;background:linear-gradient(131deg,#142335 0,#101b29 59%);border:1px solid var(--line)}
+.panel.subtle{background:#0c1724}
+.labelrow{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{flex-wrap:wrap;gap:9px}
+.eyebrow{font:600 .8rem/1.32 var(--mono);color:var(--aqua);text-transform:uppercase;letter-spacing:.1em}
+.soft{color:var(--muted)}
+.amber{color:var(--signal)}
+.cyan{color:var(--aqua)}
+.link{background:transparent;border-color:transparent;padding:5px 0;color:var(--aqua);min-height:38px;font-size:.91rem}
+.primary{color:#05202a;background:var(--aqua);border-color:transparent}
+.primary .icon{stroke-width:2.15}
+.full{width:100%}
+.actions{flex-wrap:wrap;gap:9px}
+.actions>*{flex:1 1 max-content}
+blockquote{font-weight:450;font-size:clamp(1.02rem,1.7vw,1.17rem);line-height:1.48;color:#ebf1f9;border-left:2px solid #427087;padding-left:15px}
+.camera{isolation:isolate;position:relative;display:block;align-self:start;overflow:hidden;border-radius:16px;border:1px solid #3b5468;background:#0b1722;box-shadow:0 16px 38px #0107122b}
+.camera svg.scene{width:100%;height:auto;display:block}
+.scene image{filter:brightness(.82) saturate(.83)}
+.scene .light{mix-blend-mode:screen;transition:opacity .16s ease}
+.stamp{position:absolute;top:13px;left:14px;display:inline-flex;align-items:center;gap:8px;color:#eff9ff;background:#04121fdf;border:1px solid #9ccada4d;border-radius:7px;font:550 .77rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px}
+.stamp .icon{width:17px;height:17px;color:var(--aqua)}
+.camstats{display:flex;align-items:stretch;background:linear-gradient(0deg,#06111e 27%,#06111ee8 57%,transparent);position:absolute;inset:auto 0 0;padding:12% 0 3.8%}
+.camstats div{text-align:center;flex:1;display:grid;gap:3px}
+.camstats div+div{border-left:1px solid #849ab463}
+.camstats strong{font:600 1.04rem var(--mono)}
+.camstats span{color:#c2d3e0;font-size:.875rem}
+.camstats .lit{color:#ffcd91}
+.cols.case{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.case .camera{grid-row:1/3;align-self:start}
+.case{row-gap:14px}
+.case .panel{gap:14px}
+.case .panel .labelrow h2{font-size:1.17rem}
+.casestatus{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;gap:8px 14px;align-items:center;font-size:.955rem}
+.casestatus :nth-child(3n),.casestatus :nth-child(3n-1){text-align:right}
+.casestatus .reading{font-family:var(--mono);font-size:.915rem;color:var(--light)}
+.casestatus .reading.off{color:#a2b4c7}
+.casestatus .captext{border-bottom:1px solid var(--line);padding-bottom:6px;color:#9eb5ca;font-size:.86rem}
+footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:14px 0 30px;color:#94aabe;font-size:.83rem}
+footer .link{font-size:.86rem}
+.meterlayout{grid-template-columns:minmax(0,1.35fr) minmax(335px,1fr)}
+.headcard{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.readout{display:grid;gap:12px;padding:17px 19px;background:linear-gradient(145deg,#08161d,#041017);box-shadow:inset 0 1px 3px #0007;border:1px solid #2b4e59;border-radius:11px}
+.readout .numeric{font:500 clamp(2.4rem,5vw,3.6rem)/1.08 var(--mono);color:#b1fbef;letter-spacing:-.055em;text-shadow:0 0 23px #4adee62f;white-space:nowrap}
+.numeric i{font-style:normal;font-size:.47em;color:var(--aqua);margin-left:.4em}
+.readout .measure{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.readout .measure span{color:#aad6d7;font:500 .84rem var(--mono)}
+.readout .small{color:#b4cfdb}
+.segments{display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;background:#0b1521;padding:3px;gap:3px}
+.segments button{font-size:.91rem;flex:1;padding:9px 5px;background:transparent;color:var(--muted);border-color:transparent;border-radius:8px}
+.segments button[aria-pressed=true],button.chosen{background:var(--on);border-color:#3e8e9f;color:var(--light)}
+.leads{display:grid;gap:8px}
+.lead{display:grid;grid-template-columns:95px minmax(0,1fr);gap:8px}
+.lead button{justify-content:flex-start;padding:9px 10px;font-size:.87rem;gap:7px}
+.pip{display:inline-block;border:2px solid #c2d7e4;flex:none;width:13px;height:13px;border-radius:100%;background:#0b111a}
+.pip.red{border-color:#ffb6a2;background:#fb7459}
+select{appearance:none;border-radius:9px;padding:10px 32px 10px 10px;width:100%;font-size:1rem;border:1px solid #3d5269;min-height:46px;min-width:0;background:#0f1b28 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23c6dfeb' stroke-width='1.9'%3E%3Cpath d='m5 7 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center/18px 18px}
+.drawpanel{padding:17px 15px;gap:10px}
+.map{width:100%;position:relative;border:1px solid #2c4459;border-radius:12px;background-color:#08131f;background-image:radial-gradient(#92c4e419 .85px,transparent .85px);background-size:14px 14px}
+.map>svg{display:block;width:100%;height:auto}
+.map .node{padding:0;position:absolute;width:44px;height:44px;min-height:0;transform:translate(-50%,-50%);border-radius:50%;background:transparent;border:0}
+.map .node:active:not(:disabled){transform:translate(-50%,-50%)}
+.map .node span{display:grid;place-items:center;width:32px;height:32px;font:650 .86rem var(--mono);border:1.7px solid #88b6c6;color:#e1f5ff;background:#172f41;border-radius:50%}
+.map .node.chosen span,.map .node:hover span{background:#122933;border:2px solid #97fbff;box-shadow:0 0 0 3px #236f80}
+.map .node.red span{background:#532e29;border-color:#ffad86;box-shadow:0 0 0 2px #903e33}
+.map .node.com span{background:#090e16;border-color:white;box-shadow:0 0 0 2px #748caa}
+.map .node.both span{border-color:#ffae91;box-shadow:0 0 0 3px #e9f7ff}
+.map .legend{color:var(--muted);font-size:.86rem}
+.metertools{align-items:center;display:flex;gap:8px;flex-wrap:wrap}
+.metertools button{flex:1}
+.metertools .primary{flex:1.65}
+.recent{font-family:var(--mono);font-size:.86rem;padding:9px 0 0;border-top:1px solid var(--line);color:#bdd2df}
+#toast{position:fixed;left:50%;transform:translateX(-50%);max-width:min(90vw,580px);width:max-content;z-index:11;bottom:30px;padding:11px 16px;border-radius:10px;background:#e2f6fa;color:#0b2634;font-weight:600;box-shadow:0 7px 18px #0005;font-size:.94rem;pointer-events:none}
+dialog{padding:0;border-radius:17px;background:#112033;color:var(--text);border:1px solid #415d78;max-width:min(94vw,570px);margin:auto;width:100%;max-height:90dvh;box-shadow:0 24px 80px #0009}
+dialog::backdrop{background:#020610c4;backdrop-filter:blur(4px)}
+.modalheading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:13px 14px 13px 22px}
+.modalheading h2{font-size:1.28rem}
+#dialogBody{display:grid;gap:16px;padding:20px 22px 24px}
+#dialogBody a{text-decoration:underline;text-underline-offset:3px}
+.step,.lineitem{display:flex;align-items:flex-start;gap:11px;font-size:.95rem;padding:10px 0}
+.step+.step,.lineitem+.lineitem{border-top:1px solid var(--line)}
+.step .icon{color:var(--muted);margin-top:2px}
+.step.done .icon{color:var(--aqua)}
+.step span{color:var(--muted)}
+.step.done span{color:var(--text)}
+.step span b{display:block}
+.checkmark{width:21px;height:21px;border:2px solid #4f687d;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:2px}
+.done .checkmark{border-color:var(--aqua);background:var(--aqua)}
+.done .checkmark .icon{color:#073042;width:15px;height:15px;stroke-width:3.1;margin:0}
+.fuses,.plugs{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fuses button,.plugs button{min-width:0;display:flex;align-items:center;flex-direction:column;font-size:.9rem;padding:9px 3px;gap:6px;background:#0a1522;border-color:#354b5d}
+.fuses button small,.plugs button small{color:#8fe1ed;font:500 .78rem var(--mono)}
+.fuses button>svg,.plugs button>svg{display:block;width:70px;height:58px}
+.fuses button>span,.plugs button>span{font-size:.84rem;color:#c4d7e6;font-weight:500;min-height:2.5em;display:grid;align-items:center;max-width:95%}
+button.removed{border-color:#daa467;background:#382817}
+button.removed small{color:#ffcc90}
+.assembly{position:relative}
+.assembly .icon{width:18px}
+.issue{border-left:3px solid var(--signal);padding:12px 14px;background:#30261b;border-radius:4px 9px 9px 4px;color:#fce1b9;font-size:.96rem}
+.report{border:1px solid #2f7181;background:#0f3039;color:#cff9ff;padding:14px 15px;border-radius:10px}
+.report p{color:#cce4eb}
+.sep{border:0;border-top:1px solid var(--line);margin:0}
+.casekeys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.casekeys button{text-align:left;justify-content:flex-start}
+.casekeys .step{margin:0;align-items:center;padding:9px 12px;background:#0e1926;border:1px solid var(--line);border-radius:9px}
+.casekeys .active{border-color:var(--aqua);background:#123640}
+.entries{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.entries>li{border:1px solid #35485d;background:#0d1a29;border-radius:10px;margin:0;padding:13px;overflow-wrap:anywhere}
+.entries h3{font-size:1rem}
+.entries p{margin-top:6px;font-size:.9rem}
+.entries output{font:600 1.03rem var(--mono);color:var(--light)}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center}
+dt{color:#b6cadc}
+dd{margin:0;font-family:var(--mono)}
+#paper{display:none}
+@media(min-width:1050px){.isopreview .camera{max-width:100%}.meterlayout .meterbox{position:sticky;top:98px}}
+@media(max-width:1100px){nav{gap:7px}nav button{font-size:.92rem;gap:6px;padding-inline:5px}.controls button{padding:7px 10px;gap:6px}.controls button .icon{width:19px}.wrap{width:calc(100% - 36px)}.cols,.cols.case{grid-template-columns:1fr 1fr;gap:15px}.panel{padding:17px}.case .panel{gap:11px}.case .camera{align-self:center}.meterlayout{grid-template-columns:1.1fr 1fr}}
+@media(max-width:964px){.jobid{display:none}.controls{gap:5px}.controls button{font-size:.88rem;padding:6px 9px}.controls button small{font-size:.765rem}nav button{flex-direction:column;gap:2px;position:relative;min-height:68px;font-size:.85rem;padding-inline:10px}nav button b{position:absolute;right:0;top:7px;font-size:.72rem;min-width:16px}.cols.case{align-items:start}.case .camera{grid-row:auto;align-self:stretch}.case .livepanel{grid-column:1/-1}.case .camera svg.scene{height:100%}.panel{padding:16px}.map .node span{width:29px;height:29px}.drawpanel{padding:13px}}
+@media(max-width:800px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .wrap{width:calc(100% - 28px)}.caprow{min-height:65px;gap:7px}.logo{width:46px;height:46px}.brand{font-size:1.14rem}.brand small{font-size:.75rem}.sim{font-size:.73rem;padding:5px 7px;letter-spacing:.025em}
+ .caprow .square{padding:6px;min-width:38px}
+ .deck{background:#0b1522}.controls{width:100%;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:7px;padding:9px 0}.controls button{justify-content:center;font-size:.9rem;padding:8px;gap:8px}.controls button .icon{width:21px;height:21px}
+ nav{position:fixed;bottom:0;left:0;right:0;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#0d1827;border-top:1px solid #385367;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;z-index:10;box-shadow:0 -7px 25px #06101c70}
+ nav button{border:0;color:#afc5d7;min-height:57px;padding:6px 1px;border-radius:9px;gap:4px;font-size:.87rem}nav button[aria-current=page]{background:#133441}
+ nav button .icon{width:22px;height:22px}nav button b{right:7px;top:1px}
+ main{padding-top:14px}.cols,.cols.case,.cols.meterlayout{grid-template-columns:100%;gap:13px}
+ #page,.panel,.stack{gap:13px}.stack.tight{gap:8px}.panel{border-radius:14px;padding:17px}
+ .camera,.case .camera{max-width:510px;width:100%;align-self:center;justify-self:center;border-radius:13px}
+ .case .camera svg.scene{height:auto}.case .camera{order:1}.case .ticket{order:0}.case .livepanel{order:2}
+ .ticket{position:relative}.ticket h1{font-size:1.58rem}.ticket blockquote{font-size:1rem;padding-left:10px}.ticket .actions button{font-size:.9rem;min-height:42px;padding:8px 9px}
+ .meterbox{order:-1}.meterbox .readout{padding:12px 14px;gap:8px}.readout .numeric{font-size:2.38rem}
+ .meterbox .leads{gap:7px}.meterbox .metertools button{font-size:.89rem;padding-inline:10px}
+ .meterbox .segments button{min-height:40px}.drawpanel{padding:12px}.map{max-width:540px;margin:auto}
+ #toast{bottom:calc(80px + env(safe-area-inset-bottom))}.isopreview{order:1}.isopreview .camera{max-width:370px}
+ .badgebar{font-size:.86rem;gap:5px;padding:6px 10px}.badgebar button{min-height:32px}.lead{grid-template-columns:83px minmax(0,1fr)}.lead button{padding-inline:8px}
+ footer{gap:3px}.drawpanel .eyebrow{font-size:.76rem}.fuses button>svg,.plugs button>svg{height:47px}
+}
+@media(max-width:420px){
+ .wrap{width:calc(100% - 22px)}.caprow{gap:4px}.logo{width:41px;height:41px}.brand{font-size:1.03rem}.brand small{font-size:.71rem}.sim{padding:5px;font-size:.7rem}
+ .caprow .square+.square{margin-left:-5px}.controls button{padding:7px 4px;gap:6px;font-size:.875rem}.controls button .icon{width:19px}.controls button small{font-size:.75rem}
+ .camstats span{font-size:.79rem}.camstats strong{font-size:.94rem}.stamp{font-size:.71rem;padding:5px 8px;top:10px;left:10px}
+ .panel{padding:14px}.drawpanel{padding:9px}.casekeys{gap:6px}.casekeys .step{padding:8px;font-size:.9rem}.casekeys .step .checkmark{width:18px;height:18px}.casekeys .step{gap:6px}
+ .casestatus{gap:7px 9px;font-size:.91rem}.casestatus .reading{font-size:.87rem}
+ .map .node span{width:27px;height:27px;font-size:.78rem}.meterbox .metertools button{padding-inline:7px}.map .node{width:41px;height:41px}
+}
+@media(max-width:355px){.brand small{display:none}.brand{font-size:.95rem}.logo{width:35px;height:35px}.sim{font-size:.64rem}.controls button .icon{display:none}.controls button{padding-left:8px;justify-content:flex-start}.caprow .square{min-width:34px}.nav button{font-size:.78rem}.eyebrow{font-size:.75rem}.map .node{width:36px;height:36px}.metertools .icon{display:none}button{font-size:.9rem}.fuses button>span,.plugs button>span{font-size:.79rem}.casestatus{grid-template-columns:minmax(0,1.25fr) 1fr 1fr}.panel.drawpanel{padding:7px}.segments button{font-size:.84rem}.meterbox .readout .small{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{body{padding:0;background:white;color:#101820;font-size:11pt}body>*:not(#paper){display:none!important}#paper{display:block}#paper *{color:#101820;background:white;break-inside:auto}#paper img{width:65px}#paper li{break-inside:avoid}#paper p{margin:10px 0}#paper h1{font-size:20pt}#paper h2{font-size:15pt;margin-top:16px}.entries{display:block}.entries li{margin:6px 0}}
+
+.printcopy{display:grid;gap:12px;max-width:100%;min-width:0}
+.printcopy img{width:64px}
+.printcopy h1{font-size:1.48rem}
+.printcopy h2{font-size:1.1rem}
+@media(min-width:965px){.map{max-width:486px;margin:auto}.drawpanel .map .node span{width:36px;height:36px}}
+@media(max-width:800px){#page{scroll-margin-top:85px}.deck .controls button{min-height:52px}}
+@media(max-width:355px){nav button{font-size:.8rem}.controls button small{font-size:.75rem}}
+.map>svg text{paint-order:stroke;stroke:#08131f;stroke-width:5px;stroke-linejoin:round}
+@media(max-width:360px){
+ .map>svg text{font-size:17px}
+ .lead{grid-template-columns:68px minmax(0,1fr);gap:5px}
+ .lead button{padding:5px;gap:4px;font-size:.823rem}
+ .caprow{gap:3px}
+ .sim{letter-spacing:0;padding:4px}
+}
+@media(max-width:380px){.sim{padding-inline:4px;letter-spacing:0}.brand small{display:none}.brand{font-size:1rem}}
+@media(max-width:465px){.leads .lead select{padding-left:7px}}
+@media(min-width:801px) and (max-width:890px){nav button{padding-inline:7px}.controls button{padding-inline:6px}}
+.traceback{gap:10px}
+.traceback svg{display:block;width:100%;height:auto;background:#071422;border-radius:11px;border:1px solid #28405a}
+.traceback .stream{stroke-dasharray:6 12;animation:flow 1.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.traceback .stream{animation:none}}
+.pin-name{font-size:.89rem;line-height:1.4;color:#c7d7e1;display:none}
+@media(max-width:545px){.pin-name{display:block}}
+#switcher{display:flex;align-items:center;gap:16px;padding:10px 0}#switcher .segments{width:min(100%,460px)}#switcher>span{font:12px var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:1px}#newMain{min-height:60vh}.fcols{grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr)}#keepPhoto{position:sticky;top:96px;align-self:start}.fphoto{max-width:none}.fphoto .scene image{filter:brightness(.91) saturate(.92)}.fphoto .stamp{font-size:.69rem;top:8px;left:8px}.fstats{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(#122335,#0b1724);padding:13px 4px;text-align:center}.fstats span{font-size:.84rem;color:var(--muted)}.fstats b{display:block;font:600 1rem/1.5 var(--mono);color:#c0f7ff}.fstats span+span{border-left:1px solid var(--line)}
+#newMain button[aria-pressed=true],#newDeck .controls button[aria-pressed=true]{border-color:#32869a;background:#103942;color:#affaff}#newMain [data-f=turn][aria-pressed=true],#newMain [data-f=isolate][aria-pressed=true]{background:#3d301f;border-color:#c88b42;color:var(--signal)}
+.grid3,.grid2{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2 button,.grid3 button{padding:10px 4px;font-size:.89rem}.grid2 [data-f=isolate]{display:grid;gap:2px}.grid2 small{font-size:.78rem}.fgroup button{padding:9px 3px}.fcols .panel,.fcols .panel>*{min-width:0}.fcols .readout .numeric{font-size:clamp(2rem,4vw,3.2rem)}.fcols .report{overflow-wrap:anywhere}.fcols .step{display:flex;align-items:center;gap:10px}.fcols .step.done{color:var(--aqua)}.fcols .map .node{display:flex;align-items:center;justify-content:center}.fcols [data-f=held]{padding:0 5px}.fcols .actions button{padding:10px 8px}.fcols .map .node.black span{border-color:white;background:#070b10}#newMain .badgebar{margin-bottom:10px}#lightStatus{color:#b7edf9;font:13px/1.6 var(--mono)}.fcols .map svg{font-family:var(--mono)}#newMain .panel{gap:12px}.fcols .lead select{font-size:16px}
+@media(max-width:800px){#switcher{padding:7px 0}#switcher>span{display:none}#switcher .segments{width:100%}.fcols{grid-template-columns:100%}#keepPhoto{top:0;position:relative}#newMain .fphoto{max-width:570px;margin:auto}.fcols .stack{gap:12px}#newDeck .controls{padding:5px 0}#newDeck .controls button{min-height:42px;padding:5px 1px;gap:4px}#newMain{padding-top:9px}.fgroup button{font-size:.82rem}.fstats{padding:8px 0}.fstats span{font-size:.77rem}.fstats b{font-size:.91rem}.fcols .meterbox{order:initial}.fcols .actions button{font-size:.88rem;min-height:43px}.ftools .labelrow{font-size:.88rem}.ftools{padding:10px}.fcols .grid3 button{padding:9px 3px}.fcols .segments{gap:1px}}
+@media(max-width:375px){.fgroup button{font-size:.74rem;letter-spacing:-.3px}.fcols .actions button{font-size:.8rem;padding:8px 5px}.fcols .grid3 button,#newDeck .controls button{font-size:.79rem}.fcols .lead{grid-template-columns:76px minmax(0,1fr)}.fcols .lead select{font-size:.89rem}.fcols .labelrow{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header class="cap">
+ <div class="wrap caprow">
+  <img class="logo" src="/bay-17/trace.webp" width="58" height="58" alt="Trace Method">
+  <div class="brand">Trace<span>Method</span><small>Diagnostic workshop</small></div>
+  <div class="jobid">BAY 17 <i></i> Vehicle electrics</div>
+  <span class="sim">Simulation</span>
+  <button class="square" id="help" data-action="help" aria-label="Help and guidance"></button>
+  <button class="square" id="reset" data-action="reset" aria-label="Restart case"></button>
+ </div>
+</header>
+<div class="wrap" id="switcher"><div class="segments"><button data-f="view" data-v="front">Front · 17B</button><button data-f="view" data-v="rear">Rear · 17A</button></div><span>One van · Two work orders</span></div><p class="wrap" style="margin-top:8px;margin-bottom:8px;font-size:14px"><a href="/simulator-centre/" style="color:#58e2ec">Simulator Centre</a> · <a href="/bay-17/" style="color:#58e2ec">Original Bay 17</a> · Simulated training, not validated on real vehicles.</p><div class="deck" id="oldDeck">
+ <div class="wrap bar">
+   <nav id="nav" aria-label="Workshop tools"></nav>
+   <div id="controls" class="controls" aria-label="Vehicle controls"></div>
+ </div>
+</div>
+<div id="newDeck" class="deck"></div><main class="wrap" id="newMain"></main><main class="wrap" id="oldMain">
+ <div id="notice"></div>
+ <div id="page"></div>
+ <noscript>This challenge needs JavaScript to run the electrical simulation.</noscript>
+</main>
+<footer class="wrap"><span>Simulated readings and test results. No manufacturer specifications.</span><button class="link" data-action="model">Model &amp; sources</button></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="modalheading"><h2 id="dialogTitle"></h2><button type="button" id="dismiss" class="square" data-action="close" aria-label="Dismiss window"></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<section id="paper"></section>
+<script>
+"use strict";
+const E=(()=>{
+// Trace Method • Bay 17. All values are parameters of this fictional vehicle.
+const actual='unit';
+const ids=['F4','F8','F9','X1','X2','X3','X4','X5','X6'];
+const parts={
+ F4:'Stop lamps', F8:'Left position', F9:'Right position', X1:'Pedal switch',X2:'Left rear cluster',X3:'Right rear cluster',X4:'High stop lamp',X5:'Rear accessory loom',X6:'Socket insert'
+};
+const jobs={
+ switch:['Pedal switch','Renew switch and set its rest position.'],
+ carrier:['Left lamp holder','Renew the holder and fit the correct twin-filament bulb.'],
+ body:['Rear body loom','Restore separation of the stop and position feeds in the body loom.'],
+ earth:['Left earth point','Renew the return terminal and restore the earth connection.'],
+ unit:['Socket insert','Renew the detachable contact insert at X6.'],
+ spur:['Accessory loom','Renew the cable between X5 and X6.'],
+ right:['Right lamp holder','Renew the holder and fit the correct twin-filament bulb.']
+};
+const baseline=()=>({power:true,brake:false,side:false,open:[]});
+const pins={
+ N:'Battery negative',P:'Supply rail',F:'F4 output',S:'Stop bus',U:'F8 input',L:'Left position bus',V:'F9 input',R:'Right position bus',
+ LS:'Left stop terminal',LT:'Left tail terminal',LE:'Left holder earth',RS:'Right stop terminal',RT:'Right tail terminal',RE:'Right holder earth',
+ H:'High stop feed',FL:'Left front position',FR:'Right front position',Q:'Plate lamp',
+ A6:'Loom · stop',A7:'Loom · left tail',A5:'Loom · right tail',T6:'Insert · pin 6',T7:'Insert · pin 7',T5:'Insert · pin 5'
+};
+const clips={
+ rail:'Supply into fusebox',F4:'F4 · toward pedal',F8:'F8 · toward left lamps',F9:'F9 · toward right lamps',
+ SL:'Stop bus to left bulb',SR:'Stop bus to right bulb',CH:'Stop bus to high stop',LL:'Left position to rear bulb',RR:'Right position to rear bulb',
+ EL:'Left holder to earth',ER:'Right holder to earth',
+ J6:'Stop bus to loom',J7:'Left position to loom',J5:'Right position to loom',
+ K6:'Loom to pin 6',K7:'Loom to pin 7',K5:'Loom to pin 5'
+};
+const keys=Object.keys(pins);
+const at=Object.fromEntries(keys.map((n,i)=>[n,i]));
+const N=keys.length, EMF=12.65;
+const rated={ls:21,lt:5,rs:21,rt:5,high:16,fl:5,fr:5,plate:5};
+function topology(s,defect=actual){
+ const edges=[];
+ const add=(key,a,b,r,w=0)=>edges.push({key,a,b,i:at[a],j:at[b],r,w});
+ const closed=k=>!s.open.includes(k);
+ if(closed('F4'))add('F4','P','F',.022);
+ if(closed('X1')&&(s.brake||defect==='switch'))add('pedal','F','S',.057);
+ if(s.side){add('SWL','P','U',.054);add('SWR','P','V',.054)}
+ if(closed('F8'))add('F8','U','L',.023);
+ if(closed('F9'))add('F9','V','R',.023);
+ if(closed('X2')){add('SL','S','LS',.063);add('LL','L','LT',.06);add('EL','LE','N',defect==='earth'?8.5:.039)}
+ if(closed('X3')){add('SR','S','RS',.061);add('RR','R','RT',.06);add('ER','RE','N',.04)}
+ if(closed('X4'))add('CH','S','H',.091);
+ add('FLfeed','L','FL',.067);add('FRfeed','R','FR',.065);add('platefeed','L','Q',.082);
+ for(const [name,a,b] of [['ls','LS','LE'],['lt','LT','LE'],['rs','RS','RE'],['rt','RT','RE'],['high','H','N'],['fl','FL','N'],['fr','FR','N'],['plate','Q','N']]){
+  add(name,a,b,0,rated[name]);
+ }
+ for(const [num,bus] of [['6','S'],['7','L'],['5','R']]){
+  if(closed('X5'))add('J'+num,bus,'A'+num,.045);
+  if(closed('X6'))add('K'+num,'A'+num,'T'+num,.035);
+ }
+ const damage={carrier:['LS','LT'],right:['RS','RT'],body:['L','S'],unit:['T6','T7'],spur:['A6','A7']};
+ if(damage[defect])add('internal',...damage[defect],defect==='spur'?.15:.08);
+ return edges;
+}
+// Resistive graph. An open segment has no fictitious leakage path to earth.
+function connected(edges,start){
+ const reached=new Set([start]);
+ let old=0;
+ while(reached.size!==old){
+  old=reached.size;
+  for(const e of edges){
+   if(reached.has(e.i))reached.add(e.j);
+   if(reached.has(e.j))reached.add(e.i);
+  }
+ }
+ return reached;
+}
+const matrix=()=>Array.from({length:N},()=>new Float64Array(N+1));
+function stamp(M,i,j,g,q=0){
+ M[i][i]+=g;M[j][j]+=g;M[i][j]-=g;M[j][i]-=g;M[i][N]-=q;M[j][N]+=q;
+}
+function solve(M,ground,reached){
+ for(let k=0;k<N;k++)if(k===ground||!reached.has(k)){M[k].fill(0);M[k][k]=1}
+ for(let k=0;k<N;k++){
+  const pivot=M[k][k];
+  if(Math.abs(pivot)<1e-12)throw new Error('Unreferenced measurement');
+  for(let i=k+1;i<N;i++){
+   const t=M[i][k]/pivot;if(!t)continue;
+   for(let j=k+1;j<=N;j++)M[i][j]-=t*M[k][j];
+  }
+ }
+ const v=new Float64Array(N);
+ for(let i=N-1;i>=0;i--){
+  let y=M[i][N];
+  for(let j=i+1;j<N;j++)y-=M[i][j]*v[j];
+  v[i]=y/M[i][i];
+ }
+ return v;
+}
+// A regularised tungsten-filament approximation, finite cold resistance, steady state only.
+function lamp(w,d){
+ const z=(d/12)**2,c=.004**2;
+ const g=w/144*((1+c)/(z+c))**.225;
+ return [d*g,g*(1-.45*z/(z+c))];
+}
+function resistance(edges,a,b){
+ const i=at[a],j=at[b];
+ if(i===j)return 0;
+ const reach=connected(edges,j);
+ if(!reach.has(i))return Infinity;
+ const M=matrix();
+ for(const e of edges)stamp(M,e.i,e.j,e.w?lamp(e.w,0)[1]:1/e.r);
+ M[i][N]=1;
+ return solve(M,j,reach)[i];
+}
+function circuit(s,defect=actual){
+ const edges=topology(s,defect), reach=connected(edges,at.N);
+ if(s.power)for(const n of connected(edges,at.P))reach.add(n);
+ const rin=.033;
+ let v=new Float64Array(N),error=0;
+ for(let pass=0;pass<24;pass++){
+  const M=matrix();
+  if(s.power){M[at.P][at.P]+=1/rin;M[at.P][N]+=EMF/rin}
+  for(const e of edges){
+   if(e.w){
+    const d=v[e.i]-v[e.j], [i,g]=lamp(e.w,d);
+    stamp(M,e.i,e.j,g,i-g*d);
+   }else stamp(M,e.i,e.j,1/e.r);
+  }
+  const next=solve(M,at.N,reach);
+  error=Math.max(...next.map((t,i)=>Math.abs(t-v[i])));
+  v=next;
+  if(error<1e-10)break;
+ }
+ if(error>1e-7)throw Error('Operating point did not settle');
+ const volts=Object.fromEntries(keys.map((k,i)=>[k,reach.has(i)?v[i]:null]));
+ const amps={rail:s.power?(EMF-v[at.P])/rin:0};
+ const glow={},watts={};
+ for(const e of edges){
+  const d=v[e.i]-v[e.j];
+  amps[e.key]=e.w?lamp(e.w,d)[0]:d/e.r;
+  if(e.w){glow[e.key]=(Math.abs(d)/12)**3.5;watts[e.key]=d*amps[e.key]}
+ }
+ const left=glow.ls+.19*glow.lt,right=glow.rs+.19*glow.rt;
+ const levels=[left,right,glow.high,glow.fl,glow.fr,glow.plate];
+ const labels=levels.map((n,i)=>n<.012?'Off':i>=2?n>=.48?'On':'Dim':n>=.56?'Bright':n>.3?'Mid':'Low');
+ return {volts,amps,glow,levels,labels,watts,edges,reach};
+}
+function reading(s,probe,d=actual,c=circuit(s,d)){
+ const {kind,red,black,wire}=probe;
+ if(kind==='A')return {n:c.amps[wire]||0,u:'A'};
+ if(kind==='Ω'){
+  if(s.power)return {block:'Isolate the supply to use Ω mode.',u:'Ω'};
+  return {n:resistance(c.edges,red,black),u:'Ω'};
+ }
+ if(red===black)return {n:0,u:'V'};
+ if(c.volts[red]===null||c.volts[black]===null){
+  if(!connected(c.edges,at[red]).has(at[black]))return {block:'Floating point. No defined reference.',u:'V'};
+ }
+ return {n:(c.volts[red]||0)-(c.volts[black]||0),u:'V'};
+}
+const numberOf=r=>r.block?'—':!Number.isFinite(r.n)?'OL':(Math.abs(r.n)<.005?0:r.n).toFixed(2).replace('-','−');
+const val=r=>numberOf(r)+(r.block||!Number.isFinite(r.n)?'':' '+r.u);
+const equivalent=(a,b)=>{
+ if(a.block||b.block)return a.block===b.block;
+ if(!Number.isFinite(a.n)||!Number.isFinite(b.n))return a.n===b.n;
+ return Math.abs(a.n-b.n)<({V:.10,A:.09,'Ω':.05})[a.u];
+};
+const loadKey=s=>Number(s.side)*2+Number(s.brake);
+const loads=['All off','Brake only','Sidelights only','Both on'];
+const identical=(x,y)=>x.labels.join()===y.labels.join();
+const actions=Object.keys(jobs);
+const fmtState=s=>(s.power?'':'Isolated · ')+loads[loadKey(s)]+(s.open.length?' · '+[...s.open].sort().join(', ')+' open':' · All fitted');
+const pointName=p=>p.kind==='A'?clips[p.wire]:p.red+' to '+p.black;
+const clean=(state)=>state.power&&!state.open.length;
+function evidenceItem(state,probe=null,model=actual){
+ const s=structuredClone(state),p=probe?structuredClone(probe):null;
+ const c=circuit(s,model),r=p?reading(s,p,model,c):null;
+ if(r?.block)return null;
+ const id=[s.power,loadKey(s),[...s.open].sort().join('.'),p?p.kind+pointName(p):'view',model==='ok'].join('|');
+ const sameAs=d=>p?equivalent(r,reading(s,p,d)):identical(c,circuit(s,d));
+ const possible=[...actions,'ok'].filter(sameAs);
+ const repeatable=!!(p&&s.power&&!reading(s,p,'ok').block);
+ return {id,s,p,repeatable,result:r?val(r):c.labels.join(' · '),labels:c.labels,possible,abnormal:!possible.includes('ok')};
+}
+function review(entries){
+ const data=entries.filter(x=>x.possible?.length);
+ const remaining=[...actions,'ok'].filter(d=>data.every(e=>e.possible.includes(d)));
+ const seen=data.filter(x=>!x.p&&clean(x.s)&&x.abnormal);
+ const metered=data.filter(x=>x.repeatable&&x.abnormal);
+ const isolated=data.some(x=>x.s.open.length&&(
+    (x.p?.kind==='Ω'&&!x.s.power&&x.abnormal)||
+    (x.s.power&&seen.some(a=>loadKey(a.s)===loadKey(x.s))&&
+     ((!x.p&&!x.abnormal)||(x.p&&!x.abnormal&&metered.some(b=>b.p.kind===x.p.kind&&pointName(b.p)===pointName(x.p)&&loadKey(b.s)===loadKey(x.s)))))
+ ));
+ const one=remaining.length===1&&remaining[0]!=='ok';
+ return {seen:!!seen.length,metered:!!metered.length,isolated,one,remaining,ready:!!(seen.length&&metered.length&&isolated&&one)};
+}
+function service(entries,choice){
+ const status=review(entries);
+ if(!status.ready||!actions.includes(choice))return 'blocked';
+ if(!status.remaining.includes(choice))return 'unsupported';
+ return 'accepted';
+}
+function verify(s,defect){
+ if(!clean(s))return {ok:false,why:'Reconnect the supply and refit all fuses and plugs first.'};
+ const measured=circuit(s,defect),normal=circuit(s,'ok');
+ const agrees=identical(measured,normal)&&Object.keys(normal.glow).every(k=>Math.abs(normal.glow[k]-measured.glow[k])<.005);
+ return {ok:agrees,why:agrees?'Lamp outputs match the control requests.':'Lamp outputs still disagree with the control requests.'};
+}
+
+
+return {actual,ids,parts,jobs,baseline,pins,clips,topology,resistance,circuit,reading,numberOf,val,equivalent,loadKey,loads,identical,actions,fmtState,pointName,clean,evidenceItem,review,service,verify}})();
+const V=(()=>{let {pins,parts,ids,clips}=E;
+
+const icons={
+ bay:'M3 20V8l9-5 9 5v12M7 20V10h10v10M7 14h10M7 18h10',
+ meter:'M3 17a9 9 0 1 1 18 0M4 18h16M12 15l5-6M6 11l1 1M12 7v1M17 15h1',
+ isolate:'M4 4l4 4m8 8 4 4M7 13l-2-2 6-6 2 2m-3 9 3 3 6-6-3-3m-4 4-3-3m5 1-3-3',
+ repair:'M14 5a5 5 0 0 0-2 6L3 19l2 2 9-9a5 5 0 0 0 6-7l-3 3-3-1-1-3 3-2Z',
+ log:'M6 4h12q2 0 2 2v14H4V6q0-2 2-2M9 2h6v4H9zM8 11h8M8 15h6',
+ power:'M12 2v10M7 5a9 9 0 1 0 10 0',
+ side:'M10 6C3 6 3 18 10 18ZM14 6c7 0 7 12 0 12ZM3 7 1 5m2 7H.8m2.2 5-2 2M21 7l2-2m-2 7h2m-2 5 2 2',
+ brake:'M5 4a11.5 11.5 0 0 0 0 16M19 4a11.5 11.5 0 0 1 0 16M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M12 8v5m0 3v.1',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9c0-4 7-4 6 .5-.5 2-3 2-3 4M12 17v.1',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+ close:'M5 5l14 14M19 5 5 19',
+ check:'m4 12 5 5L20 6',
+ plus:'M12 4v16M4 12h16',
+ camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ scan:'M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M3 12h5l2-4 4 8 2-4h5',
+ doc:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6',
+ swap:'M5 4h5v16H5ZM14 4h5v16h-5Z',
+};
+const icon=key=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function camera(c){
+ const [l,r,high,,,plate]=c.levels;
+ const rear=(v,mirror)=>`<g transform="${mirror?'translate(1312 0) scale(-1 1)':'translate(0 0)'}">
+  <g class="light" opacity="${clamp(v**.72*.99)}">
+   <ellipse cx="190" cy="488" rx="179" ry="229" fill="url(#litbloom)"/>
+   <path d="M168 414Q171 399 185 401L219 403Q230 403 227 419L222 569H159Z" fill="url(#ruby)"/>
+   <ellipse cx="193" cy="481" rx="40" ry="72" fill="url(#ember)"/>
+   <path d="M162 568L221 568M165 555L222 555M170 418L225 420" stroke="#ff7650" stroke-width="4"/>
+  </g>
+  <ellipse class="light" cx="192" cy="485" rx="29" ry="47" fill="url(#hot)" opacity="${clamp((v-.20)*1.2)}"/>
+  <ellipse class="light" cx="110" cy="1126" rx="173" ry="70" fill="url(#litbloom)" opacity="${clamp(v)*.32}"/>
+ </g>`;
+ return `<section class="camera" aria-label="Simulated rear view">
+ <svg class="scene" viewBox="0 0 1312 1199" role="img" aria-label="Left rear ${c.labels[0]}, right rear ${c.labels[1]}, high stop ${c.labels[2]}, plate ${c.labels[5]}">
+ <defs>
+  <radialGradient id="ruby"><stop stop-color="#ff7247"/><stop offset=".54" stop-color="#fa2305"/><stop offset="1" stop-color="#c50801"/></radialGradient>
+  <radialGradient id="litbloom"><stop stop-color="#ff391c" stop-opacity=".92"/><stop offset=".26" stop-color="#ff1e05" stop-opacity=".44"/><stop offset=".69" stop-color="#ff1700" stop-opacity=".08"/><stop offset="1" stop-color="#f00" stop-opacity="0"/></radialGradient>
+  <radialGradient id="ember"><stop stop-color="#ffce94"/><stop offset=".68" stop-color="#ff551f" stop-opacity=".7"/><stop offset="1" stop-color="#ff5610" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hot"><stop stop-color="#fff6d5"/><stop offset=".62" stop-color="#ffd398" stop-opacity=".73"/><stop offset="1" stop-color="#ffb267" stop-opacity="0"/></radialGradient>
+  <radialGradient id="plateglow"><stop stop-color="#ffed99" stop-opacity=".91"/><stop offset="1" stop-color="#ffbd4c" stop-opacity="0"/></radialGradient>
+ </defs>
+ <image width="1312" height="1199" href="/bay-17/workshop.png" preserveAspectRatio="xMidYMid meet"/>
+ ${rear(l,false)}${rear(r,true)}
+ <g id="indBackL" opacity="0"><rect x="161" y="640" width="61" height="62" rx="6" fill="#ffb416"/><ellipse cx="192" cy="670" rx="82" ry="79" fill="url(#plateglow)"/></g><g id="indBackR" opacity="0"><rect x="1090" y="640" width="61" height="62" rx="6" fill="#ffb416"/><ellipse cx="1121" cy="670" rx="82" ry="79" fill="url(#plateglow)"/></g>
+ <g class="light" opacity="${clamp(high**.65)}">
+ <ellipse cx="656" cy="86" rx="188" ry="87" fill="url(#litbloom)"/>
+ <rect x="585" y="78" width="142" height="16" rx="8" fill="#ff2d11"/>
+ ${Array.from({length:12},(_,i)=>`<ellipse cx="${596+i*11}" cy="85" rx="8" ry="8" fill="url(#hot)"/>`).join('')}
+ </g>
+ <g class="light" opacity="${clamp(plate)}"><ellipse cx="439" cy="697" rx="220" ry="108" fill="url(#plateglow)"/><path d="M293 685H588V749H293Z" fill="#ffd464" opacity=".35"/></g>
+ <text x="440" y="741" fill="#14171b" font-family="Arial,sans-serif" font-size="64" font-weight="bold" text-anchor="middle" letter-spacing="4">BAY 17</text>
+ </svg>
+ <span class="stamp">${icon('camera')} Rear view</span>
+ <div class="camstats">${['Left cluster','High stop','Right cluster'].map((v,i)=>{let x=c.labels[[0,2,1][i]];return `<div><span>${v}</span><strong class="${x==='Off'?'':'lit'}">${x}</strong></div>`}).join('')}</div></section>`;
+}
+function component(key,removed){
+ const fuse=key[0]==='F';
+ const svg=fuse?`<rect x="15" y="13" width="60" height="44" rx="7" fill="#060e16" stroke="#496274"/>
+ <path d="M28 24v22m34-22v22" stroke="#916344" stroke-width="6"/>
+ ${removed?'':`<path d="M24 28h9v30h-9zm33 0h9v30h-9z" fill="#bcc7ce"/><rect x="14" y="8" width="62" height="36" rx="4" fill="#9f3434" stroke="#f4846e"/><path d="M15 13h60M16 39h58" stroke="#e7735d" stroke-width="2"/><text x="45" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#fff4e4">10</text>`}`:
+ `<g stroke-width="4"><path d="M3 28H88" stroke="#ac6033"/><path d="M3 35H88" stroke="#466d87"/><path d="M3 42H88" stroke="#9ca9a8"/></g>
+ <rect x="10" y="17" width="29" height="36" rx="5" fill="#354f62" stroke="#738897"/>
+ <path d="M20 19v31m6-31v31" stroke="#142638" stroke-width="3"/>
+ <g transform="translate(${removed?15:0} 0)"><rect x="39" y="13" width="30" height="43" rx="5" fill="#486376" stroke="#a4bac6"/>
+ <path d="M45 18v34m6-34v34m6-34v34" stroke="#253647" stroke-width="3"/><rect x="36" y="20" width="28" height="10" rx="2" fill="${removed?'#fcba5f':'#a6bfcd'}"/></g>
+ ${removed?'<path d="M40 17h13v37H40Z" fill="#0b1420"/><path d="M39 28h8m-8 7h8m-8 7h8" stroke="#d9b47a" stroke-width="3"/>':''}`;
+ return `<button class="${removed?'removed':''}" data-action="component" data-id="${key}" aria-pressed="${removed}" aria-label="${removed?'Refit':'Disconnect'} ${key} ${parts[key]}"><b>${key}${fuse?' · 10 A':''}</b><svg viewBox="0 0 90 66" aria-hidden="true">${svg}</svg><span>${parts[key]}</span><small>${removed?(fuse?'Removed':'Unplugged'):'Fitted'}</small></button>`;
+}
+const sheets=['Feeds','Rear','Other','Socket'];
+function diagram(s,p,sheet,lead){
+ let ink='',nodes=[];
+ const off=k=>s.open.includes(k);
+ const line=(d,colour='#7ea3b9',t=2.3)=>{ink+=`<path d="${d}" fill="none" stroke="${colour}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round"/>`};
+ const legend=(x,y,str,anchor='middle',colour='#c1d6e6')=>{ink+=`<text x="${x}" y="${y}" fill="${colour}" font-size="16" text-anchor="${anchor}" font-family="Arial,sans-serif">${str}</text>`};
+ const node=(k,x,y)=>nodes.push({k,x,y});
+ const dot=(x,y,r=3.5)=>{ink+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#92c6dd"/>`};
+ const bulb=(x,y)=>{ink+=`<circle cx="${x}" cy="${y}" r="15" fill="#0a1929" stroke="#b2ccdc" stroke-width="2"/>`;line(`M${x-10} ${y-10}l20 20m-20 0 20-20`,'#b2ccdc',1.8)};
+ const plug=(x,y,id,dx=16)=>{
+  const open=off(id);
+  line(`M${x} ${y-12}v6m-6 0h12M${x-6} ${y+6}h12m-6 0v6`,open?'#ffbf72':'#89bacc');
+  if(!open)line(`M${x} ${y-6}v12`,'#c3e6f5');
+  if(dx)legend(x+dx,y+6,id,dx<0?'end':'start',open?'#ffc187':'#c6d9e7');
+ };
+ const switchSym=(x,y,on,name)=>{
+  line(`M${x} ${y+17}L${x+(on?0:-22)} ${y-17}`,on?'#79e3ec':'#9bb9ce');
+  dot(x,y+17);dot(x,y-17);legend(x+13,y+6,name,'start');
+ };
+ const fuse=(x,y,key)=>{
+  if(!off(key)){ink+=`<rect x="${x-9}" y="${y-19}" width="18" height="38" rx="2" fill="#152637" stroke="#9cbbd1" stroke-width="2"/>`;line(`M${x} ${y-19}v38`)}
+  else {dot(x,y-19);dot(x,y+19)}
+  legend(x+17,y+6,key,'start',off(key)?'#ffbf72':'#c6d9e7');
+ };
+ const end=(x,y)=>{line(`M${x-13} ${y}h26m-21 5h16m-11 5h6`)};
+ const heading=(x,y,t)=>legend(x,y,t,'middle','#83dfed');
+ let height=393,desc='';
+ if(sheet===0){
+  node('P',200,36);line('M59 36H341M59 36V76M200 36V78M341 36V78');heading(86,18,'Supply rail');
+  fuse(59,95,'F4');line('M59 114V176');node('F',59,148);plug(59,188,'X1');line('M59 200V219');switchSym(59,236,s.brake,'S1');line('M59 253V313');node('S',59,308);
+  [200,341].forEach((x,i)=>{
+   switchSym(x,95,s.side,i?'S2b':'S2a');line(`M${x} 112V202M${x} 240V312`);node(i?'V':'U',x,155);fuse(x,221,i?'F9':'F8');node(i?'R':'L',x,308);
+  });
+  ['Stop','Left side','Right side'].forEach((t,i)=>heading([59,200,341][i],348,t));
+  node('N',200,386);legend(169,392,'Battery negative','end');height=420;
+  desc='S1 is the brake switch. S2a and S2b are separate contacts operated by the same light switch. Each fuse is rated at 10 A in this case.';
+ }else if(sheet===1){
+  node('S',200,32);node('L',46,32);node('R',354,32);
+  line('M138 95V32H262V95M46 32V95M354 32V95');
+  [[46,'LT','X2','5 W'],[138,'LS','X2','21 W'],[262,'RS','X3','21 W'],[354,'RT','X3','5 W']].forEach(([x,k,id,t])=>{
+   plug(x,107,id);line(`M${x} 119V266`);node(k,x,156);bulb(x,219);legend(x,194,t);
+  });
+  line('M46 266H138M262 266H354M92 266V296M308 266V296M92 320V348H308V320');
+  node('LE',92,266);node('RE',308,266);plug(92,308,'X2');plug(308,308,'X3');node('N',200,348);
+  heading(92,75,'Left');heading(308,75,'Right');height=383;
+  desc='Each rear unit has two filaments and one common return. The six local points are on the bulb-holder side of X2 and X3.';
+ }else if(sheet===2){
+  line('M43 36H145M43 36V280M145 36V280M249 36V93M249 117V280M354 36V280M43 280H354');node('L',94,36);node('S',249,36);node('R',354,36);
+  plug(249,105,'X4');
+  for(const [x,k,t,w] of [[43,'FL','L front',5],[145,'Q','Plate',5],[249,'H','High stop',16],[354,'FR','R front',5]]){
+   heading(x,76,t);node(k,x,156);bulb(x,221);legend(x,200,w+' W');
+  }
+  node('N',200,280);height=318;desc='Position lamps at the front, rear number plate and high-mounted brake lamp. Their returns are idealised to N.';
+ }else{
+  [['S','6','Stop'],['L','7','Left tail'],['R','5','Right tail']].forEach(([k,n,t],i)=>{
+   const x=[59,200,341][i];node(k,x,35);line(`M${x} 35V103M${x} 127V236M${x} 260V319`);plug(x,115,'X5');plug(x,248,'X6');
+   node('A'+n,x,181);node('T'+n,x,319);heading(x,75,t);legend(x,360,'Pin '+n);
+  });
+  desc='X5 separates the accessory loom from the body. X6 separates the insert from the loom. A points are on the loom, T points on the detachable insert. Only the three relevant circuits are shown.';
+ }
+ const html=nodes.map(({k,x,y})=>{
+  let state=p.kind==='A'?'':p.red===k&&p.black===k?'both':p.red===k?'red':p.black===k?'com':'';
+  return `<button class="node ${state}" data-action="probe" data-id="${k}" aria-label="${k}, ${pins[k]}" aria-pressed="${!!state}" style="top:${100*y/height}%;left:${100*x/400}%"><span>${k}</span></button>`;
+ }).join('');
+ return `<div class="map"><svg viewBox="0 0 400 ${height}" role="img" aria-label="${sheets[sheet]} reference circuit. ${desc}">${ink}</svg>${html}</div><p class="small">${desc}</p>`;
+}
+
+
+function traceReplay(code,model){
+ const backwards=model.amps.K7<-.005,active=Math.abs(model.amps.K7)>.005;
+ const wire=backwards?'M271 66H49':'M49 66H271';
+ const amp=(n)=>Math.abs(n).toFixed(2);
+ const flow=!active?'No transfer':backwards?'6 to 7':'7 to 6';
+ const word=!active?'There is no transfer of current between the feeds in this state.':backwards?'The brake feed also supplies left position lamps and plate illumination.':code===2?'The left position feed powers the stop lamps through the insert.':'Both feeds are powered. Their voltage difference still drives a smaller current through the bridge.';
+ return `<div class="stack traceback">
+ <div class="labelrow"><h3>Current replay</h3><span class="eyebrow">Before repair</span></div>
+ <p class="small">Use the sidelights and brake above to replay the original circuit with all components fitted.</p>
+ <svg viewBox="0 0 320 152" role="img" aria-label="Before repair. ${flow}. ${amp(model.amps.K7)} amps.">
+  <g font-family="sans-serif" font-size="14" text-anchor="middle" fill="#b5cedf">
+  <text x="50" y="23">Left side</text><text x="270" y="23">Stop</text>
+  <text x="160" y="25" fill="#ffcf89">${flow}</text></g>
+  <path d="M50 66H270" stroke="#544b44" stroke-width="7"/>
+  ${active?`<path d="${wire}" class="stream" stroke="#ffc77f" fill="none" stroke-width="3" stroke-linecap="round"/>
+  <path d="M${backwards?165:155} 59l${backwards?-9:9} 7 ${backwards?9:-9} 7" stroke="#fff2dc" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>`:''}
+  <g fill="#143244" stroke="#86ddef" stroke-width="1.7"><circle cx="50" cy="66" r="22"/><circle cx="270" cy="66" r="22"/></g>
+  <g font-family="monospace" text-anchor="middle" fill="#dcf7ff" font-size="16">
+   <text x="50" y="72">T7</text><text x="270" y="72">T6</text>
+   <text x="50" y="116">${model.volts.T7.toFixed(2)} V</text><text x="270" y="116">${model.volts.T6.toFixed(2)} V</text>
+   <text x="160" y="105" fill="#ffd394" font-size="19">${amp(model.amps.K7)} A</text>
+  </g>
+  <text x="160" y="138" fill="#9debf0" font-family="sans-serif" text-anchor="middle" font-size="14">After repair · 0.00 A between feeds</text>
+ </svg>
+ <p class="small">${word}</p>
+ </div>`;
+}
+
+
+return {icon,camera,component,sheets,diagram,traceReplay}})();
+const Pic=(()=>{
+// Coordinates in the 1402 × 1122 camera plane. Windows and arms have independent geometry.
+const lens=(id,x,y,r,warm=false)=>`<g id="lit${id}" opacity="0">
+<ellipse cx="${x}" cy="${y}" rx="${r*5}" ry="${r*4}" fill="url(#${warm?'halogen':'beam'})"/>
+<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.06}" fill="${warm?'#fff4cf':'#f4fdff'}"/>
+<ellipse cx="${x}" cy="${y}" rx="${r*7}" ry="${r*.22}" fill="url(#beam)" opacity=".66"/>
+<ellipse cx="${x}" cy="1065" rx="${r*7}" ry="${r*2.4}" fill="url(#${warm?'halogen':'beam'})" opacity=".27"/></g>`;
+const runner=(i,d)=>`<path d="${d}" stroke="#374048" stroke-width="11" opacity=".55" fill="none"/>
+<g id="day${i}" opacity="0" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${d}" stroke="#a6dcff" stroke-width="25" filter="url(#mist)"/><path d="${d}" stroke="#e4faff" stroke-width="10"/><path d="${d}" stroke="#fff" stroke-width="6" stroke-dasharray="3 7"/></g>`;
+const indicator=(id,d,x,y)=>`<g id="turn${id}" opacity="0"><path d="${d}" fill="#ffad11" stroke="#ffcd54" stroke-width="3"/><ellipse cx="${x}" cy="${y}" rx="93" ry="69" fill="url(#amberLamp)"/><ellipse cx="${x}" cy="${y}" rx="22" ry="8" fill="url(#halogen)"/></g>`;
+const glass=(k,d,x,y,w,h)=>`<clipPath id="opening${k}"><path d="${d}"/></clipPath><g clip-path="url(#opening${k})"><g id="glass${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#window)"/><path d="M${x} ${y}h${w}v5H${x}Z" fill="#e1fbff" opacity=".85"/><path d="M${x-30} ${y+80}l${w+50} -23" stroke="white" opacity=".45" stroke-width="7" filter="url(#soft)"/><path d="M${x+8} ${y+185}l${w} -17" stroke="#e2f9ff" opacity=".35" stroke-width="4" filter="url(#soft)"/></g></g>`;
+const driver='M218 376Q222 332 241 329Q266 323 317 325Q343 325 344 389L363 395L350 435L315 441L236 429Q212 425 218 376Z';
+const passenger='M1147 337Q1149 316 1187 321Q1234 322 1234 351L1236 390Q1236 422 1209 422L1186 405Z';
+const mirror=(k,d)=>`<clipPath id="shell${k}"><path d="${d}"/></clipPath><g id="mirror${k}"><g clip-path="url(#shell${k})"><use href="#bodyPic"/><path id="shade${k}" d="${d}" fill="url(#mirrorSkin)" opacity="0"/></g>${k?indicator('ML','M1195 383L1232 377L1232 388L1195 394Z',1216,386):indicator('MR','M219 380L301 389L304 400L221 393Z',261,390)}</g>`;
+const wiper=(i)=>`<g id="arm${i}" stroke-linecap="round" fill="none"><path d="M0 0L100 -6L219 -12" stroke="#050708" stroke-width="11"/><path d="M0 -3L100 -9L219 -15" stroke="#52595f" stroke-width="3"/><path d="M66 -8Q213 -25 370 -15" stroke="#080b0e" stroke-width="10"/><path d="M67 -12Q215 -28 369 -19" stroke="#61686e" stroke-width="2"/><circle r="9" fill="#101216" stroke="#46515c" stroke-width="3"/><rect x="197" y="-23" width="44" height="15" rx="4" fill="#1a2024"/></g>`;
+const photo=()=>`<div class="camera fphoto"><svg class="scene" viewBox="0 0 1402 1122" role="img" aria-label="Simulated right-hand-drive front view. Vehicle right is on the left of the image.">
+<defs>
+<linearGradient id="window" x2=".8" y2=".4"><stop stop-color="#233344" stop-opacity=".7"/><stop offset=".52" stop-color="#8ca7b6" stop-opacity=".48"/><stop offset="1" stop-color="#425f71" stop-opacity=".46"/></linearGradient>
+<linearGradient id="mirrorSkin" x2="0" y2="1"><stop stop-color="#aab6c1"/><stop offset=".28" stop-color="#53565d"/><stop offset=".65" stop-color="#262a30"/><stop offset="1" stop-color="#06070a"/></linearGradient>
+<linearGradient id="doorTrim" x2=".88" y2=".3"><stop stop-color="#52535a"/><stop offset=".3" stop-color="#3c4049"/><stop offset="1" stop-color="#414248"/></linearGradient>
+<linearGradient id="shop" x2="0" y2="1"><stop stop-color="#556e74"/><stop offset=".27" stop-color="#212529"/><stop offset="1" stop-color="#0a161c"/></linearGradient>
+${[['beam','#f9ffff','#b7dcff'],['halogen','#fffbe5','#ffce77'],['amberLamp','#fff5af','#ff8900']].map(([id,a,b])=>`<radialGradient id="${id}"><stop stop-color="${a}"/><stop offset=".24" stop-color="${b}" stop-opacity=".84"/><stop offset=".55" stop-color="${b}" stop-opacity=".23"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`).join('')}
+<filter id="soft"><feGaussianBlur stdDeviation="2"/></filter><filter id="mist"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="screen"><path d="M399 148Q700 106 979 148Q1052 192 1182 413L462 421Z"/></clipPath>
+<image id="bodyPic" width="1402" height="1122" href="/bay-17-front-rear/front.webp"/>
+</defs>
+<use href="#bodyPic"/>
+<g id="behind"><path d="M214 382Q216 333 238 324H356L356 454L217 426Z" fill="url(#doorTrim)"/>
+<path d="M241 318H355V418L228 395Z" fill="#0c0d10"/><path d="M231 396L360 419" stroke="#83848a" stroke-width="5"/>
+<path d="M241 317L226 399" stroke="#999ba0" stroke-width="4"/><path d="M251 320L238 395" stroke="#333943" stroke-width="8"/>
+<path d="M1146 336Q1146 313 1198 318Q1239 319 1239 356L1237 400Q1234 426 1207 426L1186 411Z" fill="url(#shop)" filter="url(#soft)"/></g>
+${glass(0,'M245 392L277 182Q282 150 297 151Q350 151 361 198L376 252L358 412Z',224,142,180,286)}
+${glass(1,'M884 175Q954 169 1053 306L1072 389L939 381Z',878,161,225,237)}
+<path d="M309 437L331 399L312 397Q300 391 311 380L351 392Q362 387 375 393L369 448Z" fill="#111418" stroke="#25282c" stroke-width="4"/>
+${mirror(0,driver)}${mirror(1,passenger)}
+<g clip-path="url(#screen)"><g id="spray" opacity="0">${Array.from({length:115},(_,i)=>`<ellipse cx="${480+(i*197)%601}" cy="${215+(i*83)%164}" rx="${1+i%4}" ry="${2+i%5}" fill="#c5ebff" opacity=".55" stroke="#7495a3"/>`).join('')}</g>${wiper(1)}${wiper(0)}</g>
+<text x="1000" y="808" transform="rotate(-1 1000 808)" fill="#171a20" font-family="Arial,sans-serif" font-weight="bold" font-size="64" text-anchor="middle" letter-spacing="4">BAY 17</text>
+${runner('R','M508 546Q525 556 557 635L576 641L718 658')+runner('L','M1321 551L1326 611Q1328 621 1312 625L1232 644')}
+${lens('DR',594,591,24)+lens('DL',1281,580,21)+lens('BR',670,606,23)+lens('BL',1237,596,19)+lens('FR',606,874,21,true)+lens('FL',1313,850,18,true)}
+${indicator('R','M496 581L528 593L544 638L506 630Z',518,611)+indicator('L','M1331 580L1340 619L1333 625Z',1336,604)}
+</svg>
+<span class="stamp">Bay 17 · Front</span><div class="fstats" id="liveFront"></div></div>`;
+function paint(s,c,position){
+ const set=(k,v)=>{const e=document.getElementById(k);if(e&&e.getAttribute('opacity')!==String(v))e.setAttribute('opacity',v)};
+ const tr=(k,v)=>document.getElementById(k)?.setAttribute('transform',v);
+ for(let j=0;j<2;j++){
+  const k=j?'L':'R',q=s.fold[j];
+  tr('glass'+j,'translate(0 '+((1-s.win[j])*(j?242:285))+')');
+  const x=j?1150:356;
+  tr('mirror'+j,`translate(${x+(j?-20:-10)*q} ${(j?-4:-8)*q+28*q}) scale(${1-.47*q} ${1-.07*q}) rotate(${(j?-11:10)*q} 0 382) translate(${-x} 0)`);
+  set('shade'+j,q*.72);
+  set('turn'+k,+c.on['T'+k]);set('turnM'+k,+c.on['T'+k]);
+  set('day'+k,Math.max(position[j]?.valueOf()*.35||0,c.on['R'+k]?(c.on['T'+k]?.18:1):0));
+  for(const t of ['D','B','F'])set('lit'+t+k,c.on[t+k]?Math.min(1,(c.load[t+k]/12)**3):0);
+  const phase=(1-Math.cos(s.phase*2*Math.PI))/2;
+  tr('arm'+j,`translate(${j?770:474} ${j?410:413}) scale(${j?.98:1} .69) rotate(${-(j?89:89)*phase})`);
+ }
+ set('spray',s.wash>0?Math.min(1,s.wash*3):0)
+}
+
+return {photo,paint}})();
+const A=(()=>{
+// Fictitious breakout rig. Separate auxiliary supply, common negative.
+// Each closed channel is a series path. Loaded motor equivalent includes back EMF.
+// Fit current using all enabled paths before calculating terminal drops.
+const faults={ok:'Reference',feed:'F12 feed terminal',plug:'Door coupling D1',relay:'Driver reversing relay',ret:'Driver earth stud',drag:'Driver regulator drag',motor:'Driver armature'};
+const installed='plug';
+const channels={
+ D:['Driver window','F12',2.0],P:['Passenger window','F13',2.0],MR:['Right mirror','F14',7],ML:['Left mirror','F14',7],W:['Wiper motor','F15',3],H:['Wash pump','F16',4],
+ RR:['Right running','F17',18],RL:['Left running','F18',18],DR:['Right dip','F19',2.62],DL:['Left dip','F20',2.62],BR:['Right main','F21',2.4],BL:['Left main','F22',2.4],FR:['Right fog','F23',4.11],FL:['Left fog','F23',4.11],TR:['Right turn','F24',6],TL:['Left turn','F24',6]};
+const ids=[...new Set(Object.values(channels).map(v=>v[1])),'D1','XD','XP','XW','XM','XR','XL'];
+const desc={D1:'Driver coupling',XD:'Driver motor',XP:'Passenger motor',XW:'Wiper motor',XM:'Both mirror motors',XR:'Right headlamp',XL:'Left headlamp'};
+for(const [k,[n,f]] of Object.entries(channels))desc[f]=(desc[f]?desc[f]+' / ':'')+n;
+const pins={B:'Auxiliary B+',N:'Common earth',F:'F12 output',C:'D1 input',J:'D1 output',A:'Driver pin A',Z:'Driver pin B',G:'Driver earth',M1:'Motor pin A',M2:'Motor pin B'};
+for(const [k,[n]] of Object.entries(channels))if(k!=='D'){pins[k+'1']=n+' A';pins[k+'2']=n+' B'}
+const init=()=>({ign:true,dip:false,high:false,fog:false,turn:'off',wipe:'off',win:[1,1],drive:[0,0],fold:[0,0],target:0,phase:0,rest:0,wash:0,cycles:0,flash:0,open:[],fixed:false,records:[],checks:[],retest:false,kind:'V',red:'B',black:'N',wire:'D',choice:'',hints:0});
+const n2=x=>x.toFixed(2);
+function solve(s,d=installed){
+ const open=k=>s.open.includes(k), live=s.power&&s.ign;
+ const blink=s.flash<.34;
+ const req={D:live?s.drive[0]:0,P:live?s.drive[1]:0,
+ W:live&&!!(s.phase||s.cycles||s.wipe!=='off'&&!s.rest),H:live&&s.wash>0};
+ for(const [i,k] of ['R','L'].entries()){
+  req['M'+k]=live?Math.sign(s.target-s.fold[i]):0;
+  req['R'+k]=live&&!s.dark&&!s.side&&!s.dip&&!s.high;
+  req['D'+k]=live&&s.dip;req['B'+k]=live&&s.high;
+  req['F'+k]=live&&s.side&&s.fog;
+  req['T'+k]=s.power&&blink&&(s.turn==='both'||s.ign&&s.turn===k);
+ }
+ const i={},v={N:0},edges=[],paths={},load={},speed=[],on={};
+ const wire=(a,b,r)=>edges.push([a,b,r]);
+ let Y=0;
+ for(const [k,[name,fuse,r]] of Object.entries(channels)){
+  const reverse=req[k]<0,drv=k==='D',win=drv||k==='P';
+  const plug=drv?'XD':k==='P'?'XP':k==='W'?'XW':k.startsWith('M')?'XM':/^[RDB]/.test(k)?'X'+k[1]:null;
+  const R=win?(reverse?2.35:2)+(drv&&d==='motor'?.95:0)-(drv&&d==='drag'?.8:0):k==='W'&&s.wipe==='fast'?2.05:r;
+  const a=drv?'M1':k+'1',b=drv?'M2':k+'2';
+  const cold=win?.5+(drv&&d==='motor'?.95:0):k==='W'?.65:k.startsWith('M')?1.5:k==='H'?1:r;
+  wire(a,b,cold);
+  const feed=.039+(drv&&d==='feed'?.85:0),couple=.022+(drv&&d==='plug'?.85:0),sw=.035+(drv&&d==='relay'?.85:0),earth=.032+(drv&&d==='ret'?.85:0);
+  if(drv){
+   if(!open(fuse))wire('B','F',feed);
+   wire('F','C',.025);if(!open('D1'))wire('C','J',couple);
+   wire('G','N',earth);
+   if(!open('XD')){wire('A','M1',.014);wire('Z','M2',.014)}
+  }
+  const enabled=req[k]&&!open(fuse)&&(!plug||!open(plug))&&(!drv||!open('D1'));
+  const total=R+(drv?feed+.025+couple+sw+.028+.026+earth:.12);
+  const y=enabled?1/total:0;Y+=y;
+  paths[k]={a,b,y,reverse,feed,couple,sw,earth,R,plug};
+ }
+ const B=s.power?12.65/(1+.028*Y):0;v.B=s.power?B:null;
+ for(const [k,p] of Object.entries(paths)){
+  const {a,b,y,reverse,feed,couple,sw,earth,R,plug}=p,I=B*y;
+  i[k]=reverse?-I:I;on[k]=I>0;load[k]=R*I;
+  if(k==='D'){
+   v.F=open('F12')?null:v.B===null?null:B-I*feed;
+   v.C=v.F===null?null:v.F-I*.025;v.J=open('D1')||v.C===null?null:v.C-I*couple;
+   v.G=I*earth;
+   const driving=req.D&&v.J!==null;
+   const hi=driving?v.J-I*sw:v.G,lo=v.G+I*.026;
+   v.A=reverse?lo:hi;v.Z=reverse?hi:lo;
+   v.M1=open('XD')?null:v.A-i.D*.014;v.M2=open('XD')?null:v.Z+i.D*.014;
+  }else{
+   const isolated=plug&&open(plug);
+   v[a]=isolated?null:I?(reverse?.04*I:B-.08*I):0;
+   v[b]=isolated?null:I?(reverse?B-.08*I:.04*I):0;
+  }
+  if(k==='D'||k==='P'){
+   const emf=Math.max(0,load[k]-I*(.5+(k==='D'&&d==='motor'?.95:0)));
+   speed.push(emf/(reverse?25:28))
+  }
+ }
+ i.total=B*Y;
+ return {v,i,load,on,speed,edges,req}
+}
+// Cold, unpowered network has no loops. An isolated pair has no common voltage reference.
+function ohms(edges,a,b,seen=new Set()){
+ if(a===b)return 0;seen.add(a);
+ for(const [u,v,r] of edges){
+  const t=u===a?v:v===a?u:null;
+  if(t&&!seen.has(t)){const n=ohms(edges,t,b,seen);if(isFinite(n))return n+r}
+ }
+ return Infinity
+}
+function measure(s,p,c=solve(s)){
+ const {kind,red,black,wire}=p;
+ if(kind==='Ω'&&s.power)return {block:'Isolate supply before using Ω.'};
+ let n=kind==='A'?c.i[wire]:kind==='Ω'?ohms(c.edges,red,black):red===black?0:c.v[red]===null||c.v[black]===null?(isFinite(ohms(c.edges,red,black))?0:null):c.v[red]-c.v[black];
+ if(n===null)return {block:'Floating terminal · no reference.'};
+ return {n,text:isFinite(n)?n2(n)+' '+kind:'OL'}
+}
+function sample(s,p,d){
+ const c=solve(s,d);
+ if(p.kind==='view')return {n:c.speed[0],text:c.speed[0]?n2(1/c.speed[0])+' s per stroke · '+(s.drive[0]>0?'up':'down'):'Stationary'};
+ return measure(s,p,c)
+}
+function capture(s,p,d){
+ const q=sample(s,p,d);if(q.block)return q;
+ const candidates=Object.keys(faults).filter(k=>{const r=sample(s,p,k);return !r.block&&(r.n===q.n||Math.abs(q.n-r.n)<({V:.10,A:.09,'Ω':.05,view:.018})[p.kind])});
+ return {p:{...p},s:structuredClone(s),text:q.text,candidates,abnormal:!candidates.includes('ok')}
+}
+function review(records){
+ const rows=records.filter(x=>!x.after&&x.candidates),left=Object.keys(faults).filter(k=>rows.every(r=>r.candidates.includes(k)));
+ const bad=rows.filter(r=>r.abnormal&&!r.s.open.length&&r.s.power&&r.s.drive[0]);
+ const seen=bad.some(r=>r.p.kind==='view'),meter=bad.filter(r=>['A','V'].includes(r.p.kind));
+ const isolated=rows.some(r=>r.p.kind==='Ω'&&!r.s.power&&r.abnormal&&(r.s.open.includes('XD')||r.s.open.includes('F12')));
+ return {left,seen,meter,isolated,ready:!!(seen&&meter.length&&isolated&&left.length===1&&left[0]!=='ok')}
+}
+function advance(s,dt,c){
+ if(!s.power)return;
+ s.flash=(s.flash+dt)%(2/3);
+ if(!s.ign)return;
+ for(let j=0;j<2;j++){
+  const v=s.drive[j];
+  if(v){s.win[j]=Math.min(1,Math.max(0,s.win[j]+dt*v*c.speed[j]));if(s.win[j]===(v>0?1:0))s.drive[j]=0}
+  if(c.on[j?'ML':'MR'])s.fold[j]+=Math.sign(s.target-s.fold[j])*Math.min(Math.abs(s.target-s.fold[j]),dt*c.load[j?'ML':'MR']/16);
+ }
+ s.wash=Math.max(0,s.wash-dt);
+ s.rest=Math.max(0,s.rest-dt);
+ if(c.on.W){
+  s.phase+=dt*c.load.W/(s.wipe==='fast'?8.8:14.2);
+  if(s.phase>=1){
+   s.phase=0;s.cycles=Math.max(0,s.cycles-1);
+   if(!s.cycles&&s.wipe==='int')s.rest=2.7;
+  }
+ }
+}
+
+return {faults,installed,channels,ids,desc,pins,init,solve,measure,sample,capture,review,advance}})();
+const UI=(()=>{let {photo,paint}=Pic,{icon}=V;
+
+
+
+function startFront(api){
+ const $=id=>document.getElementById(id),set=(id,s)=>{const t=$(id);if(t&&t.textContent!==s)t.textContent=s};
+ const key='bay17.dual.front.r1',persist=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
+ let s=A.init(),tab='bay',group='lights',front=true,lead='red',last=null,vis=null,cache='',position=[0,0],recording=null;
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.records)s=saved}catch{}
+ const actual=()=>s.fixed?'ok':A.installed;
+ const state=()=>{const {records,checks,...u}=s;return {...u,power:api.state().power,side:api.state().side}};
+ const probe=()=>({kind:s.kind,red:s.red,black:s.black,wire:s.wire});
+ const tag=p=>p.kind==='view'?'Driver travel':p.kind==='A'?'Clamp · '+p.wire:p.red+' → '+p.black;
+ const by=(name,k,id='',cls='',extra='')=>`<button data-f="${k}" data-v="${id}" class="${cls}" ${extra}>${name}</button>`;
+ const sw=(name,k,id,val)=>by(name,k,id,'','aria-pressed="'+!!val+'"');
+ const options=(data,v)=>Object.entries(data).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('');
+ const toggles=()=>`<div class="segments fgroup">${[['lights','Lighting'],['weather','Wipers'],['doors','Windows'],['mirrors','Mirrors']].map(([k,n])=>sw(n,'group',k,group===k)).join('')}</div>`;
+ const moving=i=>`<div class="labelrow"><strong>${i?'Passenger · L':'Driver · R'}</strong><span class="mono cyan" id="pos${i}"></span></div><div class="actions">${by('↓ Open','motor',i+'-')+by('Stop','motor',i+'0')+by('↑ Close','motor',i+'+')}</div>`;
+ function panel(){
+  let t=api.state(),ui='';
+  if(group==='lights')ui=`<div class="grid3">${sw('Auto DRL','auto','',s.ign&&!s.dark&&!t.side&&!s.dip&&!s.high)+sw('Side','side','',t.side)+sw('Dipped','toggle','dip',s.dip)+sw('Main','toggle','high',s.high)+sw('Front fog','toggle','fog',s.fog)+by('Lights off','dark')}</div>
+  <div class="grid3">${sw('← Left','turn','L',s.turn==='L')+sw('△ Hazard','turn','both',s.turn==='both')+sw('Right →','turn','R',s.turn==='R')}</div>
+  <div class="small" id="lightStatus"></div><p class="small">Vehicle right is on your left in this view. DRLs run with ignition and no lighting request. Lights off suppresses DRLs too.</p>`;
+  if(group==='weather')ui=`<div class="grid2">${[['off','Off / park'],['int','Intermittent'],['slow','Low speed'],['fast','High speed']].map(([k,n])=>sw(n,'wipe',k,s.wipe===k)).join('')}</div><div class="actions">${by('Single sweep','single')+by('Wash & wipe','wash')}</div><p id="weatherNow" class="small"></p>`;
+  if(group==='doors')ui=moving(0)+moving(1)+`<div class="actions">${by('Open both','pair','-')+by('Close both','pair','+')}</div><p class="small">One-touch travel. Stop holds a partial opening. Driver readings are retained during travel.</p>`;
+  if(group==='mirrors')ui=`<div class="actions">${sw('Fold in','fold',1,s.target===1)+sw('Extend','fold',0,s.target===0)}</div><p id="mirrorNow"></p><p class="small">Both housings travel together. The repeaters follow the indicator switches.</p>`;
+  return toggles()+ui
+ }
+ const navs=[['bay','Bay'],['meter','Meter'],['isolate','Isolate'],['repair','Repair'],['log','Log']];
+ const story=()=>`<section class="panel"><div class="labelrow"><div class="eyebrow">Job 17B · Body electrics</div><span class="tag">12 V</span></div><h1>Last delivery</h1><blockquote>“The driver’s glass feels slow at the barrier. I can still shut it. Can you prove what’s wrong before ordering parts?”</blockquote>
+ <div class="actions">${by('History','history')+by('Scan van','scan')}</div>
+ <div class="actions">${by('Save observation','observe','','primary')+by('Open meter','nav','meter')}</div><p class="small">Watch both windows move. A driver stroke retains the latest moving observation until you change the test setup.</p></section>`;
+ const driverTools=()=>`<div class="actions">${by('↓ Driver','motor','0-')+by('Stop','motor','00')+by('↑ Driver','motor','0+')}</div>`;
+ const diagram=()=>`<section class="panel"><div class="labelrow"><h2>Driver circuit</h2><span class="tag">Reference</span></div>
+ <div class="map"><svg viewBox="0 0 340 346" role="img" aria-label="Supply B through F12, D1, reversing relay, XD motor and G earth. Tap the terminals to place probes.">
+ <path d="M30 36H65M103 36H311V133H265M145 133H28V302H90M230 133V186H279V242H218M170 133V186H125V242H154" stroke="#6edce5" stroke-width="3" fill="none"/>
+ <g fill="#15304a" stroke="#72aabe" stroke-width="2"><rect x="65" y="28" width="38" height="16"/><rect x="225" y="24" width="25" height="24"/><rect x="131" y="79" width="138" height="56" rx="7"/><circle cx="186" cy="242" r="32"/></g>
+ <path d="M110 207H299M28 302V326H89V302" stroke="#829baa" stroke-dasharray="6 5" fill="none"/>
+ <g fill="#cbe5f6" font-size="14" text-anchor="middle"><text x="84" y="20">F12</text><text x="238" y="18">D1</text><text x="200" y="101">Reversing</text><text x="200" y="119">relay</text><text x="193" y="199">XD</text><text x="186" y="249" font-size="22">M</text><text x="200" y="310">Motor · driver door</text></g>
+ </svg>${Object.entries({B:[30,36],F:[133,36],C:[196,36],J:[295,36],G:[28,138],N:[89,302],A:[125,174],Z:[279,174],M1:[125,244],M2:[279,244]}).map(([id,[x,y]])=>by('<span>'+id+'</span>','node',id,'node '+(s.red===id?'red':s.black===id?'black':''),`aria-label="${id} ${A.pins[id]}" style="left:${x/3.4}%;top:${y/3.46}%"`)).join('')}</div><p class="small">Tap a terminal for ${lead==='red'?'red':'COM'}. Closing puts positive on A, opening on Z. XD separates A and Z from M1 and M2. Other actuator probes are available in the selectors.</p>
+ ${by('Isolate a section','nav','isolate')}</section>`;
+ const pins=Object.fromEntries(Object.entries(A.pins).map(([k,n])=>[k,k+' · '+n]));
+ const wires={total:'Auxiliary supply',...Object.fromEntries(Object.entries(A.channels).map(([k,[n]])=>[k,n]))};
+ const select=(k,data)=>`<select data-field="${k}" aria-label="${k}">${options(data,s[k])}</select>`;
+ function meter(){return `<section class="panel meterbox"><div class="labelrow"><h2>Digital meter</h2><span class="tag">Simulated</span></div><div class="segments">${[['V','DC volts'],['Ω','Ohms'],['A','Clamp A']].map(([k,n])=>sw(n,'kind',k,s.kind===k)).join('')}</div>
+ <div class="readout"><div class="measure">${tag(s)} <span id="loadMode"></span></div><output class="numeric" id="reading"></output><div class="small" id="meterNote"></div></div>
+ ${s.kind==='A'?select('wire',wires):['red','black'].map((k,i)=>`<div class="lead">${by(i?'● COM':'● Red','lead',k,lead===k?'chosen':'')+select(k,pins)}</div>`).join('')}
+ <div class="actions">${s.kind!=='A'?by('Swap leads','swap'):''}${by('Save live','measure','','primary')}</div>
+ ${driverTools()}<div class="report"><p class="small" id="hold">No moving sample retained.</p>${by('Save held reading','held','','link','disabled')}</div>
+ <p class="small">Auxiliary breakout. Use Rear → Meter for position and stop feeds. Clamp sign follows motor direction. Ω is available with supply isolated.</p>
+ </section>`}
+ function isolate(){return `<section class="panel"><div class="labelrow"><h2>Isolation bench</h2><span class="tag">${s.open.length} open</span></div><p>Tap a fuse or connector to remove or refit it. Switching interrupts actuator commands. Open items stay marked.</p>
+ ${['Fuses','Connectors'].map((t,i)=>`<h3>${t}</h3><div class="grid2">${A.ids.filter(k=>k.startsWith('F')===!i).map(k=>sw(k+(s.open.includes(k)?' · Open':'')+'<small>'+A.desc[k]+'</small>','isolate',k,s.open.includes(k))).join('')}</div>`).join('')}
+ <div class="actions">${by('Refit all','refit')+by('Return to meter','nav','meter')}</div></section>`}
+ const job=()=>{
+  const q=A.review(s.records);
+  const list=(ok,n)=>`<div class="step ${ok?'done':''}"><i class="checkmark">${ok?'✓':''}</i>${n}</div>`;
+  if(!s.fixed)return `<section class="panel"><div class="eyebrow">Repair authorisation</div><h2>Prove the fault</h2>
+  ${list(q.seen,'Save abnormal driver travel with all parts fitted.')+list(q.meter.length,'Save an abnormal loaded voltage or current during travel.')+list(q.isolated,'Isolate supply, open XD or F12 and prove an abnormal resistance.')+list(q.left.length===1,'Separate one remaining cause.')}
+  <div class="report">${q.left.length} of 7 explanations fit the records.</div>
+  ${select('choice',{'':'Choose a repair',...Object.fromEntries(Object.entries(A.faults).slice(1))})}
+  ${by('Review repair','submit','','primary',!q.ready||!s.choice?'disabled':'')+by('Guidance','help')}</section>`;
+  return `<section class="panel"><h2>${s.done?'Repair verified':'Prove recovery'}</h2><p>${A.faults[s.choice]} serviced. Replay the original loaded test and complete a fresh full travel cycle on each door. Each stroke needs its own start and end stop.</p>
+  ${list(s.retest,'Repeat original probe under matched load.')+['Driver open','Driver close','Passenger open','Passenger close'].map((n,i)=>list(s.checks.includes(i),n)).join('')}
+  ${by('Repeat original test','retest','','primary')}<div class="grid2">${['Driver ↓','Driver ↑','Passenger ↓','Passenger ↑'].map((n,i)=>by(n,'stroke',i)).join('')}</div>
+  <p class="small" id="progress"></p>${by(s.done?'View job log':'Verify repair',s.done?'nav':'verify',s.done?'log':'','primary')}
+  </section>`}
+ const log=()=>`<section class="panel"><div class="labelrow"><h2>Front job card</h2><span class="tag">${s.records.length} records</span></div>
+ ${s.records.length?s.records.slice().reverse().map(r=>`<div class="report"><b>${r.title||tag(r.p)} · ${r.text}</b><p class="small">${r.after?'After':'Before'}${r.s?' · '+(r.s.power?'Live':'Supply isolated')+' · '+(r.s.open.join(', ')||'All fitted')+(r.s.drive[0]?' · Driver '+(r.s.drive[0]>0?'closing':'opening'):''):''}</p></div>`).join(''):'<p>Use Save observation or the meter to start the evidence log.</p>'}
+ <div class="actions">${by('Review job','nav','repair')+by('Print job card','print')+by('Export JSON','export')}</div></section>`;
+
+ const tell=api.toast,history=(title,text)=>{s.records.push({title,text,after:s.fixed});persist()};
+ const invalidate=()=>{vis=last=null;recording=null};
+ function update(){
+  $('oldDeck').hidden=$('oldMain').hidden=front;$('newDeck').hidden=$('newMain').hidden=!front;
+  document.querySelectorAll('[data-f="view"]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='front')===front));
+  if(!front){api.refresh();return}if(!api.state().side)s.dip=s.high=s.fog=false;
+  const t=api.state(),ctrl=(k,n,v)=>sw(icon(k==='ign'?'power':k)+n,k,'',v);
+  $('newDeck').innerHTML=`<div class="wrap bar"><nav aria-label="Front workshop">${navs.map(([k,n])=>by(icon(k)+n,'nav',k,'',tab===k?'aria-current="page"':'')).join('')}</nav><div class="controls">${ctrl('power',t.power?'Supply on':'Isolated',t.power)+ctrl('ign',s.ign?'Ign on':'Ign off',s.ign)+ctrl('brake','Brake',t.brake)}</div></div>`;
+  const saved=$('newMain').querySelector('.fphoto');
+  const show=['bay','repair','isolate'].includes(tab);
+  const scene=show?`<div id="keepPhoto">${saved?'':photo()}</div>`:'';
+  const tools=`<section class="panel tight ftools">${panel()}</section>`;
+  $('newMain').innerHTML=(!t.power||s.open.length||t.open.length?`<div class="badgebar">${!t.power?'Supply isolated. ':''}${s.open.length?'Open · '+s.open.join(', '):''}${t.open.length?' Rear open · '+t.open.join(', '):''}${by('Restore','restore','','link')}</div>`:'')+
+  `<div class="cols fcols">${tab==='bay'?scene+'<div class="stack">'+tools+story()+'</div>':tab==='meter'?meter()+'<div class="stack">'+diagram()+tools+'</div>':tab==='isolate'?'<div class="stack">'+scene+meter()+'</div>'+isolate():tab==='repair'?scene+job():log()+'<section class="panel"><h2>Case status</h2><p>'+ (s.done?'Verified in this simulation.':s.fixed?'Repair fitted. Retest pending.':'Investigation open.')+'</p>'+by('Return to bay','nav','bay')+'</section>'}</div>`;
+  if(show&&saved)$('keepPhoto').append(saved);
+  const source=api.circuit();position=[source.glow.fr,source.glow.fl];cache='';tick(0);persist()
+ }
+ let prior=0;
+ function tick(dt){
+  const u=state(),c=A.solve(u,actual());
+  if(front&&$('liveFront')){
+   paint(u,c,position);
+   const pct=n=>Math.round(n*100)+'%';
+   const live=`<span>Aux rail <b>${u.power?c.v.B.toFixed(2)+' V':'Off'}</b></span><span>Demand <b>${c.i.total.toFixed(2)} A</b></span><span>Driver glass <b>${pct(s.win[0])}</b></span>`;
+   if(cache!==live){$('liveFront').innerHTML=cache=live}
+   for(let j=0;j<2;j++)set('pos'+j,pct(s.win[j])+' closed · '+Math.abs(c.i[j?'P':'D']).toFixed(2)+' A');
+   set('mirrorNow','Fold travel · R '+pct(s.fold[0])+' / L '+pct(s.fold[1])+' · '+(Math.abs(c.i.MR)+Math.abs(c.i.ML)).toFixed(2)+' A');
+   set('weatherNow',(c.on.W?'Sweeping':s.phase?'Stopped':s.rest?'Interval':'Parked')+' · '+c.i.W.toFixed(2)+' A · Pump '+c.i.H.toFixed(2)+' A');
+   set('lightStatus',['Running','Dip','Main','Fog','Turn'].map((n,i)=>{const k='RDBFT'[i];return n+' '+((c.on[k+'L']?'L':'')+(c.on[k+'R']?'R':'')||'–')}).join('  ·  ')+' · Position '+((position[1]>.01?'L':'')+(position[0]>.01?'R':'')||'–'));
+  }
+  if(!front)for(const k of ['L','R'])$('indBack'+k)?.setAttribute('opacity',+c.on['T'+k]);
+  if(c.on.D&&front){
+   vis=structuredClone(u);
+   if(s.kind!=='Ω')last={u:vis,p:probe(),m:A.measure(u,s,c)}
+  }
+  if(front&&$('reading')){
+   const m=A.measure(u,s,c);set('reading',m.text||'—');
+   set('meterNote',m.block||({V:'Red minus COM · DC',A:'Signed current · motor or branch', 'Ω':'Cold isolated equivalent'}[s.kind]));
+   set('loadMode',u.power?'Live':'Isolated');
+   set('hold',last?.m.text?'Held · '+tag(last.p)+' · '+last.m.text:'Move the driver window to retain a sample.');
+   document.querySelector('[data-f="held"]').disabled=!last?.m.text;
+  }
+  if(dt){
+   A.advance(u,dt,c);
+   for(const k of ['phase','rest','wash','cycles','flash'])s[k]=u[k];
+   if(recording){
+    const r=recording;
+    r.t+=dt;
+    if(!s.drive[r.j]){
+     const expected=1/r.rate,pass=s.win[r.j]===r.end&&Math.abs(r.t-expected)<.09;
+     if(pass&&!s.checks.includes(r.n))s.checks.push(r.n);
+     history('Stroke · '+(r.j?'passenger':'driver')+(r.end?' up':' down'),r.t.toFixed(2)+' s · '+(pass?'Pass':'Repeat'));
+     recording=null;update();tell(pass?'Full stroke confirmed.':'Repeat with a stable supply.')
+    }
+   }
+   if(front)set('progress',recording?'Measuring travel · '+recording.t.toFixed(1)+' s':s.done?'All matched checks passed.':'Run one stroke at a time. The rig stages the starting position.');
+  }
+ }
+ function animate(ms){
+  const dt=Math.min(.05,(ms-prior)/1000);if(dt>=.024){prior=ms;tick(dt)}
+  requestAnimationFrame(animate)
+ }
+ function record(u,p){
+  const item=A.capture(u,p,actual());if(item.block)return tell(item.block);
+  s.records.push({...item,after:s.fixed});persist();tell('Saved · '+tag(p)+' · '+item.text)
+ }
+ function resetHeld(){last=null}
+ function motor(i,v){
+  if(!api.state().power||!s.ign)return tell('Connect the supply and switch on ignition.');
+  if(v&&s.win[i]===(v>0?1:0)){s.drive[i]=0;return tell('Already at that end stop.')}
+  if(i===0&&v){last=vis=null}
+  s.drive[i]=v;
+  if(v&&!A.solve(state(),actual()).on[i?'P':'D']){s.drive[i]=0;tell('Command present. No motor current.')}
+ }
+ const pop=api.popup;
+ function help(){
+  const hints=['Compare both windows under the same conditions. Save an observation after moving the driver glass.','While the driver glass moves, compare supply, motor voltage and current. Save a held result.','Trace voltage loss from the feed through each connection and the return. A low motor voltage alone cannot locate the cause.','Record a loaded drop first. Isolate supply and open the motor plug or remove the feed fuse. Measure across the suspect section in Ω.'];
+  pop('Front workshop',`<p>All values are simulated. Start at Bay, use Meter and Isolate to gather evidence, then Repair and Log. Rear opens the original work order. Each job has its own evidence record.</p><p>${hints[s.hints]}</p>${by('Next hint','hint','','primary',s.hints>=3?'disabled':'')}`)
+ }
+ function act(k,v){
+  if(k==='view'){if(front===(v==='front'))return;front=v==='front';if(recording)recording=null;tab='bay';api.close();update();window.scrollTo(0,0);return}
+  if(k==='nav'){tab=v;api.close();update();window.scrollTo(0,0);return}
+  if(k==='reset')return pop('Restart front job?',`<p>Clears the front records and restores the front rig. Rear records are retained.</p>${by('Restart front','resetYes','','primary')}`);
+  if(k==='resetYes'){$('paper').replaceChildren();s=A.init();api.set('power',true);api.set('side',false);api.set('brake',false);tab='bay';group='lights';invalidate();api.close()}
+  if(k==='help')return help();
+  if(k==='hint'){s.hints=Math.min(3,s.hints+1);persist();return help()}
+  if(k==='model')return pop('Front model',`<p>Fictional right-hand-drive training rig. All readings, thresholds, lamps, scan reports and photographs are simulated. No manufacturer specifications.</p><p>The original position and brake circuit shares the supply switch and negative reference with a separately supported 12.65 V auxiliary circuit. Its 28 mΩ source feeds the selected branches. Aux current excludes the original circuit. The front position strip follows the original lamp output. DRLs, beams and fog lamps have separate switched channels.</p><p>Loaded motor equivalents model back EMF. Travel rate follows the available EMF. Reversing changes signed current. The cold check uses an unpowered winding and open control contacts. No inrush, obstruction sensing, fuse heating or charging dynamics. The projected glass, mirror travel, spray and swept areas are visual approximations.</p><p>The meter compares a reference and six single-fault alternatives with simulated agreement bands of 0.10 V, 0.09 A, 0.05 Ω or 0.018 stroke/s. The rig checks matched replay and four full strokes. Results apply only to this model.</p>`);
+  if(k==='history'||k==='scan'){
+   const t=k==='history'?'Customer history':'Body scan';
+   if(k==='scan'&&(!s.ign||!api.state().power))return tell('Switch on supply and ignition to scan.');
+   const text=k==='history'?'Both directions affected. Glass has never dropped into the door. The passenger side provides a comparison.':'Body controller reachable. No stored window codes. The motor circuit has no speed sensor. No fault code does not prove normal operation.';
+   history(t,text);return pop(t,'<p>'+text+'</p>')
+  }
+  if(k==='group')group=v;
+  if(k==='power'||k==='brake'||k==='side'){
+   api.set(k,!api.state()[k]);
+   if(k==='power'){s.drive=[0,0];invalidate()}
+   if(k==='side'){s.dark=false;if(!api.state().side)s.dip=s.high=s.fog=false}
+  }
+  if(k==='ign'){s.ign=!s.ign;s.drive=[0,0];invalidate()}
+  if(k==='auto')s.ign=true;
+  if(k==='auto'||k==='dark'){s.dark=k==='dark';s.dip=s.high=s.fog=false;api.set('side',false)}
+  if(k==='toggle'){s[v]=!s[v];s.dark=false;if(s[v])api.set('side',true)}
+  if(k==='turn'){s.turn=s.turn===v?'off':v;s.flash=0}
+  if(k==='wipe'){s.wipe=v;s.rest=0;s.cycles=0;if(v==='off')s.wash=0}
+  if(k==='wash'||k==='single'){
+   if(!s.ign||!api.state().power)return tell('Switch on the supply and ignition first.');
+   s.rest=0;s.cycles=k==='wash'?3:1;if(k==='wash')s.wash=1.1;
+  }
+  if(k==='fold')s.target=+v;
+  if(k==='motor'||k==='pair'){
+   for(const i of (k==='pair'?[0,1]:[+v[0]]))motor(i,({'+':1,'-':-1,'0':0})[v.at(-1)])
+  }
+  if(k==='observe'){
+   if(!vis)return tell('Operate the driver window first.');
+   return record(vis,{kind:'view'})
+  }
+  if(k==='kind'){s.kind=v;resetHeld()}
+  if(k==='lead')lead=v;
+  if(k==='swap'){[s.red,s.black]=[s.black,s.red];resetHeld()}
+  if(k==='node'){if(s.kind==='A')s.kind='V';s[lead]=v;lead=lead==='red'?'black':'red';resetHeld()}
+  if(k==='held'&&last)return record(last.u,last.p);
+  if(k==='measure')return record(state(),probe());
+  if(['refit','restore','isolate'].includes(k)){
+   if(k==='isolate')s.open=s.open.includes(v)?s.open.filter(x=>x!==v):[...s.open,v];
+   else s.open=[];
+   if(k==='restore'){api.set('power',true);api.restore()}
+   s.drive=[0,0];invalidate()
+  }
+  if(k==='submit'||k==='fit'){
+   const q=A.review(s.records);
+   if(!q.ready||s.fixed||!q.left.includes(s.choice))return tell('That work order is unsupported by the saved evidence.');
+   if(k==='submit')return pop('Confirm repair',`<p>Restore ${A.faults[s.choice]}. The rig will refit removed front parts and restore the test supply.</p>${by('Fit repair','fit','','primary')}`);
+   api.close();s.fixed=true;s.open=[];s.ign=true;s.drive=[0,0];api.set('power',true);invalidate();
+   history('Intervention',A.faults[s.choice]);
+  }
+  if(['stroke','retest','verify'].includes(k)){
+   if(!s.fixed||!s.ign||!api.state().power||s.open.length)return tell('Fit the repair, reconnect all front parts and switch on ignition.');
+   if(recording)return tell('Allow the stroke to finish.');
+   if(k==='retest'){
+    const r=A.review(s.records).meter[0],z=A.capture(r.s,r.p,actual());
+    s.retest=!z.abnormal&&z.text!==r.text;s.records.push({...z,after:true,title:'Controlled replay · '+tag(r.p)});
+    tell(r.text+' → '+z.text+(s.retest?' · Matched recovery':' · Held'))
+   }
+   if(k==='stroke'){
+    const n=+v,j=Math.floor(n/2),end=n%2;s.win[j]=1-end;s.drive=[0,0];motor(j,end?1:-1);
+    const rate=A.solve(state(),'ok').speed[j];recording={n,j,end,t:0,rate};
+   }
+   if(k==='verify'){
+    if(!s.retest||s.checks.length<4)return tell('Repeat the original loaded test and all four strokes first.');
+    s.done=true;history('Verified','Matched electrical recovery and all four strokes');tell('Front job verified.')
+   }
+  }
+  if(k==='export'){
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s.records.map(({candidates,...r})=>r),null,2)],{type:'application/json'}));a.download='Bay-17B-simulated.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return
+  }
+  if(k==='print'){$('paper').innerHTML='<h1>Trace Method · 17B · Simulated</h1><p>'+s.records.map(r=>(r.after?'After · ':'Before · ')+(r.title||tag(r.p))+' · '+r.text).join('<br>')+'</p>';window.print();return}
+  update()
+ }
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.f){e.stopImmediatePropagation();act(b.dataset.f,b.dataset.v)}
+  else if(front&&['model','help','reset'].includes(b.dataset.action)){e.stopImmediatePropagation();act(b.dataset.action)}
+ },true);
+ document.addEventListener('change',e=>{const k=e.target.dataset.field;if(k){s[k]=e.target.value;resetHeld();update()}});
+ window.addEventListener('pagehide',persist);
+ update();requestAnimationFrame(animate)
+}
+
+return {startFront}})();
+const W=(()=>{let {camera,diagram,component,icon,sheets,traceReplay}=V,{startFront}=UI;
+
+
+const $=id=>document.getElementById(id);
+const storeKey='bay17.dual.case.v4';
+const initial=()=>({
+ s:E.baseline(),p:{kind:'V',red:'P',black:'N',wire:'rail'},tab:'bay',sheet:0,lead:'red',entries:[],choice:'',fixed:false,tests:[],recheck:false,hints:0,finished:false,scan:false,interview:false
+});
+let a=initial(),persist=true;
+try{
+ const old=JSON.parse(localStorage.getItem(storeKey));
+ if(old&&old.s&&Array.isArray(old.entries))a=old;
+}catch{persist=false}
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify(a))}catch{persist=false}
+}
+let tid;
+function toast(msg){
+ clearTimeout(tid);$('toast').textContent=msg;$('toast').hidden=false;
+ tid=setTimeout(()=>$('toast').hidden=true,3300);
+}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const mode=()=>a.fixed?'ok':E.actual;
+const calc=()=>E.circuit(a.s,mode());
+const read=()=>E.reading(a.s,a.p,mode());
+const before=()=>a.entries.filter(x=>!x.after&&x.possible);
+const status=()=>E.review(before());
+const stateCopy=()=>structuredClone(a.s);
+const loaded=()=>before().filter(x=>x.repeatable&&x.abnormal);
+const names=['Left rear','Right rear','High stop','Left front','Right front','Plate'];
+const tabs=[['bay','Bay'],['meter','Meter'],['isolate','Isolate'],['repair','Repair'],['log','Log']];
+const navButton=([key,t])=>`<button data-action="tab" data-id="${key}" ${a.tab===key?'aria-current="page"':''}>${icon(key)}${t}${key==='log'&&a.entries.length?'<b>'+a.entries.length+'</b>':''}</button>`;
+const row=(label,body)=>`<div class="labelrow"><span class="eyebrow">${label}</span>${body||''}</div>`;
+const action=(label,k,id='',cls='',ico='',attrs='')=>`<button type="button" class="${cls}" data-action="${k}" data-id="${id}" ${attrs}>${ico?icon(ico):''}${label}</button>`;
+const opts=(items,current)=>Object.entries(items).map(([v,t])=>`<option value="${v}" ${current===v?'selected':''}>${safe(t)}</option>`).join('');
+const step=(ok,t)=>`<div class="step ${ok?'done':''}"><i class="checkmark">${ok?icon('check'):''}</i><span>${t}</span></div>`;
+const badge=txt=>`<span class="tag">${txt}</span>`;
+function control(k,label,yes,no){
+ return `<button data-action="toggle" data-id="${k}" aria-pressed="${a.s[k]}" class="${k==='power'&&!a.s[k]?'isolated':''}">${icon(k)}<span><strong>${label}</strong><small>${a.s[k]?yes:no}</small></span></button>`;
+}
+function observeButton(){
+ const already=hasItem(null);
+ return action(already?'Scene saved':'Save observation','scene','','primary',already?'check':'plus');
+}
+function hasItem(p){
+ const id=[a.s.power,E.loadKey(a.s),[...a.s.open].sort().join('.'),p?p.kind+E.pointName(p):'view',a.fixed].join('|');
+ return a.entries.some(x=>x.id===id);
+}
+function readings(c){
+ const levels=c.labels;
+ const item=n=>`<span class="reading ${levels[n]==='Off'?'off':''}">${levels[n]}</span>`;
+ return `<div class="casestatus" aria-label="Live visual checks"><span class="captext">Lamps</span><span class="captext">Left</span><span class="captext">Right</span><span>Rear cluster</span>${item(0)}${item(1)}<span>Front position</span>${item(3)}${item(4)}</div>
+ <div class="labelrow small"><span>High stop &nbsp;<b class="mono">${levels[2]}</b></span><span>Plate &nbsp;<b class="mono">${levels[5]}</b></span></div>`;
+}
+function bay(c){
+ return `<div class="cols case">${camera(c)}
+  <section class="panel ticket">
+   ${row('Job 17 &nbsp; / &nbsp; Lighting',badge('12 V · Petrol'))}
+   <h1>After dark</h1>
+   <blockquote>“A driver said I was riding the brakes. I’d taken my foot off the pedal. It’s happened twice on the late run.”</blockquote>
+   <div class="actions">${action('History','history','','','doc')}${action('Scan van','scan','','','scan')}</div>
+  </section>
+  <section class="panel livepanel">
+   <div class="labelrow"><h2>Live observations</h2><span class="small">${a.s.power?E.loads[E.loadKey(a.s)]:'Supply isolated'}</span></div>
+   ${readings(c)}
+   <p class="small">${a.fixed?'Recreate the original complaint and compare the lamp response.':status().seen?'Observation recorded. Use the meter or isolate a branch to test your explanation.':'Operate the sidelights and brake independently. Save what you see under the complaint conditions.'}</p>
+   <div class="actions">${observeButton()}${action('Open meter','tab','meter','','meter')}</div>
+  </section>
+ </div>`;
+}
+function meterPanel(c){
+ const r=E.reading(a.s,a.p,mode(),c),clamp=a.p.kind==='A',ohm=a.p.kind==='Ω';
+ const prev=[...a.entries].reverse().find(x=>x.p&&x.p.kind===a.p.kind&&E.pointName(x.p)===E.pointName(a.p));
+ const delta=prev&&Number.isFinite(r.n)&&prev.result!=='OL'?Number(E.numberOf(r).replace('−','-'))-parseFloat(prev.result.replace('−','-')):null;
+ const note=r.block||(clamp?'Positive current follows the selected direction. A minus sign means reverse flow.':ohm?'Cold network estimate. Parallel paths count. OL means no conductive path.':'Red minus COM. All voltages are steady-state DC.');
+ const lead=(key,name)=>`<div class="lead"><button class="${a.lead===key?'chosen':''}" data-action="lead" data-id="${key}" aria-pressed="${a.lead===key}"><i class="pip ${key}"></i>${name}</button><select aria-label="${name} test point" data-input="${key}">${opts(Object.fromEntries(Object.entries(E.pins).map(([k,v])=>[k,k+' · '+v])),a.p[key])}</select></div>`;
+ return `<section class="panel meterbox">
+  ${row('Digital meter',badge('Simulated'))}
+  <div class="segments">${[['V','DC volts'],['Ω','Ohms'],['A','Clamp A']].map(([k,t])=>action(t,'kind',k,'','','aria-pressed="'+(a.p.kind===k)+'"')).join('')}</div>
+  <div class="readout">
+   <div class="measure"><span>${clamp?'DC CLAMP':E.pointName(a.p)}</span><span>${a.s.power?E.loads[E.loadKey(a.s)]:'Isolated'}</span></div>
+   <output class="numeric" aria-live="polite">${E.numberOf(r)}<i>${r.u}</i></output>
+   <div class="small ${r.block?'amber':''}">${note}</div>
+  </div>
+  ${clamp?`<div class="stack tight"><label for="wire">Clamped conductor</label><select id="wire" data-input="wire">${opts(E.clips,a.p.wire)}</select></div>`:`<div class="leads">${lead('red','Red')}${lead('black','COM')}</div>`}
+  ${clamp?'':'<div class="pin-name">Red · '+E.pins[a.p.red]+'<br>COM · '+E.pins[a.p.black]+'</div>'}
+  <div class="metertools">${clamp?'':action('Swap leads','swap')}${action(hasItem(a.p)?'Reading saved':'Save reading','measure','','primary',hasItem(a.p)?'check':'plus',r.block?'disabled':'')}</div>
+  ${prev?`<div class="recent">Last saved &nbsp; ${prev.result} &nbsp;·&nbsp; ${E.fmtState(prev.s)}${delta!==null?'<p class="cyan">Change &nbsp; '+(delta>0?'+':'')+delta.toFixed(2).replace('-','−')+' '+r.u+'</p>':''}</div>`:''}
+  ${a.fixed?`<p class="small">${a.recheck?'Electrical retest saved.':'Repeat one of the original abnormal live measurements. You can recall its setup from Repair.'}</p>`:''}
+ </section>`;
+}
+function meter(c){
+ const r=E.reading(a.s,a.p,mode(),c);
+ return `<div class="cols meterlayout">
+ <section class="panel drawpanel">
+  <div class="labelrow"><h2>Wiring diagram</h2>${badge('Reference')}</div>
+  <div class="segments">${sheets.map((v,i)=>action(v,'sheet',i,'','','aria-pressed="'+(i===a.sheet)+'"')).join('')}</div>
+  <div class="labelrow"><span class="small">${a.p.kind==='A'?'Tap a point for DC volts':'Next point · '+(a.lead==='red'?'red probe':'COM probe')}</span><strong class="mono cyan">${E.val(r)}</strong></div>
+  ${diagram(a.s,a.p,a.sheet,a.lead)}
+  <p class="small">Matching letters connect across sheets. N is battery negative. The drawing shows intended wiring only.</p>
+  <div class="actions">${action('Isolate a section','tab','isolate')}${action('Save reading','measure','','primary','',r.block?'disabled':'')}</div>
+ </section>${meterPanel(c)}</div>`;
+}
+function isolation(c){
+ return `<div class="cols">
+ <section class="panel assembly">
+  ${row('Isolation bench',badge(a.s.open.length+' open'))}
+  <h1>Separate a branch</h1>
+  <p>Tap a fuse or plug to disconnect it. Tap again to refit. The bench cuts power during each change and restores your settings.</p>
+  <h3>Fuse panel</h3><div class="fuses">${E.ids.slice(0,3).map(k=>component(k,a.s.open.includes(k))).join('')}</div>
+  <h3>Connectors</h3><div class="plugs">${E.ids.slice(3).map(k=>component(k,a.s.open.includes(k))).join('')}</div>
+  <div class="actions">${action('Refit all','refit','','','',a.s.open.length?'':'disabled')}${action('Save observation','scene','','primary','plus')}</div>
+ </section>
+ <div class="stack isopreview">
+  <section class="panel">
+   ${row('Retained meter',badge(a.p.kind==='Ω'?'Ω':a.p.kind==='A'?'DC A':'DC V'))}
+   <div class="labelrow"><span>${E.pointName(a.p)}</span><h2 class="mono cyan">${E.val(E.reading(a.s,a.p,mode(),c))}</h2></div>
+   ${readings(c)}
+   <div class="actions">${action('Change probes','tab','meter')}${action('Save reading','measure','','primary','',read().block?'disabled':'')}</div>
+  </section>
+  ${camera(c)}
+ </div></div>`;
+}
+function gates(){
+ const v=status();
+ return `<div>
+ ${step(v.seen,'Save a faulty lamp pattern in the bay with everything fitted.')}
+ ${step(v.metered,'Save a live electrical reading that differs from the healthy circuit.')}
+ ${step(v.isolated,'Repeat a faulty condition with one or more components disconnected. Save a restored response or an abnormal isolated resistance.')}
+ ${step(v.one,'Narrow the evidence to one location.')}
+ </div>`;
+}
+function job(){
+ const v=status();
+ return `<div class="cols">
+ <section class="panel">
+  ${row('Repair authorisation',badge(v.ready?'Evidence ready':'Investigating'))}
+  <h1>Prove the fault</h1>
+  <p>Each saved result is compared with seven possible faults and a healthy reference. Only the circuit evidence counts.</p>
+  ${gates()}
+  <div class="report"><strong>${v.remaining.length} ${v.remaining.length===1?'explanation still fits':'explanations still fit'}</strong><p class="small">${v.one?'Select the repair that your own tests support.':'Repeat the same test on opposite sides of a connection to separate the possibilities.'}</p></div>
+  <div class="actions">${action('View log','tab','log','','log')}${action('Guidance','help','','','help')}</div>
+ </section>
+ <section class="panel">
+  <h2>Work order</h2>
+  <p>Choose a location based on the evidence you have collected.</p>
+  <label class="stack tight"><strong>Repair location</strong><select id="choice" data-input="choice"><option value="">Select a location</option>${opts(Object.fromEntries(Object.entries(E.jobs).map(([k,v])=>[k,v[0]])),a.choice)}</select></label>
+  ${a.choice?`<p class="report">${E.jobs[a.choice][1]}</p>`:''}
+  ${action('Review repair','submit','','primary','repair',!a.choice||!v.ready?'disabled':'')}
+  <p class="small">${v.ready?'Before authorising the job, check the evidence against your selected location.':'Complete the four evidence checks to enable the work order. No parts have been changed.'}</p>
+ </section></div>`;
+}
+function verifyPage(c){
+ const k=E.loadKey(a.s);
+ const original=loaded()[0];
+ return `<div class="cols">
+  <section class="panel">
+   ${row('Post-repair checks',badge(a.tests.length+' / 4'))}
+   <h1>Verify the repair</h1>
+   <p>Use the vehicle controls to set each combination. Run each check with all plugs and fuses fitted.</p>
+   <div class="casekeys">${E.loads.map((label,i)=>`<div class="step ${a.tests.includes(i)?'done':''} ${i===k&&a.s.power?'active':''}"><i class="checkmark">${a.tests.includes(i)?icon('check'):''}</i><span>${label}</span></div>`).join('')}</div>
+   ${action(a.tests.includes(k)&&a.s.power?'Recheck this state':'Test this state','verify','','primary','check')}
+   <hr class="sep"><h3>Electrical retest</h3>
+   <div class="report"><strong>${E.pointName(original.p)} · ${original.result} before repair</strong><p class="small">${E.fmtState(original.s)}</p></div>
+   <p class="small">${a.recheck?'A matching retest has been saved and agrees with the healthy reference.':'Recall the original meter and switch settings, then save the new reading.'}</p>
+   ${action('Recall meter setup','recall','','','meter')}
+   ${action('Finish job','finish','','primary','',!readyToFinish()?'disabled':'')}
+  </section>
+  <div class="stack">${camera(c)}<section class="panel">${readings(c)}<p class="small">${E.fmtState(a.s)}</p></section></div>
+ </div>`;
+}
+function finalView(){
+ const old=before().find(x=>!x.p&&x.abnormal&&E.clean(x.s));
+ const compare=a.entries.find(x=>x.after&&x.repeat);
+ return `<div class="cols">
+ <section class="panel">
+  ${row('Job 17 · Verified',badge('4 / 4 complete'))}
+  <h1>Two circuits had become one</h1>
+  <p>The removable trailer socket insert had an unintended 0.08 Ω connection between stop pin 6 and left position pin 7. This resistance is the planted model value. The physical reason for the bridge has not been established.</p>
+  <p>With sidelights on, current went from F8 along L, through X5 and X6, across the bridge and back into S. It powered all three stop lamps with the pedal released. Braking alone sent current the other way, lighting the left front position lamp and the number plate.</p>
+  <div class="report"><strong>Repair verified</strong><p>Replacing the insert separated the two feeds. All four lighting combinations now agree with the reference.</p></div>
+  <div class="actions">${action('Job card','print','','primary','doc')}${action('Restart','reset','','','reset')}</div>
+ </section>
+ <section class="panel">
+  <h2>Your proof</h2>
+  <div class="eyebrow">${E.loads[E.loadKey(old.s)]}</div>
+  <p>Before &nbsp; ${sceneText(old.labels)}</p>
+  <p>After &nbsp; ${sceneText(E.circuit(old.s,'ok').labels)}</p>
+  <hr class="sep">
+  <h3>${E.pointName(compare.p)}</h3><dl><dt>Before repair</dt><dd>${compare.was}</dd><dt>After repair</dt><dd>${compare.result}</dd></dl>
+  ${traceReplay(a.s.power?E.loadKey(a.s):0,E.circuit({...a.s,open:[]}))}
+  <h3>Why the fuse held</h3>
+  <p>This was a link between two lamp feeds. The filaments limited the current. With just the sidelights on, F8 supplied ${E.circuit({...E.baseline(),side:true}).amps.F8.toFixed(2)} A at steady state in this model.</p>
+  ${action('Review evidence','tab','log','','log')}
+ </section></div>`;
+}
+function sceneText(values){
+ return ['Rear L/R '+values[0]+'/'+values[1],'high stop '+values[2],'front L/R '+values[3]+'/'+values[4],'plate '+values[5]].join(' · ');
+}
+function entries(print=false){
+ const rows=a.entries.map((x,i)=>{
+  const what=x.title||(x.p?E.pointName(x.p):'Lamp observation');
+  const value=x.p?x.result:x.title?x.result:sceneText(x.labels);
+  return `<li><div class="labelrow"><h3>${i+1}. ${what}</h3>${x.p?'<output>'+value+'</output>':''}</div>
+   ${!x.p?'<p>'+value+'</p>':''}<p>${x.after?'After repair · ':''}${E.fmtState(x.s)}</p>
+   ${x.repeat?'<p class="cyan">Electrical retest matched the healthy reference.</p>':''}
+   ${!print&&x.p?action('Recall test','recall',String(i),'link'):''}</li>`;
+ });
+ return rows.length?`<ol class="entries">${(print?rows:rows.reverse()).join('')}</ol>`:'<p>No results saved yet. Start with the customer complaint and record what the lights do.</p>';
+}
+function logView(){
+ return `<div class="cols">
+  <section class="panel">
+   ${row('Evidence log',badge(a.entries.length+' saved'))}
+   <h1>Job record</h1><p class="small">${persist?'Progress is stored in this browser.':'Storage unavailable. This session stays in memory only.'} Recalling a test restores its load, connections and probe positions.</p>
+   ${entries()}
+  </section>
+  <section class="panel">
+   <h2>${a.fixed?'Verification':'Evidence checks'}</h2>
+   ${a.fixed?`<p>${a.tests.length} of 4 lighting combinations passed. Electrical retest ${a.recheck?'complete':'pending'}.</p>`:gates()}
+   ${action(a.finished?'View result':a.fixed?'Verify repair':'Review work order','tab','repair','primary','repair')}
+   ${action('Print job card','print','','','doc')}
+  </section></div>`;
+}
+function render(){
+ const priorCamera=document.querySelector('#page .camera');
+ const c=calc(),focus=document.activeElement;
+ const target=focus?.dataset?.action,key=focus?.dataset?.id,field=focus?.dataset?.input;
+ $('nav').innerHTML=tabs.map(navButton).join('');
+ $('controls').innerHTML=control('power','Supply','Connected','Isolated')+control('side','Sidelights','On','Off')+control('brake','Brake','Pressed','Released');
+ const items=[];
+ if(!a.s.power||a.s.open.length)items.push(`<div class="badgebar">${a.s.power?'':'Supply isolated. '}${a.s.open.length?'Open · '+a.s.open.join(', '):''}${action('Restore setup','restore','','link')}</div>`);
+ if(a.fixed&&a.tab!=='repair')items.push(`<div class="badgebar">${a.finished?'Job verified':'Repair fitted · '+a.tests.length+'/4 states passed'}${action(a.finished?'View result':'Verify','tab','repair','link')}</div>`);
+ $('notice').innerHTML=items.join('');
+ $('page').innerHTML=({bay,meter,isolate:isolation,log:logView,repair:a.finished?finalView:a.fixed?verifyPage:job})[a.tab](c);
+ const nextCamera=document.querySelector('#page .camera');
+ if(priorCamera&&nextCamera){
+  const old=priorCamera.querySelectorAll('.light');
+  nextCamera.querySelectorAll('.light').forEach((lamp,i)=>old[i].setAttribute('opacity',lamp.getAttribute('opacity')));
+  priorCamera.querySelector('.scene').setAttribute('aria-label',nextCamera.querySelector('.scene').getAttribute('aria-label'));
+  priorCamera.querySelector('.camstats').innerHTML=nextCamera.querySelector('.camstats').innerHTML;
+  nextCamera.replaceWith(priorCamera);
+ }
+ if(field)document.querySelector('[data-input="'+field+'"]')?.focus({preventScroll:true});
+ else if(target&&focus&&!document.contains(focus)){
+  const b=[...document.querySelectorAll('[data-action="'+target+'"]')].find(x=>x.dataset.id===key);
+  b?.focus({preventScroll:true});
+ }
+ save();
+}
+
+
+function popup(title,body){
+ $('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;
+ if(!$('dialog').open)$('dialog').showModal();
+ $('dialog').scrollTop=0;
+}
+function close(){if($('dialog').open)$('dialog').close()}
+function move(tab){
+ a.tab=tab;close();render();window.scrollTo({top:0,behavior:'instant'});
+}
+function addOther(title,result){
+ const id=title+E.fmtState(a.s)+a.fixed;
+ if(!a.entries.some(x=>x.id===id))a.entries.push({id,title,result,s:stateCopy(),after:a.fixed});
+ save();
+}
+function addResult(measure){
+ const item=E.evidenceItem(a.s,measure?a.p:null,mode());
+ if(!item){toast(read().block);return}
+ if(a.entries.some(x=>x.id===item.id)){toast('This result is already in your log.');return}
+ item.after=a.fixed;
+ if(measure&&a.fixed){
+  const was=loaded().find(x=>x.p.kind===a.p.kind&&E.pointName(x.p)===E.pointName(a.p)&&E.fmtState(x.s)===E.fmtState(a.s));
+  if(was&&!item.abnormal){a.recheck=true;item.repeat=true;item.was=was.result}
+ }
+ a.entries.push(item);
+ render();
+ toast(item.repeat?'Electrical retest passed.':measure?'Reading saved · '+item.result:'Lamp observation saved.');
+}
+function history(){
+ a.interview=true;
+ addOther('Customer history','Late shifts, no trailer connected. Previous owner changed a rear bulb. A trailer lighting check was carried out last month.');
+ render();
+ popup('Customer interview',`<div class="eyebrow">Job 17 · Panel van · 2006</div>
+ <blockquote>“I’ve only been told about it after dusk. The pedal comes straight back up. There’s nothing on the dash and I don’t have a trailer on.”</blockquote>
+ <h3>Recent work</h3><p>A rear bulb was replaced by the previous owner. The van also had a trailer lighting check last month. No repair invoice is available.</p>
+ <h3>Vehicle layout</h3><p>Conventional switched lighting, two twin-filament rear bulbs, a separate high stop and a directly wired seven-pin accessory socket. Ignition is on and the engine is stopped.</p>
+ <p class="small">History saved. Reports of earlier work are leads to investigate.</p>${action('Back to bay','close','','primary')}`);
+}
+function scan(){
+ if(!a.s.power){popup('Scan unavailable','<p>Supply isolated. Reconnect the supply to communicate with the engine controller.</p>'+action('Close','close'));return}
+ a.scan=true;
+ const input=a.s.brake?'Pressed':'Released';
+ addOther('Engine scan','Online. Independent pedal input '+input.toLowerCase()+'. No stored DTCs. Lamp circuits unmonitored.');
+ render();
+ popup('Vehicle scan',`<div class="eyebrow">Simulated · Instant snapshot</div>
+ <dl><dt>Engine controller</dt><dd>Online</dd><dt>Engine speed</dt><dd>0 rpm</dd><dt>Module supply</dt><dd>${calc().volts.P.toFixed(2)} V</dd><dt>Pedal input B</dt><dd>${input}</dd><dt>Stored DTCs</dt><dd>None</dd></dl>
+ <p>Input B is an independent pedal sensor. It cannot confirm the electrical state of lamp contact S1. The van has no bulb monitoring and no lamp output data.</p>
+ <p class="small">Snapshot saved to the job record.</p>${action('Close scan','close','','primary')}`);
+}
+const hints=[
+ 'Start with all components fitted. Compare brake only with sidelights only. Include the front lamps and high stop in your observations.',
+ 'Compare the requested function with the voltage at its feed using N as COM. Try both switch combinations. An independent pedal signal cannot prove the lamp switch is open.',
+ 'Follow any unexpected voltage into the other loads on the same bus. Check the return under load. Use the clamp to find both the magnitude and the direction of current.',
+ 'Keep the same demand during an isolation comparison. Record the changed response, then move the separation point farther down the same branch. For resistance, isolate the supply and separate the item from parallel loads.'
+];
+function help(){
+ popup('Workshop guide',`<ol><li>Use <b>Bay</b> to interview the driver, scan the van and save a faulty lamp pattern.</li><li>Set the load in the top bar. In <b>Meter</b>, choose probes or tap diagram points. Save meaningful readings.</li><li>Use <b>Isolate</b> to separate a plug or fuse. Repeat the same test. Check your evidence in <b>Log</b>.</li><li>Choose a repair and verify all four switch states, then repeat a saved electrical test.</li></ol>
+ <p class="small">The simulation starts with all lamps off. Controls latch until changed. Each measured quantity belongs to this fictional circuit.</p>
+ <hr class="sep"><h3>Optional guidance · ${a.hints}/4</h3>
+ ${hints.slice(0,a.hints).map((s,i)=>'<p><b>'+(i+1)+'. </b>'+s+'</p>').join('')}
+ <div class="actions">${a.hints<4?action('Next hint','hint'):''}${action('Back to work','close','','primary')}</div>`);
+}
+function model(){
+ popup('About this simulation',`<div class="eyebrow">Trace Method · Engineering notes</div>
+ <p>A fictional UK panel van built around an evidence-led process and 34 years of automotive experience. All readings, customer statements, history and scan results are simulated. The vehicle photograph is an illustration.</p>
+ <h3>What the model calculates</h3>
+ <p>A 12.65 V source with 33 mΩ combined source and main-feed resistance drives a switched network. The solver balances current at each node. Wires, fuses, contacts and loaded earths have resistance. Disconnecting a plug changes the network.</p>
+ <p>Stop and tail filaments use 21 W and 5 W reference loads at 12 V. The centre lamp uses 16 W. The current curve approximates a voltage exponent of 0.55 with finite cold resistance. Light output approximates an exponent of 3.5. Lens brightness is illustrative.</p>
+ <h3>Limits</h3><p>Steady states only. No warm-up transient, inrush, fuse heating, battery depletion, meter loading or automatic fuse trips. Ω mode uses the cold small-signal equivalent. OL means open circuit. A floating voltage is flagged separately.</p>
+ <p>Rear L/R indicate visible intensity, not the identity of the glowing filament. The reference diagrams omit unrelated wiring. X5 and X6 are fictional connector names. The accessory branch has no relay or trailer attached. The engine controller samples a separate brake contact.</p>
+ <p>Recorded readings are compared with a healthy model and seven single-fault possibilities. Agreement bands of 0.10 V, 0.09 A and 0.05 Ω are training rules only. Real vehicles may have other faults or multiple faults.</p>
+ <h3>Technical references</h3>
+ <p><a target="_blank" rel="noreferrer" href="https://www.durite.co.uk/amfile/file/download/file/3583/product/3482/">Durite · 12N pin functions</a><br>
+ <a target="_blank" rel="noreferrer" href="https://www.hella.com/salesapp/production/4200/1902_BR_Bulbs_2022_HELLA_DE.pdf">HELLA · Automotive lamp catalogue</a><br>
+ <a target="_blank" rel="noreferrer" href="https://w140.com/tekwiki/images/7/75/Component_news_103.pdf#page=2">Tektronix · Incandescent lamp parameters</a></p>
+ <p>Training only. No manufacturer specifications, real-vehicle repair instructions or roadworthiness assessment.</p>${action('Close','close','','primary')}`);
+}
+function includeJob(){
+ const check=E.service(before(),a.choice);
+ if(check==='blocked'){toast('Complete the evidence checks first.');return}
+ if(check==='unsupported'){
+  popup('Work order held',`<p>Your selected repair does not account for every recorded test. No part has been changed.</p><p>Compare the meter readings and the last point where disconnecting a branch altered the symptom.</p><div class="actions">${action('View log','tab','log')}${action('Reconsider','close','','primary')}</div>`);return;
+ }
+ popup('Confirm virtual repair',`<p>Your chosen location accounts for all the readings saved in this case.</p><div class="report">${E.jobs[a.choice][1]}</div>
+ <p>The bench will isolate power, renew the component, refit every plug and fuse, and return both switches to off. Your evidence stays in the log.</p>
+ <div class="actions">${action('Cancel','close')}${action('Fit repair','fit','','primary')}</div>`);
+}
+function readyToFinish(){return a.fixed&&a.recheck&&a.tests.length===4&&E.clean(a.s)}
+function verify(){
+ const result=E.verify(a.s,mode()),k=E.loadKey(a.s);
+ if(result.ok&&!a.tests.includes(k)){
+  a.tests.push(k);addOther('Verification · '+E.loads[k],sceneText(calc().labels));
+ }
+ render();toast(result.why);
+}
+function printJob(){
+ const proof=a.entries.find(x=>x.repeat);
+ $('paper').innerHTML=`<img src="/bay-17/trace.webp" alt="Trace Method"><h1>Trace Method · Job 17</h1>
+ <p>After dark · 2006 panel van · Simulated diagnostic record</p>
+ <p>Training only. All values are simulated and are not manufacturer specifications.</p>
+ <h2>Customer report</h2><p>Brake lamps reported on with foot off pedal after dark.</p>
+ <h2>Job status</h2><p>${a.finished?'Verified':a.fixed?'Repair fitted · Verification pending':'Under investigation'} · ${a.tests.length}/4 load combinations checked.</p>
+ ${a.fixed?'<p>'+E.jobs[a.choice][1]+'</p>':''}
+ ${a.finished?'<p>A conductive path inside the socket insert linked the left position and brake feeds. The fault cleared with a new insert. The material cause of the bridge is unknown.</p>':''}
+ ${proof?'<p>Electrical comparison · '+E.pointName(proof.p)+' · '+proof.was+' before · '+proof.result+' after.</p>':''}
+ <h2>Evidence</h2>${entries(true)}`;
+ popup('Job card', '<div class="printcopy">'+$('paper').innerHTML+'</div><div class="actions">'+action('Close card','close')+action('Print','sendprint','','primary','doc')+'</div>');
+}
+function confirmReset(){
+ popup('Restart job 17?',`<p>This clears the simulated repair, test log and hints for this case on this device.</p><div class="actions">${action('Keep working','close')}${action('Restart case','clear','','primary')}</div>`);
+}
+function handle(k,id){
+ clearTimeout(tid);$('toast').hidden=true;
+ if(k==='tab')return move(id);
+ if(k==='close')return close();
+ if(k==='history')return history();
+ if(k==='scan')return scan();
+ if(k==='help')return help();
+ if(k==='hint'){a.hints=Math.min(4,a.hints+1);save();return help()}
+ if(k==='model')return model();
+ if(k==='reset')return confirmReset();
+ if(k==='clear'){$('paper').replaceChildren();$('dialogBody').replaceChildren();a=initial();return move('bay')}
+ if(k==='print')return printJob();
+ if(k==='sendprint'){close();window.print();return}
+ if(k==='toggle'){a.s[id]=!a.s[id];$('live').textContent=E.fmtState(a.s)+'. '+sceneText(calc().labels)}
+ if(k==='component'){
+  if(a.s.open.includes(id)){a.s.open=a.s.open.filter(v=>v!==id);toast(id+' refitted.')}
+  else {a.s.open.push(id);toast(id+(id[0]==='F'?' removed.':' disconnected.'))}
+ }
+ if(k==='restore'){a.s.power=true;a.s.open=[];toast('Supply, fuses and plugs restored.')}
+ if(k==='refit'){a.s.open=[];toast('All fuses and connectors refitted.')}
+ if(k==='kind')a.p.kind=id;
+ if(k==='lead')a.lead=id;
+ if(k==='sheet')a.sheet=Number(id);
+ if(k==='swap')[a.p.red,a.p.black]=[a.p.black,a.p.red];
+ if(k==='probe'){
+  if(a.p.kind==='A'){a.p.kind='V';a.lead='red'}
+  a.p[a.lead]=id;
+  a.lead=a.lead==='red'?'black':'red';
+  toast(E.pointName(a.p)+' · '+E.val(read()));
+ }
+ if(k==='scene'||k==='measure')return addResult(k==='measure');
+ if(k==='submit')return includeJob();
+ if(k==='fit'){
+  if(E.service(before(),a.choice)!=='accepted'||a.fixed)return;
+  a.fixed=true;a.s=E.baseline();a.tests=[];a.recheck=false;
+  addOther('Repair fitted',E.jobs[a.choice][1]);return move('repair');
+ }
+ if(k==='recall'){
+  const original=id===''?loaded()[0]:a.entries[Number(id)];
+  if(original?.p){
+   a.s=structuredClone(original.s);a.p=structuredClone(original.p);
+   move('meter');toast('Test settings restored. Read the meter again.');
+  }return;
+ }
+ if(k==='verify'&&a.fixed)return verify();
+ if(k==='finish'&&readyToFinish()){a.finished=true;a.s=stateCopy();a.s.side=true;a.s.brake=false;return move('repair')}
+ render();
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-action]');if(!b||b.disabled)return;
+ handle(b.dataset.action,b.dataset.id||'');
+});
+document.addEventListener('change',ev=>{
+ const k=ev.target.dataset.input;
+ clearTimeout(tid);$('toast').hidden=true;
+ if(!k)return;
+ if(k==='choice')a.choice=ev.target.value;
+ else a.p[k]=ev.target.value;
+ render();
+});
+$('help').innerHTML=icon('help');$('reset').innerHTML=icon('reset');$('dismiss').innerHTML=icon('close');
+render();
+
+
+startFront({state:()=>a.s,circuit:calc,set:(k,v)=>{a.s[k]=v;save()},restore:()=>{a.s.open=[];save()},refresh:()=>{a.tab='bay';render()},popup,close,toast});
+
+return {}})();
+</script>
+</body>
+</html>
