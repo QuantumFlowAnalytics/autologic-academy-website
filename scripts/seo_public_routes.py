@@ -14,6 +14,8 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 PUBLIC = {
     "/simulator-centre/": ("Automotive Diagnostic Simulators | Trace Method",
         "Practise diagnosing engine running faults, starting and charging problems and air conditioning issues in interactive automotive training simulators."),
+    "/can-network-diagnostic-lab/": ("CAN Bus Network Diagnostic Laboratory | Trace Method",
+        "Investigate high-speed CAN communication faults in four interactive training cases. Measure termination, scope waveforms, isolate branches and prove repair."),
     "/bcm-diagnostic-lab/": ("Body Control Module Diagnostic Lab | Trace Method",
         "Learn BCM fault-finding in four interactive cases. Trace body-module feeds, earths, network messages, relay switching and headlamp faults; then prove the repair."),
     "/engine-running-fault-simulator/": ("Engine Running Fault Simulator | Trace Method",
