@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/interactive-instrument-cluster/",
+    "slug": "interactive-instrument-cluster",
+    "title": "Virtual Cockpit"
+  },
+  {
+    "route": "/virtual-workshop/",
+    "slug": "virtual-workshop",
+    "title": "Virtual Electrical Workshop"
+  },
+  {
+    "route": "/winter-diagnostic-challenge/",
+    "slug": "winter-diagnostic-challenge",
+    "title": "Winter Diagnostic Challenge"
+  },
+  {
+    "route": "/engine-running-fault-simulator/",
+    "slug": "engine-running-fault-simulator",
+    "title": "Engine Running Fault Simulator"
+  },
+  {
+    "route": "/guides/no-start-diagnostic-lab/",
+    "slug": "guides-no-start-diagnostic-lab",
+    "title": "No-Start Diagnostic Lab"
+  },
+  {
+    "route": "/battery-discharge-simulator/",
+    "slug": "battery-discharge-simulator",
+    "title": "Battery Discharge Simulator"
+  },
+  {
+    "route": "/bcm-diagnostic-lab/",
+    "slug": "bcm-diagnostic-lab",
+    "title": "Body Control Diagnostic Lab (BCM)"
+  },
+  {
+    "route": "/bay-17/",
+    "slug": "bay-17",
+    "title": "Bay 17 \u2013 After Dark"
+  },
+  {
+    "route": "/living-vehicle/",
+    "slug": "living-vehicle",
+    "title": "The Living Vehicle \u2013 v0.3"
+  },
+  {
+    "route": "/can-network-diagnostic-lab/",
+    "slug": "can-network-diagnostic-lab",
+    "title": "CAN Network Diagnostic Laboratory"
+  },
+  {
+    "route": "/starting-charging-simulator/",
+    "slug": "starting-charging-simulator",
+    "title": "Starting & Charging"
+  },
+  {
+    "route": "/air-conditioning-simulator/",
+    "slug": "air-conditioning-simulator",
+    "title": "Air Conditioning Simulator (ACCD-01)"
+  }
+]

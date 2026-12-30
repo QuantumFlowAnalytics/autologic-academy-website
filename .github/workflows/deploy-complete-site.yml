@@ -1367,6 +1367,7 @@ jobs:
             if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
             sleep 1
           done
+          NODE_PATH="$PWD/node_modules" node ../v4/scripts/capture_simulator_thumbnails.cjs /tmp/deploy
           NODE_PATH="$PWD/node_modules" node ../v4/analytics-consent-smoke-v4.cjs
 
       - name: Set up Python for Simulator Centre browser review

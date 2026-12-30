@@ -280,6 +280,27 @@ nav a{font-size:12px}
  #main-nav .nav-submenu a{padding:11px 12px}
 }
 
+
+#tm-new-sims{padding:35px 0 34px}
+#tm-new-sims .tm-promo-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+#tm-new-sims h2{font-size:clamp(25px,4vw,36px);margin:3px 0 3px;line-height:1.15;letter-spacing:-.03em}
+#tm-new-sims .tm-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+#tm-new-sims article{min-width:0;border:1px solid #2c5364;background:linear-gradient(145deg,#0e2939,#0b1b27);border-radius:17px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+#tm-new-sims .tm-promo-visual{background:#091924;display:flex;align-items:center;justify-content:center;min-height:192px;overflow:hidden}
+#tm-new-sims .tm-promo-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 58%;max-height:265px}
+#tm-new-sims .tm-promo-visual svg{display:block;width:100%;padding:9px;max-height:240px;fill:#d9edf7;font:600 12px ui-monospace,monospace}
+#tm-new-sims .wire{stroke:#54d6e6;stroke-width:2.2;fill:none;stroke-linejoin:round}
+#tm-new-sims .signal{stroke:#ffc461;stroke-dasharray:4 4}
+#tm-new-sims .part{stroke:#48647b;stroke-width:1.5;fill:#122436}
+#tm-new-sims .value{font-size:15px;fill:#76effa}
+#tm-new-sims .tm-promo-copy{padding:18px;display:flex;flex-direction:column;align-items:start}
+#tm-new-sims .tm-promo-badge{font-size:11px;font-weight:800;letter-spacing:.06em;color:#c8f36a}
+#tm-new-sims h3{font-size:21px;line-height:1.18;margin:7px 0}
+#tm-new-sims p{font-size:14px;line-height:1.45;color:#bdcbd2;margin:5px 0 15px}
+#tm-new-sims .tm-promo-copy .btn{margin-top:auto;width:100%;text-align:center;line-height:1.2}
+#tm-new-sims .tm-promo-note{font-size:12px;margin:11px 0 0}
+@media(max-width:1000px){#tm-new-sims article{grid-template-columns:1fr}#tm-new-sims .tm-promo-visual{height:154px;min-height:0}#tm-new-sims .tm-promo-visual img{max-height:none}}
+@media(max-width:560px){#tm-new-sims{padding:26px 0}#tm-new-sims .tm-promo-grid{gap:12px;grid-template-columns:1fr}#tm-new-sims article{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}#tm-new-sims .tm-promo-visual{height:auto;min-height:150px}#tm-new-sims .tm-promo-copy{padding:12px}#tm-new-sims h3{font-size:17px}#tm-new-sims p{font-size:13px}#tm-new-sims .tm-promo-copy .btn{font-size:13px;padding:9px 8px}}
 </style>
 </head>
 <body>
@@ -396,6 +417,30 @@ nav a{font-size:12px}
   <div class="trust-item"><span class="trust-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l5 4 7-1 1 7 5 5-4 6 1 7-7 1-8 5-5-5-7-1 1-7-4-6 5-5 1-7 7 1z"/><path d="M12 20l5 5 11-12"/></svg></span><span>Evidence-Led<br>Methods</span></div>
  </div>
 </section>
+
+<section class="wrap" id="tm-new-sims" aria-labelledby="tm-new-sims-title">
+ <div class="tm-promo-title"><div><div class="eyebrow">NEW · INTERACTIVE TRAINING</div><h2 id="tm-new-sims-title">Two new diagnostic challenges</h2><p>Stop guessing. Start diagnosing. Practise the evidence-led method.</p></div><a class="btn btn-secondary" href="/simulator-centre/">Explore all simulators</a></div>
+ <div class="tm-promo-grid">
+  <article><div class="tm-promo-visual"><img src="/bay-17/workshop.png" alt="Bay 17 rear-lighting training vehicle" width="1312" height="1199" loading="lazy"></div><div class="tm-promo-copy"><span class="tm-promo-badge">FREE · LIGHTING WORKSHOP</span><h3>Bay 17 – After Dark</h3><p>Investigate a van’s unusual lighting complaint. Trace the circuit, prove the repair and create a job card.</p><a class="btn btn-main" href="/bay-17/">Enter Bay 17</a></div></article>
+  <article><div class="tm-promo-visual"><svg viewBox="0 0 350 178" role="img" aria-label="Alternator feeds the battery post and distribution path. The ECU returns through a separate earth and sends a signal to the regulator.">
+<defs><pattern id="tm-promo-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#274357"/></pattern></defs>
+<rect width="350" height="178" fill="url(#tm-promo-dots)"/>
+<path class="wire" d="M51 52v2l-4 3 8 4 -8 4 4 3V70H289V52M55 70V102M218 70V90H176V102M289 70V102M55 142V158H289V142M10 32H4V158H55"/>
+<path class="wire signal" d="M247 24H92"/>
+<rect class="part" x="9" y="5" width="84" height="47" rx="7"/><rect class="part" x="247" y="5" width="94" height="47" rx="7"/>
+<path class="wire" d="M307 52H346V158H289"/><path stroke="#081420" stroke-width="6" d="M312 52H340"/><path class="wire" d="M307 52H311l5 -4 6 8 6 -8 6 8 5 -4H346"/>
+<rect x="115" y="59" width="85" height="22" fill="#081420"/><path class="wire" d="M112 70h12l6 -6 9 12 9 -12 9 12 9 -12 9 12 9 -6H200"/>
+<g class="part"><rect x="9" y="102" width="93" height="40" rx="7"/><rect x="128" y="102" width="96" height="40" rx="7"/><rect x="242" y="102" width="99" height="40" rx="7"/></g>
+<g text-anchor="middle">
+<text x="51" y="21">GEN B+</text><text x="51" y="40" class="value">LIVE</text>
+<text x="294" y="21">ECU SUPPLY</text><text x="294" y="40" class="value">LIVE</text>
+<text x="170" y="16" fill="#ffc461">FEEDBACK</text><text x="170" y="41" fill="#ffc461">LIVE</text>
+<text x="159" y="55">FEED</text><text x="55" y="117">BATTERY</text><text x="55" y="134" class="value">LIVE</text>
+<text x="176" y="117">BUS</text><text x="176" y="134" class="value">LIVE</text><text x="291" y="117">OTHER LOAD</text><text x="291" y="134" class="value">LIVE</text><text x="175" y="173" fill="#92acbe">CHASSIS RETURN</text></g>
+<g fill="#64e6ee"><circle cx="55" cy="70" r="4"/><circle cx="218" cy="70" r="4"/><circle cx="289" cy="70" r="4"/></g></svg></div><div class="tm-promo-copy"><span class="tm-promo-badge">FREE · EXPERIMENTAL BETA</span><h3>The Living Vehicle</h3><p>Investigate nine blind scenarios using simulated readings and evidence. Challenge your reasoning before verifying the simulated repair.</p><a class="btn btn-main" href="/living-vehicle/">Explore beta</a></div></article>
+ </div><p class="tm-promo-note">Training simulations only. The Living Vehicle is experimental and not validated on real vehicles.</p>
+</section>
+
 <section class="diagnostic-example"><div class="wrap">  <div class="hero-visual">
    <div class="visual-head"><span>ENGINE MANAGEMENT / DIAGNOSTIC EXAMPLE</span><span>REFERENCE VIEW</span></div>
    <div class="visual-body">
