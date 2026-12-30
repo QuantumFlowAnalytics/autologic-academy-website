@@ -92,6 +92,7 @@ style=('<style id="tm-no-start-focus-style">'
        '@media(max-width:850px){.hero-copy-block{min-width:0}}'
        '@media(max-width:480px){#tm-no-start-focus{font-size:14px;padding:10px 12px}'
        '#tm-no-start-focus div{gap:0 12px}}'
+       '@media(max-width:430px){.document-stack .doc-four{transform:translate(26px,16px) rotate(10deg)}}'
        '</style>')
 s=s[:offer.end()]+callout+s[offer.end():]
 assert s.count('</head>')==1
