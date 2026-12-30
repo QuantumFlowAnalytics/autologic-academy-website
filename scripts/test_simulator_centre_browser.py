@@ -38,8 +38,14 @@ with sync_playwright() as p:
         page.locator('#main-nav details[open] a[href="/simulator-centre/"]').click()
         page.wait_for_url('**/simulator-centre/')
         assert page.locator('h1').inner_text() == 'Simulator Centre'
-        assert page.locator('main .card .sim-preview img').count() == 12
-        assert page.locator('main .card .sim-planned svg').count() == 4
+        assert page.locator('main .card .sim-preview:not(.sim-planned) img').count() == 12
+        assert page.locator('main .card .sim-planned img').count() == 4
+        assert page.locator('main .card .sim-banner h3').count() == 16
+        assert page.evaluate('''() => [...document.querySelectorAll('main .card')].every(c => {
+            const banner=c.querySelector('.sim-banner'), image=c.querySelector('.sim-preview');
+            return banner && image && Math.abs(banner.getBoundingClientRect().width-image.getBoundingClientRect().width)<2;
+        })''')
+
         for visual in page.locator('main .card .sim-preview img').all():
             visual.scroll_into_view_if_needed()
             page.wait_for_function('(el) => el.complete && el.naturalWidth === 1200 && el.naturalHeight === 800', arg=visual.element_handle())
