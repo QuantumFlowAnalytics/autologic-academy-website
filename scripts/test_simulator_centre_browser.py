@@ -53,6 +53,26 @@ with sync_playwright() as p:
         check_can(page, base)
         from test_bay17_browser import check_bay17
         check_bay17(page, base)
+        # The Living Vehicle public beta preserves the original bench and its model.
+        page.goto(base+'/simulator-centre/')
+        page.locator('main a[href="/living-vehicle/"]').click()
+        page.wait_for_url('**/living-vehicle/')
+        assert page.locator('h1').inner_text() == 'The Living Vehicle'
+        assert 'Not validated on real vehicles' in page.locator('#tm-experimental').inner_text()
+        assert page.locator('#telemetry .tile').count() >= 3
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        before = page.locator('#lights').get_attribute('aria-pressed')
+        page.locator('#lights').click()
+        assert page.locator('#lights').get_attribute('aria-pressed') != before
+        page.locator('#capture').click()
+        assert page.locator('#history').inner_text().strip()
+        page.locator('#evidenceNav').click()
+        assert page.locator('#evidence').is_visible()
+        assert page.locator('#fixtures button').count() >= 5
+        page.locator('#examinerNav').click()
+        assert page.locator('#caseChoice option').count() == 9
+        page.locator('#tm-experimental a').click()
+        page.wait_for_url('**/simulator-centre/')
         assert page.locator('main a[href="/interactive-instrument-cluster/"]').count()==1
         # Verify the optional recommendations without altering free simulation entry points.
         for route,pid,price in [
