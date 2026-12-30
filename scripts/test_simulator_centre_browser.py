@@ -13,6 +13,23 @@ with sync_playwright() as p:
     for width, height in [(390,844),(1440,900)]:
         page = browser.new_page(viewport={'width':width,'height':height})
         page.goto(base + '/', wait_until='domcontentloaded')
+        # The homepage campaign adds only an optional free learning entry point.
+        assert page.locator('#tm-no-start-focus').count()==1
+        assert page.locator('.hero-free').count()==1 and page.locator('.hero-toolkit').count()==1
+        for route,label in [('/guides/car-wont-start-battery-fine/','car won'),('/guides/no-start-diagnostic-lab/','no-start diagnostic lab')]:
+            page.goto(base+'/',wait_until='domcontentloaded')
+            reject=page.locator('#al-consent-reject')
+            if reject.is_visible():
+                reject.click()
+            cta=page.locator('#tm-no-start-focus a[href="'+route+'"]')
+            assert cta.is_visible() and cta.bounding_box()['height'] >= 44, (route,width)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+            cta.click()
+            page.wait_for_url(base+route)
+            assert label in page.locator('h1').first.inner_text().lower(), route
+            assert page.locator('#tm-learning-resource .tm-buy').get_attribute('href')=='https://payhip.com/b/up7dT'
+        print('Homepage no-start links and verified workbook pathway passed',width)
+        page.goto(base+'/',wait_until='domcontentloaded')
         if page.locator('.menu-toggle').is_visible():
             page.locator('.menu-toggle').click()
         page.locator('#main-nav summary').filter(has_text='Diagnostic Tools').click()
