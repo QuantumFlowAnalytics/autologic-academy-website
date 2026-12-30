@@ -62,3 +62,39 @@ assert battery.count('https://payhip.com/b/VGenN')==1,'Battery existing recommen
 ac=(root/'air-conditioning-simulator/index.html').read_text(encoding='utf-8')
 assert 'id="tm-learning-resource"' not in ac,'Do not promise an unfinished A/C workbook'
 print('Seven accurate optional pathways verified against current shop; A/C and original cockpit unchanged.')
+
+# Make the proven no-start pathway visible to visitors arriving on the homepage.
+# Preserve the original hero, product pricing, navigation and simulator logic.
+home=root/'index.html'
+s=home.read_text(encoding='utf-8')
+focus='tm-no-start-focus'
+assert f'id="{focus}"' not in s
+offer=re.search(r'<p class="hero-offer-note">[^<]*</p>',s)
+assert offer and len(re.findall(r'<p class="hero-offer-note">[^<]*</p>',s))==1
+for route in ('guides/car-wont-start-battery-fine','guides/no-start-diagnostic-lab'):
+    assert (root/route/'index.html').is_file(),route
+callout=('<aside id="tm-no-start-focus" aria-label="Free no-start diagnostic help">'
+         '<strong>Car won’t start?</strong> '
+         '<span>Understand the symptoms before replacing parts.</span>'
+         '<div><a href="/guides/car-wont-start-battery-fine/" data-analytics="homepage_no_start_guide">Read the free guide →</a>'
+         '<a href="/guides/no-start-diagnostic-lab/" data-analytics="homepage_no_start_lab">Try the free diagnostic lab →</a></div>'
+         '</aside>')
+style=('<style id="tm-no-start-focus-style">'
+       '#tm-no-start-focus{box-sizing:border-box;margin:14px 0 0;padding:12px 15px;max-width:100%;'
+       'border:1px solid #2e6276;border-left:3px solid #67dff4;border-radius:9px;'
+       'background:#102531;color:#f1f7fa;font:15px/1.55 system-ui,sans-serif;text-align:left}'
+       '#tm-no-start-focus strong{color:#fff;font-size:17px}'
+       '#tm-no-start-focus span{color:#d2e5ef}'
+       '#tm-no-start-focus div{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px}'
+       '#tm-no-start-focus a{color:#84eaff;font-weight:650;text-decoration:underline;text-underline-offset:3px;'
+       'display:inline-flex;align-items:center;min-height:44px}'
+       '#tm-no-start-focus a:focus-visible{outline:2px solid #fff;outline-offset:3px}'
+       '@media(max-width:480px){#tm-no-start-focus{font-size:14px;padding:10px 12px}'
+       '#tm-no-start-focus div{gap:0 12px}}'
+       '</style>')
+s=s[:offer.end()]+callout+s[offer.end():]
+assert s.count('</head>')==1
+s=s.replace('</head>',style+'\n</head>',1)
+assert s.count(f'id="{focus}"')==1
+home.write_text(s,encoding='utf-8')
+print('Homepage no-start guidance links verified; existing hero and shop preserved.')
