@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const routes = require('./simulator-preview-routes.json');
 const root = process.argv[2];
-if (!root || routes.length !== 12) throw Error('Expected 12 verified simulator routes');
+if (!root || routes.length !== 13) throw Error('Expected 13 verified simulator routes');
 const output = path.join(root, 'assets', 'simulator-previews');
 fs.mkdirSync(output, { recursive:true });
 // These are AI-created photographic references for planned modules, not screenshots.
@@ -50,5 +50,5 @@ for(const key of ['abs','ev','sensors']){
       await page.close();
     }
   } finally {await browser.close();}
-  if(hashes.size!==12)throw Error('Screenshot catalogue incomplete');
+  if(hashes.size!==13)throw Error('Screenshot catalogue incomplete');
 })().catch(error=>{console.error(error);process.exitCode=1});
