@@ -7,12 +7,14 @@
   {
     "route": "/virtual-workshop/",
     "slug": "virtual-workshop",
-    "title": "Virtual Electrical Workshop"
+    "title": "Virtual Electrical Workshop",
+    "focus_heading": "Customer job card \u00b7 VA-001"
   },
   {
     "route": "/winter-diagnostic-challenge/",
     "slug": "winter-diagnostic-challenge",
-    "title": "Winter Diagnostic Challenge"
+    "title": "Winter Diagnostic Challenge",
+    "focus_heading": "Cold morning, slow crank"
   },
   {
     "route": "/engine-running-fault-simulator/",
@@ -22,17 +24,20 @@
   {
     "route": "/guides/no-start-diagnostic-lab/",
     "slug": "guides-no-start-diagnostic-lab",
-    "title": "No-Start Diagnostic Lab"
+    "title": "No-Start Diagnostic Lab",
+    "focus_heading": "Vehicle systems"
   },
   {
     "route": "/battery-discharge-simulator/",
     "slug": "battery-discharge-simulator",
-    "title": "Battery Discharge Simulator"
+    "title": "Battery Discharge Simulator",
+    "focus_heading": "Evidence record"
   },
   {
     "route": "/bcm-diagnostic-lab/",
     "slug": "bcm-diagnostic-lab",
-    "title": "Body Control Diagnostic Lab (BCM)"
+    "title": "Body Control Diagnostic Lab (BCM)",
+    "focus_heading": "Operate the vehicle"
   },
   {
     "route": "/bay-17/",
@@ -42,12 +47,14 @@
   {
     "route": "/living-vehicle/",
     "slug": "living-vehicle",
-    "title": "The Living Vehicle \u2013 v0.3"
+    "title": "The Living Vehicle \u2013 v0.3",
+    "focus_heading": "Live circuit"
   },
   {
     "route": "/can-network-diagnostic-lab/",
     "slug": "can-network-diagnostic-lab",
-    "title": "CAN Network Diagnostic Laboratory"
+    "title": "CAN Network Diagnostic Laboratory",
+    "focus_heading": "Virtual workshop"
   },
   {
     "route": "/starting-charging-simulator/",
@@ -57,6 +64,7 @@
   {
     "route": "/air-conditioning-simulator/",
     "slug": "air-conditioning-simulator",
-    "title": "Air Conditioning Simulator (ACCD-01)"
+    "title": "Air Conditioning Simulator (ACCD-01)",
+    "focus_heading": "Interactive refrigeration circuit"
   }
 ]
