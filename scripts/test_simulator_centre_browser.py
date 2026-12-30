@@ -38,11 +38,11 @@ with sync_playwright() as p:
         page.locator('#main-nav details[open] a[href="/simulator-centre/"]').click()
         page.wait_for_url('**/simulator-centre/')
         assert page.locator('h1').inner_text() == 'Simulator Centre'
-        assert page.locator('main .card .sim-preview:not(.sim-planned) img').count() == 12
+        assert page.locator('main .card .sim-preview:not(.sim-planned) img').count() == 13
         assert page.locator('main .card .sim-planned img').count() == 4
-        assert page.locator('main .card .sim-banner h3').count() == 16
-        assert page.locator('main .summary .stat strong').all_text_contents() == ['3','9','4']
-        assert page.locator('section[aria-labelledby="development"] .card').count() == 9
+        assert page.locator('main .card .sim-banner h3').count() == 17
+        assert page.locator('main .summary .stat strong').all_text_contents() == ['3','10','4']
+        assert page.locator('section[aria-labelledby="development"] .card').count() == 10
         planned_columns=page.locator('section[aria-labelledby="planned"] .grid').evaluate('el=>getComputedStyle(el).gridTemplateColumns.split(" ").length')
         assert planned_columns == (1 if width <= 560 else 2), planned_columns
 
@@ -70,6 +70,8 @@ with sync_playwright() as p:
         check_can(page, base)
         from test_bay17_browser import check_bay17
         check_bay17(page, base)
+        from test_bay17_dual_browser import check_dual
+        check_dual(page, base)
         # The Living Vehicle public beta preserves the original bench and its model.
         page.goto(base+'/simulator-centre/')
         page.locator('main a[href="/living-vehicle/"]').click()
