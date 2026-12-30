@@ -16,6 +16,8 @@ PUBLIC = {
         "Practise diagnosing engine running faults, starting and charging problems and air conditioning issues in interactive automotive training simulators."),
     "/bay-17/": ("Bay 17 – After Dark | Trace Method",
         "Investigate an unusual rear-lighting fault with interactive circuit diagrams, multimeter, current clamp, component isolation and evidence-led repair verification."),
+    "/living-vehicle/": ("The Living Vehicle – Experimental Diagnostic Lab | Trace Method",
+        "Explore a simulated 12 V diagnostic laboratory with live circuits, thermal behaviour, evidence-led reasoning and repair verification. Experimental training beta; not real-vehicle validated."),
     "/can-network-diagnostic-lab/": ("CAN Bus Network Diagnostic Laboratory | Trace Method",
         "Investigate high-speed CAN communication faults in four interactive training cases. Measure termination, scope waveforms, isolate branches and prove repair."),
     "/bcm-diagnostic-lab/": ("Body Control Module Diagnostic Lab | Trace Method",
