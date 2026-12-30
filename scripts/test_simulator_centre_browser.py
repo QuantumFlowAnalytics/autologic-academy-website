@@ -23,7 +23,9 @@ with sync_playwright() as p:
                 reject.click()
             cta=page.locator('#tm-no-start-focus a[href="'+route+'"]')
             assert cta.is_visible() and cta.bounding_box()['height'] >= 44, (route,width)
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+            overflow=page.evaluate("""() => ({width:innerWidth, scroll:document.documentElement.scrollWidth,
+                elements:[...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right>innerWidth+1 && el.getBoundingClientRect().width>0).map(el=>({tag:el.tagName,id:el.id,cls:String(el.className).slice(0,100),rect:el.getBoundingClientRect().right})).slice(0,12)})""")
+            assert overflow['scroll']<=width+1, overflow
             cta.click()
             page.wait_for_url(base+route)
             assert label in page.locator('h1').first.inner_text().lower(), route
