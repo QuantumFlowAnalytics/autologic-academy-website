@@ -351,7 +351,12 @@ jobs:
           from pathlib import Path
           html = Path('/tmp/deploy/index.html').read_text(encoding='utf-8')
           required = (
-              '<title>TraceMethod – Automotive Diagnostics Academy',
+              '<title>Trace Method – Automotive Diagnostics Academy',
+              '<link rel="canonical" href="https://tracemethod.co.uk/">',
+              'https://www.youtube.com/channel/UCIc7CI5jsog-ILRBxzSSHmg',
+              'https://www.tiktok.com/@tracemethodacademy',
+              '"@type":"Organization"',
+              '"@type":"WebSite"',
               'STOP GUESSING.',
               'START DIAGNOSING.',
               'href="/shop/"',
